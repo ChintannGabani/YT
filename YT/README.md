@@ -58,7 +58,7 @@ Skip the ones you already have. Then **close the terminal and open a new one**, 
 
 ```powershell
 git clone https://github.com/ChintannGabani/YT.git
-cd YT
+cd YT/YT
 ```
 
 ### 3. Install the Node.js packages

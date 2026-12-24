@@ -89,7 +89,7 @@ On 24 December the user said to leave the engine as it is for now. **Do not star
 1. Their opinion of the sample film `aakhri-laltain`: look, voice, story, movement.
 2. A choice of voice.
 3. Their own first real story. Best to start with about 1 minute, then 3, then 10.
-4. A yes or no to saving the work of 24 December as a git commit. When this file was saved, that work was **not in git yet**, so a copy from GitHub does not have it. Check with `git status` and `git log`.
+4. The work of 24 December is saved in git on the Linux PC. The git repo now covers the whole project folder, so the engine is inside `YT/`. If a copy from GitHub has no `YT/PENDING.md`, that work was not pushed yet.
 
 **Ideas offered, no answer yet**
 
