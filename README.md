@@ -84,7 +84,7 @@ This is a big download and can take several minutes.
 .\studio doctor
 ```
 
-Every line should have a ✓. If one does not, the message says what to install.
+Every line should have a ✓. A line with `!` is only a warning, for example when little memory is free. A line with ✗ must be fixed, and the message says how.
 
 ### 6. Make your first video
 
