@@ -8,7 +8,7 @@ import type { LineSpec, TimedLine, Word } from './types.ts';
 import type { MouthSource } from './motion.ts';
 import type { VoiceResult } from './timeline.ts';
 import { findTool, pythonPath } from './tools.ts';
-import { ROOT, StudioError, ensureDir, fmtDur, lerp, log, readJson, rel, sha, writeJson } from './util.ts';
+import { ROOT, StudioError, ensureDir, fmtDur, lerp, log, readJson, sha, writeJson } from './util.ts';
 
 interface VoiceFile { duration: number; words: Word[]; mouth: { hz: number; open: number[]; wide: number[]; round: number[] }; match: number }
 interface Job { key: string; id: string; text: string; voice: string; speed: number; pitch: number; gain: number; out: string; recorded?: string }
@@ -70,4 +70,3 @@ export function mouthSource(): MouthSource {
     return { open: g(m.open), wide: g(m.wide), round: g(m.round) };
   };
 }
-export const describeRecording = (film: Film, id: string) => rel(path.join(film.paths.recorded, `${id}.wav`));

@@ -2,7 +2,7 @@
 // reaching for a point (inverse kinematics) and named body landmarks.
 // Coordinates: character-local, origin on the ground between the feet, y down, the character faces +x.
 import type { CharacterDNA } from '../../engine/types.ts';
-import { clamp, css, hex, mixc, shade } from '../../engine/util.ts';
+import { clamp, css, mixc, shade } from '../../engine/util.ts';
 
 export type HandShape = 'open' | 'fist' | 'point' | 'hold' | 'pray' | 'relaxed';
 export interface P { x: number; y: number }
@@ -44,7 +44,7 @@ const FEM_OUTFITS = ['saree', 'kameez', 'frock', 'lehenga'];
 
 export function bodyOf(dna: CharacterDNA): Body {
   const child = dna.age === 'child', elder = dna.age === 'elder';
-  const fem = (dna.figure ?? (FEM_OUTFITS.includes(dna.outfit.style) || ['braid', 'bun', 'long', 'ponytail', 'pigtails'].includes(dna.hair.style) ? 'f' : 'm')) === 'f';
+  const fem = (dna.figure ?? (FEM_OUTFITS.includes(dna.outfit.style) || ['braid', 'bun', 'long', 'ponytail', 'pigtails', 'wavy', 'bob'].includes(dna.hair.style) ? 'f' : 'm')) === 'f';
   const w = { slim: 0.86, average: 1, heavy: 1.22 }[dna.build ?? 'average'];
   const k = (dna.height ?? 1) * (elder ? 0.96 : 1) * (fem && !child ? 0.95 : 1);
   const b: Body = child
@@ -55,7 +55,7 @@ export function bodyOf(dna: CharacterDNA): Body {
   b.belly += dna.build === 'heavy' ? (child ? 10 : 20) : 0;
   if (elder) { b.belly += 6; b.shW *= 0.95; }
   for (const key of ['headRx', 'headRy', 'neck', 'neckW', 'torso', 'shW', 'waistW', 'hipW', 'belly', 'upper', 'fore', 'armW', 'wristW', 'handR', 'thigh', 'shin', 'legW', 'kneeW', 'ankleW', 'footL', 'footH'] as const) b[key] *= key.startsWith('head') ? Math.sqrt(k) : k;
-  const ratio = dna.face === 'round' ? 0.98 : dna.face === 'long' ? 0.84 : 0.92;
+  const ratio = dna.face === 'round' ? 0.98 : dna.face === 'long' ? 0.84 : dna.face === 'square' ? 0.95 : 0.92;
   b.headRx = b.headRy * ratio;
   b.hipRest = b.thigh + b.shin + b.footH;
   b.height = b.hipRest + b.torso + b.neck + b.headRy * 1.75;
@@ -63,6 +63,7 @@ export function bodyOf(dna: CharacterDNA): Body {
 }
 
 export interface Colors {
+  accent: string; accentDk: string; accentLt: string;
   skin: string; skinDk: string; skinLt: string; blush: string; lip: string; mouth: string;
   hair: string; hairDk: string; hairHi: string; eye: string;
   main: string; mainDk: string; mainLt: string; second: string; secondDk: string; pants: string; pantsDk: string; shoe: string; shoeDk: string;
@@ -70,7 +71,9 @@ export interface Colors {
 export function colorsOf(dna: CharacterDNA): Colors {
   const main = dna.outfit.main, second = dna.outfit.second ?? css(mixc(main, '#ffffff', 0.55)), pants = dna.outfit.pants ?? css(shade(main, 0.6));
   const shoe = dna.feet === 'shoes' ? '#3b2f2b' : dna.feet === 'bare' ? dna.skin : '#6b4a35';
+  const accent = dna.accent ?? dna.outfit.second ?? '#c9483a';
   return {
+    accent: css(accent), accentDk: css(shade(accent, 0.72)), accentLt: css(mixc(accent, '#ffffff', 0.22)),
     skin: css(dna.skin), skinDk: css(shade(dna.skin, 0.82)), skinLt: css(mixc(dna.skin, '#fff4e8', 0.22)), blush: css(mixc(dna.skin, '#e2675e', 0.42)),
     lip: css(mixc(shade(dna.skin, 0.72), '#9b3b3e', 0.35)), mouth: '#4a1d22',
     hair: css(dna.hair.color), hairDk: css(shade(dna.hair.color, 0.72)), hairHi: css(mixc(dna.hair.color, '#ffffff', 0.22)), eye: css(dna.eyes ?? '#3a2218'),

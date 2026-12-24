@@ -1,0 +1,7 @@
+{
+  "name": "ड्राइवर", "age": "adult", "figure": "m", "build": "average", "height": 1.0,
+  "skin": "#9c6640", "face": "oval", "eyes": "#2f1e16", "accent": "#8a3f5a",
+  "hair": { "style": "side-part", "color": "#1d1411" }, "facialHair": "mustache",
+  "outfit": { "style": "khaki", "main": "#a59a72", "second": "#e0ac45", "pants": "#4a4f63" },
+  "feet": "chappal", "extras": ["muffler"], "voice": "man"
+}

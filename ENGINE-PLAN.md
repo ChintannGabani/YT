@@ -2,7 +2,7 @@
 
 Decided on 24 December 2026. This file replaces the plan in `PROJECT-CONTEXT.md` wherever the two differ. `PROJECT-CONTEXT.md` keeps the history and the reasons.
 
-**For Claude in a new session:** read this file first, then `ENGINE-GUIDE.md` (how to use the engine) and `lessons.md` (what the user wants). `PROJECT-CONTEXT.md` Part 1 is history. Use short, simple English with the user. Give the answer first. Say clearly what is not sure. Never promise views or money.
+**For Claude in a new session:** read this file first, then `ENGINE-GUIDE.md` (how to use the engine) and `lessons.md` (what the user wants). `PROJECT-CONTEXT.md` has a short summary and both full chats. Use short, simple English with the user. Give the answer first. Say clearly what is not sure. Never promise views or money.
 
 ---
 
@@ -89,7 +89,7 @@ Not built: loading hand-drawn parts from SVG files. It is a good next step if th
   - Another free Hindi voice model
   - One paid voice, only if the free ones fail
   - The user's own recording
-- **Kokoro test, 24 Dec 2026** (`voice/hindi_voice_test.py`, samples in `voice/samples/`): all 4 voices work on this PC, faster than real time (about 15 s for 20 s of speech). Speech recognition (`voice/check_clarity.py`, Whisper small) heard the script with these character error rates: hm_omega 8%, hm_psi 9%, hf_beta 10%, hf_alpha 13%. Repeated weakness: breathy (aspirated) sounds come out plain, for example आधी heard as "आदही" and गाँठ बाँध heard as "गांत बांद". Part of the error may be the recogniser, so the user must listen. Not tested yet: emotion, long narration, other free voices, paid voices, the user's own voice.
+- **Kokoro test, 24 Dec 2026** (the test scripts are removed; `studio listen` checks clarity now): all 4 voices work on this PC, faster than real time (about 15 s for 20 s of speech). Speech recognition (Whisper small) heard the script with these character error rates: hm_omega 8%, hm_psi 9%, hf_beta 10%, hf_alpha 13%. Repeated weakness: breathy (aspirated) sounds come out plain, for example आधी heard as "आदही" and गाँठ बाँध heard as "गांत बांद". Part of the error may be the recogniser, so the user must listen. Not tested yet: emotion, long narration, other free voices, paid voices, the user's own voice.
 - **Word timing:** faster-whisper gives a time for every word (about 40 timed words per sample). This becomes `timing.json` for mouth shapes and captions.
 - **Captions:** Hindi .srt from the script and the word timing.
 
@@ -121,13 +121,29 @@ Built on 24 December 2026 unless it says otherwise.
 |---|---|---|
 | 0 | Tools, git, `never-locked` on Windows | Done |
 | 1 | Engine core: timeline, camera, layers, light, text, sound mix, cache | Done. Changed: `never-locked` was **not** ported to the new engine. It stays a separate reference film with its own code |
-| 2 | Puppet characters, places, props, effects | Done: 8 characters, 3 places, 12 props, rain, fog, storm, fireflies, lamps |
+| 2 | Puppet characters, places, props, effects | Done. Now 27 characters, 16 places, 18 props, rain, fog, storm, fireflies, lamps |
 | 3 | Hindi voice, word timing, captions | Done. The user still has to choose a voice |
 | 4 | First real film, 3 to 5 minutes | **Next. Needs the user's story** |
 | 5 | Checks, similarity check, `lessons.md` | Done |
 | 6 | Review page, resume after a crash, redraw only changed shots | Done |
 | 7 | Second, very different film | Done as a test: `aadhi-chhatri` (wide) and `aakhri-diya` (Short) use the same engine |
-| 8 | Dashboard, YouTube numbers, imported 3D or AI clips | Later, when there is a real need |
+| 8 | Better look, story and library | Done. See 12b |
+| 9 | Dashboard, YouTube numbers, imported 3D or AI clips | Later, when there is a real need |
+| 10 | Check page before upload: quality, YouTube rules, thumbnail, title | Pending. Starts after the engine is fully fixed. Full plan in `PENDING.md` |
+
+## 12b. Look, story and library (24 December 2026)
+
+The user compared this engine with a friend's two channels and asked to improve three things: look, story and hook, characters and places. Everything was drawn and written new. **No drawing, story or text was copied from the friend.**
+
+- **One engine for all kinds of stories.** Horror, divine and family films differ by `look`, places, cast, music and story shape, not by engine. The user asked about separate engines, and the advice was no.
+- **Our own mark:** the title and the cards hang from a golden line, like Hindi letters hang from their top line, with a small flame at its end. Keep it in every film, so people recognise the channel.
+- **The title comes after the hook.** New films should use `"titleCard": { "shot": ... }`. Old films keep their title at the start.
+- **Story points** (`studio story`) are advice, never a block. They measure shape and timing, not quality.
+- **Cost:** the `cinema` look needs about 2 times the drawing time of the old picture (measured on Linux: 464 to 487 ms per full-size vertical frame, before 237 to 248 ms). The render times in section 13 are from the old look.
+- Loud effects (thunder, horn, heartbeat) get quieter by themselves while someone speaks. Quiet ones such as footsteps do not change.
+- The default look is now `cinema`. `"look": "plain"` brings the old flat picture back.
+
+Not done: separate style packs or channels per kind of story, animals and vehicles that act, back view of characters, a more emotional voice.
 
 ## 13. This computer (tested 24 December 2026)
 
@@ -142,5 +158,5 @@ Built on 24 December 2026 unless it says otherwise.
 
 1. What kind of stories does the user want first, and how long?
 2. Acted film or illustrated narration for the first real film?
-3. Voice: the user has not chosen yet. Samples are in `voice/samples/`, and both sample films use the computer voices.
+3. Voice: the user has not chosen yet. All sample films use the computer voices.
 4. Does the user already have a YouTube channel? The file `YT channels` lists Chhayavatar (Hindu mythology in Hindi), Day One film (the reference channel, do not copy) and Maya Effect.

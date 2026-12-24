@@ -1,0 +1,7 @@
+{
+  "name": "हवलदार", "age": "adult", "figure": "m", "build": "heavy", "height": 1.03,
+  "skin": "#a86f47", "face": "square", "eyes": "#2f1e16", "accent": "#9a7d4a",
+  "hair": { "style": "short", "color": "#1d1411" }, "facialHair": "handlebar",
+  "outfit": { "style": "khaki", "main": "#b8975e", "second": "#e0ac45", "pants": "#a88850" },
+  "feet": "shoes", "extras": ["cap"], "voice": "deep-man"
+}

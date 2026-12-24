@@ -44,18 +44,19 @@ export function resolveAnchor(at: number | string, shotDur: number, lines: Timed
 
 export function buildTimeline(film: Film, voices: Map<string, VoiceResult> | null, save = true): Timeline {
   const { spec, settings, fps } = film;
-  const titleSec = spec.titleCard === false ? 0 : typeof spec.titleCard === 'object' ? spec.titleCard.seconds ?? 3.2 : 3.2;
+  const tc = typeof spec.titleCard === 'object' ? spec.titleCard : {}, titleLen = spec.titleCard === false ? 0 : tc.seconds ?? (tc.shot ? 2.4 : 3.2), endSec = spec.endCard ? spec.endCard.seconds ?? 3.4 : 0;
   const shots: TimedShot[] = [], lines: TimedLine[] = [], sceneStarts: number[] = [];
   let draft = false, cursor = 0, frameCursor = 0, index = 0;
   const code = engineHash();
   const allShots = spec.scenes.flatMap((sc, si) => sc.shots.map(sh => ({ sc, si, sh })));
 
   allShots.forEach(({ sc, si, sh }, k) => {
+    const titled = titleLen > 0 && (tc.shot ? sh.id === tc.shot : k === 0), titleSec = titled ? titleLen : 0, cold = !!tc.shot && tc.shot !== allShots[0].sh.id, ends = k === allShots.length - 1 ? endSec : 0;   // cold = the story starts at once, the title comes later
     const first = k === 0, sceneFirst = k === 0 || allShots[k - 1].si !== si, sceneLast = k === allShots.length - 1 || allShots[k + 1].si !== si;
     if (sceneFirst) sceneStarts.push(frameCursor / fps);
     // ---- lines, back to back with natural pauses
     const local: { line: TimedLine; s: number; e: number }[] = [];
-    let t = (sh.lead ?? settings.shotLead) + (first && titleSec ? titleSec : 0);
+    let t = (sh.lead ?? (first && cold ? 0.12 : settings.shotLead)) + titleSec;
     (sh.lines ?? []).forEach((ls, i) => {
       const voice = film.voiceOf(ls.who, ls.voice), say = spokenText(film, ls.text, ls.say), v = voices?.get(ls.id!);
       const est = v ? null : estimateLine(say, voice.speed ?? 1);
@@ -74,7 +75,7 @@ export function buildTimeline(film: Film, voices: Map<string, VoiceResult> | nul
       t += duration + (i < (sh.lines!.length - 1) ? pause : 0);
     });
     const spoken = local.length ? t + (sh.hold ?? settings.shotHold) : 0;
-    const want = Math.max(spoken, sh.seconds ?? (local.length ? 0 : 3), first && titleSec ? titleSec + 0.6 : 0);
+    const want = Math.max(spoken, sh.seconds ?? (local.length ? 0 : 3), titleSec ? titleSec + (cold ? 0 : 0.6) : 0) + ends;
     const startFrame = frameCursor, endFrame = Math.round((cursor + want) * fps);
     const frames = Math.max(1, endFrame - startFrame), start = startFrame / fps, dur = frames / fps;
     for (const l of local) { l.line.start = start + l.s; l.line.end = start + l.e; lines.push(l.line); }
@@ -83,24 +84,27 @@ export function buildTimeline(film: Film, voices: Map<string, VoiceResult> | nul
     // ---- actions, with anchors resolved to seconds from shot start
     const where = `scene "${sc.id}" › shot "${sh.id}"`;
     const actions: TimedAction[] = [];
-    (sh.actions ?? []).forEach((a: ActionSpec, ai) => actions.push({ ...a, t: resolveAnchor(a.at, dur, shotLines, start, `${where} › action ${ai + 1} (${a.do})`) }));
+    (sh.actions ?? []).forEach((a: ActionSpec, ai) => actions.push({ ...a, t: resolveAnchor(a.at, dur - ends, shotLines, start, `${where} › action ${ai + 1} (${a.do})`) }));
     for (const l of shotLines) {
       const ls = l.start - start;
       if (l.spec.mood) actions.push({ at: ls, who: l.who, do: 'mood', name: l.spec.mood, t: ls });
       if (l.spec.gesture) actions.push({ at: ls, who: l.who, do: l.spec.gesture, t: ls + 0.05 });
     }
+    if (titled && cold) actions.push({ at: 0.1, do: 'sfx', name: 'title', gain: -2, t: 0.1 });
+    for (const a of [...actions]) if (a.do === 'card' && a.style !== 'place') actions.push({ at: a.t, do: 'sfx', name: 'pop', gain: -6, t: a.t });
+    if (ends) actions.push({ at: dur - ends, do: 'sfx', name: 'chime', gain: -4, t: dur - ends + 0.2 });
     actions.sort((a, b) => a.t - b.t);
 
-    const fadeIn = sh.transition === 'cut' ? 0 : sh.transition === 'fade' || sh.transition === 'dissolve' ? 0.45 : sceneFirst ? (first ? 0.8 : 0.45) : 0;
+    const fadeIn = sh.transition === 'cut' ? 0 : sh.transition === 'fade' || sh.transition === 'dissolve' ? 0.45 : first && cold ? 0 : sceneFirst ? (first ? 0.8 : 0.45) : 0;
     const nextT = allShots[k + 1]?.sh.transition;
     const fadeOut = k === allShots.length - 1 ? 1.1 : nextT === 'fade' || nextT === 'dissolve' || (sceneLast && nextT !== 'cut') ? 0.4 : 0;
     const hash = sha(JSON.stringify({
-      code, sh, prior: shots.filter(s => s.scene === si).map(s => [s.spec.actors, s.actions]), place: sc.place, mood: sc.mood, cast: film.cast, frames, fps, format: film.format, fadeIn, fadeOut, first,
-      title: first ? [spec.title, spec.subtitle, titleSec] : 0, caps: [spec.captions, settings.captions], two: settings.animateOnTwos, handheld: settings.handheld,
+      code, sh, prior: shots.filter(s => s.scene === si).map(s => [s.spec.actors, s.actions]), place: sc.place, mood: sc.mood, look: sc.look ?? spec.look ?? settings.look, cast: film.cast, frames, fps, format: film.format, fadeIn, fadeOut, first,
+      title: titled ? [spec.title, spec.subtitle, titleSec, tc.y] : 0, end: ends ? spec.endCard : 0, caps: [spec.captions, settings.captions], two: settings.animateOnTwos, handheld: settings.handheld,
       lines: shotLines.map(l => [l.id, l.text, l.start - start, l.end - start, l.words, l.mouth ? path.basename(l.mouth) : 'draft']),
       actions,
     }));
-    shots.push({ id: sh.id, index: index++, scene: si, spec: sh, startFrame, frames, start, dur, lines: shotLines, actions, fadeIn, fadeOut, hash });
+    shots.push({ id: sh.id, index: index++, scene: si, spec: sh, startFrame, frames, start, dur, lines: shotLines, actions, fadeIn, fadeOut, ...(titled ? { title: { seconds: titleSec, y: tc.y } } : {}), ...(ends ? { endCard: ends } : {}), hash });
     frameCursor = startFrame + frames;
     cursor = frameCursor / fps;
   });
@@ -108,10 +112,4 @@ export function buildTimeline(film: Film, voices: Map<string, VoiceResult> | nul
   const timeline: Timeline = { film: film.name, fps, format: film.format, frames: frameCursor, duration: frameCursor / fps, draft, shots, lines, sceneStarts };
   if (save) writeJson(path.join(film.paths.build, `timeline-${film.format}.json`), timeline);
   return timeline;
-}
-
-export function shotAtFrame(tl: Timeline, frame: number): TimedShot {
-  let lo = 0, hi = tl.shots.length - 1;
-  while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (tl.shots[mid].startFrame <= frame) lo = mid; else hi = mid - 1; }
-  return tl.shots[lo];
 }

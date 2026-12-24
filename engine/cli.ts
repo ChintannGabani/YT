@@ -10,7 +10,10 @@ import { buildTimeline } from './timeline.ts';
 import { cachedVoices, makeVoices, mouthSource } from './voice.ts';
 import { buildAudio, type AudioReport } from './audio/mix.ts';
 import { cleanCache, renderVideo } from './render.ts';
-import { ACTOR_ACTIONS, FRAMINGS, MOVES, STAGE_ACTIONS, checkFilm, checkRights, type Issue } from './checks.ts';
+import { SHAPES, filmFromShape } from '../library/stories/shapes.ts';
+import { BEATS, storyReport } from './story.ts';
+import { LOOKS } from '../library/looks.ts';
+import { ACTOR_ACTIONS, CARD_STYLES, FRAMINGS, MOVES, STAGE_ACTIONS, checkFilm, checkRights, type Issue } from './checks.ts';
 import { compareWithChannel } from './originality.ts';
 import { inspect, lastQc, listen, printReport } from './qc.ts';
 import { STAGES, addNote, approval, approve, exportFilm, readNotes, type Stage } from './publish.ts';
@@ -21,7 +24,7 @@ import { loadFonts } from './text.ts';
 import { actorFrame, planShot } from './motion.ts';
 import { GESTURES, MOODS, POSE_NAMES } from '../library/characters/acting.ts';
 import { HAIR_STYLES, OUTFIT_STYLES, drawCharacter } from '../library/characters/draw.ts';
-import { PROPS } from '../library/props/index.ts';
+import { PROPS, WORN } from '../library/props/index.ts';
 import { PLACES, TIME_NAMES, WEATHER_NAMES } from '../library/places/index.ts';
 import { AMBIENCE, SFX } from './audio/sfx.ts';
 import { MUSIC_MOODS } from './audio/music.ts';
@@ -33,12 +36,14 @@ const HELP = `studio <command> [film] [options]
   START
     doctor                     check that this computer has everything
     new <film>                 make a new film folder with a small working script
+      options:  --title "नाम"   --format wide|short   --shape kindness (see: studio show shapes)
     list                       show your films
     show <what>                list what scripts can use: characters, moods, gestures, poses, props, places, sounds, music, camera, voices, looks
     character <id>             draw a character in every mood (picture)
 
   MAKE
     check <film>               find mistakes in the script, copyright names, and likeness to older films
+    story <film>               the shape of the story: hook, question, turns, answer, pace
     stills <film>              one picture per shot, very fast, no voice needed
     preview <film>             voice, music and a small quick video
     final <film>               full quality video, then inspected
@@ -53,7 +58,7 @@ const HELP = `studio <command> [film] [options]
     clean <film>               delete old cached shots
 `;
 
-const VALUED = ['format', 'shot', 'title', 'at', 'port'], FLAGS = ['draft', 'always', 'help'];
+const VALUED = ['format', 'shot', 'title', 'at', 'port', 'shape'], FLAGS = ['draft', 'always', 'help'];
 function parse(argv: string[]) {
   const pos: string[] = [], opt: Record<string, string | true> = {};
   for (let i = 0; i < argv.length; i++) { const a = argv[i]; if (!a.startsWith('--')) { pos.push(a); continue; } const [k, inline] = a.slice(2).split(/=(.*)/s); if (FLAGS.includes(k)) opt[k] = true; else if (VALUED.includes(k)) { const v = inline ?? argv[++i]; if (v === undefined) throw new StudioError(`--${k} needs a value.`); opt[k] = v; } else throw new StudioError(`Unknown option --${k}.${didYouMean(k, [...VALUED, ...FLAGS])}`); }
@@ -101,14 +106,14 @@ const TEMPLATE = (title: string, fmt: Format) => ({
 });
 
 function show(what: string) {
-  const row = (o: Record<string, { note?: string }>) => Object.entries(o).map(([k, v]) => `  ${k.padEnd(18)}${v.note ?? ''}`).join('\n'), chars = () => fs.readdirSync(path.join(ROOT, 'library', 'characters')).filter(f => f.endsWith('.json')).map(f => { const id = f.slice(0, -5), d = loadCharacter(id); return `  ${id.padEnd(12)}${d.name ?? ''}, ${d.age}, ${d.outfit.style}, voice ${d.voice}`; }).join('\n');
-  const lists: Record<string, () => string> = { characters: chars, moods: () => `  ${Object.keys(MOODS).join(', ')}`, gestures: () => `  ${Object.keys(GESTURES).filter(g => !POSE_NAMES.includes(g)).join(', ')}\n  also: ${[...ACTOR_ACTIONS, ...STAGE_ACTIONS].join(', ')}`, poses: () => `  ${POSE_NAMES.join(', ')}`, props: () => row(PROPS), places: () => `${row(PLACES)}\n  time: ${TIME_NAMES.join(', ')}\n  weather: ${WEATHER_NAMES.join(', ')}`, sounds: () => `${row(SFX)}\n\n  background sounds:\n${row(AMBIENCE)}`, music: () => `  ${Object.keys(MUSIC_MOODS).join(', ')}`, camera: () => `  framing: ${FRAMINGS.join(', ')}\n  move: ${MOVES.join(', ')}`, voices: () => Object.entries(readJson<Record<string, { voice?: string; speed?: number; pitch?: number }>>(path.join(ROOT, 'settings', 'voices.json'))).filter(([k]) => !k.startsWith('_')).map(([k, v]) => `  ${k.padEnd(18)}${v.voice}, speed ${v.speed ?? 1}, pitch ${v.pitch ?? 0}`).join('\n'), looks: () => `  outfits: ${OUTFIT_STYLES.join(', ')}\n  hair: ${HAIR_STYLES.join(', ')}` };
+  const row = (o: Record<string, { note?: string }>) => Object.entries(o).map(([k, v]) => `  ${k.padEnd(18)}${v.note ?? ''}`).join('\n'), chars = () => fs.readdirSync(path.join(ROOT, 'library', 'characters')).filter(f => f.endsWith('.json')).map(f => { const id = f.slice(0, -5), d = loadCharacter(id); return `  ${id.padEnd(15)}${d.name ?? ''}, ${d.age}, ${d.outfit.style}, voice ${d.voice}`; }).join('\n');
+  const lists: Record<string, () => string> = { characters: chars, moods: () => `  ${Object.keys(MOODS).join(', ')}`, gestures: () => `  ${Object.keys(GESTURES).filter(g => !POSE_NAMES.includes(g)).join(', ')}\n  also: ${[...ACTOR_ACTIONS, ...STAGE_ACTIONS].join(', ')}`, poses: () => `  ${POSE_NAMES.join(', ')}`, props: () => row(PROPS), worn: () => `  ${WORN.join(', ')}`, cards: () => `  ${CARD_STYLES.join(', ')}`, style: () => row(LOOKS), beats: () => `  ${BEATS.join(', ')}`, shapes: () => row(SHAPES), places: () => `${row(PLACES)}\n  time: ${TIME_NAMES.join(', ')}\n  weather: ${WEATHER_NAMES.join(', ')}`, sounds: () => `${row(SFX)}\n\n  background sounds:\n${row(AMBIENCE)}`, music: () => `  ${Object.keys(MUSIC_MOODS).join(', ')}`, camera: () => `  framing: ${FRAMINGS.join(', ')}\n  move: ${MOVES.join(', ')}`, voices: () => Object.entries(readJson<Record<string, { voice?: string; speed?: number; pitch?: number }>>(path.join(ROOT, 'settings', 'voices.json'))).filter(([k]) => !k.startsWith('_')).map(([k, v]) => `  ${k.padEnd(18)}${v.voice}, speed ${v.speed ?? 1}, pitch ${v.pitch ?? 0}`).join('\n'), looks: () => `  outfits: ${OUTFIT_STYLES.join(', ')}\n  hair: ${HAIR_STYLES.join(', ')}` };
   if (!lists[what]) throw new StudioError(`Show what?${what ? didYouMean(what, Object.keys(lists)) : ''} Choices: ${Object.keys(lists).join(', ')}`); log.info(lists[what]());
 }
 
 async function doctor() {
   let ok = true; const test = (n: string, fn: () => string) => { try { log.ok(`${n}: ${fn()}`); } catch (e) { ok = false; log.error(`${n}: ${(e as Error).message.split('\n').slice(0, 4).join('\n    ')}`); } };
-  test('Node.js', () => { const v = process.versions.node; if (+v.split('.')[0] < 22) throw new Error(`${v} is too old, version 22 or newer is needed`); return v; });
+  test('Node.js', () => { const v = process.versions.node; const [a, b] = v.split('.').map(Number); if (a < 22 || (a === 22 && b < 18)) throw new Error(`${v} is too old, version 22.18 or newer is needed (nvm install 22)`); return v; });
   test('FFmpeg', () => execFileSync(findTool('ffmpeg'), ['-version'], { encoding: 'utf8' }).split(' ')[2]); test('FFprobe', () => (findTool('ffprobe'), 'found'));
   test('Fonts', () => { loadFonts(); return 'Hindi fonts loaded'; }); test('Drawing', () => { const c = newCanvas(8, 8), x = c.getContext('2d'); x.fillStyle = '#f00'; x.fillRect(0, 0, 8, 8); if (c.data()[0] !== 255) throw new Error('the drawing library gives wrong colours'); return 'works'; });
   test('Voice tools', () => execFileSync(pythonPath(), ['-c', 'import importlib.metadata as m; print("Python packages: kokoro", m.version("kokoro") + ", faster-whisper", m.version("faster-whisper"))'], { encoding: 'utf8' }).trim());
@@ -124,8 +129,9 @@ async function main() {
     case 'show': show(name); break;
     case 'character': { if (!name) throw new StudioError('Which character? See: studio show characters'); log.ok(`Picture: ${rel(characterSheet(name))}`); break; }
     case 'list': { const all = listFilms(); if (!all.length) log.info('No films yet. Make one with: studio new my-film'); for (const n of all) { try { const f = loadFilm(n), v = cachedVoices(f), tl = buildTimeline(f, v, false); log.info(`  ${n.padEnd(22)}${f.spec.title}   ${tl.format}, ${fmtDur(tl.duration)}${v ? '' : ' (estimate)'}   approved: ${STAGES.filter(s => approval(f, s, tl) === 'yes').join(', ') || 'nothing yet'}`); } catch (e) { log.error(`${n}: ${(e as Error).message}`); } } break; }
-    case 'new': { if (!/^[a-z0-9][a-z0-9-]*$/.test(name)) throw new StudioError('Give the film a short folder name with small English letters, numbers and -, for example: studio new purani-chitthi'); const d = filmDir(name); if (fs.existsSync(d)) throw new StudioError(`${rel(d)} already exists. Nothing was changed.`); writeJson(path.join(d, 'film.json'), TEMPLATE(typeof opt.title === 'string' ? opt.title : 'मेरी नई कहानी', format() ?? 'wide')); ensureDir(path.join(d, 'voice', 'recorded')); ensureDir(path.join(d, 'assets')); log.ok(`Made ${rel(FILMS)}/${name}. Edit film.json, then run: studio stills ${name}`); break; }
+    case 'new': { if (!/^[a-z0-9][a-z0-9-]*$/.test(name)) throw new StudioError('Give the film a short folder name with small English letters, numbers and -, for example: studio new purani-chitthi'); const d = filmDir(name); if (fs.existsSync(d)) throw new StudioError(`${rel(d)} already exists. Nothing was changed.`); const shape = opt.shape as string | undefined; if (shape !== undefined && !SHAPES[shape]) throw new StudioError(`Story shape "${shape}" does not exist.${didYouMean(String(shape), Object.keys(SHAPES))} Choices: ${Object.keys(SHAPES).join(', ')}`); const ttl = typeof opt.title === 'string' ? opt.title : 'मेरी नई कहानी'; writeJson(path.join(d, 'film.json'), shape ? filmFromShape(shape, ttl, format() ?? 'short') : TEMPLATE(ttl, format() ?? 'wide')); ensureDir(path.join(d, 'voice', 'recorded')); ensureDir(path.join(d, 'assets')); log.ok(`Made ${rel(FILMS)}/${name}. Edit film.json, then run: studio stills ${name}`); break; }
     case 'check': { const f = film(), issues = checkFilm(f), ok = report(issues); if (ok) { log.ok(`Script is valid: ${f.spec.scenes.length} scenes, ${f.spec.scenes.reduce((s, x) => s + x.shots.length, 0)} shots, about ${fmtDur(buildTimeline(f, cachedVoices(f), false).duration)}`); if (!issues.some(i => i.rights)) log.ok('Copyright: no outside files without a licence, no protected names from the list'); likeness(f); } else process.exitCode = 1; break; }
+    case 'story': { const f = film(); mustPass(f); const tl = buildTimeline(f, cachedVoices(f), false), r = storyReport(f, tl); log.info(`\n  ${f.spec.title}   ${fmtDur(tl.duration)}, ${tl.shots.length} shots\n`); for (const m of r.map) log.info(`  ${fmtTime(m.at).padStart(7)}  ${m.beat.padEnd(9)} ${m.shot.padEnd(10)} ${m.dur.toFixed(1).padStart(4)} s  ${m.words}`); log.info(''); for (const p of r.points) (p.ok ? log.ok : log.warn)(`${p.name}  ${p.got}/${p.of}${p.ok ? '' : `\n     ${p.tip}`}`); log.info(`\n  Story shape: ${r.score} of 100. One picture stays ${r.pace.mean.toFixed(1)} s on average, ${Math.round(r.pace.close * 100)}% are close faces, people speak ${Math.round(r.pace.people * 100)}% of the words.\n  This measures timing and shape. Only you can say if the story touches the heart.`); break; }
     case 'stills': { const f = film(); mustPass(f); const tl = buildTimeline(f, cachedVoices(f)); log.ok(`Picture: ${rel(tileStills(f, tl, typeof opt.shot === 'string' ? opt.shot.split(',') : undefined))}`); break; }
     case 'preview': await make('preview'); break;
     case 'final': await make('final'); break;
@@ -139,7 +145,7 @@ async function main() {
       if (stop.length) throw new StudioError(`Not exported:\n  - ${stop.join('\n  - ')}`); const audio = await buildAudio(f, tl), fresh = await inspect(f, tl, file, 'final', audio); if (!fresh.passed) { printReport(fresh); throw new StudioError('The video file did not pass inspection. Render it again.'); } log.ok(`Upload folder: ${rel(exportFilm(f, tl, file))}`); break;
     }
     case 'clean': { const f = film(), tls = (['wide', 'short'] as Format[]).map(x => { const g = loadFilm(name, { format: x }); return buildTimeline(g, cachedVoices(g), false); }); log.ok(`Freed ${(cleanCache(f, tls) / 1e6).toFixed(0)} MB`); break; }
-    default: { const all = ['doctor', 'new', 'list', 'show', 'character', 'check', 'stills', 'preview', 'final', 'review', 'note', 'listen', 'approve', 'export', 'clean', 'help']; throw new StudioError(`Unknown command "${cmd}".${didYouMean(cmd, all)} Run "studio help".`); }
+    default: { const all = ['doctor', 'new', 'list', 'show', 'character', 'check', 'story', 'stills', 'preview', 'final', 'review', 'note', 'listen', 'approve', 'export', 'clean', 'help']; throw new StudioError(`Unknown command "${cmd}".${didYouMean(cmd, all)} Run "studio help".`); }
   }
 }
 main().catch(e => { if (e instanceof StudioError) log.error(e.message); else console.error(e); process.exitCode = 1; });

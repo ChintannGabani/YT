@@ -1,0 +1,7 @@
+{
+  "name": "लाला जी", "age": "adult", "figure": "m", "build": "heavy", "height": 0.97,
+  "skin": "#c08658", "face": "round", "eyes": "#33211a", "accent": "#c9483a",
+  "hair": { "style": "short", "color": "#3a2f2b" }, "facialHair": "handlebar",
+  "outfit": { "style": "jacket", "main": "#f1e4c4", "second": "#8d2f28", "pants": "#f1ede2", "lower": "dhoti" },
+  "feet": "chappal", "extras": ["turban", "tilak"], "voice": "deep-man"
+}

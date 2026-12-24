@@ -4,12 +4,12 @@ import type { ActorSpec, TimedAction, TimedLine, TimedShot } from './types.ts';
 import { GESTURES, MOODS, REST_ARMS, REST_LEGS, STEP_PHASES, sitLegs, stepLength, stepsPerSecond, walkCycle } from '../library/characters/acting.ts';
 import type { GestureArm, GestureDef } from '../library/characters/acting.ts';
 import { NEUTRAL_FACE, landmark, reach, solve } from '../library/characters/model.ts';
-import type { Face, Limb, P, Rig } from '../library/characters/model.ts';
+import type { Face, Limb, Rig } from '../library/characters/model.ts';
 import type { Puppet } from '../library/characters/draw.ts';
 import { PROPS } from '../library/props/index.ts';
 import { backOut, clamp, easeInOut, fbm, hashStr, lerp, rng, smooth } from './util.ts';
 
-export const STAGE_W = 1920, STAGE_H = 1080;
+export const STAGE_W = 1920;
 export interface Ground { y: (z: number) => number; s: (z: number) => number; surface: string }
 export interface MouthShape { open: number; wide: number; round: number }
 export type MouthSource = (line: TimedLine, tInLine: number) => MouthShape;

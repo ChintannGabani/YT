@@ -1,0 +1,7 @@
+{
+  "name": "रिया", "age": "adult", "figure": "f", "build": "slim", "height": 0.99,
+  "skin": "#d19a6c", "face": "heart", "eyes": "#4a2c1a",
+  "hair": { "style": "bob", "color": "#2a1a18" },
+  "outfit": { "style": "tshirt", "main": "#e0a43c", "second": "#fff3d9", "pants": "#3f5a86" },
+  "feet": "shoes", "extras": ["earrings", "satchel"], "voice": "young-woman"
+}

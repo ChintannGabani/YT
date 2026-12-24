@@ -111,17 +111,18 @@ The video is saved in `films\aakhri-diya\renders\`.
 .\studio new my-film --title "मेरी कहानी" --format wide
 ```
 
-Use `--format short` for a Short. This makes `films\my-film\film.json` with a small working script. Edit that file, then:
+Use `--format short` for a Short, and `--shape kindness` to start from a full story skeleton (`.\studio show shapes` lists them). This makes `films\my-film\film.json` with a small working script. Edit that file, then:
 
 | Step | Command | What it does |
 |---|---|---|
 | 1 | `.\studio check my-film` | finds mistakes in the script |
-| 2 | `.\studio stills my-film` | one picture per shot, in seconds |
-| 3 | `.\studio preview my-film` | small, quick video with real voice and sound |
-| 4 | `.\studio review my-film` | watch it and write notes |
-| 5 | `.\studio final my-film` | full quality video |
-| 6 | `.\studio approve my-film final` | say yes after you have watched it |
-| 7 | `.\studio export my-film` | makes the upload folder in `films\my-film\export\` |
+| 2 | `.\studio story my-film` | does the story grab and pay off? Says what to fix |
+| 3 | `.\studio stills my-film` | one picture per shot, in seconds |
+| 4 | `.\studio preview my-film` | small, quick video with real voice and sound |
+| 5 | `.\studio review my-film` | watch it and write notes |
+| 6 | `.\studio final my-film` | full quality video |
+| 7 | `.\studio approve my-film final` | say yes after you have watched it |
+| 8 | `.\studio export my-film` | makes the upload folder in `films\my-film\export\` |
 
 The upload folder has the video, Hindi subtitles (`.srt`), a thumbnail, the title and description text, and a list of rights. Uploading to YouTube is done by hand.
 
@@ -134,10 +135,11 @@ The upload folder has the video, Hindi subtitles (`.srt`), a thumbnail, the titl
 | `.\studio help` | shows all commands |
 | `.\studio doctor` | checks the computer |
 | `.\studio list` | your films |
-| `.\studio show characters` | what a script can use. Also: moods, gestures, poses, props, places, sounds, music, camera, voices, looks |
+| `.\studio show characters` | what a script can use. Also: moods, gestures, poses, props, worn, places, sounds, music, camera, voices, looks, style, shapes, beats, cards |
 | `.\studio character maa` | a picture of one character in every mood |
 | `.\studio new <film>` | starts a new film |
 | `.\studio check <film>` | checks the script |
+| `.\studio story <film>` | points for the shape of the story |
 | `.\studio stills <film>` | one picture per shot |
 | `.\studio preview <film>` | quick video. Add `--draft` to skip the voice |
 | `.\studio final <film>` | full quality video |
@@ -162,8 +164,8 @@ npm run typecheck
 | Folder or file | What is inside |
 |---|---|
 | `engine/` | the engine code |
-| `library/` | characters, props and places |
-| `films/` | one folder per film. Two sample films are included |
+| `library/` | characters, props, places, looks and story shapes |
+| `films/` | one folder per film. Three sample films are included |
 | `settings/` | style, voices, how names are spoken, rights |
 | `voice/` | Python voice tools |
 | `assets/fonts/` | Hindi fonts |
@@ -173,7 +175,8 @@ npm run typecheck
 | `ENGINE-PLAN.md` | decisions and what comes next |
 | `lessons.md` | rules learned from feedback |
 | `CLAUDE.md` | instructions for Claude Code |
-| `PROJECT-CONTEXT.md`, `Animation-Engine-Blueprint.md` | older notes |
+| `PROJECT-CONTEXT.md` | short summary and full chats, to give a new Claude the context |
+| `Animation-Engine-Blueprint.md` | older plan |
 
 Finished videos, voice files, `node_modules` and `.venv` are not in the repo. The commands above make them again.
 

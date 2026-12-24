@@ -1,0 +1,7 @@
+{
+  "name": "स्टेशन मास्टर", "age": "elder", "figure": "m", "build": "average", "height": 1.0,
+  "skin": "#a86f47", "face": "square", "eyes": "#33211a", "accent": "#26304d",
+  "hair": { "style": "short", "color": "#d9d6d0" }, "facialHair": "handlebar",
+  "outfit": { "style": "khaki", "main": "#36456b", "second": "#e0ac45", "pants": "#2a3350", "sleeves": "long" },
+  "feet": "shoes", "extras": ["cap", "wrinkles"], "voice": "old-man"
+}

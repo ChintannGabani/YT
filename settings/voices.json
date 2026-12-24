@@ -7,5 +7,10 @@
   "woman": { "voice": "hf_alpha", "speed": 0.97 },
   "old-woman": { "voice": "hf_alpha", "speed": 0.9, "pitch": -1.5 },
   "boy": { "voice": "hf_beta", "speed": 1.0, "pitch": 3 },
-  "girl": { "voice": "hf_alpha", "speed": 1.02, "pitch": 3.5 }
+  "girl": { "voice": "hf_alpha", "speed": 1.02, "pitch": 3.5 },
+  "young-man": { "voice": "hm_omega", "speed": 1.02, "pitch": 1.5 },
+  "deep-man": { "voice": "hm_omega", "speed": 0.92, "pitch": -2.5 },
+  "sage": { "voice": "hm_psi", "speed": 0.82, "pitch": -3 },
+  "young-woman": { "voice": "hf_alpha", "speed": 1.0, "pitch": 1.2 },
+  "lady": { "voice": "hf_beta", "speed": 0.95, "pitch": -0.5 }
 }

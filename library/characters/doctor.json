@@ -1,0 +1,7 @@
+{
+  "name": "डॉक्टर", "age": "adult", "figure": "f", "build": "average", "height": 1.0,
+  "skin": "#c98f62", "face": "oval", "eyes": "#33211a",
+  "hair": { "style": "bun", "color": "#241814" },
+  "outfit": { "style": "coat", "main": "#f4f6f7", "second": "#4f8a9a", "pants": "#3f4a63", "lower": "pants" },
+  "feet": "shoes", "extras": ["stethoscope", "glasses", "earrings"], "voice": "lady"
+}

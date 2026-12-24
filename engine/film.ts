@@ -9,7 +9,7 @@ export interface Settings {
   loudness: number;
   animateOnTwos: boolean;
   grain: number;
-  captions: { burn: boolean; style: 'line' | 'word'; srt: boolean; size: number; color: string; highlight: string };
+  captions: { burn: boolean; style: 'line' | 'word'; size: number; color: string; highlight: string };
   linePause: number;
   shotLead: number;
   shotHold: number;
@@ -17,6 +17,7 @@ export interface Settings {
   duckDb: number;
   handheld: number;
   breaths: boolean;
+  look?: string;
 }
 
 export interface Film {

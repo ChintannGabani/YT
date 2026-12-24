@@ -21,12 +21,13 @@ export interface CharacterDNA {
   build?: 'slim' | 'average' | 'heavy';
   height?: number;            // 1 = normal for the age
   skin: string;
-  face?: 'round' | 'oval' | 'long';
+  face?: 'round' | 'oval' | 'long' | 'square' | 'heart';
   hair: { style: string; color: string };
-  facialHair?: 'none' | 'mustache' | 'beard' | 'stubble';
-  outfit: { style: string; main: string; second?: string; pants?: string; lower?: 'pants' | 'shorts' | 'pajama' | 'salwar' | 'dhoti'; pattern?: 'plain' | 'stripes' | 'checks' | 'dots'; sleeves?: 'long' | 'elbow' | 'short' | 'none' };
+  facialHair?: 'none' | 'mustache' | 'handlebar' | 'beard' | 'long-beard' | 'stubble';
+  outfit: { style: string; main: string; second?: string; pants?: string; lower?: 'pants' | 'shorts' | 'pajama' | 'salwar' | 'dhoti'; pattern?: 'plain' | 'stripes' | 'checks' | 'dots' | 'flowers' | 'border'; sleeves?: 'long' | 'elbow' | 'short' | 'none' };
   feet?: 'chappal' | 'shoes' | 'bare';
-  extras?: string[];          // glasses, bindi, earrings, topi, shawl, dupatta, bag, wrinkles
+  extras?: string[];          // things worn: see WORN in library/props/index.ts
+  accent?: string;            // colour of a turban, cap, muffler, towel or crown
   eyes?: string;              // iris colour
   voice?: string;             // default voice profile name from settings/voices.json
 }
@@ -57,6 +58,10 @@ export interface ActionSpec {
   gain?: number;              // sfx loudness in dB
   from?: 'left' | 'right';    // enter
   value?: number | string | boolean;
+  text?: string;              // card: the words on the picture ("card" action)
+  sub?: string;               // card: small line under it
+  style?: 'word' | 'number' | 'place' | 'question';
+  y?: number;                 // card: height on the screen, 0 top .. 1 bottom
 }
 
 export interface ActorSpec {
@@ -94,6 +99,7 @@ export interface ShotSpec {
   transition?: 'cut' | 'fade' | 'dissolve';
   captions?: boolean;
   note?: string;              // director's note: why this shot exists
+  beat?: string;              // its job in the story: hook, question, title, setup, rehook, twist, payoff, moral
 }
 
 export interface PlaceSpec {
@@ -109,6 +115,7 @@ export interface SceneSpec {
   title?: string;             // chapter title for long films
   place: PlaceSpec;
   mood?: string;              // drives music and colour: tender, sad, tense, scary, hopeful, happy, mystery, calm
+  look?: string;              // another look only for this scene, for example "memory"
   ambience?: string[] | false;// override the automatic background sounds
   music?: boolean | string;   // false = no music in this scene; a string = a different mood for the music
   shots: ShotSpec[];
@@ -126,6 +133,8 @@ export interface MusicSpec {
 
 export interface RightsEntry { file: string; source: string; license: string; commercial: boolean; author?: string; url?: string; note?: string }
 
+export interface EndCard { text: string; sub?: string; seconds?: number }   // question or thought for the viewer over the last picture
+
 export interface FilmSpec {
   schema: 1;
   title: string;
@@ -137,8 +146,10 @@ export interface FilmSpec {
   voices?: Record<string, string | VoiceProfile>;
   cast?: Record<string, CastEntry>;
   music?: MusicSpec | false;
-  captions?: { burn?: boolean; style?: 'line' | 'word'; srt?: boolean };
-  titleCard?: boolean | { seconds?: number; y?: number }; // y: 0 top .. 1 bottom
+  captions?: { burn?: boolean; style?: 'line' | 'word' };
+  look?: string;              // cinema (default), storybook, divine, horror, memory, monsoon, plain
+  titleCard?: boolean | { seconds?: number; y?: number; shot?: string }; // y: 0 top .. 1 bottom; shot: show the title there, after the hook, instead of at the start
+  endCard?: EndCard;
   scenes: SceneSpec[];
   thumbnail?: { shot: string; at?: number; text?: string };
   youtube?: { title?: string; description?: string; tags?: string[] };
@@ -181,6 +192,8 @@ export interface TimedShot {
   actions: TimedAction[];
   fadeIn: number;             // seconds
   fadeOut: number;
+  title?: { seconds: number; y?: number };   // the title plate is shown in this shot
+  endCard?: number;           // seconds of end card at the end of this shot
   hash: string;               // everything that affects this shot's picture
 }
 

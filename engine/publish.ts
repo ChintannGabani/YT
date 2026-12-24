@@ -11,12 +11,14 @@ import { ROOT, StudioError, ensureDir, fmtTime, readJson, sha, writeJson } from 
 
 export const STAGES = ['story', 'preview', 'final'] as const; export type Stage = (typeof STAGES)[number];
 /** What an approval covers. If this changes later, the approval no longer counts. */
-export const stageHash = (film: Film, stage: Stage, tl: Timeline | null) => sha(stage === 'story' ? JSON.stringify([film.spec.title, film.spec.scenes.map(s => s.shots.map(x => (x.lines ?? []).map(l => [l.who, l.text])))]) : JSON.stringify([tl!.format, tl!.shots.map(s => s.hash), tl!.lines.map(l => l.wav), film.spec.music, film.settings.musicVolume]));
+export const stageHash = (film: Film, stage: Stage, tl: Timeline | null) => sha(stage === 'story' ? JSON.stringify([film.spec.title, film.spec.scenes.map(s => s.shots.map(x => (x.lines ?? []).map(l => [l.who, l.text]))), ...written(film)]) : JSON.stringify([tl!.format, tl!.shots.map(s => s.hash), tl!.lines.map(l => l.wav), film.spec.music, film.settings.musicVolume]));
+/** Words on the picture belong to the story too (nothing is added when a film has none). */
+function written(film: Film) { const w = [...film.spec.scenes.flatMap(s => s.shots.flatMap(x => (x.actions ?? []).filter(a => a.do === 'card').map(a => [a.text, a.sub]))), ...(film.spec.endCard ? [[film.spec.endCard.text, film.spec.endCard.sub]] : [])]; return w.length ? [w] : []; }
 const approvalFile = (film: Film, stage: Stage, format: string) => path.join(film.paths.approvals, stage === 'story' ? 'story.json' : `${stage}-${format}.json`);
 export function approve(film: Film, stage: Stage, tl: Timeline | null) { writeJson(approvalFile(film, stage, film.format), { stage, hash: stageHash(film, stage, tl), time: new Date().toISOString() }); }
 export function approval(film: Film, stage: Stage, tl: Timeline | null): 'yes' | 'changed' | 'no' { const f = approvalFile(film, stage, film.format); if (!fs.existsSync(f)) return 'no'; return readJson<{ hash: string }>(f).hash === stageHash(film, stage, tl) ? 'yes' : 'changed'; }
 
-export interface Note { time: string; film: string; shot?: string; at?: number; text: string; done?: boolean }
+export interface Note { time: string; film: string; shot?: string; at?: number; text: string }
 export function addNote(film: Film, n: Omit<Note, 'time' | 'film'>, always = false) {
   const note: Note = { time: new Date().toISOString(), film: film.name, ...n }; ensureDir(film.dir); fs.appendFileSync(film.paths.notes, JSON.stringify(note) + '\n');
   if (always) fs.appendFileSync(path.join(ROOT, 'lessons.md'), `- ${note.time.slice(0, 10)} (${film.name}${n.shot ? `, ${n.shot}` : ''}): ${n.text.replace(/\s+/g, ' ')}\n`);
@@ -31,7 +33,7 @@ export function srt(film: Film, tl: Timeline): string {
 }
 export function thumbnail(film: Film, tl: Timeline, file: string) {
   const th = film.spec.thumbnail, s = (th && tl.shots.find(x => x.id === th.shot)) || tl.shots[Math.floor(tl.shots.length / 2)], bare: Film = { ...film, settings: { ...film.settings, captions: { ...film.settings.captions, burn: false } }, spec: { ...film.spec, captions: { ...film.spec.captions, burn: false }, titleCard: false } };
-  const r = new Renderer(bare, tl, 'final', mouthSource()), im = r.render(s.startFrame + Math.min(s.frames - 1, Math.round((th?.at ?? s.dur * 0.5) * tl.fps))), [W, H] = tl.format === 'short' ? [1080, 1920] : [1280, 720], cv = newCanvas(W, H), c = cv.getContext('2d'); resetCtx(c); c.imageSmoothingQuality = 'high'; c.drawImage(im, 0, 0, W, H); if (th?.text) drawThumbText(c, W, H, th.text);
+  const clean: Timeline = { ...tl, shots: tl.shots.map(x => ({ ...x, title: undefined, endCard: undefined, fadeIn: 0, fadeOut: 0, actions: x.actions.filter(a => a.do !== 'card') })) }, r = new Renderer(bare, clean, 'final', mouthSource()), im = r.render(s.startFrame + Math.min(s.frames - 1, Math.round((th?.at ?? s.dur * 0.5) * tl.fps))), [W, H] = tl.format === 'short' ? [1080, 1920] : [1280, 720], cv = newCanvas(W, H), c = cv.getContext('2d'); resetCtx(c); c.imageSmoothingQuality = 'high'; c.drawImage(im, 0, 0, W, H); if (th?.text) drawThumbText(c, W, H, th.text);
   fs.writeFileSync(file, cv.toBuffer('image/jpeg', 90));
 }
 

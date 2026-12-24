@@ -1,0 +1,7 @@
+{
+  "name": "किसान", "age": "adult", "figure": "m", "build": "slim", "height": 1.0,
+  "skin": "#8f5c3a", "face": "long", "eyes": "#2f1e16", "accent": "#d9702b",
+  "hair": { "style": "short", "color": "#241a16" }, "facialHair": "mustache",
+  "outfit": { "style": "vest", "main": "#efe7d6", "second": "#b98a4d", "lower": "dhoti" },
+  "feet": "bare", "extras": ["turban", "gamchha"], "voice": "deep-man"
+}

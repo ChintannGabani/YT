@@ -69,6 +69,9 @@ export async function buildAudio(film: Film, tl: Timeline): Promise<AudioReport>
       }
     }
 
+    // ---- loud effects (thunder, horn, heartbeat) step back while someone speaks; quiet ones such as footsteps stay as they are
+    { const d = fx.dry, talk = speechCurve(d.n, spans, 0.12, 0.3), top = 0.022; let env = 0; for (let i = 0; i < d.n; i++) { const a = Math.max(Math.abs(d.L[i]), Math.abs(d.R[i])); env += (a > env ? 0.02 : 0.00012) * (a - env); if (env > top) { const g = 1 - at(talk, i) * (1 - Math.pow(top / env, 0.75)); d.L[i] *= g; d.R[i] *= g; } } }
+
     // ---- background sound of the place
     const names = sc.ambience === false ? [] : (sc.ambience ?? place.ambience).filter(n => AMBIENCE[n]), fadeN = 0.5 * SR, dipA = speechCurve(amb.n, spans, 0.3, 0.6), endA = Math.round((dur + 0.5) * SR);
     for (const n of names) { const b = ambienceLoop(n), off = hashStr(sc.id + n) % b.n; for (let i = 0; i < Math.min(endA, amb.n); i++) { const k = (i + off) % b.n, g = Math.min(1, i / fadeN) * Math.min(1, (endA - i) / (fadeN * (last ? 3 : 2))) * (1 - 0.38 * at(dipA, i)); amb.L[i] += b.L[k] * g; amb.R[i] += b.R[k] * g; } }

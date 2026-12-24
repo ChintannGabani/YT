@@ -1,0 +1,7 @@
+{
+  "name": "छाया", "age": "adult", "figure": "f", "build": "slim", "height": 1.04,
+  "skin": "#cbb9ac", "face": "long", "eyes": "#2a1f2a",
+  "hair": { "style": "wavy", "color": "#121016" },
+  "outfit": { "style": "saree", "main": "#e9e6e4", "second": "#8f8a96" },
+  "feet": "bare", "extras": [], "voice": "lady"
+}

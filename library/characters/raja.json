@@ -1,0 +1,7 @@
+{
+  "name": "राजा", "age": "adult", "figure": "m", "build": "average", "height": 1.06,
+  "skin": "#b87a4c", "face": "square", "eyes": "#33211a",
+  "hair": { "style": "long", "color": "#1d1411" }, "facialHair": "handlebar",
+  "outfit": { "style": "sherwani", "main": "#8a2436", "second": "#f0c23c", "pants": "#f1ede2" },
+  "feet": "shoes", "extras": ["crown", "tilak"], "voice": "deep-man"
+}

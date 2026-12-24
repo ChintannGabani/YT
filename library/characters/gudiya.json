@@ -1,0 +1,7 @@
+{
+  "name": "गुड़िया", "age": "child", "figure": "f", "build": "slim", "height": 0.9,
+  "skin": "#c98e62", "face": "round", "eyes": "#3a2417",
+  "hair": { "style": "braid", "color": "#231712" },
+  "outfit": { "style": "frock", "main": "#f0b93a", "second": "#c9483a", "pattern": "flowers" },
+  "feet": "chappal", "extras": ["bangles"], "voice": "girl"
+}

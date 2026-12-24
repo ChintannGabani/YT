@@ -15,7 +15,6 @@ export const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 export const prog = (x: number, a: number, b: number) => (b === a ? (x >= b ? 1 : 0) : clamp((x - a) / (b - a)));
 export const smooth = (t: number) => { t = clamp(t); return t * t * (3 - 2 * t); };
-export const easeIn = (t: number) => Math.pow(clamp(t), 3);
 export const easeOut = (t: number) => 1 - Math.pow(1 - clamp(t), 3);
 export const easeInOut = (t: number) => { t = clamp(t); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
 /** Overshoots a little before settling: gives gestures a lively, hand-animated snap. */
@@ -64,8 +63,6 @@ export const css = (c: string | RGB, a = 1) => {
 /** Multiply brightness (k < 1 darker, k > 1 lighter). */
 export const shade = (c: string | RGB, k: number): RGB => { const [r, g, b] = hex(c); return [r * k, g * k, b * k]; };
 export const mixc = (a: string | RGB, b: string | RGB, t: number): RGB => { const x = hex(a), y = hex(b); return [lerp(x[0], y[0], t), lerp(x[1], y[1], t), lerp(x[2], y[2], t)]; };
-/** Shade then format, the most common use. */
-export const tone = (c: string | RGB, k = 1, a = 1) => css(shade(c, k), a);
 export const mult = (a: string | RGB, b: string | RGB): RGB => { const x = hex(a), y = hex(b); return [x[0] * y[0] / 255, x[1] * y[1] / 255, x[2] * y[2] / 255]; };
 
 // ------------------------------------------------------------------ hashing
@@ -100,7 +97,6 @@ export function readJson<T>(file: string): T {
 export function writeJson(file: string, data: unknown) { ensureDir(path.dirname(file)); fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n'); }
 export function ensureDir(dir: string) { fs.mkdirSync(dir, { recursive: true }); return dir; }
 /** Write to a temp file and rename, so a crash never leaves a half-written file that looks finished. */
-export function writeAtomic(file: string, data: string | Buffer) { ensureDir(path.dirname(file)); const tmp = `${file}.tmp${process.pid}`; fs.writeFileSync(tmp, data); fs.renameSync(tmp, file); }
 export const rel = (p: string) => path.relative(ROOT, p).replace(/\\/g, '/');
 
 // ------------------------------------------------------------------ logging

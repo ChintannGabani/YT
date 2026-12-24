@@ -1,0 +1,7 @@
+{
+  "name": "मास्टर जी", "age": "adult", "figure": "m", "build": "slim", "height": 1.03,
+  "skin": "#b87a4c", "face": "long", "eyes": "#2f1e16",
+  "hair": { "style": "slick", "color": "#3a322f" }, "facialHair": "mustache",
+  "outfit": { "style": "jacket", "main": "#efe6d2", "second": "#5a4a3c", "pants": "#efe6d2" },
+  "feet": "chappal", "extras": ["glasses", "watch"], "voice": "man"
+}

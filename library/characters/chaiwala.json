@@ -1,0 +1,7 @@
+{
+  "name": "चाय वाला", "age": "adult", "figure": "m", "build": "average", "height": 0.98,
+  "skin": "#ad7146", "face": "square", "eyes": "#2f1e16", "accent": "#d8453a",
+  "hair": { "style": "curly", "color": "#1d1411" }, "facialHair": "stubble",
+  "outfit": { "style": "shirt", "main": "#6f9a8a", "second": "#e6ddcb", "pants": "#5b5148", "pattern": "checks", "sleeves": "elbow" },
+  "feet": "chappal", "extras": ["gamchha"], "voice": "young-man"
+}

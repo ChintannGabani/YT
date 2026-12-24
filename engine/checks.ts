@@ -7,8 +7,10 @@ import { recordingFor } from './voice.ts';
 import { buildTimeline, estimateLine } from './timeline.ts';
 import type { ActionSpec, SceneSpec, ShotSpec } from './types.ts';
 import { GESTURES, MOODS, POSE_NAMES } from '../library/characters/acting.ts';
-import { HAIR_STYLES, OUTFIT_STYLES } from '../library/characters/draw.ts';
-import { PROPS } from '../library/props/index.ts';
+import { FACES, FACIAL_HAIR, HAIR_STYLES, OUTFIT_STYLES, PATTERNS } from '../library/characters/draw.ts';
+import { LOOKS } from '../library/looks.ts';
+import { BEATS, storyReport } from './story.ts';
+import { PROPS, WORN } from '../library/props/index.ts';
 import { PLACES, TIME_NAMES, WEATHER_NAMES } from '../library/places/index.ts';
 import { AMBIENCE, SFX } from './audio/sfx.ts';
 import { MUSIC_MOODS } from './audio/music.ts';
@@ -16,10 +18,10 @@ import { ROOT, StudioError, didYouMean, readJson } from './util.ts';
 
 export interface Issue { level: 'error' | 'warn'; where: string; text: string; rights?: boolean }
 export const FRAMINGS = ['wide', 'full', 'medium', 'close', 'extreme'], MOVES = ['static', 'push-in', 'pull-out', 'pan-left', 'pan-right', 'tilt-up', 'tilt-down', 'drift', 'follow'];
-export const ACTOR_ACTIONS = ['walk', 'run', 'enter', 'exit', 'turn', 'sit', 'stand', 'look', 'mood', 'pose', 'hold', 'drop', 'give', 'show', 'hide'], STAGE_ACTIONS = ['sfx', 'shake', 'lightning', 'lights', 'music'];
+export const ACTOR_ACTIONS = ['walk', 'run', 'enter', 'exit', 'turn', 'sit', 'stand', 'look', 'mood', 'pose', 'hold', 'drop', 'give', 'show', 'hide'], STAGE_ACTIONS = ['sfx', 'shake', 'lightning', 'lights', 'music', 'card'], CARD_STYLES = ['word', 'number', 'place', 'question'];
 const SPEC_KEYS: Record<string, string[]> = {
-  shot: ['id', 'seconds', 'lead', 'hold', 'camera', 'actors', 'lines', 'actions', 'transition', 'captions', 'note'], line: ['id', 'who', 'text', 'say', 'pause', 'mood', 'gesture', 'voice'],
-  action: ['at', 'who', 'do', 'to', 'z', 'dur', 'prop', 'hand', 'name', 'gain', 'from', 'value'], actor: ['who', 'x', 'z', 'facing', 'turn', 'pose', 'seat', 'mood', 'hold', 'holdNear', 'hidden'], camera: ['framing', 'focus', 'move', 'amount', 'handheld', 'dof'], scene: ['id', 'title', 'place', 'mood', 'ambience', 'music', 'shots'],
+  shot: ['id', 'seconds', 'lead', 'hold', 'camera', 'actors', 'lines', 'actions', 'transition', 'captions', 'note', 'beat'], line: ['id', 'who', 'text', 'say', 'pause', 'mood', 'gesture', 'voice'],
+  action: ['at', 'who', 'do', 'to', 'z', 'dur', 'prop', 'hand', 'name', 'gain', 'from', 'value', 'text', 'sub', 'style', 'y'], actor: ['who', 'x', 'z', 'facing', 'turn', 'pose', 'seat', 'mood', 'hold', 'holdNear', 'hidden'], camera: ['framing', 'focus', 'move', 'amount', 'handheld', 'dof'], scene: ['id', 'title', 'place', 'mood', 'look', 'ambience', 'music', 'shots'],
 };
 
 export function checkFilm(film: Film): Issue[] {
@@ -33,11 +35,13 @@ export function checkFilm(film: Film): Issue[] {
     known(`cast "${id}"`, 'Outfit', dna.outfit.style, OUTFIT_STYLES); known(`cast "${id}"`, 'Hair style', dna.hair.style, HAIR_STYLES); known(`cast "${id}"`, 'Age', dna.age, ['child', 'adult', 'elder']);
     for (const [k, v] of Object.entries({ skin: dna.skin, hair: dna.hair.color, main: dna.outfit.main, second: dna.outfit.second, pants: dna.outfit.pants })) if (v !== undefined && !/^#[0-9a-f]{6}$/i.test(v)) err(`cast "${id}"`, `Colour "${k}": "${v}" must look like #c0504d.`);
   }
+  known('film', 'Look', spec.look, Object.keys(LOOKS)); known('settings/style.json', 'Look', film.settings.look, Object.keys(LOOKS));
+  for (const [id, dna] of Object.entries(film.cast)) { for (const x of dna.extras ?? []) known(`cast "${id}"`, 'Worn thing', x, WORN); known(`cast "${id}"`, 'Facial hair', dna.facialHair, FACIAL_HAIR); known(`cast "${id}"`, 'Pattern', dna.outfit.pattern, PATTERNS); known(`cast "${id}"`, 'Face', dna.face, FACES); if (dna.accent !== undefined && !/^#[0-9a-f]{6}$/i.test(dna.accent)) err(`cast "${id}"`, `Colour "accent": "${dna.accent}" must look like #c0504d.`); }
   const ids = new Set<string>(), lineIds = new Set<string>(), cast = Object.keys(film.cast); let narr = 0, talk = 0, sameFraming = 0, lastFraming = '';
   spec.scenes.forEach((sc: SceneSpec, si) => {
     const sw = `scene "${sc.id ?? si + 1}"`; if (!sc.id) err(sw, 'Every scene needs an "id".'); keys(sw, sc, 'scene');
     if (!sc.place?.type) { err(sw, 'The scene needs a "place" with a "type".'); return; }
-    known(sw, 'Place', sc.place.type, Object.keys(PLACES)); known(sw, 'Time', sc.place.time, TIME_NAMES); known(sw, 'Weather', sc.place.weather, WEATHER_NAMES); known(sw, 'Scene mood', sc.mood, Object.keys(MUSIC_MOODS)); if (typeof sc.music === 'string') known(sw, 'Music mood', sc.music, Object.keys(MUSIC_MOODS));
+    known(sw, 'Place', sc.place.type, Object.keys(PLACES)); known(sw, 'Time', sc.place.time, TIME_NAMES); known(sw, 'Weather', sc.place.weather, WEATHER_NAMES); known(sw, 'Scene mood', sc.mood, Object.keys(MUSIC_MOODS)); known(sw, 'Look', sc.look, Object.keys(LOOKS)); if (typeof sc.music === 'string') known(sw, 'Music mood', sc.music, Object.keys(MUSIC_MOODS));
     if (Array.isArray(sc.ambience)) for (const a of sc.ambience) known(sw, 'Background sound', a, Object.keys(AMBIENCE));
     const opts = PLACES[sc.place.type]?.options; if (opts) for (const k of Object.keys(sc.place)) if (!['type', 'time', 'weather', 'seed', ...opts].includes(k)) err(sw, `Place option "${k}" is not used by "${sc.place.type}".${didYouMean(k, opts)} Options: ${opts.join(', ')}`);
     if (!sc.shots?.length) err(sw, 'The scene has no shots.');
@@ -45,7 +49,7 @@ export function checkFilm(film: Film): Issue[] {
     (sc.shots ?? []).forEach((sh: ShotSpec, k) => {
       const w = `${sw} › shot "${sh.id ?? k + 1}"`; keys(w, sh, 'shot');
       if (!sh.id) err(w, 'Every shot needs an "id".'); else if (!/^[\w-]+$/.test(sh.id)) err(w, 'Shot ids can use only letters, numbers, - and _.'); else if (ids.has(sh.id)) err(w, 'This shot id is used twice.'); ids.add(sh.id);
-      const cam = sh.camera ?? {}; keys(`${w} › camera`, cam, 'camera'); known(w, 'Framing', cam.framing, FRAMINGS); known(w, 'Camera move', cam.move, MOVES); known(w, 'Transition', sh.transition, ['cut', 'fade', 'dissolve']);
+      const cam = sh.camera ?? {}; keys(`${w} › camera`, cam, 'camera'); known(w, 'Framing', cam.framing, FRAMINGS); known(w, 'Camera move', cam.move, MOVES); known(w, 'Transition', sh.transition, ['cut', 'fade', 'dissolve']); known(w, 'Beat', sh.beat, BEATS);
       const actors = (sh.actors ?? []).map(a => a.who); actors.forEach(a => seen.add(a));
       for (const f of typeof cam.focus === 'string' ? [cam.focus] : Array.isArray(cam.focus) ? cam.focus : []) if (!actors.includes(f)) err(w, `The camera looks at "${f}", but "${f}" is not in this shot's actors.`);
       if (['full', 'medium', 'close', 'extreme'].includes(cam.framing ?? '') && !actors.length && !cam.focus) warn(w, `A "${cam.framing}" shot with nobody in it. Give the camera a focus point.`);
@@ -56,6 +60,7 @@ export function checkFilm(film: Film): Issue[] {
         if (lineIds.has(l.id!)) err(lw, `Line id "${l.id}" is used twice.`); lineIds.add(l.id!);
         if (l.who !== 'narrator' && !cast.includes(l.who)) err(lw, `Speaker "${l.who}" is not in the cast.${didYouMean(l.who, [...cast, 'narrator'])}`); else if (l.who !== 'narrator' && !actors.includes(l.who)) warn(lw, `"${l.who}" speaks but is not in the picture (fine for a voice from outside).`);
         known(lw, 'Mood', l.mood, Object.keys(MOODS)); known(lw, 'Gesture', l.gesture, Object.keys(GESTURES)); try { film.voiceOf(l.who, l.voice); } catch (e) { err(lw, (e as Error).message); }
+        if (/^\[.*\]$/.test(l.text.trim())) warn(lw, 'This is still a hint in [ ]. Write the real words of your story.');
         const say = l.say ?? l.text; if (!recordingFor(film, l.id!) && spec.language === 'hi' && /[A-Za-z]{2,}/.test(say)) warn(lw, `English letters in "${say.match(/[A-Za-z]{2,}/)![0]}": the Hindi voice may say it wrongly. Write it in Hindi letters, or put the sound in "say".`);
         if (l.text.length > 170) warn(lw, `Very long line (${l.text.length} letters). Split it: short lines sound more natural.`);
         const d = estimateLine(l.text).duration; if (l.who === 'narrator') narr += d; else talk += d;
@@ -74,8 +79,10 @@ export function checkFilm(film: Film): Issue[] {
     }
     spec.scenes.forEach((sc, i) => { const d = tl.shots.filter(s => s.scene === i).reduce((s, x) => s + x.dur, 0); if (d > 200) warn(`scene "${sc.id}"`, `About ${Math.round(d / 60)} minutes in one scene. Split it into two scenes (the place can be the same): mixing the sound of very long scenes needs a lot of memory.`); });
     if (tl.format === 'short' && tl.duration > 180) warn('film', `About ${tl.duration.toFixed(0)} s. YouTube Shorts can be at most 3 minutes.`);
+    if (tl.duration > 20 && tl.shots.length > 3) { const r = storyReport(film, tl), weak = r.points.filter(p => !p.ok).sort((a, b) => (b.of - b.got) - (a.of - a.got)); if (r.score < 80) warn('story', `Story shape ${r.score} of 100. ${weak.slice(0, 2).map(p => p.tip).join(' ')} See everything: studio story ${film.name}`); }
     if (narr > 3 * (talk + 4) && tl.duration > 60) warn('film', 'The narrator does nearly all the talking. Let characters act and speak: it feels more human.');
   } catch (e) { if (e instanceof StudioError) err('timing', e.message); else throw e; }
+  if (typeof spec.titleCard === 'object' && spec.titleCard.shot && !ids.has(spec.titleCard.shot)) err('titleCard', `Shot "${spec.titleCard.shot}" does not exist.${didYouMean(spec.titleCard.shot, [...ids])}`); if (spec.endCard && !spec.endCard.text?.trim()) err('endCard', 'The end card needs a "text".');
   const th = spec.thumbnail; if (th && !ids.has(th.shot)) err('thumbnail', `Shot "${th.shot}" does not exist.`);
   out.push(...checkRights(film)); return out;
 }
@@ -87,6 +94,7 @@ function checkAction(a: ActionSpec, w: string, actors: string[], cast: string[],
   if (['walk', 'run'].includes(a.do) && typeof a.to !== 'number') err(w, '"to" must be a place on the stage from 0 (left) to 1 (right).');
   if (['hold'].includes(a.do) || (a.do === 'give' && a.prop)) known(w, 'Prop', a.prop, Object.keys(PROPS)); if (a.do === 'hold' && !a.prop) err(w, 'Say which prop: "prop".');
   if (a.do === 'give' && !actors.includes(String(a.to))) err(w, '"to" must be an actor in this shot.');
+  if (a.do === 'card') { if (!a.text?.trim()) err(w, 'The card needs a "text".'); else if (a.text.length > 34) err(w, 'The card is too long to read. Use at most 34 letters.'); known(w, 'Card style', a.style, CARD_STYLES); }
   if (a.do === 'mood') known(w, 'Mood', a.name ?? a.to, Object.keys(MOODS)); if (a.do === 'pose') known(w, 'Pose', a.name, POSE_NAMES); if (a.do === 'sfx') known(w, 'Sound', a.name ?? '(none)', Object.keys(SFX));
   if (a.do === 'look' && typeof a.to === 'string' && ![...actors, 'up', 'down', 'camera', 'away', 'ahead', 'none'].includes(a.to)) err(w, `Cannot look at "${a.to}". Use an actor in the shot, up, down, camera, away, ahead or a number.`);
 }
@@ -100,7 +108,7 @@ export function checkRights(film: Film): Issue[] {
   const dir = path.join(film.dir, 'assets'); if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir, { recursive: true }) as string[]) if (MEDIA.includes(path.extname(f).toLowerCase())) { const shown = `assets/${f.replace(/\\/g, '/')}`; if (!(spec.music && spec.music.file === shown)) need(path.join(dir, f), shown); }
   const fonts = path.join(ROOT, 'assets', 'fonts'); for (const f of fs.readdirSync(fonts)) if (/\.(ttf|otf)$/i.test(f) && !rights.some(r => r.file === `assets/fonts/${f}` && r.commercial)) out.push({ level: 'error', rights: true, where: `rights: assets/fonts/${f}`, text: 'This font has no entry in settings/rights.json.' });
   const B = readJson<{ characters: string[]; brands: string[]; risky: Record<string, string> }>(path.join(ROOT, 'settings', 'blocked-names.json'));
-  const text = [spec.title, spec.subtitle, spec.logline, spec.youtube?.title, spec.youtube?.description, ...(spec.youtube?.tags ?? []), spec.thumbnail?.text, ...Object.values(film.cast).map(c => c.name), ...spec.scenes.flatMap(s => s.shots.flatMap(x => (x.lines ?? []).map(l => l.text)))].filter(Boolean).join(' \n ').toLowerCase();
+  const text = [spec.title, spec.subtitle, spec.logline, spec.youtube?.title, spec.youtube?.description, ...(spec.youtube?.tags ?? []), spec.thumbnail?.text, ...Object.values(film.cast).map(c => c.name), spec.endCard?.text, spec.endCard?.sub, ...spec.scenes.flatMap(s => [s.place?.sign, s.place?.name, s.place?.board, ...(Array.isArray(s.place?.shops) ? s.place.shops : [])].map(x => (x === undefined ? '' : String(x)))), ...spec.scenes.flatMap(s => (s.shots ?? []).flatMap(x => [...(x.lines ?? []).map(l => l.text), ...(x.actions ?? []).flatMap(a => [a.text, a.sub])]))].filter(Boolean).join(' \n ').toLowerCase();
   const has = (n: string) => new RegExp(`(^|[^\\p{L}\\p{M}])${n.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}\\p{M}])`, 'u').test(text);
   for (const n of B.characters) if (has(n)) out.push({ level: 'error', rights: true, where: 'copyright', text: `"${n}" is a character or film owned by someone else. Use your own name.` });
   for (const n of B.brands) if (has(n)) out.push({ level: 'error', rights: true, where: 'trademark', text: `"${n}" is a brand name. Use a made-up name.` });

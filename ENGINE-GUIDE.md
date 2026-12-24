@@ -8,7 +8,7 @@ You give the idea. Claude writes the script. The engine makes the film. You watc
 
 ## 1. Start here
 
-Open a terminal in the `YouT` folder and type:
+Open a terminal in the `YT` folder and type:
 
 ```
 .\studio doctor                      is everything installed?
@@ -17,12 +17,13 @@ Open a terminal in the `YouT` folder and type:
 .\studio review aakhri-diya          watch it in the browser and write notes
 ```
 
-Two sample films are included. Both are original stories made to test the engine:
+Three sample films are included. All are original stories made to test the engine:
 
 | Film | Shape | Story |
 |---|---|---|
 | `aadhi-chhatri` (आधी छतरी) | wide, about 53 s | An old man gives a boy his umbrella and walks home wet |
 | `aakhri-diya` (आख़िरी दीया) | vertical Short, about 30 s | A grandmother lights a lamp every night, and one foggy night it saves someone |
+| `aakhri-laltain` (आख़िरी लालटेन) | vertical Short, about 1 minute | No train has stopped here for 12 years, but the old station master lights his lantern every night. **Look at this one to see the newest look, cards and story shape** |
 
 **The easy way:** just tell Claude what you want in normal words. For example: *"Make a 2 minute sad story about a rickshaw driver and his daughter, night, rain, Short format."* Claude writes the script and runs the commands.
 
@@ -59,8 +60,10 @@ Two sample films are included. Both are original stories made to test the engine
 |---|---|
 | `studio doctor` | checks the computer |
 | `studio new my-film --title "नाम" --format wide` | new film folder with a small working script |
+| `studio new my-film --title "नाम" --shape kindness` | the same, but with a full story skeleton: 12 shots with hints in `[ ]` to replace |
+| `studio story my-film` | does the story grab, keep moving and pay off? Gives points out of 100 and says what to fix |
 | `studio list` | your films and what you approved |
-| `studio show characters` | what scripts can use. Also: moods, gestures, poses, props, places, sounds, music, camera, voices, looks |
+| `studio show characters` | what scripts can use. Also: moods, gestures, poses, props, worn, places, sounds, music, camera, voices, looks (clothes and hair), style (picture looks), shapes, beats, cards |
 | `studio character maa` | picture of a character in every mood |
 | `studio check my-film` | script mistakes, copyright names, likeness to older films |
 | `studio stills my-film` | one picture per shot in seconds. Best way to look at a new script |
@@ -116,7 +119,11 @@ Options for `stills`, `preview` and `final`: `--format short` makes a vertical v
 }
 ```
 
-**Title at the start:** `"titleCard": false` removes it. `"titleCard": { "seconds": 3, "y": 0.3 }` sets how long it stays and how high it sits (0 top, 1 bottom). `"subtitle"` adds a small line under it.
+**Title:** `"titleCard": { "shot": "t1" }` shows the title in that shot, after the hook. This is the best way: the first words then start at once. Without `shot` the title comes at the very start. `"seconds"` and `"y"` (0 top, 1 bottom) set how long it stays and how high it sits. `false` removes it. `"subtitle"` adds a small line under it.
+
+**End card:** `"endCard": { "text": "आप होते तो क्या करते?", "sub": "कमेंट में लिखिए", "seconds": 3.6 }` darkens the last picture and asks the viewer one question. Its time is added after the last shot.
+
+**Look:** `"look": "divine"` for the whole film, or inside one scene. See "Looks" below.
 
 ### Shot
 
@@ -127,6 +134,7 @@ Options for `stills`, `preview` and `final`: `--format short` makes a vertical v
 | `seconds` | length of a shot with no words |
 | `transition` | `cut` or `fade` (`dissolve` works as a fade today). New scenes fade by themselves |
 | `captions` | `false` hides captions in this shot |
+| `beat` | the job of this shot in the story: hook, question, title, setup, rehook, twist, payoff, moral. Used by `studio story` |
 
 Actors keep their place, mood and props from the shot before in the same scene. Write only what changes.
 
@@ -169,26 +177,42 @@ Actors keep their place, mood and props from the shot before in the same scene. 
 | `lights` | `value`: on, off, flicker |
 | `lightning`, `shake` | thunder follows lightning by itself |
 | `music` | `value`: off, on. Silence at the right moment is powerful |
+| `card` | big words on the picture: `text` (up to 34 letters), `sub`, `style`, `dur`. Styles: `word`, `number` (counts up), `place` (where and when, in the corner), `question`. The card finds a spot away from faces by itself. `y` sets the height by hand |
 
 ### Camera
 
 `framing`: wide, full, medium, close, extreme. `move`: static, push-in, pull-out, pan-left, pan-right, tilt-up, tilt-down, drift, follow. `focus`: one actor, a list, or `{ "x": 0.5, "y": 0.4 }`. `amount` makes the move bigger or smaller.
 
+### Looks
+
+One word changes the light and colour of a film or a scene. The normal look for all films is `look` in `settings/style.json`.
+
+| Look | For |
+|---|---|
+| `cinema` | the normal channel look: light on the people, soft glow, long shadows, painted paper |
+| `storybook` | bright, for children and happy stories |
+| `divine` | golden and glowing, for faith and wonder |
+| `horror` | cold, dark and empty |
+| `memory` | faded and warm, for the past |
+| `monsoon` | wet, blue-green evenings |
+| `plain` | flat, as the engine was at first |
+
 ### What exists today
 
 Run `studio show ...` for the full, current list.
 
-- **Moods:** neutral, calm, happy, tender, shy, proud, sad, crying, worried, scared, surprised, angry, thinking, tired, determined
+- **Moods:** neutral, calm, happy, tender, shy, proud, sad, crying, worried, scared, surprised, shocked, angry, sly, laughing, thinking, tired, determined
 - **Gestures:** wave, point, reach, ask, hand-chest, namaste, think, shrug, nod, shake-head, cover-face, wipe-tear, scratch-head, sigh, bow, raise-hand, clap, look-around, hug
 - **Poses:** stand, sit, hands-on-hips, arms-crossed, hands-folded, hands-behind
-- **Props:** umbrella, umbrella-closed, cup, steel-glass, letter, phone, book, jhola, stick, diya, lantern, flower. The diya, lantern and phone really light up faces
-- **Places:** village, field, room. Time: dawn, morning, day, evening, dusk, night. Weather: clear, cloudy, rain, storm, fog
+- **Props:** umbrella, umbrella-closed, cup, steel-glass, letter, phone, book, newspaper, jhola, suitcase, tiffin, gift, matka, stick, diya, lantern, torch, flower. The diya, lantern, torch and phone really light up faces
+- **Places (16):** village, field, forest, highway, dhaba, market, city, roof, temple, ghat, station, school, hospital, haveli, courtyard, room. Many have extras, for example `"train": true` at the station or `"ruined": true` in the haveli. Time: dawn, morning, day, evening, dusk, night. Weather: clear, cloudy, rain, storm, fog
 - **Scene moods** (colour and music): tender, sad, hopeful, happy, calm, mystery, tense, scary
-- **Characters:** raju, meena, kaka, dadi, maa, nisha, arjun, papa
+- **Characters (27):** children raju, meena, gudiya; young riya, rohan, bahu, nisha, arjun; parents maa, papa; old kaka, dadi, nana; work teacher, doctor, havaldar, dakiya, driver, chaiwala, kisan, lala, stationmaster; faith and old times pujari, sadhu, raja, rani; and chhaya for scary stories
+- **Worn things** (`extras` in a character file): turban, cap, crown, muffler, gamchha, stethoscope, garland, satchel, apron, bangles and more. See `studio show worn`
 
 ## 5. Voice
 
-Named voices are in `settings/voices.json`. Samples of the four basic voices are in `voice/samples/`.
+Named voices are in `settings/voices.json`.
 
 - **A word sounds wrong?** Add it to `settings/pronunciation.json`: on the left the word as written, on the right a spelling that sounds right. Captions still show the left side.
 - **Use your own voice (best for a human feeling).** Record a line and save it as `films/<film>/voice/recorded/<line id>.wav`. The line id is the shot id plus a number, for example `s3-1` is the first line of shot s3. Your recording always wins over the computer voice, and lips, captions and timing follow it. You can record some lines and leave the others.
@@ -225,6 +249,22 @@ But the human feeling comes mostly from the **story and direction**:
 6. End with a picture, not a lesson.
 7. Record at least the main character with a real voice when you can.
 
+### Story and hook
+
+A viewer decides in the first seconds. This order works for a Short, and `studio story` checks it:
+
+1. **Hook (0 to 4 s).** One strange, true fact of the story, in 8 to 12 words, with the main person already in the picture.
+2. **Question (before 10 s).** One short question. The ending must answer exactly this.
+3. **Title.** After the question, 2 to 3 seconds.
+4. **Setup.** Who wants what, and who laughs at them. Let them speak.
+5. **Rehook.** Every 20 seconds something new: a threat, a sound, a new place, a storm.
+6. **Twist and payoff.** Answer the question in the last third. Then be quiet for a second (`hold`).
+7. **End card.** One question that people want to answer in the comments.
+
+The points measure **shape and timing only**. They do not know if a story is good, and a high number does not promise views. A slow, quiet film can have a low number and still be right.
+
+A shape (`--shape`) is only a skeleton. Change the people, the place, the conflict and the ending every time. YouTube does not pay for videos that repeat each other.
+
 ## 9. Learning from you
 
 - Notes are saved in `films/<film>/notes.jsonl` with the shot and the second.
@@ -242,7 +282,9 @@ But the human feeling comes mostly from the **story and direction**:
 | A character's face, clothes, hair | `library/characters/<name>.json`, then `studio character <name>` |
 | New gesture or mood | `library/characters/acting.ts` |
 | New prop | `library/props/index.ts` |
-| New place | `library/places/index.ts` |
+| New place | `library/places/outdoor.ts` or `indoor.ts` (parts to build with are in `kit.ts`), then add its name in `index.ts` |
+| Light and colour of the picture | `library/looks.ts` |
+| Story skeletons | `library/stories/shapes.ts` |
 | New sound | `engine/audio/sfx.ts` |
 | Music style | `engine/audio/music.ts` |
 
@@ -262,17 +304,18 @@ engine/
   motion.ts     acting: walking, looking, blinking, gestures, lips
   camera.ts     framing and camera moves for wide and vertical
   frame.ts      draws one frame: place, light, people, weather, colour, words
-  text.ts       fonts, captions, title
+  text.ts       fonts, captions, title, cards, end card
   render.ts     draws shots in parallel, keeps them, joins the film
   worker.ts     one drawing process
   voice.ts      asks Python for voices, reads mouth movement
   audio/        synth.ts, sfx.ts, music.ts, mix.ts
   checks.ts     script mistakes and copyright guard
   originality.ts  compares films
+  story.ts      points for the shape of the story
   qc.ts         inspects the finished video
   publish.ts    approvals, notes, subtitles, thumbnail, export
   review.ts     the review page (only on this computer)
-library/        characters, props, places
+library/        characters, props, places, looks, story shapes
 voice/          tts.py makes lines, listen.py checks them
 settings/       things you can edit
 films/<name>/   film.json, notes, recordings, renders, reports, export
@@ -288,12 +331,12 @@ tests/          automatic checks
 | The computer stopped in the middle | Run the same command again. Finished shots are kept |
 | The first voice line takes minutes | Normal. The voice model is loading |
 | Out of memory | Close the browser and other programs, then run it again |
-| New computer | Install Node.js 22, FFmpeg and Python 3.12, run `npm install`, then the two setup lines in `voice/requirements.txt`, then `studio doctor` |
+| New computer | Install Node.js 22.18 or newer, FFmpeg and Python 3.12, run `npm install`, then the two setup lines in `voice/requirements.txt`, then `studio doctor` |
 
 ## 13. Limits today
 
 - Characters are shown from the front and three-quarter view. There is no back view, and no lying down.
-- Three places and eight characters. More can be added when a story needs them.
+- 16 places and 27 characters. More can be added when a story needs them.
 - The free Hindi voices are clear but not very emotional, and breathy sounds (ध, ठ, भ) can come out soft. Your own voice is better.
-- Animals, vehicles, crowds and fights are not built yet.
+- Cows, dogs, people walking by, a train and an auto rickshaw are part of the background only. They cannot act. Fights are not built.
 - One film has not been tested above about one minute. Longer films should work, because sound is mixed scene by scene and shots are drawn one by one, but watch the first long one carefully.

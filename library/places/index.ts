@@ -1,113 +1,15 @@
 // Places: layered scenery drawn in code. Layers further away move less with the camera (2.5D depth).
 // Stage is 1920x1080; layers are painted from x -480..2400 and y -260..1340 so the camera can move.
-// To add a place: write a function like village() and register it in PLACES at the bottom.
+// To add a place: write a function like village() (see also outdoor.ts and indoor.ts) and register it in PLACES at the bottom.
 import type { Ctx } from '../../engine/draw.ts';
-import { blob, curve, ellipse, glow, limb, line, linear, newCanvas, poly, radial, spline } from '../../engine/draw.ts';
+import { blob, curve, ellipse, glow, limb, line, linear, poly, radial, spline } from '../../engine/draw.ts';
 import type { PlaceSpec } from '../../engine/types.ts';
-import type { Ground } from '../../engine/motion.ts';
-import { css, fbm, hashStr, hex, lerp, mixc, mult, noise1, rng, shade, type RGB } from '../../engine/util.ts';
-
-export interface Light { x: number; y: number; r: number; color: RGB; k: number; electric?: boolean }
-export interface Layer { depth: number; paint?: (c: Ctx) => void; animate?: (c: Ctx, t: number) => void }
-export interface Palette { sky: [RGB, RGB, RGB]; amb: RGB; haze: RGB; key: RGB; night: number; dir: 1 | -1 }
-export interface Place {
-  indoor: boolean; wet: boolean; pal: Palette; ground: Ground; back: Layer[]; front: Layer[]; lights: Light[];
-  glows: (c: Ctx, t: number, power: number) => void;
-  ambience: string[]; room: number;      // room = how much echo voices get
-}
-const X0 = -480, X1 = 2400, Y0 = -260, Y1 = 1340, W = X1 - X0, H = Y1 - Y0;
-
-const TIMES: Record<string, [string, string, string, string, string, string, number]> = {
-  // sky top, middle, horizon, light on everything, distance haze, key light, night amount
-  dawn: ['#5b6fa8', '#e8a48c', '#ffd9a8', '#dcc3c4', '#e3b7a5', '#ffc79a', 0.35],
-  morning: ['#6fb4e8', '#a9d6f2', '#fdf0d2', '#fff4e2', '#cfe3ee', '#ffe9bd', 0],
-  day: ['#4fa3e3', '#8cc8f0', '#dff1f8', '#ffffff', '#cfe4ef', '#fff4d8', 0],
-  evening: ['#46508f', '#e08a62', '#ffcf87', '#ecbd99', '#e0a07c', '#ffb46b', 0.25],
-  dusk: ['#1f2a5a', '#5a4a86', '#c9768a', '#9a90c0', '#7a6a98', '#f0a9a0', 0.7],
-  night: ['#070d26', '#101c44', '#263868', '#7886bd', '#1b2a55', '#a9c3ff', 1],
-};
-export const TIME_NAMES = Object.keys(TIMES);
-export const WEATHER_NAMES = ['clear', 'cloudy', 'rain', 'storm', 'fog'];
-
-export function paletteOf(p: PlaceSpec): Palette {
-  const [a, b, c, amb, haze, key, night] = TIMES[p.time ?? 'day'], w = p.weather ?? 'clear';
-  const k = { clear: 0, cloudy: 0.45, rain: 0.62, storm: 0.78, fog: 0.5 }[w], grey = mixc('#8a949f', '#151b2e', night);
-  if (w === 'fog') { const f = mixc('#dfe5e8', '#4a5880', night); return { sky: [mixc(a, f, 0.55), mixc(b, f, 0.8), f], amb: shade(mixc(amb, f, 0.12), night > 0.5 ? 1.16 : 1), haze: mixc(haze, mixc('#eef1f2', '#7686ad', night), 0.75), key: mixc(key, '#cfd8e6', 0.5), night, dir: p.sun === 'left' ? -1 : 1 }; }
-  const dim = { clear: 1, cloudy: 0.93, rain: 0.84, storm: 0.74, fog: 0.95 }[w];
-  return {
-    sky: [mixc(a, shade(grey, 0.8), k), mixc(b, grey, k), mixc(c, shade(grey, 1.25), k)], amb: shade(mixc(amb, grey, k * 0.25), dim),
-    haze: mixc(haze, shade(grey, 1.15), k), key: mixc(key, '#cfd8e6', k * 0.6), night, dir: p.sun === 'left' ? -1 : 1,
-  };
-}
-
-// ------------------------------------------------------------------ shared scenery pieces
-type Paint = (color: string | RGB, depth?: number, k?: number) => string;
-const painter = (pal: Palette, fog = 0): Paint => (color, depth = 0, k = 1) => css(mixc(shade(mult(color, pal.amb), k), pal.haze, Math.min(0.94, depth + fog * (0.18 + depth * 1.3))));
-
-function sky(c: Ctx, pal: Palette, seed: number, weather: string, horizon: number) {
-  const r = rng(seed + 5);
-  c.fillStyle = linear(c, 0, Y0, 0, horizon + 60, [[0, css(pal.sky[0])], [0.6, css(pal.sky[1])], [1, css(pal.sky[2])]]); c.fillRect(X0, Y0, W, H);
-  const clear = weather === 'clear' || weather === 'cloudy';
-  if (pal.night > 0.5 && clear) for (let i = 0; i < 260; i++) { const y = Y0 + r() * r() * (horizon - Y0); blob(c, `rgba(255,250,235,${(0.25 + r() * 0.65) * pal.night})`, X0 + r() * W, y, 0.8 + r() * 1.6); }
-  if (clear) {
-    const sx = pal.dir > 0 ? 1420 : 480, sy = pal.night > 0.5 ? 190 : pal.night > 0.1 ? horizon - 90 : 170, R = pal.night > 0.5 ? 46 : 58;
-    c.save(); c.globalCompositeOperation = 'lighter'; glow(c, sx, sy, R * 8, pal.key, 0.42); c.restore();
-    blob(c, pal.night > 0.5 ? '#f3f0df' : '#fff6dc', sx, sy, R);
-    if (pal.night > 0.5) { blob(c, 'rgba(190,190,190,0.25)', sx - 14, sy - 8, 11); blob(c, 'rgba(190,190,190,0.2)', sx + 13, sy + 14, 8); }
-  }
-  if (!clear) for (let i = 0; i < 26; i++) { const x = X0 + r() * W, y = Y0 + r() * (horizon - Y0 - 120), rr = 190 + r() * 260; c.fillStyle = radial(c, x, y, 0, rr, [[0, css(shade(pal.sky[r() > 0.5 ? 0 : 1], r() > 0.45 ? 0.82 : 1.14), 0.4)], [1, css(pal.sky[1], 0)]]); c.save(); c.translate(0, y * 0.55); c.scale(1, 0.45); c.fillRect(x - rr, y - rr, rr * 2, rr * 2); c.restore(); }
-  const n = weather === 'clear' ? 6 : weather === 'cloudy' ? 14 : 0;
-  for (let i = 0; i < n; i++) {
-    const x = X0 + r() * W, y = 20 + r() * (horizon - 230), s = 0.7 + r() * 1.5, a = weather === 'clear' ? 0.35 : 0.3;
-    c.fillStyle = css(mixc(pal.sky[2], pal.night > 0.5 ? pal.sky[1] : '#ffffff', 0.45), a);
-    c.beginPath(); for (const [dx, dy, rx, ry] of [[0, 0, 120, 20], [-66, 7, 80, 14], [72, 8, 92, 14], [6, -17, 58, 24], [50, -11, 48, 18], [-38, -8, 40, 16]]) { c.moveTo(x + (dx + rx) * s, y + dy * s); c.ellipse(x + dx * s, y + dy * s, rx * s, ry * s, 0, 0, Math.PI * 2); } c.fill();
-  }
-}
-
-function hills(c: Ctx, color: string, base: number, amp: number, seed: number, step = 60) {
-  c.fillStyle = color; c.beginPath(); c.moveTo(X0, Y1); for (let x = X0; x <= X1 + step; x += step) c.lineTo(x, base - (fbm(x / 420, seed) * 0.5 + 0.5) * amp); c.lineTo(X1, Y1); c.closePath(); c.fill();
-}
-
-function tree(c: Ctx, L: Paint, x: number, y: number, h: number, seed: number, depth: number, leaf = '#4f7d3a') {
-  const r = rng(seed), tw = h * 0.045;
-  limb(c, L('#6a4a32', depth), x, y, tw * 1.25, x + (r() - 0.5) * h * 0.06, y - h * 0.5, tw * 0.75);
-  for (const s of [-1, 1]) limb(c, L('#6a4a32', depth), x, y - h * 0.38, tw * 0.6, x + s * h * (0.16 + r() * 0.08), y - h * (0.58 + r() * 0.08), tw * 0.3);
-  const puffs: [number, number, number][] = [];
-  for (let i = 0; i < 15; i++) { const a = r() * Math.PI * 2, d = Math.sqrt(r()); puffs.push([x + Math.cos(a) * d * h * 0.33, y - h * 0.72 + Math.sin(a) * d * h * 0.21, h * (0.11 + r() * 0.07)]); }
-  for (const [px, py, pr] of puffs) blob(c, L(leaf, depth, 0.72), px, py + pr * 0.22, pr, pr * 0.92);
-  for (const [px, py, pr] of puffs) blob(c, L(leaf, depth), px, py, pr * 0.94, pr * 0.84);
-  for (const [px, py, pr] of puffs) if (r() > 0.35) blob(c, L(leaf, depth, 1.2), px + pr * 0.2, py - pr * 0.26, pr * 0.5, pr * 0.34, -0.3);
-}
-
-interface Win { x: number; y: number; w: number; h: number; on: boolean }
-function house(c: Ctx, L: Paint, x: number, y: number, w: number, h: number, wall: string, roof: string, r: () => number, depth: number, night: number, wins: Win[]) {
-  c.fillStyle = L(wall, depth); c.fillRect(x, y - h, w, h);
-  c.fillStyle = L(wall, depth, 0.82); c.fillRect(x + w * 0.86, y - h, w * 0.14, h); c.fillStyle = L('#8a5a44', depth, 0.9); c.fillRect(x, y - h * 0.12, w, h * 0.12);
-  c.save(); c.beginPath(); c.rect(x, y - h, w, h * 0.88); c.clip(); for (let i = 0; i < 7; i++) { c.fillStyle = L(wall, depth, r() > 0.5 ? 1.06 : 0.92); c.globalAlpha = 0.6; ellipse(c, x + r() * w * 0.8, y - h * (0.2 + r() * 0.7), 10 + r() * 28, 6 + r() * 16); c.fill(); } c.restore();
-  if (r() > 0.4) { // tiled sloping roof
-    poly(c, [[x - 26, y - h + 8], [x + w * 0.14, y - h * 1.36], [x + w * 0.86, y - h * 1.36], [x + w + 26, y - h + 8]]); c.fillStyle = L(roof, depth); c.fill();
-    for (let i = 1; i < 6; i++) line(c, L(roof, depth, 0.76), 3, [lerp(x - 26, x + w * 0.14, i / 6), lerp(y - h + 8, y - h * 1.36, i / 6), lerp(x + w + 26, x + w * 0.86, i / 6), lerp(y - h + 8, y - h * 1.36, i / 6)]);
-  } else { c.fillStyle = L(wall, depth, 0.9); c.fillRect(x - 10, y - h - 20, w + 20, 24); c.fillStyle = L('#30343c', depth); c.fillRect(x + w * 0.62, y - h - 62, 54, 42); }
-  const dx = x + w * (0.12 + r() * 0.12), dw = Math.min(74, w * 0.26), dh = h * 0.66;
-  c.fillStyle = L('#5b3a28', depth); c.fillRect(dx - 6, y - dh - 6, dw + 12, dh + 6); c.fillStyle = L(r() > 0.5 ? '#3f6f73' : '#7a4a35', depth); c.fillRect(dx, y - dh, dw, dh); line(c, L('#2c211c', depth), 3, [dx + dw / 2, y - dh, dx + dw / 2, y]);
-  const ww = Math.min(82, w * 0.28), win: Win = { x: x + w * 0.55, y: y - h * 0.72, w: ww, h: h * 0.32, on: night > 0.4 && r() > 0.25 };
-  c.fillStyle = L('#4a3428', depth); c.fillRect(win.x - 6, win.y - 6, ww + 12, win.h + 12);
-  c.fillStyle = win.on ? '#ffc56e' : L('#33404f', depth); c.fillRect(win.x, win.y, ww, win.h);
-  for (let i = 1; i < 5; i++) line(c, win.on ? '#5b3b22' : L('#1f252d', depth), 3, [win.x + ww * i / 5, win.y, win.x + ww * i / 5, win.y + win.h]);
-  if (win.on) wins.push(win);
-}
-
-function grass(c: Ctx, L: Paint, x: number, y: number, h: number, r: () => number, depth = 0, base = '#5f8a3e') {
-  for (let i = 0; i < 7; i++) curve(c, L(base, depth, 0.75 + r() * 0.5), 2 + h * 0.05, x + (i - 3) * h * 0.1, y, x + (i - 3) * h * 0.16, y - h * 0.6, x + (i - 3) * h * 0.26 + (r() - 0.5) * h * 0.3, y - h * (0.7 + r() * 0.5));
-}
-
-const ripples = (c: Ctx, t: number, spots: [number, number, number, number][], color: string) => {
-  for (let i = 0; i < spots.length * 5; i++) {
-    const [px, py, rx, ry] = spots[i % spots.length], cyc = t * 1.5 + i * 0.317, n = Math.floor(cyc), k = cyc - n, a = noise1(n * 3.7 + i, 3), b = noise1(n * 5.1 + i, 7);
-    c.globalAlpha = 0.5 * (1 - k); c.strokeStyle = color; c.lineWidth = 1.6; ellipse(c, px + a * rx * 0.7, py + b * ry * 0.7, 3 + k * 24, (3 + k * 24) * 0.28); c.stroke();
-  }
-  c.globalAlpha = 1;
-};
+import { css, hashStr, hex, lerp, mixc, noise1, rng, shade, type RGB } from '../../engine/util.ts';
+import { H, SCRATCH, W, X0, X1, Y0, Y1, grass, hills, house, outdoorSound, painter, paletteOf, ripples, sky, tree, type Palette, type Place, type Win } from './kit.ts';
+import { city, dhaba, forest, ghat, highway, market, roof, temple } from './outdoor.ts';
+import { courtyard, haveli, hospital, school, station } from './indoor.ts';
+export type { Layer, Light, Palette, Place, Shaft } from './kit.ts';
+export { TIME_NAMES, WEATHER_NAMES, paletteOf } from './kit.ts';
 
 // ------------------------------------------------------------------ village road
 function village(p: PlaceSpec): Place {
@@ -245,18 +147,23 @@ function room(p: PlaceSpec): Place {
   };
 }
 
-function outdoorSound(pal: Palette, weather: string): string[] {
-  if (weather === 'storm') return ['rain-heavy', 'wind']; if (weather === 'rain') return ['rain', 'wind-soft'];
-  return pal.night > 0.5 ? ['crickets', 'wind-soft'] : ['birds', 'wind-soft'];
-}
-
-let scratch: Ctx | null = null;
-function SCRATCH(): Ctx { return (scratch ??= newCanvas(4, 4).getContext('2d')); }
-
 export const PLACES: Record<string, { make: (p: PlaceSpec) => Place; options: string[]; note: string }> = {
   village: { make: village, options: ['houses', 'lamps', 'sun'], note: 'village road with houses, trees, electric poles; puddles when it rains' },
   field: { make: field, options: ['crop', 'river', 'tree', 'sun'], note: 'open fields, hills, a path and a big tree' },
   room: { make: room, options: ['items', 'wall', 'floor', 'bulbX', 'windowX', 'doorX', 'shelfX', 'frameX', 'clockX', 'charpaiX', 'tableX', 'sun'], note: `room in an Indian home; items: ${ROOM_ITEMS.join(', ')}` },
+  temple: { make: temple, options: ['templeX', 'stone', 'diyas', 'sun'], note: 'temple courtyard with towers, flags, bells, rangoli; oil lamps burn in the evening' },
+  forest: { make: forest, options: ['bare', 'leaf', 'sun'], note: 'deep forest with a path; "bare": true gives leafless, scary trees' },
+  ghat: { make: ghat, options: ['boat', 'boatX', 'diyas', 'sun'], note: 'stone steps at a river with a boat; lamps float on the water at night' },
+  highway: { make: highway, options: ['sign', 'truck', 'headlights', 'sun'], note: 'long road between trees; "sign" writes the milestone, "headlights": true sends a vehicle from far away' },
+  dhaba: { make: dhaba, options: ['stallX', 'sign', 'cloth', 'dog', 'sun'], note: 'roadside tea stall with a kettle on the fire and bulbs; "dog": true' },
+  market: { make: market, options: ['shops', 'people', 'cow', 'sun'], note: 'bazaar with shops, lights and people walking; "shops" is a list of names, "cow": true' },
+  city: { make: city, options: ['people', 'auto', 'autoX', 'sun'], note: 'city street with flats, street lamps, an auto rickshaw and people' },
+  roof: { make: roof, options: ['wall', 'clothes', 'kites', 'sun'], note: 'house rooftop over the city with clothes on a line; "kites": true in the day' },
+  school: { make: school, options: ['board', 'wall', 'lamp', 'sun'], note: 'classroom; "board" writes on the blackboard' },
+  hospital: { make: hospital, options: ['bedX', 'sign', 'wall', 'lamp', 'sun'], note: 'hospital ward with a bed, drip stand and bench' },
+  station: { make: station, options: ['name', 'train', 'trainColor', 'signal', 'roof', 'sun'], note: 'railway platform; "name" writes the board, "train": true, "signal": "green"' },
+  haveli: { make: haveli, options: ['ruined', 'lamp', 'wall', 'sun'], note: 'big old mansion hall; "ruined": true gives cracks, webs and moonlight' },
+  courtyard: { make: courtyard, options: ['wall', 'pump', 'cow', 'festive', 'sun'], note: 'courtyard of a village home with folk paintings, tulsi plant and hand pump; "festive": true, "cow": true' },
 };
 export const makePlace = (p: PlaceSpec): Place => PLACES[p.type].make(p);
 export { shade };

@@ -13,7 +13,8 @@ function anchor(p: Plan, g: Ground, t: number) {
   let x = 0, z = 0; const n = 7; for (let i = 0; i < n; i++) { const q = placeAt(p, g, Math.max(0, t - 0.6 + i * 0.2)); x += q.x / n; z += q.z / n; }
   const b = p.puppet.b, s = g.s(z), y = g.y(z);
   let sit = p.bases[0].sit ? 1 : 0, seat = p.bases[0].seat; for (const e of p.bases) { sit = lerp(sit, e.sit ? 1 : 0, smooth((t - e.t + 0.2) / 0.9)); if (e.sit) seat = e.seat; }
-  const h = (b.height - sit * (b.hipRest - seat - b.legW * 0.6)) * s;
+  const worn = p.puppet.dna.extras ?? [], hat = worn.includes('turban') || worn.includes('crown') ? 0.5 : worn.includes('cap') ? 0.34 : p.puppet.dna.hair.style === 'jata' ? 0.55 : 0;   // leave room for what is on the head
+  const h = (b.height + hat * b.headRy - sit * (b.hipRest - seat - b.legW * 0.6)) * s;
   const umb = p.holds.filter(q => q.t <= t).slice(-2).some(q => q.prop === 'umbrella') ? 175 * s * (b.headRy / 85) : 0;
   return { x: clamp(x, 60, 1860), y, h, head: b.headRy * s, s, umb };
 }
@@ -33,7 +34,7 @@ export function cameraAt(shot: TimedShot, plans: Plan[], g: Ground, t: number, f
     if (framing === 'full') { vh = Math.max(big.h * 1.34, need, (big.y - top) * 1.2); cy = over ? (top + big.y) / 2 + vh * 0.03 : big.y - big.h * 0.52; }
     else if (framing === 'medium') { vh = Math.max(big.h * 0.8, need); const tallAll = big.y - top; cy = vh > tallAll * 1.06 ? (top + big.y) / 2 + vh * 0.02 : top + vh * 0.42; }
     else if (framing === 'close') { vh = Math.max(big.head * 4.6, need); cy = top + vh * 0.43; }
-    else if (framing === 'extreme') { vh = Math.max(big.head * 2.9, need); cy = top + big.head * 1.05; }
+    else if (framing === 'extreme') { vh = Math.max(big.head * 2.9, need); cy = top + vh * 0.36; }
     else if (spec.move !== 'follow' && format === 'wide') cx = 960;
     // leave space in front of the face
     if (who.length === 1 && framing !== 'wide' && framing !== 'extreme') cx += who[0].facing0 * vh * asp * (format === 'short' ? 0.03 : 0.1);

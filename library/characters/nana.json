@@ -1,0 +1,7 @@
+{
+  "name": "नाना जी", "age": "elder", "figure": "m", "build": "average", "height": 0.97,
+  "skin": "#b87a4c", "face": "round", "eyes": "#33211a", "accent": "#8a4a3a",
+  "hair": { "style": "bald", "color": "#dcd8d2" }, "facialHair": "mustache",
+  "outfit": { "style": "sweater", "main": "#8a5a44", "second": "#efe6d2", "pants": "#6a5f56" },
+  "feet": "chappal", "extras": ["glasses", "wrinkles", "muffler"], "voice": "old-man"
+}

@@ -17,9 +17,12 @@ export const MOODS: Record<string, MoodDef> = {
   worried: { face: { smile: -0.28, browTilt: 0.62, lid: 0.12, cheek: 0.15 }, body: { shrug: 0.2 } },
   scared: { face: { browY: -9, browTilt: 0.55, eyeOpen: 1.26, pupil: 0.7, mouthOpen: 0.2, smile: -0.3, cheek: 0 }, body: { lean: -0.05, shrug: 0.55, breath: 1.8 } },
   surprised: { face: { browY: -12, eyeOpen: 1.3, pupil: 0.85, mouthOpen: 0.38, mouthRound: 0.85, lid: 0 }, body: { lean: -0.04, shrug: 0.3, tilt: -0.05 } },
-  angry: { face: { browTilt: -0.95, browY: 4, lid: 0.22, smile: -0.45, pupil: 0.9, cheek: 0.5 }, body: { lean: 0.05, shrug: 0.2 } },
+  angry: { face: { browTilt: -1.6, browY: 9, lid: 0.27, squint: 0.35, smile: -0.8, pupil: 0.78, cheek: 0.7, mouthW: 0.62 }, body: { lean: 0.07, shrug: 0.32, breath: 1.7, tilt: 0.05 } },
   thinking: { face: { browTilt: 0.22, lookX: 0.55, lookY: -0.55, smile: -0.08, mouthW: 0.35 }, body: { tilt: -0.05 } },
   tired: { face: { lid: 0.52, smile: -0.12, browY: 2, lookY: 0.2 }, body: { lean: 0.06, shrug: -0.25, tilt: 0.08 } },
+  sly: { face: { smile: 0.55, lid: 0.42, browTilt: -0.5, browY: 1, lookX: 0.7, squint: 0.3 }, body: { tilt: 0.06, lean: 0.03 } },
+  shocked: { face: { browY: -15, browTilt: 0.3, eyeOpen: 1.42, pupil: 0.55, mouthOpen: 0.62, mouthRound: 1, lid: 0, cheek: 0 }, body: { lean: -0.09, shrug: 0.6, breath: 2 } },
+  laughing: { face: { smile: 1, squint: 0.9, lid: 0.34, browY: -5, mouthOpen: 0.5, cheek: 0.95 }, body: { lean: -0.05, tilt: -0.1, breath: 2.4, shrug: 0.2 } },
   determined: { face: { browTilt: -0.35, smile: 0.1, lid: 0.15 }, body: { lean: 0.03 } },
 };
 

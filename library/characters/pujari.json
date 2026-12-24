@@ -1,0 +1,7 @@
+{
+  "name": "पंडित जी", "age": "adult", "figure": "m", "build": "heavy", "height": 0.98,
+  "skin": "#c08658", "face": "round", "eyes": "#33211a",
+  "hair": { "style": "bald", "color": "#3a2f2b" },
+  "outfit": { "style": "robe", "main": "#f0c23c", "second": "#d8453a" },
+  "feet": "bare", "extras": ["tilak", "rudraksha"], "voice": "man"
+}

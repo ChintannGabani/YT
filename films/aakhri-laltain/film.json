@@ -1,0 +1,668 @@
+{
+  "schema": 1,
+  "title": "आख़िरी लालटेन",
+  "subtitle": "एक स्टेशन, एक आदमी, एक रोशनी",
+  "language": "hi",
+  "format": "short",
+  "logline": "बंद पड़े स्टेशन का बूढ़ा मास्टर बारह साल से हर रात लालटेन जलाता है; एक तूफ़ानी रात वही रोशनी एक ट्रेन को टूटे पुल से पहले रोक देती है।",
+  "cast": {
+    "master": {
+      "character": "stationmaster"
+    },
+    "gudiya": {
+      "character": "gudiya"
+    },
+    "lala": {
+      "character": "lala"
+    }
+  },
+  "voices": {
+    "narrator": "narrator-male"
+  },
+  "music": {
+    "mood": "mystery",
+    "key": "D",
+    "tempo": 68
+  },
+  "titleCard": {
+    "shot": "t1",
+    "seconds": 2.6,
+    "y": 0.2
+  },
+  "endCard": {
+    "text": "आप होते तो क्या करते?",
+    "sub": "कमेंट में लिखिए",
+    "seconds": 3.6
+  },
+  "scenes": [
+    {
+      "id": "raat",
+      "place": {
+        "type": "station",
+        "time": "night",
+        "weather": "clear",
+        "seed": 12,
+        "name": "सोनपुरा"
+      },
+      "mood": "mystery",
+      "ambience": [
+        "crickets",
+        "wind-soft"
+      ],
+      "shots": [
+        {
+          "id": "h1",
+          "beat": "hook",
+          "camera": {
+            "framing": "full",
+            "move": "push-in"
+          },
+          "actors": [
+            {
+              "who": "master",
+              "x": 0.47,
+              "z": 0.25,
+              "facing": "right",
+              "hold": "lantern",
+              "mood": "calm"
+            }
+          ],
+          "lines": [
+            {
+              "who": "narrator",
+              "text": "इस स्टेशन पर बारह साल से कोई ट्रेन नहीं रुकी।"
+            }
+          ],
+          "actions": [
+            {
+              "at": "L1.w4",
+              "do": "card",
+              "style": "number",
+              "text": "12 साल",
+              "sub": "से कोई ट्रेन नहीं",
+              "dur": 1.9
+            }
+          ],
+          "hold": 0.1,
+          "note": "The strange fact, with the man and his light in the first picture."
+        },
+        {
+          "id": "h2",
+          "beat": "hook",
+          "camera": {
+            "framing": "medium",
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "who": "master"
+            }
+          ],
+          "lines": [
+            {
+              "who": "narrator",
+              "text": "फिर भी ये आदमी हर रात लालटेन जलाता है।"
+            }
+          ],
+          "actions": [
+            {
+              "at": 0.4,
+              "who": "master",
+              "do": "look",
+              "to": "down"
+            }
+          ],
+          "lead": 0.1,
+          "hold": 0.1
+        },
+        {
+          "id": "q1",
+          "beat": "question",
+          "camera": {
+            "framing": "extreme",
+            "move": "push-in"
+          },
+          "actors": [
+            {
+              "who": "master",
+              "mood": "sad",
+              "turn": 0.3
+            }
+          ],
+          "lines": [
+            {
+              "who": "narrator",
+              "text": "आख़िर... किसके लिए?"
+            }
+          ],
+          "actions": [
+            {
+              "at": "L1.end-0.2",
+              "who": "master",
+              "do": "look",
+              "to": "up"
+            }
+          ],
+          "lead": 0.15,
+          "hold": 0.6
+        },
+        {
+          "id": "t1",
+          "beat": "title",
+          "camera": {
+            "framing": "wide",
+            "move": "pull-out"
+          },
+          "actors": [
+            {
+              "who": "master",
+              "x": 0.5,
+              "z": 0.45,
+              "mood": "calm",
+              "facing": "right"
+            }
+          ],
+          "seconds": 2.6
+        }
+      ]
+    },
+    {
+      "id": "shaam",
+      "place": {
+        "type": "station",
+        "time": "evening",
+        "weather": "clear",
+        "seed": 12,
+        "name": "सोनपुरा"
+      },
+      "mood": "tender",
+      "shots": [
+        {
+          "id": "a1",
+          "beat": "setup",
+          "camera": {
+            "framing": "full",
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "who": "gudiya",
+              "x": 0.43,
+              "facing": "right",
+              "mood": "happy"
+            },
+            {
+              "who": "master",
+              "x": 0.57,
+              "facing": "left",
+              "hold": "lantern",
+              "mood": "calm"
+            }
+          ],
+          "lines": [
+            {
+              "who": "gudiya",
+              "text": "बाबा, यहाँ तो कोई आता ही नहीं!",
+              "gesture": "shrug"
+            }
+          ],
+          "hold": 0.15
+        },
+        {
+          "id": "a2",
+          "beat": "rehook",
+          "camera": {
+            "framing": "close",
+            "move": "push-in",
+            "focus": "master"
+          },
+          "actors": [
+            {
+              "who": "master",
+              "mood": "tender",
+              "turn": 0.45
+            }
+          ],
+          "lines": [
+            {
+              "who": "master",
+              "text": "जिस रात ये बत्ती नहीं जलेगी... उसी रात कोई आएगा।",
+              "mood": "sad"
+            }
+          ],
+          "hold": 0.6,
+          "note": "A small threat: the viewer now waits for that night."
+        }
+      ]
+    },
+    {
+      "id": "bazaar",
+      "place": {
+        "type": "market",
+        "time": "day",
+        "seed": 9,
+        "people": 8,
+        "cow": true
+      },
+      "mood": "calm",
+      "music": "calm",
+      "shots": [
+        {
+          "id": "b1",
+          "beat": "setup",
+          "camera": {
+            "framing": "medium",
+            "move": "push-in"
+          },
+          "actors": [
+            {
+              "who": "lala",
+              "x": 0.5,
+              "facing": "right",
+              "mood": "laughing"
+            }
+          ],
+          "lines": [
+            {
+              "who": "lala",
+              "text": "पागल हो गया है बुड्ढा! मिट्टी का तेल भी अपनी जेब से!",
+              "mood": "laughing",
+              "gesture": "ask"
+            }
+          ],
+          "hold": 0.15
+        }
+      ]
+    },
+    {
+      "id": "toofan",
+      "place": {
+        "type": "station",
+        "time": "night",
+        "weather": "storm",
+        "seed": 12,
+        "name": "सोनपुरा"
+      },
+      "mood": "tense",
+      "shots": [
+        {
+          "id": "c1",
+          "beat": "rehook",
+          "camera": {
+            "framing": "wide",
+            "move": "push-in"
+          },
+          "actors": [
+            {
+              "who": "master",
+              "x": 0.5,
+              "z": 0.4,
+              "facing": "right",
+              "hold": "lantern",
+              "mood": "worried"
+            }
+          ],
+          "lines": [
+            {
+              "who": "narrator",
+              "text": "फिर आई वो तूफ़ानी रात।"
+            }
+          ],
+          "actions": [
+            {
+              "at": 0.05,
+              "do": "lightning"
+            },
+            {
+              "at": 0.5,
+              "do": "card",
+              "style": "place",
+              "text": "सोनपुरा स्टेशन",
+              "sub": "रात 2 बजे",
+              "dur": 2.4
+            },
+            {
+              "at": "L1.end-0.1",
+              "do": "lights",
+              "value": "off"
+            }
+          ],
+          "lead": 0.7,
+          "hold": 0.5
+        },
+        {
+          "id": "c2",
+          "beat": "rehook",
+          "camera": {
+            "framing": "close",
+            "move": "push-in"
+          },
+          "actors": [
+            {
+              "who": "master",
+              "mood": "shocked",
+              "turn": 0.3
+            }
+          ],
+          "lines": [
+            {
+              "who": "master",
+              "text": "ये आवाज़... ट्रेन?",
+              "mood": "shocked"
+            }
+          ],
+          "actions": [
+            {
+              "at": 0,
+              "do": "sfx",
+              "name": "train-horn",
+              "gain": -3
+            },
+            {
+              "at": 0.3,
+              "who": "master",
+              "do": "look",
+              "to": "ahead"
+            },
+            {
+              "at": 0,
+              "do": "lights",
+              "value": "off"
+            }
+          ],
+          "lead": 1.1,
+          "hold": 0.2
+        },
+        {
+          "id": "c3",
+          "beat": "twist",
+          "camera": {
+            "framing": "full",
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "who": "master",
+              "x": 0.42,
+              "z": 0.3,
+              "facing": "right",
+              "mood": "scared"
+            }
+          ],
+          "lines": [
+            {
+              "who": "narrator",
+              "text": "आगे पुल टूट चुका था। और ट्रेन में थे तीन सौ लोग।"
+            }
+          ],
+          "actions": [
+            {
+              "at": 0,
+              "do": "lights",
+              "value": "off"
+            },
+            {
+              "at": "L1.w7",
+              "do": "card",
+              "style": "number",
+              "text": "300 लोग",
+              "dur": 2
+            },
+            {
+              "at": "L1.w5",
+              "do": "sfx",
+              "name": "boom",
+              "gain": -6
+            }
+          ],
+          "lead": 0.15,
+          "hold": 0.1
+        },
+        {
+          "id": "c4",
+          "beat": "twist",
+          "camera": {
+            "framing": "full",
+            "move": "follow"
+          },
+          "actors": [
+            {
+              "who": "master",
+              "x": 0.2,
+              "z": 0.2,
+              "facing": "right",
+              "mood": "scared"
+            }
+          ],
+          "lines": [
+            {
+              "who": "master",
+              "text": "रुको! रुको!",
+              "mood": "scared"
+            }
+          ],
+          "actions": [
+            {
+              "at": 0,
+              "do": "lights",
+              "value": "off"
+            },
+            {
+              "at": 0,
+              "who": "master",
+              "do": "run",
+              "to": 0.8
+            },
+            {
+              "at": "end-0.5",
+              "do": "lightning"
+            },
+            {
+              "at": 0.2,
+              "do": "sfx",
+              "name": "heartbeat",
+              "gain": -4
+            }
+          ],
+          "lead": 0.4,
+          "hold": 0.7
+        },
+        {
+          "id": "c5",
+          "beat": "twist",
+          "camera": {
+            "framing": "extreme",
+            "move": "push-in"
+          },
+          "actors": [
+            {
+              "who": "master",
+              "mood": "crying",
+              "turn": 0.35,
+              "x": 0.6
+            }
+          ],
+          "lines": [
+            {
+              "who": "narrator",
+              "text": "घने अँधेरे में ड्राइवर को बस एक चीज़ दिखी..."
+            }
+          ],
+          "actions": [
+            {
+              "at": 0,
+              "do": "lights",
+              "value": "off"
+            },
+            {
+              "at": "end-0.6",
+              "do": "sfx",
+              "name": "train-brake",
+              "gain": -1
+            },
+            {
+              "at": "end-0.8",
+              "do": "shake",
+              "dur": 0.9
+            }
+          ],
+          "lead": 0.1,
+          "hold": 0.7
+        }
+      ]
+    },
+    {
+      "id": "subah",
+      "place": {
+        "type": "station",
+        "time": "dawn",
+        "weather": "clear",
+        "seed": 12,
+        "name": "सोनपुरा",
+        "train": true,
+        "signal": "green",
+        "trainColor": "#35687d"
+      },
+      "mood": "hopeful",
+      "look": "divine",
+      "shots": [
+        {
+          "id": "d1",
+          "beat": "payoff",
+          "camera": {
+            "framing": "full",
+            "move": "push-in"
+          },
+          "actors": [
+            {
+              "who": "master",
+              "x": 0.57,
+              "facing": "left",
+              "hold": "lantern",
+              "mood": "tender"
+            },
+            {
+              "who": "gudiya",
+              "x": 0.43,
+              "facing": "right",
+              "mood": "surprised"
+            }
+          ],
+          "lines": [
+            {
+              "who": "narrator",
+              "text": "वही लालटेन।"
+            },
+            {
+              "who": "gudiya",
+              "text": "बाबा, आपको कैसे पता था?",
+              "gesture": "ask"
+            }
+          ],
+          "lead": 0.5,
+          "hold": 0.2
+        },
+        {
+          "id": "d2",
+          "beat": "payoff",
+          "camera": {
+            "framing": "close",
+            "move": "push-in",
+            "focus": "master"
+          },
+          "actors": [
+            {
+              "who": "master",
+              "mood": "sad",
+              "turn": 0.45
+            }
+          ],
+          "lines": [
+            {
+              "who": "master",
+              "text": "पता नहीं था बेटा।",
+              "mood": "tender",
+              "pause": 0.6
+            }
+          ],
+          "hold": 0.3
+        },
+        {
+          "id": "d3",
+          "beat": "payoff",
+          "camera": {
+            "framing": "extreme",
+            "move": "push-in",
+            "focus": "master"
+          },
+          "actors": [
+            {
+              "who": "master",
+              "mood": "crying",
+              "turn": 0.3
+            }
+          ],
+          "lines": [
+            {
+              "who": "master",
+              "text": "बारह साल पहले, एक रात... मैंने बत्ती नहीं जलाई थी।",
+              "mood": "crying"
+            }
+          ],
+          "hold": 1.3,
+          "note": "The answer to the first question. Then silence."
+        },
+        {
+          "id": "d4",
+          "beat": "moral",
+          "camera": {
+            "framing": "wide",
+            "move": "pull-out"
+          },
+          "actors": [
+            {
+              "who": "master",
+              "x": 0.54,
+              "mood": "tender"
+            },
+            {
+              "who": "gudiya",
+              "x": 0.45,
+              "mood": "tender"
+            }
+          ],
+          "lines": [
+            {
+              "who": "narrator",
+              "text": "अपनी रोशनी रोज़ जलाइए। किसी का रास्ता उसी से बनेगा।"
+            }
+          ],
+          "actions": [
+            {
+              "at": 0.3,
+              "who": "gudiya",
+              "do": "look",
+              "to": "master"
+            }
+          ],
+          "lead": 0.3,
+          "hold": 0.5
+        }
+      ]
+    }
+  ],
+  "thumbnail": {
+    "shot": "c4",
+    "at": 0.9,
+    "text": "किसके लिए?"
+  },
+  "youtube": {
+    "title": "आख़िरी लालटेन | 12 साल से कोई ट्रेन नहीं रुकी",
+    "description": "एक बंद स्टेशन, एक बूढ़ा मास्टर और हर रात जलती एक लालटेन। एक मौलिक हिंदी कहानी।",
+    "tags": [
+      "hindi kahani",
+      "emotional story",
+      "moral story hindi"
+    ]
+  }
+}
