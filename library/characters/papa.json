@@ -1,0 +1,7 @@
+{
+  "name": "पापा", "age": "adult", "figure": "m", "build": "heavy", "height": 1,
+  "skin": "#ad7146", "face": "round", "eyes": "#2f1e16",
+  "hair": { "style": "short", "color": "#2a211e" }, "facialHair": "mustache",
+  "outfit": { "style": "vest", "main": "#d8c7a4", "second": "#7d5a3c", "pants": "#5b5148" },
+  "feet": "chappal", "extras": [], "voice": "man"
+}

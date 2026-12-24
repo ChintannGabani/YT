@@ -1,0 +1,7 @@
+{
+  "name": "राजू", "age": "child", "figure": "m", "build": "slim", "height": 1,
+  "skin": "#c68a5c", "face": "round", "eyes": "#3a2417",
+  "hair": { "style": "spiky", "color": "#231712" },
+  "outfit": { "style": "uniform", "main": "#e9edf2", "second": "#2f4f86", "pants": "#34466e", "lower": "shorts", "sleeves": "short" },
+  "feet": "chappal", "extras": ["bag"], "voice": "boy"
+}

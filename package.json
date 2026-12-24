@@ -1,0 +1,20 @@
+{
+  "name": "hindi-story-studio",
+  "version": "0.1.0",
+  "description": "Engine that turns a Hindi story script into a finished animated video",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "studio": "node engine/cli.ts",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "node --test \"tests/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3"
+  }
+}

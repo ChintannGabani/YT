@@ -1,0 +1,7 @@
+{
+  "name": "दादी", "age": "elder", "figure": "f", "build": "average", "height": 0.94,
+  "skin": "#b98056", "face": "round", "eyes": "#33211a",
+  "hair": { "style": "bun", "color": "#dcd8d2" },
+  "outfit": { "style": "saree", "main": "#e9e2d4", "second": "#7a3b52" },
+  "feet": "chappal", "extras": ["glasses", "wrinkles", "nose-ring"], "voice": "old-woman"
+}

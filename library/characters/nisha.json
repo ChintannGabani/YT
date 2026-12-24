@@ -1,0 +1,7 @@
+{
+  "name": "निशा", "age": "adult", "figure": "f", "build": "slim", "height": 0.98,
+  "skin": "#cf9668", "face": "oval", "eyes": "#3b2417",
+  "hair": { "style": "braid", "color": "#1f1512" },
+  "outfit": { "style": "kameez", "main": "#3f8f8a", "second": "#f0c869", "lower": "salwar" },
+  "feet": "chappal", "extras": ["dupatta", "earrings", "bindi"], "voice": "woman"
+}

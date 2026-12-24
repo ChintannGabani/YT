@@ -1,0 +1,7 @@
+{
+  "name": "अर्जुन", "age": "adult", "figure": "m", "build": "average", "height": 1.02,
+  "skin": "#b87a4c", "face": "oval", "eyes": "#2f1e16",
+  "hair": { "style": "side-part", "color": "#1d1411" }, "facialHair": "stubble",
+  "outfit": { "style": "shirt", "main": "#5f86b3", "second": "#d9e2ec", "pants": "#4b4a52", "pattern": "checks", "sleeves": "elbow" },
+  "feet": "shoes", "extras": ["watch"], "voice": "man"
+}

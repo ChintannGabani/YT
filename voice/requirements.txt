@@ -1,0 +1,13 @@
+# Voice tools, tested on Windows 11 with Python 3.12.10 on 24 December 2026.
+# Setup:  py -3.12 -m venv voice\.venv
+#         voice\.venv\Scripts\python.exe -m pip install -r voice\requirements.txt
+# The Kokoro model (~330 MB) and the Whisper "small" model download on first use into the user's Hugging Face cache.
+kokoro==0.9.4
+misaki==0.9.4
+torch==2.16.0
+soundfile==0.14.0
+numpy==2.5.5
+faster-whisper==1.2.1
+ctranslate2==4.9.4
+# faster-whisper 1.2.1 cannot read files with av 19 (metadata_errors argument); our scripts pass audio as arrays instead.
+av==19.1.0

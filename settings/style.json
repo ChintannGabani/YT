@@ -1,0 +1,15 @@
+{
+  "_help": "Channel-wide style. Change values here and every film follows. ENGINE-GUIDE.md explains each one.",
+  "fps": { "wide": 24, "short": 30 },
+  "loudness": -14,
+  "animateOnTwos": true,
+  "grain": 4,
+  "captions": { "burn": true, "style": "word", "srt": true, "size": 50, "color": "#fff6e6", "highlight": "#ffd36b" },
+  "linePause": 0.35,
+  "shotLead": 0.4,
+  "shotHold": 0.7,
+  "musicVolume": 0,
+  "duckDb": -12,
+  "handheld": 1,
+  "breaths": true
+}

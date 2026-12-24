@@ -1,0 +1,7 @@
+{
+  "name": "काका", "age": "elder", "figure": "m", "build": "average", "height": 0.98,
+  "skin": "#a86f47", "face": "long", "eyes": "#33211a",
+  "hair": { "style": "short", "color": "#d9d6d0" }, "facialHair": "mustache",
+  "outfit": { "style": "kurta", "main": "#e6dcc3", "second": "#b98a4d", "pants": "#f1ecdf", "lower": "dhoti" },
+  "feet": "chappal", "extras": ["glasses", "wrinkles", "shawl"], "voice": "old-man"
+}

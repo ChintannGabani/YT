@@ -1,0 +1,530 @@
+{
+  "schema": 1,
+  "title": "आधी छतरी",
+  "subtitle": "एक छोटी सी कहानी",
+  "language": "hi",
+  "format": "wide",
+  "logline": "बारिश में फँसे एक बच्चे को गाँव के बूढ़े काका अपनी छतरी दे देते हैं और खुद भीगते हुए लौटते हैं; अगले दिन बच्चा वही छतरी लेकर उन्हें ढूँढता है।",
+  "voices": {
+    "narrator": "narrator-male"
+  },
+  "cast": {
+    "raju": {
+      "character": "raju"
+    },
+    "kaka": {
+      "character": "kaka",
+      "dna": {
+        "extras": [
+          "glasses",
+          "wrinkles"
+        ]
+      }
+    },
+    "maa": {
+      "character": "maa"
+    }
+  },
+  "music": {
+    "mood": "tender",
+    "key": "D",
+    "tempo": 66
+  },
+  "scenes": [
+    {
+      "id": "baarish",
+      "place": {
+        "type": "village",
+        "time": "evening",
+        "weather": "rain",
+        "seed": 7
+      },
+      "mood": "sad",
+      "shots": [
+        {
+          "id": "s1",
+          "note": "Small boy, big rain: show how alone he is.",
+          "camera": {
+            "framing": "wide",
+            "move": "push-in"
+          },
+          "actors": [
+            {
+              "who": "raju",
+              "x": 0.42,
+              "z": 0.3,
+              "facing": "right",
+              "mood": "worried"
+            }
+          ],
+          "lines": [
+            {
+              "who": "narrator",
+              "text": "उस शाम, स्कूल से लौटते हुए, राजू बारिश में फँस गया।"
+            }
+          ],
+          "actions": [
+            {
+              "at": 1.2,
+              "who": "raju",
+              "do": "look",
+              "to": "up"
+            },
+            {
+              "at": "L1.end-0.4",
+              "who": "raju",
+              "do": "look-around"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "camera": {
+            "framing": "close",
+            "focus": "raju",
+            "move": "push-in"
+          },
+          "actors": [
+            {
+              "who": "raju",
+              "mood": "sad",
+              "pose": "arms-crossed",
+              "turn": 0.4
+            }
+          ],
+          "lines": [
+            {
+              "who": "raju",
+              "text": "मेरी किताबें भीग जाएँगी...",
+              "mood": "worried"
+            }
+          ],
+          "actions": [
+            {
+              "at": 0.1,
+              "who": "raju",
+              "do": "look",
+              "to": "down"
+            },
+            {
+              "at": "L1.end+0.2",
+              "who": "raju",
+              "do": "sigh"
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "note": "Kaka arrives with the umbrella.",
+          "camera": {
+            "framing": "full",
+            "focus": [
+              "raju",
+              "kaka"
+            ],
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "who": "raju",
+              "x": 0.56,
+              "facing": "left"
+            },
+            {
+              "who": "kaka",
+              "x": 0.2,
+              "z": 0.28,
+              "facing": "right",
+              "hold": "umbrella",
+              "mood": "calm"
+            }
+          ],
+          "lines": [
+            {
+              "who": "kaka",
+              "text": "अरे बेटा! इतनी बारिश में अकेले?",
+              "mood": "worried"
+            },
+            {
+              "who": "raju",
+              "text": "काका...",
+              "mood": "surprised"
+            }
+          ],
+          "actions": [
+            {
+              "at": 0,
+              "who": "kaka",
+              "do": "walk",
+              "to": 0.42
+            },
+            {
+              "at": 0.3,
+              "who": "raju",
+              "do": "look",
+              "to": "kaka"
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "camera": {
+            "framing": "medium",
+            "focus": [
+              "kaka",
+              "raju"
+            ],
+            "move": "push-in"
+          },
+          "actors": [
+            {
+              "who": "kaka",
+              "mood": "tender"
+            },
+            {
+              "who": "raju"
+            }
+          ],
+          "lines": [
+            {
+              "who": "kaka",
+              "text": "चल, आधी छतरी तेरी, आधी मेरी।",
+              "mood": "tender"
+            }
+          ],
+          "actions": [
+            {
+              "at": "L1.end-0.3",
+              "who": "raju",
+              "do": "mood",
+              "name": "happy"
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "note": "They walk together. Nobody says that Kaka is getting wet.",
+          "camera": {
+            "framing": "full",
+            "focus": [
+              "kaka",
+              "raju"
+            ],
+            "move": "follow"
+          },
+          "actors": [
+            {
+              "who": "kaka",
+              "x": 0.2,
+              "z": 0.3,
+              "facing": "right"
+            },
+            {
+              "who": "raju",
+              "x": 0.285,
+              "z": 0.24,
+              "facing": "right",
+              "pose": "stand",
+              "mood": "happy"
+            }
+          ],
+          "lines": [
+            {
+              "who": "narrator",
+              "text": "घर आया, तो काका ने छतरी राजू को ही थमा दी, और खुद भीगते हुए लौट गए।",
+              "pause": 0.5
+            }
+          ],
+          "actions": [
+            {
+              "at": 0,
+              "who": "kaka",
+              "do": "walk",
+              "to": 0.62,
+              "dur": 6.5
+            },
+            {
+              "at": 0,
+              "who": "raju",
+              "do": "walk",
+              "to": 0.705,
+              "dur": 6.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ghar",
+      "place": {
+        "type": "room",
+        "time": "night",
+        "weather": "rain",
+        "seed": 3,
+        "items": [
+          "window",
+          "door",
+          "shelf",
+          "frame",
+          "bulb",
+          "mat",
+          "charpai"
+        ]
+      },
+      "mood": "tender",
+      "shots": [
+        {
+          "id": "g1",
+          "camera": {
+            "framing": "full",
+            "focus": [
+              "maa",
+              "raju"
+            ],
+            "move": "push-in"
+          },
+          "actors": [
+            {
+              "who": "maa",
+              "x": 0.6,
+              "z": 0.3,
+              "facing": "left",
+              "mood": "calm"
+            },
+            {
+              "who": "raju",
+              "x": 0.41,
+              "z": 0.25,
+              "facing": "right",
+              "hold": "umbrella-closed",
+              "mood": "calm"
+            }
+          ],
+          "lines": [
+            {
+              "who": "maa",
+              "text": "तू तो बिल्कुल सूखा आ गया! ये छतरी किसकी है?",
+              "mood": "surprised",
+              "gesture": "ask"
+            },
+            {
+              "who": "raju",
+              "text": "काका की...",
+              "mood": "thinking"
+            }
+          ]
+        },
+        {
+          "id": "g2",
+          "note": "The moment he understands. Hold the silence.",
+          "camera": {
+            "framing": "close",
+            "focus": "raju",
+            "move": "push-in"
+          },
+          "actors": [
+            {
+              "who": "raju",
+              "turn": 0.35
+            }
+          ],
+          "lines": [
+            {
+              "who": "raju",
+              "text": "माँ, वो खुद तो पूरे भीग गए होंगे।",
+              "mood": "sad"
+            }
+          ],
+          "hold": 1.8,
+          "actions": [
+            {
+              "at": 0,
+              "who": "raju",
+              "do": "look",
+              "to": "down"
+            },
+            {
+              "at": "L1.end+0.5",
+              "who": "raju",
+              "do": "look",
+              "to": "camera"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agla-din",
+      "place": {
+        "type": "village",
+        "time": "morning",
+        "weather": "rain",
+        "seed": 7
+      },
+      "mood": "hopeful",
+      "shots": [
+        {
+          "id": "d1",
+          "camera": {
+            "framing": "wide",
+            "move": "static"
+          },
+          "actors": [
+            {
+              "who": "kaka",
+              "x": 0.6,
+              "z": 0.3,
+              "facing": "right",
+              "mood": "tired",
+              "pose": "arms-crossed"
+            },
+            {
+              "who": "raju",
+              "x": -0.1,
+              "z": 0.26,
+              "hold": "umbrella",
+              "mood": "happy"
+            }
+          ],
+          "lines": [
+            {
+              "who": "raju",
+              "text": "काका! काका, रुकिए!",
+              "mood": "happy"
+            }
+          ],
+          "actions": [
+            {
+              "at": 0,
+              "who": "raju",
+              "do": "run",
+              "to": 0.46
+            },
+            {
+              "at": "L1+0.6",
+              "who": "kaka",
+              "do": "look",
+              "to": "raju"
+            },
+            {
+              "at": "L1+0.9",
+              "who": "kaka",
+              "do": "mood",
+              "name": "surprised"
+            }
+          ],
+          "hold": 1.6
+        },
+        {
+          "id": "d2",
+          "camera": {
+            "framing": "full",
+            "focus": [
+              "raju",
+              "kaka"
+            ],
+            "move": "push-in"
+          },
+          "actors": [
+            {
+              "who": "raju",
+              "x": 0.46,
+              "facing": "right"
+            },
+            {
+              "who": "kaka",
+              "x": 0.62,
+              "facing": "left",
+              "pose": "stand",
+              "mood": "tender"
+            }
+          ],
+          "lines": [
+            {
+              "who": "raju",
+              "text": "आज आधी छतरी आपकी, और आधी मेरी।",
+              "mood": "tender"
+            }
+          ],
+          "actions": [
+            {
+              "at": "L1.end-0.5",
+              "who": "raju",
+              "do": "give",
+              "to": "kaka"
+            },
+            {
+              "at": "L1.end-0.4",
+              "who": "kaka",
+              "do": "mood",
+              "name": "happy"
+            }
+          ],
+          "hold": 2
+        },
+        {
+          "id": "d3",
+          "note": "Pull away and let the picture breathe.",
+          "camera": {
+            "framing": "wide",
+            "move": "pull-out"
+          },
+          "actors": [
+            {
+              "who": "raju",
+              "x": 0.42,
+              "z": 0.34,
+              "facing": "right",
+              "mood": "happy"
+            },
+            {
+              "who": "kaka",
+              "x": 0.35,
+              "z": 0.42,
+              "facing": "right",
+              "mood": "happy"
+            }
+          ],
+          "lines": [
+            {
+              "who": "narrator",
+              "text": "कुछ छतरियाँ बारिश से नहीं, अकेलेपन से बचाती हैं।"
+            }
+          ],
+          "hold": 2.4,
+          "actions": [
+            {
+              "at": 0,
+              "who": "raju",
+              "do": "walk",
+              "to": 0.72,
+              "dur": 7.5
+            },
+            {
+              "at": 0,
+              "who": "kaka",
+              "do": "walk",
+              "to": 0.65,
+              "dur": 7.5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "thumbnail": {
+    "shot": "s4",
+    "at": 1.2,
+    "text": "आधी छतरी"
+  },
+  "youtube": {
+    "title": "आधी छतरी | दिल छू लेने वाली छोटी कहानी",
+    "description": "बारिश, एक छतरी, और दो लोग। एक छोटी सी एनिमेटेड कहानी।",
+    "tags": [
+      "hindi kahani",
+      "hindi animated story",
+      "emotional story",
+      "short film"
+    ]
+  }
+}

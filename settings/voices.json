@@ -1,0 +1,11 @@
+{
+  "_help": "Named voices. A film or character picks one by name. pitch is in semitones, speed 1 = normal.",
+  "narrator-male": { "voice": "hm_omega", "speed": 0.94 },
+  "narrator-female": { "voice": "hf_beta", "speed": 0.95 },
+  "man": { "voice": "hm_psi", "speed": 0.96 },
+  "old-man": { "voice": "hm_psi", "speed": 0.88, "pitch": -1.5 },
+  "woman": { "voice": "hf_alpha", "speed": 0.97 },
+  "old-woman": { "voice": "hf_alpha", "speed": 0.9, "pitch": -1.5 },
+  "boy": { "voice": "hf_beta", "speed": 1.0, "pitch": 3 },
+  "girl": { "voice": "hf_alpha", "speed": 1.02, "pitch": 3.5 }
+}

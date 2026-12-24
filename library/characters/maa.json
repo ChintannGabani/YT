@@ -1,0 +1,7 @@
+{
+  "name": "माँ", "age": "adult", "figure": "f", "build": "average", "height": 0.97,
+  "skin": "#c08658", "face": "oval", "eyes": "#33211a",
+  "hair": { "style": "bun", "color": "#241814" },
+  "outfit": { "style": "saree", "main": "#c4553f", "second": "#e8b04a" },
+  "feet": "bare", "extras": ["bindi", "earrings"], "voice": "woman"
+}
