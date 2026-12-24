@@ -1,0 +1,195 @@
+{
+ "duration": 90.761,
+ "cues": [
+  {
+   "t": 0,
+   "type": "wind",
+   "dur": 9,
+   "gain": 0.5
+  },
+  {
+   "t": 0.05,
+   "type": "riser",
+   "dur": 3.6,
+   "gain": 0.4
+  },
+  {
+   "t": 5.559,
+   "type": "crickets",
+   "dur": 14,
+   "gain": 0.35
+  },
+  {
+   "t": 9.135,
+   "type": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "t": 11.648,
+   "type": "step",
+   "gain": 0.35
+  },
+  {
+   "t": 12.267999999999999,
+   "type": "step",
+   "gain": 0.35
+  },
+  {
+   "t": 12.888,
+   "type": "step",
+   "gain": 0.35
+  },
+  {
+   "t": 13.508,
+   "type": "step",
+   "gain": 0.35
+  },
+  {
+   "t": 14.128,
+   "type": "step",
+   "gain": 0.35
+  },
+  {
+   "t": 14.748,
+   "type": "step",
+   "gain": 0.35
+  },
+  {
+   "t": 18.139999999999997,
+   "type": "crows",
+   "gain": 0.5
+  },
+  {
+   "t": 21.009,
+   "type": "sting",
+   "gain": 0.35
+  },
+  {
+   "t": 22.442999999999998,
+   "type": "breath",
+   "gain": 0.3
+  },
+  {
+   "t": 30.572,
+   "type": "heartbeat",
+   "dur": 6,
+   "gain": 0.55
+  },
+  {
+   "t": 35.413000000000004,
+   "type": "breath",
+   "gain": 0.25
+  },
+  {
+   "t": 36.881,
+   "type": "step",
+   "gain": 0.35
+  },
+  {
+   "t": 37.541,
+   "type": "step",
+   "gain": 0.35
+  },
+  {
+   "t": 38.201,
+   "type": "step",
+   "gain": 0.35
+  },
+  {
+   "t": 38.861,
+   "type": "step",
+   "gain": 0.35
+  },
+  {
+   "t": 39.521,
+   "type": "step",
+   "gain": 0.35
+  },
+  {
+   "t": 40.181,
+   "type": "step",
+   "gain": 0.35
+  },
+  {
+   "t": 40.841,
+   "type": "step",
+   "gain": 0.35
+  },
+  {
+   "t": 41.501,
+   "type": "step",
+   "gain": 0.35
+  },
+  {
+   "t": 49.419,
+   "type": "riser",
+   "dur": 3.5,
+   "gain": 0.5
+  },
+  {
+   "t": 54.58999999999999,
+   "type": "stinger",
+   "gain": 1
+  },
+  {
+   "t": 55.54,
+   "type": "run",
+   "dur": 2.4,
+   "gain": 0.6
+  },
+  {
+   "t": 55.54,
+   "type": "heartbeat",
+   "dur": 6,
+   "gain": 0.6
+  },
+  {
+   "t": 58.079,
+   "type": "slam",
+   "gain": 0.9
+  },
+  {
+   "t": 58.428999999999995,
+   "type": "breath",
+   "gain": 0.4
+  },
+  {
+   "t": 59.914,
+   "type": "fire",
+   "dur": 26,
+   "gain": 0.35
+  },
+  {
+   "t": 70.244,
+   "type": "breath",
+   "gain": 0.45
+  },
+  {
+   "t": 73.66355,
+   "type": "riser",
+   "dur": 2.2,
+   "gain": 0.5
+  },
+  {
+   "t": 75.994,
+   "type": "stinger",
+   "gain": 1
+  },
+  {
+   "t": 78.391,
+   "type": "wind",
+   "dur": 8,
+   "gain": 0.45
+  },
+  {
+   "t": 82.678,
+   "type": "sting",
+   "gain": 0.6
+  },
+  {
+   "t": 85.029,
+   "type": "crows",
+   "gain": 0.35
+  }
+ ]
+}

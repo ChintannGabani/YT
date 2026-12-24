@@ -1,0 +1,7 @@
+#!/bin/bash
+# Runs Python from the skill's private environment (~/.faceless-horror-shorts/venv), or the system python3 before setup.
+FH="${HORROR_HOME:-$HOME/.faceless-horror-shorts}"
+export PATH="$PATH:$FH/bin"   # the ffmpeg setup.sh installs where the computer has none
+for p in "$FH/venv/bin/python" "$FH/venv/Scripts/python.exe"; do [ -x "$p" ] && exec "$p" "$@"; done
+command -v python3 >/dev/null && python3 -c "" 2>/dev/null && exec python3 "$@"
+exec python "$@"   # Windows (Git Bash)

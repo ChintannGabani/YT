@@ -1,0 +1,265 @@
+{
+ "duration": 112.249,
+ "moods": [
+  "night",
+  "danger",
+  "dawn",
+  "void",
+  "divine",
+  "dusk",
+  "day",
+  "divine",
+  "divine",
+  "divine",
+  "divine",
+  "dawn",
+  "day",
+  "twilight",
+  "dusk",
+  "divine",
+  "night",
+  "night",
+  "night",
+  "danger",
+  "danger",
+  "danger",
+  "danger",
+  "divine",
+  "divine",
+  "danger",
+  "divine",
+  "divine",
+  "divine",
+  "divine",
+  "divine",
+  "night",
+  "divine",
+  "dawn",
+  "divine",
+  "divine"
+ ],
+ "cues": [
+  {
+   "t": 0.05,
+   "type": "bell",
+   "gain": 0.8
+  },
+  {
+   "t": 0.8,
+   "type": "slam",
+   "gain": 0.6
+  },
+  {
+   "t": 3.678,
+   "type": "thud",
+   "gain": 0.9
+  },
+  {
+   "t": 3.878,
+   "type": "alarm",
+   "dur": 1.6,
+   "gain": 0.5
+  },
+  {
+   "t": 6.867,
+   "type": "whoosh"
+  },
+  {
+   "t": 9.485,
+   "type": "pop",
+   "gain": 1.1
+  },
+  {
+   "t": 10.783,
+   "type": "sparkle"
+  },
+  {
+   "t": 10.883,
+   "type": "chant",
+   "dur": 3,
+   "gain": 0.6
+  },
+  {
+   "t": 18.345000000000002,
+   "type": "tock",
+   "gain": 0.8
+  },
+  {
+   "t": 19.145,
+   "type": "tock",
+   "gain": 0.8
+  },
+  {
+   "t": 19.945,
+   "type": "tock",
+   "gain": 0.8
+  },
+  {
+   "t": 20.901,
+   "type": "sparkle"
+  },
+  {
+   "t": 22.101,
+   "type": "chant",
+   "dur": 1.6,
+   "gain": 0.4
+  },
+  {
+   "t": 24.526,
+   "type": "pop"
+  },
+  {
+   "t": 27.948,
+   "type": "pop"
+  },
+  {
+   "t": 31.788,
+   "type": "sparkle"
+  },
+  {
+   "t": 34.076,
+   "type": "chant",
+   "dur": 2.5,
+   "gain": 0.5
+  },
+  {
+   "t": 36.535,
+   "type": "bell",
+   "gain": 0.5
+  },
+  {
+   "t": 39.586,
+   "type": "tock",
+   "gain": 0.7
+  },
+  {
+   "t": 40.686,
+   "type": "tock",
+   "gain": 0.7
+  },
+  {
+   "t": 41.786,
+   "type": "tock",
+   "gain": 0.7
+  },
+  {
+   "t": 46.523,
+   "type": "chant",
+   "dur": 2.2,
+   "gain": 0.5
+  },
+  {
+   "t": 48.271,
+   "type": "chant",
+   "dur": 4.253999999999998,
+   "gain": 0.55
+  },
+  {
+   "t": 52.845,
+   "type": "alarm",
+   "dur": 1.8,
+   "gain": 0.45
+  },
+  {
+   "t": 56.191,
+   "type": "whoosh"
+  },
+  {
+   "t": 56.291000000000004,
+   "type": "sparkle"
+  },
+  {
+   "t": 60.098,
+   "type": "thud"
+  },
+  {
+   "t": 60.698,
+   "type": "thud",
+   "gain": 0.7
+  },
+  {
+   "t": 67.173,
+   "type": "whoosh",
+   "gain": 1.2
+  },
+  {
+   "t": 69.227,
+   "type": "slam",
+   "gain": 0.7
+  },
+  {
+   "t": 72.356,
+   "type": "slam"
+  },
+  {
+   "t": 72.45599999999999,
+   "type": "sparkle",
+   "dur": 1.6
+  },
+  {
+   "t": 75.425,
+   "type": "slam",
+   "gain": 0.9
+  },
+  {
+   "t": 75.625,
+   "type": "chant",
+   "dur": 2.5,
+   "gain": 0.6
+  },
+  {
+   "t": 78.665,
+   "type": "thud",
+   "gain": 1.2
+  },
+  {
+   "t": 81.439,
+   "type": "slam"
+  },
+  {
+   "t": 81.48899999999999,
+   "type": "bell"
+  },
+  {
+   "t": 84.263,
+   "type": "pop"
+  },
+  {
+   "t": 87.949,
+   "type": "sparkle",
+   "dur": 1.8
+  },
+  {
+   "t": 92.108,
+   "type": "sparkle"
+  },
+  {
+   "t": 95.13199999999999,
+   "type": "pop"
+  },
+  {
+   "t": 97.828,
+   "type": "pop"
+  },
+  {
+   "t": 99.845,
+   "type": "chant",
+   "dur": 2.4,
+   "gain": 0.5
+  },
+  {
+   "t": 100.6385,
+   "type": "sparkle"
+  },
+  {
+   "t": 102.032,
+   "type": "bell",
+   "gain": 0.8
+  },
+  {
+   "t": 106.143,
+   "type": "bell",
+   "gain": 0.6
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>lab</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="cv" width="1080" height="1920"></canvas>
+<script type="module">
+import { setCtx, ctx } from './src/core/lib.js';
+import { puppet } from './src/core/puppet.js';
+import * as K from './src/core/cast.js';
+import { LIGHT } from './src/core/leather.js';
+import * as St from './src/core/stage.js';
+import { creature } from './src/core/creatures.js';
+const ff = new FontFace('Yatra', 'url(fonts/YatraOne-Regular.ttf)'); await ff.load(); document.fonts.add(ff);
+const cv = document.getElementById('cv'); setCtx(cv.getContext('2d'));
+const q = new URLSearchParams(location.search), t = +(q.get('t') || 1.3);
+// the lamp-lit screen
+const g = ctx.createRadialGradient(540, 820, 60, 540, 900, 1250);
+g.addColorStop(0, '#F9DFA6'); g.addColorStop(0.45, '#E9A956'); g.addColorStop(0.85, '#7A3A14'); g.addColorStop(1, '#2A1006');
+ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1920);
+const which = q.get('who') || 'pair';
+if (which === 'scene') {
+  St.screen('night', t, { lamp: [420, 900] }); St.stars(t, 30, 700); St.moonDisc(820, 380, 70);
+  St.temple(250, 1400, 0.95, { lit: true, t });
+  St.ground(1400, 'stone', t);
+  St.lingam(300, 1440, 0.75, { glow: 0.5 });
+  puppet(420, 1330, 0.55, K.BOY, { seat: 'kneel', arm: [62, 48], armB: [55, 40], hand: 'open', handB: 'open', head: -6, eyes: 'closed' }, t, { flip: true });
+  St.buffalo(820, 1500, 0.62, t, { flip: true });
+  const [sx, sy] = St.saddle(820, 1500, 0.62, true);
+  puppet(sx, sy - 50, 0.5, K.YAMA, { seat: 'cross', arm: [80, 30], hold: 'noose', armB: [40, 60], holdB: 'gada', eyes: 'wide' }, t, { flip: true });
+  St.diyas(1470, t, 5, 110, 970, 0.7); St.smoke(t); St.toran(t);
+  St.card(540, 560, 300, 210, '16', { size: 150 });
+  document.title='done';
+}
+if (which === 'props') {
+  St.screen('day', t, { lamp: [540, 800] }); St.hills(1000, t, { seed: 2 });
+  St.palace(540, 1150, 0.95, { lit: true, t });
+  St.river(1150, t);
+  St.ground(1270, 'grass', t);
+  St.buffalo(330, 1260, 0.55, t, { bull: true });
+  puppet(800, 1270 - 430 * 0.55, 0.55, K.KING, { arm: [60, 30], hand: 'open' }, t, { flip: true });
+  St.toran(t);
+} else if (which === 'pair') {
+  puppet(330, 1060, 0.7, K.SHIVA, { arm: [100, 70], hand: 'bless', armB: [40, 60], holdB: 'trishul' }, t);
+  puppet(800, 1140, 0.62, K.YAMA, { arm: [70, 30], hold: 'noose', armB: [50, 50], holdB: 'gada', eyes: 'wide' }, t, { flip: true });
+} else if (which === 'row') {
+  const L = [K.VISHNU, K.KRISHNA, K.SAGE, K.BOY, K.MOTHER, K.PARVATI];
+  L.forEach((lk, i) => puppet(190 + (i % 3) * 350, 760 + Math.floor(i / 3) * 900, 0.4, lk, { arm: [30, 40], hand: 'open' }, t, {}));
+} else if (which.startsWith('c:')) {
+  creature(which.slice(2), 500, 1300, +(q.get('s') || 1.3), t, Object.fromEntries([...q.entries()].filter(([k]) => k.startsWith('o_')).map(([k, v]) => [k.slice(2), v === '1' ? true : v])));
+} else {
+  puppet(540, 1100, 0.9, K[which.toUpperCase()], { arm: [100, 70], hand: 'bless' }, t);
+}
+document.title = 'done';
+</script></body></html>

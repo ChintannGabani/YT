@@ -1,0 +1,61 @@
+Level = how many dB under the voice the sound sits in a pause (same rule as the crime skill: loudest 0.15 s of the file = the reference).
+Beds loop with crossfades; singles play once.
+
+name            kind     sec dB under  freesound id   title
+birds_forest    bed     18.0       23  427085         Forest Birds singing
+birds_morning   bed     18.0       21  334520         january birds yorkshire.wav
+crickets_night  bed     18.0       24  220281         Crickets.wav
+river           bed     18.0       22  415151         Stream, Running Water | Aviemore Scotland
+waves           bed     18.0       21  222638         Ocean waves Kauai .wav
+fire            bed     18.0       21  400900         Campfire 2_01.aif
+rain            bed     18.0       21  167034         Light Rain
+wind            bed     18.0       24  361414         160928_0049 wind.wav
+wind_high       bed     18.0       21  344887         Sound Of Strong Wind.mp3
+crowd_murmur    bed     18.0       22  260123         Indoor adult murmur, large group.wav
+village         bed     18.0       23  371880         161229-Farm-Insects-Sounds-Bali.mp3
+cave_drip       bed     18.0       18  343741         cave 02
+waterfall       bed     18.0       24  383732         Huge Waterfall
+koel_call       single   3.9       12  152325         Plaintive cuckoo Cacamantis merulinus.mp3
+owl             single   1.2       11  72718          Tawny Owl (echoed).wav
+jackal_howl     single   5.2       12  220105         MonoWolves2.wav
+splash          single   1.2       10  148317         Medium Splash 1.aif
+water_pour      single   4.0       12  162893         Big Liquid Gurgle Pour Splash FF205.aif
+fire_whoosh     single   2.5        9  244926         fire-whoosh.wav
+hand_bell       single   4.0       10  200318         Hand Bell.wav
+gong            single   4.5        8  121800         gong.WAV
+singing_bowl    single   4.2       10  271370         singing bowl strike sound
+sword_clash     single   0.6        8  326838         Sword_Clash (22).wav
+sword_draw      single   1.0       10  394338         Drawing a sword
+horse_gallop    single   5.0       10  175356         Horse Galloping.wav
+horse_neigh     single   2.6       11  149024         Horse_Whinny.wav
+cart_wheels     single   5.0       11  53488          horse_arches.wav
+war_drums       single   4.7        7  373914+373928+369394 Timpani - F2 (Timpani1_Hit_v3_rr1_Sum.wav) / Timpani - F2 (Timpani1_Hit_v3_rr2_Sum.wav) / Timpani C2
+cow_moo         single   1.5       12  177253         Cow moos
+thunder_far     single   6.0        9  187772         6th May 2013 distant thunder
+wave_crash      single   4.5        9  376799         Crashing Waves into Rocks 1
+rumble          single   5.0        7  366090         Tectonic Plates Collide
+snow_steps      single   4.0       13  382275         Footsteps in snow.wav
+door_heavy      single   4.0       10  273466         Big door creak.wav
+page_turn       single   1.2       13  211246         PageRustle
+paper_rustle    single   2.5       13  180738         crumpling_paper.wav
+crowd_cheer     single   4.5       10  139971         Crowd.Yay.Applause.25ppl.Medium.wav
+anklets         single   2.0       12  127552         Jingle-Bell2.wav
+children_laugh  single   3.0       12  416703         Laugh Group of Children.wav
+wind_gust       single   3.5       10  407021         Wind_Arctic_Storm_Breeze-020.wav
+arrow_whoosh    single   0.6        9  191766         Bamboo Whip Sound Effect
+crow_caw        single   1.3       13  348192         000_crow.wav  [reused from crime skill]
+gulls           single   3.0       14  207131         Seagulls_Circling.wav  [reused from crime skill]
+thunder         single   6.0        8  237409         Thunder 02  [reused from crime skill]
+temple_bell     single   5.0        9  271626         2HinduTemplesBells1.wav  [reused from crime skill]
+gasp_crowd      single   1.1       10  324895         Crowd gasp.wav  [reused from crime skill]
+applause        single   5.0       10  196098         Applause, polite, short, echoey space 3  [reused from crime skill]
+chain           single   0.3       10  147589         chain drop  [reused from crime skill]
+step_tile       single   3.2       13  138093         walking_footsteps_flat_shoes_tile_floor_5.wav  [reused from crime skill]
+step_gravel     single   3.2       13  353799         Footsteps_6_Dirt_shoe.wav  [reused from crime skill]
+door_creak      single   1.3       10  104095         Wooden Door Squeaking Short 3.aif  [reused from crime skill]
+paper_flip      single   0.9       13  319154         Index Card Flips (handle business paper mvmt) 02.wav  [reused from crime skill]
+
+Skipped (no acceptable CC0 recording in FSD50K):
+  elephant  - only "Rhinoceros trumpeting" clips made with a French horn (labelled Brass_instrument); no real elephant.
+  conch     - no conch / shankh / shell-horn recording at all (only a dog clip titled "ConChoSua").
+  peacock   - no peacock / peafowl recording at all.

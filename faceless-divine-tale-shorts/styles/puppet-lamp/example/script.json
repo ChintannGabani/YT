@@ -1,0 +1,272 @@
+{
+ "title": "16 साल में मौत तय थी… फिर यमराज खाली हाथ क्यों लौटे?",
+ "voice": "hm_omega",
+ "speed": 0.95,
+ "lead": 0.25,
+ "outro": 0.5,
+ "gap": 0.32,
+ "tag": "कथा · मार्कण्डेय और कालान्तक शिव",
+ "format": "short",
+ "captions": "off",
+ "title_card": {
+  "line": 4,
+  "until": 4,
+  "text": "मार्कण्डेय",
+  "sub": "Jisse maut bhi haar gayi",
+  "y": 470
+ },
+ "brand": {
+  "name": "Divine Tales",
+  "native": "दिव्य कथाएँ",
+  "handle": "@divinetales",
+  "follow": "Follow karein"
+ },
+ "music": "auto",
+ "description": "16 साल की उम्र में मार्कण्डेय की मौत तय थी, और यमराज खुद उन्हें लेने आए। पर उस दिन मौत हार गई। ऋषि मृकण्डु के बेटे मार्कण्डेय ने शिवलिंग को गले लगा लिया, यम का पाश शिवलिंग पर जा गिरा, और महादेव प्रकट हुए: कालान्तक, काल का भी अंत करने वाले।\n\nये कथा पुराणों की परंपरा में और तमिलनाडु के तिरुक्कडवूर (थिरुक्कडैयूर) मंदिर की कथा में आती है। तिरुक्कडवूर को वो जगह माना जाता है जहाँ शिव ने मृत्यु को हराया।\n\nआप किसे याद करते हैं जब डर लगता है? कमेंट में लिखिए 👇",
+ "hashtags": [
+  "#shorts",
+  "#mahadev",
+  "#markandeya",
+  "#shiv",
+  "#harharmahadev",
+  "#hindumythology",
+  "#sanatandharma"
+ ],
+ "sources": [
+  "Markandeya (Wikipedia): son of the sage Mrikanda; Shiva offers a short-lived virtuous son or a long-lived dull one; destined to die at sixteen; Yama's noose circles the lingam he embraces; Shiva emerges, kills and later revives Yama; Markandeya stays sixteen. Cites Vettam Mani, Puranic Encyclopaedia (1975), p. 488. https://en.wikipedia.org/wiki/Markandeya",
+  "Kalantaka (Wikipedia): Shiva as conqueror of death; the Thirukkadavoor (Thirukadaiyur) tale; Shiva revives Yama at the request of the gods; Markandeya blessed to stay sixteen. Cites David Shulman, The Enemy Within (1984), pp. 36-41. https://en.wikipedia.org/wiki/Kalantaka"
+ ],
+ "lines": [
+  {
+   "feel": "danger",
+   "text": "सोलह साल की उम्र में, उसकी मौत तय थी।",
+   "cap": "Solah saal mein | uski *maut* tay thi",
+   "cap_hi": "सोलह साल की उम्र में | उसकी *मौत* तय थी",
+   "cap_en": "At sixteen | his *death* was fixed"
+  },
+  {
+   "text": "और उस दिन, यमराज खुद उसे लेने आए।",
+   "cap": "Aur us din | *Yamraj* khud aaye",
+   "cap_hi": "और उस दिन | *यमराज* खुद उसे लेने आए",
+   "cap_en": "And that day | *Yama* himself came"
+  },
+  {
+   "text": "पर यमराज, खाली हाथ लौटे।",
+   "cap": "Par Yamraj | *khaali haath* laute",
+   "cap_hi": "पर यमराज | *खाली हाथ* लौटे",
+   "cap_en": "But Yama | went back *empty-handed*"
+  },
+  {
+   "text": "कैसे?",
+   "cap": "*Kaise?*",
+   "gap": 0.45,
+   "cap_hi": "*कैसे?*",
+   "cap_en": "*How?*"
+  },
+  {
+   "feel": "story",
+   "text": "ये है, मार्कण्डेय की कथा।",
+   "cap": "Ye hai *Markandeya* ki katha",
+   "gap": 0.5,
+   "cap_hi": "ये है | *मार्कण्डेय* की कथा",
+   "cap_en": "This is the story of *Markandeya*"
+  },
+  {
+   "text": "ऋषि मृकण्डु और उनकी पत्नी की, कोई संतान नहीं थी।",
+   "cap": "Rishi Mrikandu ke | koi *santaan* nahi thi",
+   "cap_hi": "ऋषि मृकण्डु और उनकी पत्नी की | कोई *संतान* नहीं थी",
+   "cap_en": "Sage Mrikandu and his wife | had *no child*",
+   "src": "पुराण कथा · मार्कण्डेय"
+  },
+  {
+   "feel": "prayer",
+   "text": "उन्होंने बरसों तक, शिव की तपस्या की।",
+   "cap": "Barson tak | Shiv ki *tapasya*",
+   "cap_hi": "उन्होंने बरसों तक | शिव की *तपस्या* की",
+   "cap_en": "For years | they did *penance* to Shiva"
+  },
+  {
+   "feel": "story",
+   "text": "शिव प्रसन्न हुए, पर एक कठिन प्रश्न रखा।",
+   "cap": "Shiv prasann hue | par ek *kathin sawaal*",
+   "cap_hi": "शिव प्रसन्न हुए | पर एक *कठिन प्रश्न* रखा",
+   "cap_en": "Shiva was pleased | but asked a *hard question*",
+   "src": ""
+  },
+  {
+   "text": "सौ साल जीने वाला, मूर्ख पुत्र चाहिए?",
+   "cap": "*100 saal* jeene wala | moorkh putra?",
+   "cap_hi": "*सौ साल* जीने वाला | मूर्ख पुत्र चाहिए?",
+   "cap_en": "A *hundred years* | but a foolish son?"
+  },
+  {
+   "text": "या सोलह साल जीने वाला, ज्ञानी भक्त पुत्र?",
+   "cap": "Ya *16 saal* wala | gyaani bhakt putra?",
+   "cap_hi": "या *सोलह साल* जीने वाला | ज्ञानी भक्त पुत्र?",
+   "cap_en": "Or *sixteen years* | and a wise devotee?"
+  },
+  {
+   "text": "ऋषि ने, भक्त पुत्र चुना।",
+   "cap": "Rishi ne chuna | *bhakt* putra",
+   "gap": 0.45,
+   "cap_hi": "ऋषि ने | *भक्त* पुत्र चुना",
+   "cap_en": "The sage chose | the *devotee*"
+  },
+  {
+   "text": "मार्कण्डेय का जन्म हुआ।",
+   "cap": "*Markandeya* ka janm hua",
+   "cap_hi": "*मार्कण्डेय* का जन्म हुआ",
+   "cap_en": "*Markandeya* was born"
+  },
+  {
+   "text": "बचपन से ही, वो शिव का परम भक्त था।",
+   "cap": "Bachpan se hi | Shiv ka *param bhakt*",
+   "cap_hi": "बचपन से ही | वो शिव का *परम भक्त* था",
+   "cap_en": "From childhood | Shiva's *great devotee*"
+  },
+  {
+   "feel": "sad",
+   "text": "पर हर साल, माँ बाप की चिंता बढ़ती गई।",
+   "cap": "Par har saal | maa-baap ki *chinta* badhti gayi",
+   "cap_hi": "पर हर साल | माँ बाप की *चिंता* बढ़ती गई",
+   "cap_en": "But every year | the parents' *worry* grew"
+  },
+  {
+   "text": "पंद्रहवें साल, मार्कण्डेय को सच पता चला।",
+   "cap": "Pandrahve saal | use *sach* pata chala",
+   "cap_hi": "पंद्रहवें साल | मार्कण्डेय को *सच* पता चला",
+   "cap_en": "At fifteen | he learned the *truth*"
+  },
+  {
+   "feel": "prayer",
+   "text": "पर वो डरा नहीं।",
+   "cap": "Par woh *dara nahi*",
+   "cap_hi": "पर वो *डरा नहीं*",
+   "cap_en": "But he was *not afraid*"
+  },
+  {
+   "text": "वो शिवलिंग के पास बैठ गया, और दिन रात जप करने लगा।",
+   "cap": "Shivling ke paas | din-raat *jap*",
+   "cap_hi": "वो शिवलिंग के पास बैठ गया | और दिन रात *जप* करने लगा",
+   "cap_en": "By the Shivling | he *chanted* day and night"
+  },
+  {
+   "feel": "danger",
+   "text": "सोलहवें जन्मदिन पर, यम के दूत आए।",
+   "cap": "Solahve janmdin par | aaye *Yam ke doot*",
+   "cap_hi": "सोलहवें जन्मदिन पर | *यम के दूत* आए",
+   "cap_en": "On his sixteenth birthday | *Yama's messengers* came"
+  },
+  {
+   "text": "पर बालक के जप के आगे, वो पास भी नहीं जा सके।",
+   "cap": "Jap ke aage | paas bhi *nahi ja sake*",
+   "cap_hi": "पर बालक के जप के आगे | वो *पास भी नहीं* जा सके",
+   "cap_en": "Before his chanting | they *could not come near*"
+  },
+  {
+   "text": "तब यमराज खुद, अपने भैंसे पर आए।",
+   "cap": "Tab *Yamraj* khud | bhainse par aaye",
+   "cap_hi": "तब *यमराज* खुद | अपने भैंसे पर आए",
+   "cap_en": "Then *Yama* himself came | on his buffalo"
+  },
+  {
+   "text": "मार्कण्डेय ने, शिवलिंग को कसकर पकड़ लिया।",
+   "cap": "Markandeya ne | Shivling ko *kaskar pakda*",
+   "cap_hi": "मार्कण्डेय ने | शिवलिंग को *कसकर पकड़* लिया",
+   "cap_en": "Markandeya | *held the Shivling tight*"
+  },
+  {
+   "text": "यम ने अपना पाश फेंका।",
+   "cap": "Yam ne phenka | apna *paash*",
+   "cap_hi": "यम ने अपना | *पाश* फेंका",
+   "cap_en": "Yama threw | his *noose*"
+  },
+  {
+   "text": "और वो फंदा, शिवलिंग पर भी जा गिरा।",
+   "cap": "Aur phanda | *Shivling* par bhi gira",
+   "cap_hi": "और वो फंदा | *शिवलिंग* पर भी जा गिरा",
+   "cap_en": "And the noose | fell on the *Shivling* too"
+  },
+  {
+   "text": "उसी पल, शिवलिंग से एक ज्वाला उठी।",
+   "cap": "Usi pal | uthi ek *jwaala*",
+   "cap_hi": "उसी पल | शिवलिंग से एक *ज्वाला* उठी",
+   "cap_en": "That moment | a *flame* rose"
+  },
+  {
+   "text": "और महादेव प्रकट हुए। क्रोध में।",
+   "cap": "*Mahadev* prakat hue | krodh mein",
+   "cap_hi": "और *महादेव* प्रकट हुए | क्रोध में",
+   "cap_en": "*Mahadev* appeared | in anger"
+  },
+  {
+   "text": "उन्होंने, यम को एक ठोकर में गिरा दिया।",
+   "cap": "Ek *thokar* mein | Yam gir gaye",
+   "cap_hi": "उन्होंने यम को | एक *ठोकर* में गिरा दिया",
+   "cap_en": "With one *kick* | Yama fell"
+  },
+  {
+   "feel": "joy",
+   "text": "तभी से शिव कहलाए, कालान्तक।",
+   "cap": "Tabhi se Shiv kehlaaye | *Kaalantak*",
+   "cap_hi": "तभी से शिव कहलाए | *कालान्तक*",
+   "cap_en": "From then Shiva was called | *Kalantaka*"
+  },
+  {
+   "text": "यानी, काल का भी अंत करने वाले।",
+   "cap": "Kaal ka bhi | *ant* karne wale",
+   "gap": 0.45,
+   "cap_hi": "यानी | काल का भी *अंत* करने वाले",
+   "cap_en": "The one who ends | even *Time*"
+  },
+  {
+   "text": "बाद में देवताओं की विनती पर, शिव ने यम को फिर जीवित किया।",
+   "cap": "Devtaon ki vinti par | Yam ko *phir jeevan*",
+   "cap_hi": "देवताओं की विनती पर | शिव ने यम को *फिर जीवित* किया",
+   "cap_en": "At the gods' plea | Yama got *life again*"
+  },
+  {
+   "text": "और मार्कण्डेय को वरदान मिला।",
+   "cap": "Markandeya ko mila | *vardaan*",
+   "cap_hi": "और मार्कण्डेय को | *वरदान* मिला",
+   "cap_en": "And Markandeya | received a *boon*"
+  },
+  {
+   "text": "वो सदा, सोलह साल के ही रहेंगे।",
+   "cap": "Sada rahenge | *solah saal* ke",
+   "gap": 0.5,
+   "cap_hi": "वो सदा | *सोलह साल* के ही रहेंगे",
+   "cap_en": "He would stay | *sixteen* forever"
+  },
+  {
+   "text": "तो मौत कैसे हारी?",
+   "cap": "To maut *kaise haari?*",
+   "gap": 0.4,
+   "cap_hi": "तो मौत *कैसे हारी?*",
+   "cap_en": "So how did death *lose?*"
+  },
+  {
+   "text": "डर से नहीं। भक्ति से।",
+   "cap": "Darr se nahi | *Bhakti* se",
+   "gap": 0.5,
+   "cap_hi": "डर से नहीं | *भक्ति* से",
+   "cap_en": "Not by fear | by *devotion*"
+  },
+  {
+   "text": "तिरुक्कडवूर में, आज भी इस कथा की पूजा होती है।",
+   "cap": "Thirukkadavoor mein | aaj bhi *pooja* hoti hai",
+   "cap_hi": "तिरुक्कडवूर में | आज भी इस कथा की *पूजा* होती है",
+   "cap_en": "In Thirukkadavoor | this story is *still worshipped*"
+  },
+  {
+   "text": "कमेंट में लिखिए, हर हर महादेव।",
+   "cap": "Comment mein likhiye | *Har Har Mahadev*",
+   "cap_hi": "कमेंट में लिखिए | *हर हर महादेव*",
+   "cap_en": "Comment | *Har Har Mahadev*"
+  },
+  {
+   "text": "और ऐसी ही कथाओं के लिए, फॉलो करें।",
+   "end": true
+  }
+ ]
+}
