@@ -175,7 +175,7 @@ npm run typecheck
 | `lessons.md` | rules learned from feedback |
 | `CLAUDE.md` | instructions for Claude Code |
 | `docs/PENDING.md` | work for later |
-| `docs/PROJECT-CONTEXT.md` | short summary and full chats, to give a new Claude the context |
+| `docs/PROJECT-CONTEXT.md` | short summary and all chats by date and time, to give a new Claude the context |
 | `docs/Animation-Engine-Blueprint.md` | older plan |
 
 Finished videos, voice files, `node_modules` and `.venv` are not in the repo. The commands above make them again.

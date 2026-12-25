@@ -2,7 +2,7 @@
 
 Decided on 24 December 2026. This file replaces the plan in `PROJECT-CONTEXT.md` wherever the two differ. `PROJECT-CONTEXT.md` keeps the history and the reasons.
 
-**For Claude in a new session:** read this file first, then `ENGINE-GUIDE.md` (how to use the engine) and `../lessons.md` (what the user wants). `PROJECT-CONTEXT.md` has a short summary and both full chats. Use short, simple English with the user. Give the answer first. Say clearly what is not sure. Never promise views or money.
+**For Claude in a new session:** read this file first, then `ENGINE-GUIDE.md` (how to use the engine) and `../lessons.md` (what the user wants). `PROJECT-CONTEXT.md` has a short summary and all chats by date and time. Add every new chat there (rule 10 in `../CLAUDE.md`). Use short, simple English with the user. Give the answer first. Say clearly what is not sure. Never promise views or money.
 
 ---
 
