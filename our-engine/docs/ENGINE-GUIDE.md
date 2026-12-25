@@ -1,0 +1,343 @@
+# Engine guide
+
+This engine turns a **script file** into a **finished Hindi animated video**: voice, moving characters, lip movement, captions, music, sound effects, thumbnail and subtitles. Everything runs on your own computer and is free to use.
+
+You give the idea. Claude writes the script. The engine makes the film. You watch it and say what to change.
+
+---
+
+## 1. Start here
+
+Open a terminal in the `our-engine` folder and type:
+
+```
+.\studio doctor                      is everything installed?
+.\studio list                        your films
+.\studio preview aakhri-diya         make a quick, small version
+.\studio review aakhri-diya          watch it in the browser and write notes
+```
+
+Three sample films are included. All are original stories made to test the engine:
+
+| Film | Shape | Story |
+|---|---|---|
+| `aadhi-chhatri` (आधी छतरी) | wide, about 53 s | An old man gives a boy his umbrella and walks home wet |
+| `aakhri-diya` (आख़िरी दीया) | vertical Short, about 30 s | A grandmother lights a lamp every night, and one foggy night it saves someone |
+| `aakhri-laltain` (आख़िरी लालटेन) | vertical Short, about 1 minute | No train has stopped here for 12 years, but the old station master lights his lantern every night. **Look at this one to see the newest look, cards and story shape** |
+
+**The easy way:** just tell Claude what you want in normal words. For example: *"Make a 2 minute sad story about a rickshaw driver and his daughter, night, rain, Short format."* Claude writes the script and runs the commands.
+
+## 2. How a film is made
+
+```
+ your idea
+    ↓
+ film.json  (story, who speaks, camera, actions)   ← Claude writes, you approve the story
+    ↓
+ check      mistakes, copyright names, too close to an old film?
+    ↓
+ voice      Python makes each line, then finds the time of every word
+    ↓
+ timeline   every shot gets exactly the length its voice needs
+    ↓
+ ┌─ picture   each frame drawn in code: place, light, people, rain, captions
+ └─ sound     voice + footsteps + effects + background + music written for the scene
+    ↓
+ video      joined, loudness set for YouTube, then inspected
+    ↓
+ you watch, write notes, approve
+    ↓
+ export     video, subtitles, thumbnail, title text, rights list
+```
+
+**Why the sound always matches:** the voice is made first and it decides all the timing. Lips follow the real loudness of the voice. Footsteps use the same walk as the picture. If you change a line, everything after it moves by itself.
+
+**Why changes are fast:** every finished shot is kept. Change one shot and only that shot is drawn again. Change only the music and no picture is drawn at all.
+
+## 3. Commands
+
+| Command | What it does |
+|---|---|
+| `studio doctor` | checks the computer |
+| `studio new my-film --title "नाम" --format wide` | new film folder with a small working script |
+| `studio new my-film --title "नाम" --shape kindness` | the same, but with a full story skeleton: 12 shots with hints in `[ ]` to replace |
+| `studio story my-film` | does the story grab, keep moving and pay off? Gives points out of 100 and says what to fix |
+| `studio list` | your films and what you approved |
+| `studio show characters` | what scripts can use. Also: moods, gestures, poses, props, worn, places, sounds, music, camera, voices, looks (clothes and hair), style (picture looks), shapes, beats, cards |
+| `studio character maa` | picture of a character in every mood |
+| `studio check my-film` | script mistakes, copyright names, likeness to older films |
+| `studio stills my-film` | one picture per shot in seconds. Best way to look at a new script |
+| `studio preview my-film` | small quick video with real voice and sound |
+| `studio final my-film` | full 1080p video, then inspected |
+| `studio review my-film` | opens a page where you watch and write notes at the exact moment |
+| `studio note my-film "text" --shot s3` | save a note. Add `--always` to remember it for every film |
+| `studio listen my-film` | speech recognition finds lines that are hard to understand |
+| `studio approve my-film story` | also `preview` and `final` |
+| `studio export my-film` | makes the upload folder. Works only after you approve the final |
+| `studio clean my-film` | deletes old cached shots to free space |
+
+Options for `stills`, `preview` and `final`: `--format short` makes a vertical version of the same film, `--shot s3,s4` makes only those shots, and `--draft` (preview only) skips the voice.
+
+## 4. The script file
+
+`films/<name>/film.json`. A film has **scenes** (one place and time), and a scene has **shots** (one camera view).
+
+```json
+{
+  "schema": 1,
+  "title": "आधी छतरी",
+  "language": "hi",
+  "format": "wide",
+  "logline": "one sentence about the story",
+  "cast": { "raju": { "character": "raju" }, "kaka": { "character": "kaka" } },
+  "music": { "mood": "tender", "key": "D", "tempo": 66 },
+  "scenes": [
+    {
+      "id": "baarish",
+      "place": { "type": "village", "time": "evening", "weather": "rain" },
+      "mood": "sad",
+      "shots": [
+        {
+          "id": "s1",
+          "note": "why this shot exists",
+          "camera": { "framing": "full", "focus": ["raju", "kaka"], "move": "push-in" },
+          "actors": [
+            { "who": "raju", "x": 0.6, "facing": "left", "mood": "worried" },
+            { "who": "kaka", "x": 0.2, "facing": "right", "hold": "umbrella" }
+          ],
+          "lines": [{ "who": "kaka", "text": "अरे बेटा! इतनी बारिश में अकेले?", "mood": "worried" }],
+          "actions": [
+            { "at": 0, "who": "kaka", "do": "walk", "to": 0.42 },
+            { "at": "L1.end", "who": "raju", "do": "look", "to": "kaka" }
+          ]
+        }
+      ]
+    }
+  ],
+  "thumbnail": { "shot": "s1", "at": 1.2, "text": "आधी छतरी" },
+  "youtube": { "title": "...", "description": "...", "tags": ["hindi kahani"] }
+}
+```
+
+**Title:** `"titleCard": { "shot": "t1" }` shows the title in that shot, after the hook. This is the best way: the first words then start at once. Without `shot` the title comes at the very start. `"seconds"` and `"y"` (0 top, 1 bottom) set how long it stays and how high it sits. `false` removes it. `"subtitle"` adds a small line under it.
+
+**End card:** `"endCard": { "text": "आप होते तो क्या करते?", "sub": "कमेंट में लिखिए", "seconds": 3.6 }` darkens the last picture and asks the viewer one question. Its time is added after the last shot.
+
+**Look:** `"look": "divine"` for the whole film, or inside one scene. See "Looks" below.
+
+### Shot
+
+| Setting | Meaning |
+|---|---|
+| `lines` | what is said. `who` is a cast name or `narrator` |
+| `lead`, `hold` | seconds of quiet before the first line and after the last one. **A long `hold` after a strong line is what makes people feel it** |
+| `seconds` | length of a shot with no words |
+| `transition` | `cut` or `fade` (`dissolve` works as a fade today). New scenes fade by themselves |
+| `captions` | `false` hides captions in this shot |
+| `beat` | the job of this shot in the story: hook, question, title, setup, rehook, twist, payoff, moral. Used by `studio story` |
+
+Actors keep their place, mood and props from the shot before in the same scene. Write only what changes.
+
+### Line
+
+| Setting | Meaning |
+|---|---|
+| `text` | what the caption shows |
+| `say` | what the voice reads, if a word sounds wrong |
+| `mood`, `gesture` | face and hand movement that start with the line |
+| `pause` | quiet after this line |
+| `voice` | another voice for this line |
+
+### Actor
+
+`x` is 0 (left) to 1 (right). Outside that is off screen. `z` is 0 (near) to 1 (far). `facing` is left or right. `turn` is 0 (faces us) to 0.9 (from the side). Also `mood`, `pose`, `seat`, `hold` (far hand), `holdNear`, `hidden`. For the charpai use `"pose": "sit", "seat": 112, "z": 0.62`.
+
+### Action
+
+`at` says when. Use seconds (`1.5`), or better, tie it to the voice, so it stays right when the voice changes:
+
+| Write | Means |
+|---|---|
+| `"L1"` | when line 1 starts |
+| `"L1.end"` | when line 1 ends |
+| `"L1.w3"` | when the third word of line 1 is spoken |
+| `"end-1"` | one second before the shot ends |
+| `"L2.end+0.5"` | half a second after line 2 |
+
+| `do` | Extra settings |
+|---|---|
+| `walk`, `run` | `to` (0 to 1), `z`, `dur` |
+| `enter`, `exit` | `from` or `to`: left, right |
+| `turn`, `look` | `to`: left, right; or an actor, up, down, camera, away |
+| `sit`, `stand` | |
+| `mood`, `pose` | `name` |
+| `hold`, `drop`, `give` | `prop`, `hand` (near, far), and `to` for give |
+| any gesture | `dur` |
+| `sfx` | `name`, `gain` (dB) |
+| `lights` | `value`: on, off, flicker |
+| `lightning`, `shake` | thunder follows lightning by itself |
+| `music` | `value`: off, on. Silence at the right moment is powerful |
+| `card` | big words on the picture: `text` (up to 34 letters), `sub`, `style`, `dur`. Styles: `word`, `number` (counts up), `place` (where and when, in the corner), `question`. The card finds a spot away from faces by itself. `y` sets the height by hand |
+
+### Camera
+
+`framing`: wide, full, medium, close, extreme. `move`: static, push-in, pull-out, pan-left, pan-right, tilt-up, tilt-down, drift, follow. `focus`: one actor, a list, or `{ "x": 0.5, "y": 0.4 }`. `amount` makes the move bigger or smaller.
+
+### Looks
+
+One word changes the light and colour of a film or a scene. The normal look for all films is `look` in `settings/style.json`.
+
+| Look | For |
+|---|---|
+| `cinema` | the normal channel look: light on the people, soft glow, long shadows, painted paper |
+| `storybook` | bright, for children and happy stories |
+| `divine` | golden and glowing, for faith and wonder |
+| `horror` | cold, dark and empty |
+| `memory` | faded and warm, for the past |
+| `monsoon` | wet, blue-green evenings |
+| `plain` | flat, as the engine was at first |
+
+### What exists today
+
+Run `studio show ...` for the full, current list.
+
+- **Moods:** neutral, calm, happy, tender, shy, proud, sad, crying, worried, scared, surprised, shocked, angry, sly, laughing, thinking, tired, determined
+- **Gestures:** wave, point, reach, ask, hand-chest, namaste, think, shrug, nod, shake-head, cover-face, wipe-tear, scratch-head, sigh, bow, raise-hand, clap, look-around, hug
+- **Poses:** stand, sit, hands-on-hips, arms-crossed, hands-folded, hands-behind
+- **Props:** umbrella, umbrella-closed, cup, steel-glass, letter, phone, book, newspaper, jhola, suitcase, tiffin, gift, matka, stick, diya, lantern, torch, flower. The diya, lantern, torch and phone really light up faces
+- **Places (16):** village, field, forest, highway, dhaba, market, city, roof, temple, ghat, station, school, hospital, haveli, courtyard, room. Many have extras, for example `"train": true` at the station or `"ruined": true` in the haveli. Time: dawn, morning, day, evening, dusk, night. Weather: clear, cloudy, rain, storm, fog
+- **Scene moods** (colour and music): tender, sad, hopeful, happy, calm, mystery, tense, scary
+- **Characters (27):** children raju, meena, gudiya; young riya, rohan, bahu, nisha, arjun; parents maa, papa; old kaka, dadi, nana; work teacher, doctor, havaldar, dakiya, driver, chaiwala, kisan, lala, stationmaster; faith and old times pujari, sadhu, raja, rani; and chhaya for scary stories
+- **Worn things** (`extras` in a character file): turban, cap, crown, muffler, gamchha, stethoscope, garland, satchel, apron, bangles and more. See `studio show worn`
+
+## 5. Voice
+
+Named voices are in `settings/voices.json`.
+
+- **A word sounds wrong?** Add it to `settings/pronunciation.json`: on the left the word as written, on the right a spelling that sounds right. Captions still show the left side.
+- **Use your own voice (best for a human feeling).** Record a line and save it as `films/<film>/voice/recorded/<line id>.wav`. The line id is the shot id plus a number, for example `s3-1` is the first line of shot s3. Your recording always wins over the computer voice, and lips, captions and timing follow it. You can record some lines and leave the others.
+
+## 6. Music and sound
+
+The engine composes its own music for each scene and plays it with its own instruments: piano, flute, santoor, tanpura, strings, bells. One theme runs through the whole film. The melody rests while people speak.
+
+- `"music": false` in a scene means no music. A word such as `"music": "sad"` uses another mood.
+- Louder or softer music in all films: `musicVolume` in `settings/style.json`.
+- Your own licensed song: put the file in `films/<film>/assets/`, add `"file": "assets/song.mp3"` to `music`, and fill in `rights`.
+
+## 7. Copyright safety
+
+- Pictures, characters, music and sound effects are all made by this engine's code. Nothing is downloaded, so there is nothing to claim.
+- Fonts have an open licence. The voice model (Kokoro) has the Apache 2.0 licence. Both allow business use. The list is `settings/rights.json`.
+- A file you add yourself is **blocked at export** until `rights` says where it came from and that commercial use is allowed.
+- Names of known cartoon characters, films and brands are stopped (`settings/blocked-names.json`). Add more names when you think of them.
+- `studio check` compares every new film with your old films, because YouTube does not pay for videos that repeat each other.
+
+**What it cannot do:** the name list is not complete, and no tool can promise that YouTube will never complain. Do not retell stories from films, TV or books that someone owns.
+
+## 8. What makes it look human
+
+The engine already does this by itself: people move on every second frame like hand-drawn animation, blink irregularly, breathe, shift weight, look at whoever is speaking, prepare before a gesture, and plant their feet when they walk. The camera moves slightly, like a hand is holding it, and there is a little film grain.
+
+But the human feeling comes mostly from the **story and direction**:
+
+1. One small, real detail per scene (an old umbrella, a cracked cup) is better than big words.
+2. Show it, then stop talking. Use `hold`.
+3. Let characters speak. Use the narrator only for what the picture cannot show.
+4. Change the camera size: wide, then close. Do not use four of the same in a row.
+5. Give each important moment one gesture, not five.
+6. End with a picture, not a lesson.
+7. Record at least the main character with a real voice when you can.
+
+### Story and hook
+
+A viewer decides in the first seconds. This order works for a Short, and `studio story` checks it:
+
+1. **Hook (0 to 4 s).** One strange, true fact of the story, in 8 to 12 words, with the main person already in the picture.
+2. **Question (before 10 s).** One short question. The ending must answer exactly this.
+3. **Title.** After the question, 2 to 3 seconds.
+4. **Setup.** Who wants what, and who laughs at them. Let them speak.
+5. **Rehook.** Every 20 seconds something new: a threat, a sound, a new place, a storm.
+6. **Twist and payoff.** Answer the question in the last third. Then be quiet for a second (`hold`).
+7. **End card.** One question that people want to answer in the comments.
+
+The points measure **shape and timing only**. They do not know if a story is good, and a high number does not promise views. A slow, quiet film can have a low number and still be right.
+
+A shape (`--shape`) is only a skeleton. Change the people, the place, the conflict and the ending every time. YouTube does not pay for videos that repeat each other.
+
+## 9. Learning from you
+
+- Notes are saved in `films/<film>/notes.jsonl` with the shot and the second.
+- "Remember for every film" also writes the note to `lessons.md`. Claude reads that file before writing any script.
+- `films/<film>/reports/history.jsonl` keeps every render: time, loudness, checks.
+- YouTube numbers are not connected yet (see `ENGINE-PLAN.md`).
+
+## 10. Where to change things
+
+| I want to change | File |
+|---|---|
+| Captions, loudness, music level, grain, pauses | `settings/style.json` |
+| Voices | `settings/voices.json` |
+| How a word is spoken | `settings/pronunciation.json` |
+| A character's face, clothes, hair | `library/characters/<name>.json`, then `studio character <name>` |
+| New gesture or mood | `library/characters/acting.ts` |
+| New prop | `library/props/index.ts` |
+| New place | `library/places/outdoor.ts` or `indoor.ts` (parts to build with are in `kit.ts`), then add its name in `index.ts` |
+| Light and colour of the picture | `library/looks.ts` |
+| Story skeletons | `library/stories/shapes.ts` |
+| New sound | `engine/audio/sfx.ts` |
+| Music style | `engine/audio/music.ts` |
+
+After code changes run `npm run typecheck` and `npm test`.
+
+**Settings in `style.json`:** `fps` frames per second. `loudness` is -14 for YouTube. `animateOnTwos` true gives the hand-drawn feel, false is smoother. `grain` 0 to 8. `captions.style` is `word` (lights up each word) or `line`. `linePause`, `shotLead`, `shotHold` are the normal pauses in seconds. `duckDb` is how much the music drops under speech. `handheld` 0 means a locked camera.
+
+## 11. How the code is built
+
+TypeScript does everything that must be fast or exact for every frame. Python does the voice and listening. They only exchange files.
+
+```
+engine/
+  cli.ts        the studio command
+  film.ts       loads a script, its characters and settings
+  timeline.ts   voice lengths → exact frames; decides which shots changed
+  motion.ts     acting: walking, looking, blinking, gestures, lips
+  camera.ts     framing and camera moves for wide and vertical
+  frame.ts      draws one frame: place, light, people, weather, colour, words
+  text.ts       fonts, captions, title, cards, end card
+  render.ts     draws shots in parallel, keeps them, joins the film
+  worker.ts     one drawing process
+  voice.ts      asks Python for voices, reads mouth movement
+  audio/        synth.ts, sfx.ts, music.ts, mix.ts
+  checks.ts     script mistakes and copyright guard
+  originality.ts  compares films
+  story.ts      points for the shape of the story
+  qc.ts         inspects the finished video
+  publish.ts    approvals, notes, subtitles, thumbnail, export
+  review.ts     the review page (only on this computer)
+library/        characters, props, places, looks, story shapes
+voice/          tts.py makes lines, listen.py checks them
+settings/       things you can edit
+films/<name>/   film.json, notes, recordings, renders, reports, export
+tests/          automatic checks
+docs/           this guide, the plan, work for later, history
+```
+
+## 12. If something goes wrong
+
+| Problem | Do this |
+|---|---|
+| Anything strange | `studio doctor` |
+| Red line from `check` | It says the shot and the mistake. Fix `film.json` |
+| The computer stopped in the middle | Run the same command again. Finished shots are kept |
+| The first voice line takes minutes | Normal. The voice model is loading |
+| Out of memory | Close the browser and other programs, then run it again |
+| New computer | Install Node.js 22.18 or newer, FFmpeg and Python 3.12, run `npm install`, then the two setup lines in `voice/requirements.txt`, then `studio doctor` |
+
+## 13. Limits today
+
+- Characters are shown from the front and three-quarter view. There is no back view, and no lying down.
+- 16 places and 27 characters. More can be added when a story needs them.
+- The free Hindi voices are clear but not very emotional, and breathy sounds (ध, ठ, भ) can come out soft. Your own voice is better.
+- Cows, dogs, people walking by, a train and an auto rickshaw are part of the background only. They cannot act. Fights are not built.
+- One film has not been tested above about one minute. Longer films should work, because sound is mixed scene by scene and shots are drawn one by one, but watch the first long one carefully.
