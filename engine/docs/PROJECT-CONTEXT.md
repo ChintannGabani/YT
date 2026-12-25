@@ -10,7 +10,7 @@ Last updated on 24 December 2026. This file gives a new Claude the full context.
 
 1. Read Part 1 first. If Part 2 or Part 3 says something different, follow Part 1.
 2. If you have the project folder, also read `../CLAUDE.md`, `../lessons.md`, `ENGINE-GUIDE.md` (how to use the engine), `ENGINE-PLAN.md` (decisions) and `PENDING.md` (work for later). Where they differ from this file, they win.
-3. If you only have this file, you do **not** have the engine code. Ask the user for the `our-engine` folder (called `YT` in the old chats below) before you change anything.
+3. If you only have this file, you do **not** have the engine code. Ask the user for the `engine` folder (called `YT` in the old chats below) before you change anything.
 4. Do not start new work until the user says yes. Section 3 lists what is waiting.
 
 ---
@@ -21,7 +21,7 @@ Last updated on 24 December 2026. This file gives a new Claude the full context.
 
 **Goal:** an engine that makes original animated story videos in **Hindi** for YouTube. Every video has a new story, characters and places. It must look like real human work, follow YouTube's rules, and get better from the user's feedback.
 
-**The engine is built and works.** It is called Hindi Story Studio and lives in the `our-engine` folder (called `YT` until 24 December 2026).
+**The engine is built and works.** It is called Hindi Story Studio and lives in the `engine` folder (called `YT` until 24 December 2026).
 
 ```
 idea -> film.json (script) -> check -> voice -> timing -> pictures + sound -> video -> the user approves -> upload folder

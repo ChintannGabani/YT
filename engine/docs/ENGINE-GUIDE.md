@@ -8,7 +8,7 @@ You give the idea. Claude writes the script. The engine makes the film. You watc
 
 ## 1. Start here
 
-Open a terminal in the `our-engine` folder and type:
+Open a terminal in the `engine` folder and type:
 
 ```
 .\studio doctor                      is everything installed?

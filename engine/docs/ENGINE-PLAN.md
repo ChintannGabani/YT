@@ -62,7 +62,7 @@ JS and Python share only files (JSON and WAV), never one call per frame. Each pa
 
 See section 11 of `ENGINE-GUIDE.md` for every file. In short: `engine/` (code), `library/` (characters, props, places), `settings/`, `voice/` (Python), `films/<name>/` (one folder per film), `tests/`, `docs/` (this file, the guide, pending work, history), `lessons.md`. Rain, fog and lamps live in `engine/frame.ts`, and sound effects in `engine/audio/sfx.ts`.
 
-On 24 December 2026 the user asked for clearer folders. The engine folder was renamed from `YT/` to `our-engine/`, the friend's two kits moved into `friend-examples/`, and the notes moved into `our-engine/docs/`. The map of everything is `START-HERE.md` in the repo root. On the other PC, move `YT/voice/.venv`, `YT/node_modules` and any `YT/films/<name>/renders` into `our-engine/` after pulling, or install again with the README steps.
+On 24 December 2026 the user asked for clearer folders. The engine folder was renamed from `YT/` to `engine/` (for a few hours it was called `our-engine/`), so the main code is now in `engine/engine/`, the friend's two kits moved into `friend-examples/`, and the notes moved into `engine/docs/`. The map of everything is `START-HERE.md` in the repo root. On the other PC, move `YT/voice/.venv`, `YT/node_modules` and any `YT/films/<name>/renders` into `engine/` after pulling, or install again with the README steps.
 
 ## 6. How one film is made
 
