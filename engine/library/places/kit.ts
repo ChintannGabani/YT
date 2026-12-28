@@ -1,10 +1,10 @@
 // Shared scenery pieces used by every place: palettes for time and weather, sky, hills, trees, houses, people far away.
-import type { Ctx } from '../../engine/draw.ts';
-import { blob, curve, ellipse, glow, limb, line, linear, newCanvas, poly, radial } from '../../engine/draw.ts';
-import type { PlaceSpec } from '../../engine/types.ts';
-import type { Ground } from '../../engine/motion.ts';
-import { loadFonts } from '../../engine/text.ts';
-import { TAU, css, fbm, hashStr, lerp, mixc, mult, noise1, rng, shade, type RGB } from '../../engine/util.ts';
+import type { Ctx } from '../../src/draw.ts';
+import { blob, curve, ellipse, glow, limb, line, linear, newCanvas, poly, radial } from '../../src/draw.ts';
+import type { PlaceSpec } from '../../src/types.ts';
+import type { Ground } from '../../src/motion.ts';
+import { loadFonts } from '../../src/text.ts';
+import { TAU, css, fbm, hashStr, lerp, mixc, mult, noise1, rng, shade, type RGB } from '../../src/util.ts';
 
 export interface Light { x: number; y: number; r: number; color: RGB; k: number; electric?: boolean }
 export interface Layer { depth: number; paint?: (c: Ctx) => void; animate?: (c: Ctx, t: number) => void }

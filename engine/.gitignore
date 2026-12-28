@@ -3,14 +3,7 @@ node_modules/
 .venv/
 __pycache__/
 
-# big rendered output (rebuild from code)
+# temporary files
+tmp/
 *.mp4
 *.wav
-films/*/renders/
-films/*/cache/
-tmp/
-films/*/build/
-films/*/export/
-
-# your own voice recordings are precious: keep them
-!films/*/voice/recorded/*

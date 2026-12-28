@@ -1,0 +1,162 @@
+{
+ "name": "bad-unfair",
+ "about": "Bad on purpose: starts well, but the clue comes after the answer and one question is never answered.",
+ "expect": "bad",
+ "weak": [
+  "The clues are seen before the answer",
+  "Easy answers are closed",
+  "Not the same step again and again"
+ ],
+ "stops": [
+  "is never answered",
+  "come after the answer|on the card but not"
+ ],
+ "card": {
+  "title": "गायब हार",
+  "genre": "suspense",
+  "strange": "तिजोरी बंद है, पर हार गायब है।",
+  "question": "हार किसने लिया?",
+  "stake": {
+   "who": "रीना",
+   "loses": "अपनी नौकरी",
+   "until": "सुबह तक"
+  },
+  "truth": "मालिक के जुड़वाँ भाई ने हार लिया, जिसका नाम पहले कभी नहीं आया।",
+  "why": "उसे पैसों की ज़रूरत थी और किसी ने उसकी मदद नहीं की।",
+  "feeling": "गुस्सा",
+  "people": [
+   {
+    "id": "reena",
+    "name": "रीना",
+    "role": "नौकरानी"
+   },
+   {
+    "id": "seth",
+    "name": "सेठ",
+    "role": "मालिक"
+   }
+  ],
+  "clues": [
+   {
+    "id": "twin",
+    "text": "जुड़वाँ भाई"
+   },
+   {
+    "id": "key",
+    "text": "दूसरी चाबी"
+   }
+  ],
+  "simpler": []
+ },
+ "map": {
+  "main": "who",
+  "questions": [
+   {
+    "id": "who",
+    "text": "हार किसने लिया?"
+   },
+   {
+    "id": "light",
+    "text": "रात को बत्ती किसने जलाई?"
+   }
+  ],
+  "beats": [
+   {
+    "part": "hook",
+    "change": "हार गायब",
+    "kind": "question",
+    "opens": [
+     "who",
+     "light"
+    ],
+    "closes": [],
+    "tools": []
+   },
+   {
+    "part": "reena",
+    "change": "रीना पर शक",
+    "kind": "clue",
+    "opens": [],
+    "closes": [],
+    "tools": []
+   },
+   {
+    "part": "cook",
+    "change": "रसोइए पर शक",
+    "kind": "clue",
+    "opens": [],
+    "closes": [],
+    "tools": []
+   },
+   {
+    "part": "driver",
+    "change": "ड्राइवर पर शक",
+    "kind": "clue",
+    "opens": [],
+    "closes": [],
+    "tools": []
+   },
+   {
+    "part": "twin",
+    "change": "जुड़वाँ भाई",
+    "kind": "answer",
+    "opens": [],
+    "closes": [
+     "who"
+    ],
+    "tools": []
+   }
+  ]
+ },
+ "titles": {
+  "titles": [
+   {
+    "text": "बंद तिजोरी से हार किसने चुराया?"
+   },
+   {
+    "text": "बंद तिजोरी से हार किसने चुराया? (2)"
+   },
+   {
+    "text": "बंद तिजोरी से हार किसने चुराया? (3)"
+   }
+  ],
+  "chosen": 0,
+  "thumbs": [
+   {
+    "picture": "अंधेरे में एक चीज़",
+    "words": "-"
+   }
+  ],
+  "chosenThumb": 0,
+  "promise": {
+   "text": "बंद तिजोरी से हार किसने चुराया?",
+   "shown": "hook",
+   "answered": "twin"
+  }
+ },
+ "script": [
+  "## hook · तिजोरी",
+  "**कथावाचक:** तिजोरी बंद थी… और हार गायब।",
+  "**सेठ:** रीना! सुबह तक हार नहीं मिला, तो नौकरी गई।",
+  "**कथावाचक:** और आधी रात को बत्ती किसने जलाई थी?",
+  "## reena · रीना",
+  "**सेठ:** तुम कहाँ थीं?",
+  "**रीना:** मैं सो रही थी, साहब।",
+  "**कथावाचक:** रीना का कमरा देखा गया। कुछ नहीं मिला।",
+  "## cook · रसोइया",
+  "**सेठ:** तुम कहाँ थे?",
+  "**रसोइया:** मैं सो रहा था, साहब।",
+  "**कथावाचक:** रसोइए का कमरा देखा गया। कुछ नहीं मिला।",
+  "## driver · ड्राइवर",
+  "**सेठ:** और तुम कहाँ थे?",
+  "**ड्राइवर:** मैं भी सो रहा था, साहब।",
+  "**कथावाचक:** ड्राइवर का कमरा देखा गया। कुछ नहीं मिला।",
+  "## twin · जवाब",
+  "<!-- answer -->",
+  "**कथावाचक:** हार सेठ के जुड़वाँ भाई ने लिया था।",
+  "<!-- clue: twin -->",
+  "**कथावाचक:** जी हाँ, सेठ का एक जुड़वाँ भाई भी था।",
+  "<!-- clue: key -->",
+  "**कथावाचक:** उसके पास दूसरी चाबी थी।"
+ ]
+}

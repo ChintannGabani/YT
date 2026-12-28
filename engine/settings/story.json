@@ -1,0 +1,10 @@
+{
+  "_note": "Which Claude does which work in the story engine. Smaller models use less of the plan limit.",
+  "viewers": { "model": "sonnet", "effort": "low" },
+  "breaker": { "model": "opus", "effort": "medium" },
+  "judges": { "model": "sonnet", "effort": "low" },
+  "wordsPerSecond": 2.3,
+  "goal": 80,
+  "rounds": 3,
+  "minutes": { "good": 11.5, "min": 8, "max": 15 }
+}

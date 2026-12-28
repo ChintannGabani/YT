@@ -1,0 +1,28 @@
+{
+  "time": "2026-12-27T20:15:34.280Z",
+  "mark": "7558dc733b126294",
+  "known": [
+    {
+      "work": "The Noble Bachelor (Sherlock Holmes story)",
+      "same": "A bride disappears on her wedding day, and people look for her.",
+      "risk": "low"
+    },
+    {
+      "work": "Real news: two brides with veils sat beside the wrong grooms after a power cut",
+      "same": "Veil and power cut at a wedding.",
+      "risk": "low"
+    },
+    {
+      "work": "Real news about brides who left their wedding",
+      "same": "A bride is suddenly not there.",
+      "risk": "low"
+    },
+    {
+      "work": "Old Indian film plots where a friend or sister sits in the bride's place under a veil",
+      "same": "A veiled stand-in takes the bride's seat. This is a known trick in Hindi films and serials, but I cannot name one title for sure.",
+      "risk": "low"
+    }
+  ],
+  "own": [],
+  "note": "The new part is the mix: a bride who leaves for her dying grandmother, a friend in the veil, and a whole family who hide the truth out of love, and the clues (mehndi, sandal, palm flower) are all fair and simple."
+}

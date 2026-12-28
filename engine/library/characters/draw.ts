@@ -1,9 +1,9 @@
 // Draws a character from its DNA and the current rig. Soft flat shapes, no outlines: the channel's look.
 // Character-local space: origin on the floor between the feet, y down, facing +x (the caller mirrors for left).
-import type { Ctx } from '../../engine/draw.ts';
-import { blob, curve, ellipse, limb, line, linear, radial, spline } from '../../engine/draw.ts';
-import type { CharacterDNA } from '../../engine/types.ts';
-import { TAU, clamp, css, lerp, mixc, shade } from '../../engine/util.ts';
+import type { Ctx } from '../../src/draw.ts';
+import { blob, curve, ellipse, limb, line, linear, radial, spline } from '../../src/draw.ts';
+import type { CharacterDNA } from '../../src/types.ts';
+import { TAU, clamp, css, lerp, mixc, shade } from '../../src/util.ts';
 import type { Body, Colors, HandShape, P, Rig, Skeleton } from './model.ts';
 import { solve } from './model.ts';
 import { PROPS, propScale } from '../props/index.ts';
@@ -45,6 +45,7 @@ export interface Puppet { dna: CharacterDNA; b: Body; col: Colors; fit: Outfit }
 
 export function drawCharacter(c: Ctx, p: Puppet, r: Rig, t: number, wet: boolean): Skeleton {
   const { b } = p, s = solve(b, r);
+  if (r.only === 'far') { drawArm(c, p, r, s, 'far', t, wet); return s; }
   const farBack = !r.farArmFront && r.arms.far.a < -0.12;   // the far arm swings back behind the body
   drawBehind(c, p, r, s);
   if (farBack) drawArm(c, p, r, s, 'far', t, wet);
@@ -88,7 +89,7 @@ function drawBehind(c: Ctx, p: Puppet, r: Rig, s: Skeleton) {
     const braid = (x0: number, n: number) => {
       const at = (i: number) => x0 + Math.sin(i * 0.8 + r.sway * 0.4) * 3 * u + r.sway * i * 1.2 * u;
       for (let i = 0; i < n; i++) { const y = ry * (0.35 + i * 0.33), x = at(i); blob(c, i % 2 ? col.hair : col.hairDk, x, y, rx * 0.2 * (1 - i * 0.03), ry * 0.2, i % 2 ? 0.4 : -0.4); }
-      blob(c, col.second, at(n), ry * (0.35 + n * 0.33), rx * 0.16, ry * 0.08);
+      blob(c, col.second, at(n - 0.35), ry * (0.35 + (n - 0.35) * 0.33), rx * 0.15, ry * 0.08);   // the ribbon sits on the last knot
     };
     if (st === 'braid') braid(-rx * 0.72, 8); else { braid(-rx * 0.95, 5); braid(rx * 0.8, 5); }
   }
@@ -136,7 +137,7 @@ function drawLeg(c: Ctx, p: Puppet, r: Rig, s: Skeleton, side: 'near' | 'far') {
   } else {
     seg(skin, hj.x, hj.y, lw * 0.9, kn.x, kn.y, kw * 0.9); seg(skin, kn.x, kn.y, kw * 0.9, an.x, an.y, aw);
   }
-  drawFoot(c, p, an, clamp(-(r.legs[side].a + r.legs[side].b) * 0.45, -0.5, 0.5) * (r.sit > 0.5 ? 0 : 1), dk);
+  drawFoot(c, p, an, lerp(clamp(-(r.legs[side].a + r.legs[side].b) * 0.45, -0.5, 0.5) * (r.sit > 0.5 ? 0 : 1), Math.PI * 0.97, r.kneel ?? 0), dk);
 }
 
 function drawFoot(c: Ctx, p: Puppet, an: P, ang: number, dk: number) {

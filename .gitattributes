@@ -1,0 +1,9 @@
+# The same line endings on every computer, also after a "git pull" on Windows
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.pdf binary
+*.ttf binary
+*.ogg binary
+*.flac binary
+*.wav binary

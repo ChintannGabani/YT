@@ -1,0 +1,66 @@
+{
+  "round": 1,
+  "steps": {
+    "code": {
+      "state": "done",
+      "at": "2026-12-27T20:20:31.367Z",
+      "text": "100% of the points that can be counted, 0 stop signs"
+    },
+    "shorts": {
+      "state": "done",
+      "at": "2026-12-27T20:20:32.070Z",
+      "text": "3 of 3 are good"
+    },
+    "card": {
+      "state": "done",
+      "at": "2026-12-27T20:07:51.579Z",
+      "text": ""
+    },
+    "titles": {
+      "state": "done",
+      "at": "2026-12-27T20:16:39.953Z",
+      "text": "most clicks: \"बत्ती गई नहीं थी… बुझाई गई थी\""
+    },
+    "map": {
+      "state": "done",
+      "at": "2026-12-27T20:07:53.013Z",
+      "text": ""
+    },
+    "script": {
+      "state": "done",
+      "at": "2026-12-27T20:07:53.706Z",
+      "text": ""
+    },
+    "viewers": {
+      "state": "done",
+      "at": "2026-12-27T20:27:14.061Z",
+      "text": "1 of 4 knew the answer early, 4 of 4 are happy with the end"
+    },
+    "breaker": {
+      "state": "done",
+      "at": "2026-12-27T20:25:27.798Z",
+      "text": "0 hard and 6 soft holes"
+    },
+    "new": {
+      "state": "done",
+      "at": "2026-12-27T20:15:34.284Z",
+      "text": "nothing too close"
+    },
+    "repair": {
+      "state": "done",
+      "at": "2026-12-27T20:20:29.952Z",
+      "text": ""
+    },
+    "report": {
+      "state": "done",
+      "at": "2026-12-27T20:27:23.935Z",
+      "text": "99 points, 0 stop signs"
+    },
+    "polish": {
+      "state": "done",
+      "at": "2026-12-27T20:20:29.253Z",
+      "text": ""
+    }
+  },
+  "ready": "2026-12-27T20:27:23.930Z"
+}

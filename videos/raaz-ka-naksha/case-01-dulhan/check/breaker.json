@@ -1,0 +1,59 @@
+{
+  "time": "2026-12-27T20:25:27.794Z",
+  "mark": "c8b238ebfe1281f5",
+  "holes": [
+    {
+      "part": "aarav",
+      "level": "soft",
+      "text": "Aarav knows Nani has surgery tonight. Then the bride vanishes. The first thing he would think is 'she went to the hospital.' But he says nothing for more than 40 minutes, even when the police and the baraat leaving are on the table.",
+      "repair": "Add one Aarav line: he called the hospital at 9:45, it was busy, and he still thought Kavya did not know."
+    },
+    {
+      "part": "saans",
+      "level": "soft",
+      "text": "From 9:05 to 9:42 Riya, the best friend, is gone from the crowd. Nobody, not even Maa, asks where she is. A viewer will see this.",
+      "repair": "Add one line, for example Maa saying 'रिया कहाँ थी?' and Riya saying 'काव्या के कमरे में… उसका फ़ोन ढूँढ रही थी'. Or Riya is said to be 'बाथरूम में' at 9:05."
+    },
+    {
+      "part": "switch",
+      "level": "soft",
+      "text": "The hospital line is 'busy every time' from 10:05 because the nurse is calling Maa. But seven calls cannot keep one line busy for more than an hour.",
+      "repair": "Say the hospital has one old landline and the nurse kept calling again and again. Or say Mama had a wrong number."
+    },
+    {
+      "part": "lauti",
+      "level": "soft",
+      "text": "Kavya knows the varmala is at about 9:45 and that Riya cannot lift the ghunghat. She still stays 1.5 hours and sends no message. Her reason comes only at the end.",
+      "repair": "Say earlier, in sach, that Kavya promised Riya to come back by 9:30. Then her late reason (Nani did not let go of her hand) fits better."
+    },
+    {
+      "part": "camera",
+      "level": "soft",
+      "text": "The photographer took 2000 photos that day, all one hour off (pre-baraat photos would say 9 or 10 pm). He would see this before the answer.",
+      "repair": "Say the battery was changed in the afternoon and the clock was set again by hand at that time."
+    },
+    {
+      "part": "bijli",
+      "level": "soft",
+      "text": "The main switch is down, but the generator starts 'by itself' and the lights come back. If the generator goes through the same switch, the lights would not come back.",
+      "repair": "Say: 'जेनरेटर अलग लाइन पर था, किसी ने चालू किया.' Or Bhola starts it."
+    }
+  ],
+  "simpler": [
+    {
+      "answer": "Aarav or Mama could have just called the hospital and asked if Kavya was there",
+      "closed": "Mama tried and the line was busy. Aarav is not closed: he never tries."
+    },
+    {
+      "answer": "Someone could ask where Riya was during the whole wedding",
+      "closed": ""
+    },
+    {
+      "answer": "The camera clock was simply wrong",
+      "closed": "This is the answer itself. It is shown fairly by the ten-thirty-eight photo."
+    }
+  ],
+  "real": "",
+  "ads": "",
+  "respect": ""
+}

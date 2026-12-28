@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "title": "500 गवाह, 0 जवाब",
+  "subtitle": "हर नक्शे में छुपा है एक राज़",
+  "episode": "केस 01",
+  "logline": "A bride disappears from her own wedding in front of five hundred guests, and the model of the place shows why nobody saw it.",
+  "_note": "30 second sample of the look, the sound and the voice. The full case is not written yet.",
+  "channel": "raaz-ka-naksha",
+  "language": "hi",
+  "format": "wide",
+  "cast": {
+    "dulhan": { "person": "dulhan" }, "dulha": { "person": "dulha" }, "maa": { "person": "maa" }, "guard": { "person": "guard" }, "waiter": { "person": "waiter" },
+    "bachcha": { "name": "चिंटू", "look": { "sex": "m", "age": "child", "hair": "short", "outfit": "kurta", "colors": ["#3f8a7a", "#f1e8d6"] } }
+  },
+  "titleCard": { "shot": "title", "seconds": 2.8 },
+  "scenes": [
+    {
+      "id": "raat", "title": "The night of the wedding",
+      "place": { "type": "shaadi", "time": "night" },
+      "actors": [
+        { "who": "dulhan", "at": "bride-seat", "sit": true, "face": "s", "mood": "worried" },
+        { "who": "dulha", "at": "stage-groom", "sit": true, "mood": "happy" },
+        { "who": "guard", "at": "gate-guard", "act": "behind" },
+        { "who": "maa", "at": [13.2, 10.2], "face": "w", "mood": "happy", "act": "clap" },
+        { "who": "waiter", "at": [14.6, 9], "hold": "tray", "act": "tray" },
+        { "who": "bachcha", "at": [14.4, 16.6], "mood": "laugh" }
+      ],
+      "crowd": [
+        { "in": "chairs", "n": 26 }, { "in": "stage-front", "n": 5 }, { "in": "food", "n": 5 }, { "in": "dance", "n": 8, "act": "dance" },
+        { "in": "tables", "n": 12 }, { "in": "stalls", "n": 3 }, { "in": "gate", "n": 3 }, { "in": "mandap", "n": 4 }
+      ],
+      "shots": [
+        { "id": "mehmaan", "beat": "hook", "lead": 0.5, "hold": 0.25,
+          "camera": { "at": [8.7, 13.4], "size": 17.5, "move": "push-in" },
+          "lines": [{ "id": "n1", "who": "narrator", "text": "पाँच सौ मेहमान… और एक दुल्हन।" }],
+          "actions": [
+            { "at": 0, "do": "walk", "who": "waiter", "to": [12.7, 13], "keep": true },
+            { "at": 0, "do": "run", "who": "bachcha", "to": [12.6, 9.9], "via": [[12.8, 13.2]], "speed": 2.4 }
+          ] },
+        { "id": "andhera", "beat": "question", "lead": 0.3, "hold": 0.7,
+          "camera": { "at": "dulhan", "size": "group", "move": "push-in" },
+          "lines": [{ "id": "n2", "who": "narrator", "text": "नौ बजकर बयालीस मिनट पर… बत्ती चली गई।" }],
+          "actions": [
+            { "at": "n2:नौ", "do": "clock", "from": "9:38", "to": "9:42", "dur": 3 },
+            { "at": "n2:बत्ती+0.25", "do": "lights", "to": "all", "value": "off" },
+            { "at": "n2:बत्ती+0.5", "do": "mood", "who": "dulhan", "value": "shock" },
+            { "at": "n2:बत्ती+0.5", "do": "look", "who": "dulhan", "to": "bride-door" }
+          ] },
+        { "id": "chaalis", "hold": 0.2,
+          "camera": { "at": "all", "size": 24, "move": "pull-out" },
+          "lines": [{ "id": "n3", "who": "narrator", "text": "सिर्फ़ चालीस सेकंड का अँधेरा।" }],
+          "actions": [{ "at": 0, "do": "crowd", "value": "stand", "mood": "shock" }] },
+        { "id": "khaali", "beat": "twist", "lead": 0.35, "hold": 0.6,
+          "camera": { "at": "bride", "size": 9.4, "move": "push-in" },
+          "lines": [{ "id": "n4", "who": "narrator", "text": "रोशनी लौटी… तो कुर्सी खाली थी।" }],
+          "actions": [
+            { "at": 0, "do": "hide", "who": "dulhan", "dur": 0 },
+            { "at": 0.1, "do": "lights", "to": "all", "value": "flicker", "dur": 0.8 },
+            { "at": "n4:कुर्सी", "do": "circle", "to": "bride-seat" },
+            { "at": "n4:खाली", "do": "marker", "to": [6.35, 4.7], "value": 1 },
+            { "at": "n4:खाली", "do": "sfx", "name": "boom", "gain": -4 }
+          ] },
+        { "id": "title", "beat": "title", "seconds": 2.9, "camera": { "at": "all", "size": "all", "move": "push-in" } }
+      ]
+    },
+    {
+      "id": "naksha", "title": "The map",
+      "place": { "type": "shaadi", "time": "night" },
+      "actors": [{ "who": "guard", "at": "gate-guard", "face": "viewer", "act": "stand", "mood": "worried" }, { "who": "dulhan", "at": [6.6, 5], "ghost": true, "hidden": true }],
+      "crowd": [{ "in": "chairs", "n": 12, "act": "talk", "mood": "worried" }, { "in": "stage-front", "n": 4, "act": "talk", "mood": "worried" }, { "in": "tables", "n": 8, "act": "talk", "mood": "worried" }, { "in": "mandap", "n": 3, "act": "talk", "mood": "worried" }],
+      "shots": [
+        { "id": "uthta", "beat": "setup", "transition": "cut", "lead": 0.35, "hold": 0.5,
+          "camera": { "at": "all", "size": "all", "move": "push-in" },
+          "lines": [{ "id": "n5", "who": "narrator", "text": "ये है उस जगह का नक्शा।" }],
+          "actions": [{ "at": 0.35, "do": "rise", "dur": 2.1 }] },
+        { "id": "raaste", "lead": 0.2, "hold": 0.5,
+          "camera": { "at": "all", "size": "all", "move": "push-in" },
+          "lines": [{ "id": "n6", "who": "narrator", "text": "बाहर जाने के रास्ते… सिर्फ़ दो।" }],
+          "actions": [
+            { "at": "n6:सिर्फ़", "do": "flag", "to": "gate", "text": "मेन गेट" },
+            { "at": "n6:सिर्फ़+0.45", "do": "flag", "to": "back-gate", "text": "पिछला गेट" }
+          ] },
+        { "id": "bhola", "lead": 0.25, "hold": 0.3,
+          "camera": { "at": "guard", "size": "person", "move": "push-in" },
+          "lines": [{ "id": "g1", "who": "guard", "text": "मैं यहीं खड़ा था साहब! कोई बाहर नहीं गया।", "gesture": "talk", "mood": "worried" }],
+          "actions": [{ "at": 0, "do": "clear" }, { "at": 0.1, "do": "tag", "who": "guard", "text": "भोला, गार्ड" }, { "at": "g1:कोई", "do": "act", "who": "guard", "value": "shrug", "dur": 1.6 }] },
+        { "id": "suraag", "lead": 0.25, "hold": 1.5,
+          "camera": { "at": [4.7, 5.9], "size": 7.6, "move": "push-in" },
+          "lines": [{ "id": "n8", "who": "narrator", "text": "और कमरे में मिली… सिर्फ़ एक सैंडल।" }],
+          "actions": [
+            { "at": "n8:कमरे", "do": "circle", "to": [4.0, 5.55], "size": 0.5 },
+            { "at": "n8:मिली", "do": "marker", "to": [4.55, 6.25], "value": 2 },
+            { "at": "n8:सिर्फ़-0.15", "do": "clue", "icon": "sandal", "text": "एक सैंडल", "sub": "दूसरी कहाँ है?", "dur": 3 }
+          ] },
+        { "id": "kahan", "beat": "question", "lead": 0.2, "hold": 1.2,
+          "camera": { "at": [10.4, 6.2], "size": 12.5, "move": "right" },
+          "lines": [{ "id": "n7", "who": "narrator", "text": "तो फिर दुल्हन… गई कहाँ?" }],
+          "actions": [
+            { "at": 0, "do": "clear" },
+            { "at": 0, "do": "show", "who": "dulhan" },
+            { "at": 0.1, "do": "walk", "who": "dulhan", "to": [11.2, 7.2], "via": ["inner-door"], "speed": 2.4 },
+            { "at": 0.12, "do": "trail", "who": "dulhan" },
+            { "at": "n7:कहाँ-0.1", "do": "hide", "who": "dulhan", "dur": 0.5 },
+            { "at": "n7:कहाँ+0.2", "do": "question", "to": [11.2, 7.2] }
+          ] }
+      ]
+    }
+  ]
+}

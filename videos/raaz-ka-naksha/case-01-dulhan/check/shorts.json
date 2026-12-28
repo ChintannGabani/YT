@@ -1,0 +1,30 @@
+{
+  "time": "2026-12-27T20:20:32.068Z",
+  "mark": "d473d9061862eb39",
+  "shorts": [
+    {
+      "id": "short-1",
+      "name": "चालीस सेकंड",
+      "seconds": 44,
+      "ok": true,
+      "problems": [],
+      "look": null
+    },
+    {
+      "id": "short-2",
+      "name": "एक मिनट, दो हाथ",
+      "seconds": 40,
+      "ok": true,
+      "problems": [],
+      "look": null
+    },
+    {
+      "id": "short-3",
+      "name": "बत्ती किसने बुझाई",
+      "seconds": 43,
+      "ok": true,
+      "problems": [],
+      "look": null
+    }
+  ]
+}

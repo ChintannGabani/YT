@@ -1,10 +1,10 @@
 // Places: layered scenery drawn in code. Layers further away move less with the camera (2.5D depth).
 // Stage is 1920x1080; layers are painted from x -480..2400 and y -260..1340 so the camera can move.
 // To add a place: write a function like village() (see also outdoor.ts and indoor.ts) and register it in PLACES at the bottom.
-import type { Ctx } from '../../engine/draw.ts';
-import { blob, curve, ellipse, glow, limb, line, linear, poly, radial, spline } from '../../engine/draw.ts';
-import type { PlaceSpec } from '../../engine/types.ts';
-import { css, hashStr, hex, lerp, mixc, noise1, rng, shade, type RGB } from '../../engine/util.ts';
+import type { Ctx } from '../../src/draw.ts';
+import { blob, curve, ellipse, glow, limb, line, linear, poly, radial, spline } from '../../src/draw.ts';
+import type { PlaceSpec } from '../../src/types.ts';
+import { css, hashStr, hex, lerp, mixc, noise1, rng, shade, type RGB } from '../../src/util.ts';
 import { H, SCRATCH, W, X0, X1, Y0, Y1, grass, hills, house, outdoorSound, painter, paletteOf, ripples, sky, tree, type Palette, type Place, type Win } from './kit.ts';
 import { city, dhaba, forest, ghat, highway, market, roof, temple } from './outdoor.ts';
 import { courtyard, haveli, hospital, school, station } from './indoor.ts';

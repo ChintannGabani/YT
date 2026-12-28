@@ -11,5 +11,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["engine/**/*.ts", "library/**/*.ts", "tests/**/*.ts"]
+  "include": ["src/**/*.ts", "library/**/*.ts", "tests/**/*.ts", "../.claude/skills/*/box/**/*.ts"]
 }

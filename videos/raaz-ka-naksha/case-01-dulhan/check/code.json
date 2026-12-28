@@ -1,0 +1,268 @@
+{
+  "time": "2026-12-27T20:27:23.915Z",
+  "seconds": 772,
+  "words": 1505,
+  "ok": true,
+  "items": [
+    {
+      "group": "start",
+      "name": "First line is short",
+      "got": 4,
+      "of": 4
+    },
+    {
+      "group": "start",
+      "name": "No greeting, no introduction",
+      "got": 4,
+      "of": 4
+    },
+    {
+      "group": "start",
+      "name": "A question in the first 15 seconds",
+      "got": 6,
+      "of": 6
+    },
+    {
+      "group": "start",
+      "name": "We know what can be lost, and until when",
+      "got": 6,
+      "of": 6
+    },
+    {
+      "group": "questions",
+      "name": "One question is always open",
+      "got": 8,
+      "of": 8
+    },
+    {
+      "group": "questions",
+      "name": "The big question is answered late",
+      "got": 5,
+      "of": 5
+    },
+    {
+      "group": "questions",
+      "name": "Something new at least every minute",
+      "got": 7,
+      "of": 7
+    },
+    {
+      "group": "care",
+      "name": "People speak themselves",
+      "got": 6,
+      "of": 6
+    },
+    {
+      "group": "care",
+      "name": "A human reason",
+      "got": 5,
+      "of": 5
+    },
+    {
+      "group": "care",
+      "name": "Not too many names",
+      "got": 4,
+      "of": 4
+    },
+    {
+      "group": "turns",
+      "name": "Big turns (about 3)",
+      "got": 6,
+      "of": 6
+    },
+    {
+      "group": "turns",
+      "name": "Not the same step again and again",
+      "got": 4,
+      "of": 4
+    },
+    {
+      "group": "turns",
+      "name": "4 to 7 tools for tension",
+      "got": 3,
+      "of": 3
+    },
+    {
+      "group": "turns",
+      "name": "A calm moment",
+      "got": 2,
+      "of": 2
+    },
+    {
+      "group": "clear",
+      "name": "Lines are short enough to speak",
+      "got": 5,
+      "of": 5
+    },
+    {
+      "group": "clear",
+      "name": "The clues are seen before the answer",
+      "got": 6,
+      "of": 6
+    },
+    {
+      "group": "clear",
+      "name": "Easy answers are closed",
+      "got": 4,
+      "of": 4
+    },
+    {
+      "group": "end",
+      "name": "One question stays open for the last minutes",
+      "got": 7,
+      "of": 7
+    },
+    {
+      "group": "end",
+      "name": "One time \"like\", after a strong moment",
+      "got": 2,
+      "of": 2
+    },
+    {
+      "group": "end",
+      "name": "A question for the comments",
+      "got": 2,
+      "of": 2
+    },
+    {
+      "group": "end",
+      "name": "A bridge to the next video",
+      "got": 1,
+      "of": 1
+    },
+    {
+      "group": "end",
+      "name": "The title keeps its promise",
+      "got": 3,
+      "of": 3
+    }
+  ],
+  "found": [],
+  "curve": [
+    {
+      "at": 0,
+      "open": 1,
+      "part": "hook",
+      "kind": "question"
+    },
+    {
+      "at": 27,
+      "open": 2,
+      "part": "naksha",
+      "kind": "clue"
+    },
+    {
+      "at": 69,
+      "open": 3,
+      "part": "shaam",
+      "kind": "danger"
+    },
+    {
+      "at": 123,
+      "open": 4,
+      "part": "pihu",
+      "kind": "question"
+    },
+    {
+      "at": 157,
+      "open": 4,
+      "part": "bhola",
+      "kind": "danger"
+    },
+    {
+      "at": 206,
+      "open": 5,
+      "part": "bijli",
+      "kind": "turn"
+    },
+    {
+      "at": 235,
+      "open": 6,
+      "part": "aarav",
+      "kind": "question"
+    },
+    {
+      "at": 266,
+      "open": 6,
+      "part": "saans",
+      "kind": "breath"
+    },
+    {
+      "at": 291,
+      "open": 7,
+      "part": "mama",
+      "kind": "danger"
+    },
+    {
+      "at": 333,
+      "open": 7,
+      "part": "sandook",
+      "kind": "turn"
+    },
+    {
+      "at": 389,
+      "open": 8,
+      "part": "haath",
+      "kind": "clue"
+    },
+    {
+      "at": 419,
+      "open": 8,
+      "part": "baari",
+      "kind": "question"
+    },
+    {
+      "at": 442,
+      "open": 6,
+      "part": "camera",
+      "kind": "turn"
+    },
+    {
+      "at": 494,
+      "open": 6,
+      "part": "sach",
+      "kind": "answer"
+    },
+    {
+      "at": 554,
+      "open": 4,
+      "part": "lauti",
+      "kind": "danger"
+    },
+    {
+      "at": 605,
+      "open": 3,
+      "part": "baraat",
+      "kind": "heart"
+    },
+    {
+      "at": 643,
+      "open": 1,
+      "part": "switch",
+      "kind": "answer"
+    },
+    {
+      "at": 704,
+      "open": 1,
+      "part": "subah",
+      "kind": "heart"
+    },
+    {
+      "at": 729,
+      "open": 0,
+      "part": "naani",
+      "kind": "heart"
+    }
+  ],
+  "mix": [
+    "exits",
+    "plain",
+    "clock",
+    "wrong",
+    "flip",
+    "breath",
+    "heart"
+  ],
+  "mistakes": [],
+  "mark": "c8b238ebfe1281f5"
+}

@@ -1,10 +1,10 @@
 // Things a character can hold. Each prop says how the arm carries it and how to draw it at the hand.
 // Drawing happens in character-local space (y down, facing +x); u = head size / 85, so props scale with the person.
-import type { Ctx } from '../../engine/draw.ts';
-import { blob, curve, ellipse, limb, line, linear, poly } from '../../engine/draw.ts';
+import type { Ctx } from '../../src/draw.ts';
+import { blob, curve, ellipse, limb, line, linear, poly } from '../../src/draw.ts';
 import type { ArmTarget } from '../characters/acting.ts';
 import type { HandShape } from '../characters/model.ts';
-import { TAU, clamp, noise1 } from '../../engine/util.ts';
+import { TAU, clamp, noise1 } from '../../src/util.ts';
 
 export interface PropCtx { hx: number; hy: number; ang: number; u: number; t: number; wet: boolean; color?: string }
 export interface PropDef {

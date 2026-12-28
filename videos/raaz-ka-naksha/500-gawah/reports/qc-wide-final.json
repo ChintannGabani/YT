@@ -1,0 +1,86 @@
+{
+  "file": "500-gawah-wide-final.mp4",
+  "quality": "final",
+  "checks": [
+    {
+      "name": "size",
+      "ok": true,
+      "level": "error",
+      "text": "1920x1080"
+    },
+    {
+      "name": "frames",
+      "ok": true,
+      "level": "error",
+      "text": "843 of 843 frames"
+    },
+    {
+      "name": "frame rate",
+      "ok": true,
+      "level": "error",
+      "text": "24.001138844073267 per second"
+    },
+    {
+      "name": "format",
+      "ok": true,
+      "level": "error",
+      "text": "h264, yuv420p, aac"
+    },
+    {
+      "name": "sound track",
+      "ok": true,
+      "level": "error",
+      "text": "present"
+    },
+    {
+      "name": "length",
+      "ok": true,
+      "level": "error",
+      "text": "35.13 s, planned 35.13 s"
+    },
+    {
+      "name": "black picture",
+      "ok": true,
+      "level": "error",
+      "text": "none"
+    },
+    {
+      "name": "frozen picture",
+      "ok": true,
+      "level": "warn",
+      "text": "none"
+    },
+    {
+      "name": "loudness",
+      "ok": true,
+      "level": "error",
+      "text": "-14.3 LUFS, target -14"
+    },
+    {
+      "name": "peak",
+      "ok": true,
+      "level": "error",
+      "text": "-1.9 dB"
+    },
+    {
+      "name": "silence",
+      "ok": true,
+      "level": "warn",
+      "text": "no long gaps"
+    },
+    {
+      "name": "voice is clear",
+      "ok": true,
+      "level": "warn",
+      "text": "voice is 10.1 dB above music and effects"
+    },
+    {
+      "name": "real voice",
+      "ok": true,
+      "level": "error",
+      "text": "9 lines"
+    }
+  ],
+  "passed": true,
+  "time": "2026-12-26T20:20:37.860Z"
+}

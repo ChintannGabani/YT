@@ -3,15 +3,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
-import { checkFilm } from '../engine/checks.ts';
-import { ROOT, sha, writeJson } from '../engine/util.ts';
-import { filmDir, loadFilm } from '../engine/film.ts';
-import { buildTimeline } from '../engine/timeline.ts';
-import { Renderer } from '../engine/frame.ts';
-import { storyReport } from '../engine/story.ts';
+import { checkFilm } from '../src/checks.ts';
+import { ROOT, sha, writeJson } from '../src/util.ts';
+import { filmDir, loadFilm } from '../src/film.ts';
+import { buildTimeline } from '../src/timeline.ts';
+import { Renderer } from '../src/frame.ts';
+import { storyReport } from '../src/story.ts';
 import { LOOKS } from '../library/looks.ts';
 import { SHAPES, filmFromShape } from '../library/stories/shapes.ts';
-import type { FilmSpec } from '../engine/types.ts';
+import type { FilmSpec } from '../src/types.ts';
 
 const NAME = '_test_style', quiet = () => ({ open: 0.4, wide: 0.5, round: 0 });
 const base = (): FilmSpec => ({

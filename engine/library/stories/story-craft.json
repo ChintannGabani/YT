@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "danger":  { "name": "Show the danger early", "does": "The viewer knows it, the people do not. A short shock becomes long fear.", "example": "We see the key in mama's pocket. Nobody else does.", "from": "Hitchcock" },
+    "clock":   { "name": "A clock", "does": "Until when? Time runs, and everybody can see it.", "example": "10:30 तक नहीं मिली, तो बारात लौट जाएगी।", "from": "thriller lesson" },
+    "exits":   { "name": "Close the ways out", "does": "One way after the other fails, until nothing seems possible.", "example": "Main gate: camera. Back gate: locked. Rooms: empty.", "from": "a study with people (arxiv 2402.17119)" },
+    "next":    { "name": "New question first", "does": "Open the next question before the old one is closed.", "example": "The guard lied. But why does the street have light?", "from": "DecodingYT" },
+    "yesbut":  { "name": "Yes, but…", "does": "Every answer makes it worse, never easier.", "example": "The key is found. But it is in mama's hand.", "from": "Shorts" },
+    "wrong":   { "name": "The wrong person", "does": "A strong false track that has an honest reason.", "example": "The groom wrote: बस दस मिनट… फिर सब बदल जाएगा।", "from": "Agatha Christie" },
+    "plain":   { "name": "A clue in plain sight", "does": "The viewer sees it and does not understand it.", "example": "Riya wears the red bangles of the bride.", "from": "Agatha Christie" },
+    "promise": { "name": "Promise and remind", "does": "Say early what will be answered. Remind two times.", "example": "जवाब इसी नक्शे में है।", "from": "Abhay PS Rajawat" },
+    "silence": { "name": "Silence", "does": "A short line. A pause. Then the word.", "example": "चेहरा… किसने देखा?", "from": "TED-Ed" },
+    "breath":  { "name": "Let them breathe", "does": "After a high point a calm moment or a small laugh. Then higher.", "example": "Pihu guesses, and she is wrong again.", "from": "HimanshuG" },
+    "flip":    { "name": "Turn the story", "does": "What we believed is wrong. About three big turns are enough.", "example": "ये मत पूछो कहाँ। पूछो… कब।", "from": "J. Ely" },
+    "heart":   { "name": "A human reason", "does": "The answer must touch us, not only be clever.", "example": "She did it for नानी.", "from": "Abhay PS Rajawat" }
+  },
+  "genres": {
+    "suspense": { "name": "Suspense, crime puzzle", "question": "What really happened?", "strong": ["clock", "wrong", "plain"], "special": "Is it possible and fair? Every clue is seen before the answer.", "needs": { "clues": 4, "turns": 3 } },
+    "horror":   { "name": "Horror", "question": "What will happen to them?", "strong": ["danger", "silence", "exits"], "special": "No cheap shock, no blood, safe for ads.", "needs": { "clues": 1, "turns": 2 } },
+    "divine":   { "name": "Divine", "question": "Will faith win, and how?", "strong": ["exits", "heart", "breath"], "special": "Right by the holy books, full respect. Say the source.", "needs": { "clues": 0, "turns": 2 } },
+    "family":   { "name": "Family, emotional", "question": "Will they find each other again?", "strong": ["plain", "heart", "flip"], "special": "Real feeling, no forced tears.", "needs": { "clues": 1, "turns": 2 } },
+    "comedy":   { "name": "Comedy", "question": "How much worse can it get?", "strong": ["yesbut", "wrong", "breath"], "special": "Do fresh viewers laugh? Nobody is laughed at for what they are.", "needs": { "clues": 0, "turns": 3 } },
+    "facts":    { "name": "Facts, what if", "question": "Why is it like this?", "strong": ["promise", "next", "flip"], "special": "Every fact has a source that you opened.", "needs": { "clues": 0, "turns": 2 } }
+  },
+  "repairs": {
+    "start":   { "weak": "Nobody asks anything at the start", "repair": "The strange fact comes first, the introduction goes out." },
+    "dry":     { "weak": "Too long with nothing new", "repair": "A new question, a turn, or a cut." },
+    "care":    { "weak": "The viewer does not care", "repair": "Show who loses what, and until when. Add one small human act." },
+    "same":    { "weak": "The same step again and again", "repair": "Each step must make it worse or turn it." },
+    "guessed": { "weak": "Almost everybody guesses the end", "repair": "A stronger false track, or one more turn after the answer." },
+    "unfair":  { "weak": "Nobody could ever guess it", "repair": "One more fair clue, said two times in different words." },
+    "tired":   { "weak": "Tension is high for too long", "repair": "A calm moment or a small laugh, then higher." },
+    "flat":    { "weak": "The end is flat", "repair": "Keep one question for the last minute." },
+    "crowded": { "weak": "Too many people, too many names", "repair": "At most five names. Two small roles become one." },
+    "voices":  { "weak": "Only the narrator speaks", "repair": "Let the people of the story say it themselves. At least every fourth line." },
+    "long":    { "weak": "Lines are too long to speak", "repair": "One thought in one line, 4 to 14 words. Cut the rest." },
+    "hole":    { "weak": "A hole in the logic", "repair": "Close it with one short line or picture before the answer, or change the truth. Never explain it away later." },
+    "unclear": { "weak": "Viewers get lost", "repair": "Say it again in other words, and show it on the picture." },
+    "promise": { "weak": "The title promises something else", "repair": "Show the promise in the first 30 seconds, or change the title." }
+  }
+}

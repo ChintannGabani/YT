@@ -4,5 +4,5 @@ setlocal
 chcp 65001 >nul
 set "NODE=node"
 where node >nul 2>nul || set "NODE=%ProgramFiles%\nodejs\node.exe"
-"%NODE%" "%~dp0engine\cli.ts" %*
+"%NODE%" "%~dp0src\cli.ts" %*
 exit /b %ERRORLEVEL%

@@ -1,6 +1,6 @@
 // Story shapes: the order in which a story grabs, turns and answers. A shape is only a skeleton with hints in [ ].
 // Real people, places and words must be new every time. Two films made from the same shape must not share a conflict or an ending.
-import type { FilmSpec, Format, ShotSpec } from '../../engine/types.ts';
+import type { FilmSpec, Format, ShotSpec } from '../../src/types.ts';
 
 interface Shape { note: string; mood: [string, string, string]; look?: string; places: [string, string]; cast: [string, string]; hints: Record<'hook' | 'but' | 'question' | 'setupA' | 'setupB' | 'rehook' | 'trouble' | 'twist' | 'payoffA' | 'payoffB' | 'moral' | 'end', string> }
 export const SHAPES: Record<string, Shape> = {

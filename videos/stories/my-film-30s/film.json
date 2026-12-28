@@ -1,0 +1,734 @@
+{
+  "schema": 1,
+  "title": "कल की चिट्ठी",
+  "language": "hi",
+  "format": "short",
+  "logline": "एक डाकिये को अपने ही नाम की चिट्ठी मिलती है जिस पर कल की तारीख़ है; लिखने वाली वही बच्ची निकलती है जिसे वह दो साल से उसके पापा के नाम से झूठी चिट्ठियाँ लिख रहा था।",
+  "cast": {
+    "dakiya": {
+      "character": "dakiya"
+    },
+    "meena": {
+      "character": "meena"
+    }
+  },
+  "voices": {
+    "narrator": "narrator-male"
+  },
+  "music": {
+    "mood": "mystery",
+    "key": "A",
+    "tempo": 84,
+    "volume": -5
+  },
+  "titleCard": {
+    "shot": "s4",
+    "seconds": 1.4,
+    "y": 0.2
+  },
+  "endCard": {
+    "text": "क्या हरि ने सही किया?",
+    "sub": "कमेंट में बताइए",
+    "seconds": 1.9
+  },
+  "scenes": [
+    {
+      "id": "chitthi",
+      "place": {
+        "type": "village",
+        "time": "evening",
+        "weather": "clear",
+        "seed": 31
+      },
+      "mood": "mystery",
+      "ambience": [
+        "wind-soft"
+      ],
+      "shots": [
+        {
+          "id": "s1",
+          "beat": "hook",
+          "camera": {
+            "framing": "medium",
+            "move": "push-in",
+            "focus": "dakiya"
+          },
+          "actors": [
+            {
+              "who": "dakiya",
+              "x": 0.44,
+              "facing": "right",
+              "hold": "letter",
+              "mood": "calm"
+            }
+          ],
+          "lines": [
+            {
+              "who": "narrator",
+              "text": "डाकिये को आज अपने ही नाम की चिट्ठी मिली।"
+            }
+          ],
+          "actions": [
+            {
+              "at": 0,
+              "do": "sfx",
+              "name": "boom",
+              "gain": -13
+            },
+            {
+              "at": 0,
+              "who": "dakiya",
+              "do": "walk",
+              "to": 0.5,
+              "dur": 0.7
+            },
+            {
+              "at": 0.5,
+              "who": "dakiya",
+              "do": "look",
+              "to": "down"
+            },
+            {
+              "at": "L1.w4",
+              "who": "dakiya",
+              "do": "mood",
+              "name": "shocked"
+            },
+            {
+              "at": "L1.w4",
+              "do": "sfx",
+              "name": "paper",
+              "gain": 0
+            }
+          ],
+          "lead": 0.05,
+          "hold": 0.05
+        },
+        {
+          "id": "s2",
+          "beat": "hook",
+          "camera": {
+            "framing": "extreme",
+            "move": "push-in"
+          },
+          "actors": [
+            {
+              "who": "dakiya",
+              "mood": "shocked",
+              "turn": 0.3
+            }
+          ],
+          "lines": [
+            {
+              "who": "narrator",
+              "text": "तारीख़ थी... कल की।"
+            }
+          ],
+          "actions": [
+            {
+              "at": "L1.w3",
+              "do": "card",
+              "style": "word",
+              "text": "कल की तारीख़",
+              "dur": 1.4
+            },
+            {
+              "at": "L1.w3",
+              "do": "sfx",
+              "name": "boom",
+              "gain": -8
+            }
+          ],
+          "lead": 0.05,
+          "hold": 0.3
+        }
+      ]
+    },
+    {
+      "id": "raat",
+      "place": {
+        "type": "room",
+        "time": "night",
+        "seed": 31,
+        "items": [
+          "window",
+          "shelf",
+          "charpai",
+          "bulb"
+        ],
+        "charpaiX": 570,
+        "windowX": 1180,
+        "bulbX": 1110
+      },
+      "mood": "tense",
+      "ambience": [
+        "crickets-far"
+      ],
+      "shots": [
+        {
+          "id": "s3",
+          "beat": "question",
+          "transition": "cut",
+          "camera": {
+            "framing": "close",
+            "move": "push-in"
+          },
+          "actors": [
+            {
+              "who": "dakiya",
+              "x": 0.45,
+              "hold": "letter",
+              "mood": "scared",
+              "turn": 0.35
+            }
+          ],
+          "lines": [
+            {
+              "who": "narrator",
+              "text": "लिखा था... राज़ पता है। घाट पर आओ।"
+            }
+          ],
+          "actions": [
+            {
+              "at": 0,
+              "do": "sfx",
+              "name": "heartbeat",
+              "gain": -14
+            },
+            {
+              "at": 0,
+              "who": "dakiya",
+              "do": "look",
+              "to": "down"
+            },
+            {
+              "at": "L1.w3",
+              "do": "lights",
+              "value": "flicker"
+            },
+            {
+              "at": "L1.w3",
+              "who": "dakiya",
+              "do": "look",
+              "to": "camera"
+            },
+            {
+              "at": "end-1.6",
+              "do": "sfx",
+              "name": "riser",
+              "gain": -17
+            }
+          ],
+          "lead": 0.05,
+          "hold": 0.25
+        }
+      ]
+    },
+    {
+      "id": "ghaat",
+      "place": {
+        "type": "ghat",
+        "time": "dusk",
+        "weather": "fog",
+        "seed": 14
+      },
+      "mood": "mystery",
+      "ambience": [
+        "river"
+      ],
+      "shots": [
+        {
+          "id": "s4",
+          "beat": "title",
+          "transition": "cut",
+          "camera": {
+            "framing": "wide",
+            "move": "push-in"
+          },
+          "actors": [
+            {
+              "who": "dakiya",
+              "x": 0.42,
+              "z": 0.4,
+              "facing": "right",
+              "mood": "scared"
+            }
+          ],
+          "seconds": 1.5,
+          "actions": [
+            {
+              "at": 0,
+              "do": "sfx",
+              "name": "boom",
+              "gain": -4
+            },
+            {
+              "at": 0,
+              "who": "dakiya",
+              "do": "walk",
+              "to": 0.5,
+              "dur": 1.1
+            },
+            {
+              "at": 1.2,
+              "do": "sfx",
+              "name": "step-stone",
+              "gain": 5
+            },
+            {
+              "at": 1.55,
+              "do": "sfx",
+              "name": "step-stone",
+              "gain": 6
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "beat": "rehook",
+          "camera": {
+            "framing": "extreme",
+            "move": "push-in",
+            "focus": "dakiya"
+          },
+          "actors": [
+            {
+              "who": "dakiya",
+              "mood": "scared",
+              "turn": 0.35
+            }
+          ],
+          "lines": [
+            {
+              "who": "dakiya",
+              "text": "कौन है वहाँ?",
+              "mood": "scared"
+            }
+          ],
+          "actions": [
+            {
+              "at": 0,
+              "do": "music",
+              "value": "off"
+            },
+            {
+              "at": 0,
+              "who": "dakiya",
+              "do": "look",
+              "to": "camera"
+            },
+            {
+              "at": 0.6,
+              "who": "dakiya",
+              "do": "look",
+              "to": "away"
+            }
+          ],
+          "lead": 0.05,
+          "hold": 0.6
+        },
+        {
+          "id": "s6",
+          "beat": "twist",
+          "camera": {
+            "framing": "full",
+            "move": "push-in"
+          },
+          "actors": [
+            {
+              "who": "dakiya",
+              "x": 0.43,
+              "z": 0.15,
+              "facing": "right",
+              "mood": "shocked"
+            },
+            {
+              "who": "meena",
+              "x": 0.68,
+              "z": 0.15,
+              "facing": "left",
+              "hold": "letter",
+              "mood": "worried"
+            }
+          ],
+          "lines": [
+            {
+              "who": "meena",
+              "text": "मैं हूँ, चाचा।",
+              "mood": "worried"
+            }
+          ],
+          "actions": [
+            {
+              "at": 0,
+              "who": "meena",
+              "do": "walk",
+              "to": 0.59,
+              "dur": 0.8
+            },
+            {
+              "at": 0,
+              "do": "music",
+              "value": "on"
+            }
+          ],
+          "lead": 0.15,
+          "hold": 0.4
+        },
+        {
+          "id": "s7",
+          "beat": "twist",
+          "camera": {
+            "framing": "close",
+            "move": "push-in",
+            "focus": "meena",
+            "amount": 0.5
+          },
+          "actors": [
+            {
+              "who": "meena",
+              "mood": "worried",
+              "turn": 0.35
+            },
+            {
+              "who": "dakiya"
+            }
+          ],
+          "lines": [
+            {
+              "who": "meena",
+              "text": "ये चिट्ठियाँ... पापा ने नहीं लिखीं ना?",
+              "mood": "worried"
+            }
+          ],
+          "lead": 0.05,
+          "hold": 0.35
+        },
+        {
+          "id": "s8",
+          "beat": "twist",
+          "camera": {
+            "framing": "extreme",
+            "move": "push-in",
+            "focus": "dakiya"
+          },
+          "actors": [
+            {
+              "who": "dakiya",
+              "mood": "shocked",
+              "turn": 0.3
+            },
+            {
+              "who": "meena"
+            }
+          ],
+          "seconds": 1,
+          "actions": [
+            {
+              "at": 0,
+              "do": "music",
+              "value": "off"
+            },
+            {
+              "at": 0,
+              "do": "sfx",
+              "name": "boom",
+              "gain": -3
+            },
+            {
+              "at": 0.1,
+              "do": "sfx",
+              "name": "heartbeat",
+              "gain": 0
+            },
+            {
+              "at": 0.35,
+              "who": "dakiya",
+              "do": "mood",
+              "name": "crying"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jhooth",
+      "place": {
+        "type": "room",
+        "time": "night",
+        "seed": 31,
+        "items": [
+          "window",
+          "shelf",
+          "charpai",
+          "bulb"
+        ],
+        "charpaiX": 570,
+        "windowX": 1180,
+        "bulbX": 1110
+      },
+      "mood": "sad",
+      "look": "memory",
+      "shots": [
+        {
+          "id": "s9",
+          "beat": "payoff",
+          "transition": "cut",
+          "camera": {
+            "framing": "full",
+            "move": "push-in"
+          },
+          "actors": [
+            {
+              "who": "dakiya",
+              "x": 0.42,
+              "z": 0.62,
+              "pose": "sit",
+              "seat": 112,
+              "facing": "right",
+              "hold": "letter",
+              "mood": "sad"
+            }
+          ],
+          "lines": [
+            {
+              "who": "narrator",
+              "text": "पापा नहीं रहे। चिट्ठियाँ हरि लिखता था।"
+            }
+          ],
+          "actions": [
+            {
+              "at": 0,
+              "who": "dakiya",
+              "do": "look",
+              "to": "down"
+            },
+            {
+              "at": 0,
+              "do": "sfx",
+              "name": "whoosh",
+              "gain": -14
+            },
+            {
+              "at": "L1.w4",
+              "do": "sfx",
+              "name": "paper",
+              "gain": 0
+            }
+          ],
+          "lead": 0.05,
+          "hold": 0.35
+        }
+      ]
+    },
+    {
+      "id": "sach",
+      "place": {
+        "type": "ghat",
+        "time": "dusk",
+        "weather": "clear",
+        "seed": 14
+      },
+      "mood": "tender",
+      "ambience": [
+        "river"
+      ],
+      "shots": [
+        {
+          "id": "s10",
+          "beat": "payoff",
+          "transition": "cut",
+          "camera": {
+            "framing": "close",
+            "move": "push-in",
+            "focus": "dakiya"
+          },
+          "actors": [
+            {
+              "who": "dakiya",
+              "x": 0.41,
+              "facing": "right",
+              "mood": "crying",
+              "turn": 0.35
+            },
+            {
+              "who": "meena",
+              "x": 0.6,
+              "facing": "left",
+              "mood": "worried",
+              "hold": "letter"
+            }
+          ],
+          "lines": [
+            {
+              "who": "dakiya",
+              "text": "तुझे कब पता चला?",
+              "mood": "crying"
+            }
+          ],
+          "lead": 0.05,
+          "hold": 0.45
+        },
+        {
+          "id": "s11",
+          "beat": "payoff",
+          "note": "Biggest line. Silence around it.",
+          "camera": {
+            "framing": "extreme",
+            "move": "push-in",
+            "focus": "meena",
+            "amount": 0.7
+          },
+          "actors": [
+            {
+              "who": "meena",
+              "mood": "worried",
+              "turn": 0.25
+            },
+            {
+              "who": "dakiya"
+            }
+          ],
+          "lines": [
+            {
+              "who": "meena",
+              "text": "पापा को लिखना आता ही नहीं था।",
+              "mood": "worried"
+            }
+          ],
+          "actions": [
+            {
+              "at": 0,
+              "do": "music",
+              "value": "off"
+            },
+            {
+              "at": "L1.end",
+              "who": "meena",
+              "do": "mood",
+              "name": "crying"
+            }
+          ],
+          "lead": 0.2,
+          "hold": 0.7
+        },
+        {
+          "id": "s12",
+          "beat": "payoff",
+          "note": "Stays slow on purpose: the hug.",
+          "camera": {
+            "framing": "full",
+            "move": "push-in"
+          },
+          "actors": [
+            {
+              "who": "dakiya",
+              "x": 0.42,
+              "mood": "crying"
+            },
+            {
+              "who": "meena",
+              "x": 0.57,
+              "mood": "tender",
+              "hold": null
+            }
+          ],
+          "lines": [
+            {
+              "who": "meena",
+              "text": "आज जन्मदिन है। चिट्ठी नहीं, आप चाहिए।",
+              "mood": "tender"
+            }
+          ],
+          "actions": [
+            {
+              "at": 0,
+              "do": "music",
+              "value": "on"
+            },
+            {
+              "at": "L1.w3",
+              "who": "dakiya",
+              "do": "kneel"
+            },
+            {
+              "at": "L1.end-0.75",
+              "who": "meena",
+              "do": "hug",
+              "to": "dakiya",
+              "dur": 3.2
+            },
+            {
+              "at": "L1.end+0.4",
+              "do": "sfx",
+              "name": "chime",
+              "gain": -6
+            },
+            {
+              "at": "L1.end+0.5",
+              "who": "dakiya",
+              "do": "mood",
+              "name": "tender"
+            }
+          ],
+          "lead": 0.05,
+          "hold": 1.75
+        }
+      ]
+    },
+    {
+      "id": "ant",
+      "place": {
+        "type": "courtyard",
+        "time": "evening",
+        "weather": "clear",
+        "seed": 8,
+        "festive": true
+      },
+      "mood": "hopeful",
+      "look": "divine",
+      "shots": [
+        {
+          "id": "s13",
+          "beat": "moral",
+          "note": "Only the question. Their faces stay free.",
+          "transition": "cut",
+          "camera": {
+            "framing": "wide",
+            "move": "pull-out"
+          },
+          "actors": [
+            {
+              "who": "dakiya",
+              "x": 0.45,
+              "facing": "right",
+              "mood": "happy"
+            },
+            {
+              "who": "meena",
+              "x": 0.56,
+              "facing": "left",
+              "mood": "happy"
+            }
+          ],
+          "seconds": 0.2
+        }
+      ]
+    }
+  ],
+  "thumbnail": {
+    "shot": "s2",
+    "at": 0.6,
+    "text": "कल की चिट्ठी?"
+  },
+  "youtube": {
+    "title": "कल की चिट्ठी | डाकिये को अपने ही नाम की चिट्ठी मिली",
+    "description": "एक डाकिया, उसके अपने नाम की एक चिट्ठी, और उस पर कल की तारीख़। एक मौलिक हिंदी कहानी।",
+    "tags": [
+      "hindi kahani",
+      "emotional story",
+      "hindi story"
+    ]
+  },
+  "drawing": "ink"
+}

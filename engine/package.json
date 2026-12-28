@@ -6,7 +6,7 @@
   "type": "module",
   "engines": { "node": ">=22.18" },
   "scripts": {
-    "studio": "node engine/cli.ts",
+    "studio": "node src/cli.ts",
     "typecheck": "tsc --noEmit -p .",
     "test": "node --test \"tests/**/*.test.ts\""
   },

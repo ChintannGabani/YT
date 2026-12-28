@@ -1,0 +1,4 @@
+{"time":"2026-12-26T19:26:48.738Z","quality":"preview","format":"wide","seconds":31.541666666666668,"took":198,"drawn":6,"reused":0,"passed":true,"loudness":-14.1,"clarity":10.2}
+{"time":"2026-12-26T19:36:00.395Z","quality":"final","format":"wide","seconds":34.083333333333336,"took":261,"drawn":9,"reused":0,"passed":true,"loudness":-14.3,"clarity":10}
+{"time":"2026-12-26T20:15:30.179Z","quality":"final","format":"wide","seconds":35.125,"took":295,"drawn":10,"reused":0,"passed":true,"loudness":-14.3,"clarity":10.1}
+{"time":"2026-12-26T20:20:37.930Z","quality":"final","format":"wide","seconds":35.125,"took":167,"drawn":10,"reused":0,"passed":true,"loudness":-14.3,"clarity":10.1}

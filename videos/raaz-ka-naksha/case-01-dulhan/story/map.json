@@ -1,0 +1,283 @@
+{
+  "main": "kahan",
+  "questions": [
+    {
+      "id": "kahan",
+      "text": "दुल्हन कहाँ गई?"
+    },
+    {
+      "id": "raasta",
+      "text": "दो बंद गेटों से कोई कैसे निकला?"
+    },
+    {
+      "id": "baraat",
+      "text": "साढ़े दस बजे बारात लौट जाएगी?"
+    },
+    {
+      "id": "chehra",
+      "text": "घूँघट के नीचे सच में कौन था?"
+    },
+    {
+      "id": "batti",
+      "text": "बत्ती किसने बुझाई, और क्यों?"
+    },
+    {
+      "id": "message",
+      "text": "दस मिनट में क्या बदलने वाला था?"
+    },
+    {
+      "id": "lifafa",
+      "text": "मामा के लिफ़ाफ़े में इतने पैसे क्यों हैं?"
+    },
+    {
+      "id": "haath",
+      "text": "एक ही मिनट में दो अलग हाथ कैसे?"
+    },
+    {
+      "id": "lauti",
+      "text": "वो लौटी क्यों नहीं?"
+    },
+    {
+      "id": "phone",
+      "text": "अस्पताल ने काव्या को फ़ोन क्यों किया?"
+    }
+  ],
+  "beats": [
+    {
+      "part": "hook",
+      "kind": "question",
+      "change": "दुल्हन थी, अब नहीं है।",
+      "opens": [
+        "kahan"
+      ],
+      "closes": [],
+      "tools": [
+        "exits"
+      ]
+    },
+    {
+      "part": "naksha",
+      "kind": "clue",
+      "change": "सिर्फ़ दो रास्ते हैं, और दोनों बंद।",
+      "opens": [
+        "raasta"
+      ],
+      "closes": [],
+      "tools": [
+        "exits",
+        "plain"
+      ]
+    },
+    {
+      "part": "shaam",
+      "kind": "danger",
+      "change": "अब समय भी कम है: साढ़े दस बजे तक।",
+      "opens": [
+        "baraat"
+      ],
+      "closes": [],
+      "tools": [
+        "clock",
+        "plain"
+      ]
+    },
+    {
+      "part": "pihu",
+      "kind": "question",
+      "change": "सबसे अच्छा अंदाज़ा एक फ़ोटो से टूट जाता है।",
+      "opens": [
+        "chehra"
+      ],
+      "closes": [],
+      "tools": [
+        "wrong",
+        "plain"
+      ]
+    },
+    {
+      "part": "bhola",
+      "kind": "danger",
+      "change": "चौकीदार झूठा निकला, फिर भी आगे से कोई नहीं गया।",
+      "opens": [],
+      "closes": [],
+      "tools": [
+        "wrong",
+        "exits"
+      ]
+    },
+    {
+      "part": "bijli",
+      "kind": "turn",
+      "change": "यह हादसा नहीं था। किसी ने बत्ती बुझाई।",
+      "opens": [
+        "batti"
+      ],
+      "closes": [],
+      "tools": [
+        "flip"
+      ]
+    },
+    {
+      "part": "aarav",
+      "kind": "question",
+      "change": "दूल्हा भी कुछ छुपा रहा है।",
+      "opens": [
+        "message"
+      ],
+      "closes": [],
+      "tools": [
+        "wrong",
+        "exits"
+      ]
+    },
+    {
+      "part": "saans",
+      "kind": "breath",
+      "change": "हम जानते हैं कि काव्या कैसी है, और नानी कहाँ नहीं हैं।",
+      "opens": [],
+      "closes": [],
+      "tools": [
+        "breath",
+        "plain"
+      ]
+    },
+    {
+      "part": "mama",
+      "kind": "danger",
+      "change": "चाबी, पैसे और चुप्पी: सब मामा पर।",
+      "opens": [
+        "lifafa"
+      ],
+      "closes": [],
+      "tools": [
+        "wrong",
+        "clock"
+      ]
+    },
+    {
+      "part": "sandook",
+      "kind": "turn",
+      "change": "लाल जोड़ा यहाँ है, दुल्हन नहीं। और मामा ने नानी के बारे में झूठ बोला।",
+      "opens": [],
+      "closes": [],
+      "tools": [
+        "flip",
+        "plain"
+      ]
+    },
+    {
+      "part": "haath",
+      "kind": "clue",
+      "change": "फ़ोटो और वीडियो एक दूसरे को काटते हैं।",
+      "opens": [
+        "haath"
+      ],
+      "closes": [],
+      "tools": [
+        "plain",
+        "clock"
+      ]
+    },
+    {
+      "part": "baari",
+      "kind": "question",
+      "change": "सवाल बदलता है: कहाँ नहीं, कब।",
+      "opens": [],
+      "closes": [],
+      "tools": [
+        "flip"
+      ]
+    },
+    {
+      "part": "camera",
+      "kind": "turn",
+      "change": "पीहू का पहला अंदाज़ा सही था।",
+      "opens": [],
+      "closes": [
+        "haath",
+        "chehra"
+      ],
+      "tools": [
+        "flip",
+        "clock"
+      ]
+    },
+    {
+      "part": "sach",
+      "kind": "answer",
+      "change": "वो एक घंटा पहले जा चुकी थी।",
+      "opens": [
+        "lauti",
+        "phone"
+      ],
+      "closes": [
+        "kahan",
+        "raasta"
+      ],
+      "tools": [
+        "heart"
+      ]
+    },
+    {
+      "part": "lauti",
+      "kind": "danger",
+      "change": "सात मिस्ड कॉल: काव्या अस्पताल में अकेली है। दूल्हा बारात मोड़ देता है।",
+      "opens": [],
+      "closes": [
+        "message",
+        "baraat"
+      ],
+      "tools": [
+        "clock"
+      ]
+    },
+    {
+      "part": "baraat",
+      "kind": "heart",
+      "change": "काव्या मिलती है, और बारात वहीं रुकती है।",
+      "opens": [],
+      "closes": [
+        "lauti"
+      ],
+      "tools": [
+        "heart"
+      ]
+    },
+    {
+      "part": "switch",
+      "kind": "answer",
+      "change": "मामा ने बत्ती इज़्ज़त बचाने के लिए बुझाई। पर फ़ोन का सवाल खुला है।",
+      "opens": [],
+      "closes": [
+        "batti",
+        "lifafa"
+      ],
+      "tools": [
+        "heart"
+      ]
+    },
+    {
+      "part": "subah",
+      "kind": "heart",
+      "change": "नानी अपना जोड़ा पहचानती हैं।",
+      "opens": [],
+      "closes": [],
+      "tools": [
+        "breath",
+        "heart"
+      ]
+    },
+    {
+      "part": "naani",
+      "kind": "heart",
+      "change": "फ़ोन ग़लती से नहीं आया था।",
+      "opens": [],
+      "closes": [
+        "phone"
+      ],
+      "tools": [
+        "heart"
+      ]
+    }
+  ]
+}

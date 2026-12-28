@@ -1,8 +1,8 @@
 // Built places: classroom, hospital ward, railway platform, old haveli, home courtyard.
-import type { Ctx } from '../../engine/draw.ts';
-import { blob, curve, ellipse, glow, limb, line, linear, poly, radial } from '../../engine/draw.ts';
-import type { PlaceSpec } from '../../engine/types.ts';
-import { TAU, css, hex, mixc, noise1, rng, type RGB } from '../../engine/util.ts';
+import type { Ctx } from '../../src/draw.ts';
+import { blob, curve, ellipse, glow, limb, line, linear, poly, radial } from '../../src/draw.ts';
+import type { PlaceSpec } from '../../src/types.ts';
+import { TAU, css, hex, mixc, noise1, rng, type RGB } from '../../src/util.ts';
 import {
   H, LAMP, W, X0, X1, Y0, Y1, begin, beginInside, bench, board, bunting, bush, clayPot, cow, diyaCup, flame, garland, hills, indoorGround, lampGlow, lampPost, outdoorGround, outdoorSound, overhang, ripples, sky, skyline, tiles,
   tree, wash, painter, type Paint, type Place,

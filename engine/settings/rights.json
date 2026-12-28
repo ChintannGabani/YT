@@ -3,10 +3,19 @@
   "files": [
     { "file": "assets/fonts/NotoSansDevanagari.ttf", "source": "Google Fonts, Noto Sans Devanagari", "license": "SIL Open Font License 1.1", "commercial": true, "note": "licence text beside the font" },
     { "file": "assets/fonts/TiroDevanagariHindi-Regular.ttf", "source": "Google Fonts, Tiro Devanagari Hindi", "license": "SIL Open Font License 1.1", "commercial": true, "note": "licence text beside the font" },
-    { "file": "assets/fonts/Fraunces.ttf", "source": "Google Fonts, Fraunces", "license": "SIL Open Font License 1.1", "commercial": true, "note": "licence text beside the font" }
+    { "file": "assets/fonts/Fraunces.ttf", "source": "Google Fonts, Fraunces", "license": "SIL Open Font License 1.1", "commercial": true, "note": "licence text beside the font" },
+    { "file": "assets/fonts/RozhaOne-Regular.ttf", "source": "Google Fonts, Rozha One (Indian Type Foundry)", "license": "SIL Open Font License 1.1", "commercial": true, "note": "licence text beside the font" },
+    { "file": "assets/fonts/Khand-Bold.ttf", "source": "Google Fonts, Khand (Indian Type Foundry)", "license": "SIL Open Font License 1.1", "commercial": true, "note": "licence text beside the font" },
+    { "file": "assets/fonts/Khand-SemiBold.ttf", "source": "Google Fonts, Khand (Indian Type Foundry)", "license": "SIL Open Font License 1.1", "commercial": true, "note": "licence text beside the font" },
+    { "file": "assets/fonts/Kalam-Bold.ttf", "source": "Google Fonts, Kalam (Indian Type Foundry)", "license": "SIL Open Font License 1.1", "commercial": true, "note": "licence text beside the font" }
   ],
   "tools": [
     { "name": "Kokoro-82M voice model", "source": "huggingface.co/hexgrad/Kokoro-82M", "license": "Apache 2.0", "commercial": true, "note": "makes the computer voices" },
-    { "name": "Pictures, characters, music and sound effects", "source": "drawn and played by this engine's own code", "license": "yours", "commercial": true }
+    { "name": "Pictures, characters, music and part of the sound effects", "source": "drawn and played by this engine's own code", "license": "yours", "commercial": true },
+    { "name": "Real sound effects (assets/sounds)", "source": "made with earshot, github.com/Leonxlnx/earshot, from public domain recordings", "license": "MIT tool, its output is free for any use", "commercial": true, "note": "assets/sounds/sounds.json names the source of every sound" },
+    { "name": "Evening temple bells (aarti)", "source": "LoopUdu, freesound.org/people/LoopUdu/sounds/271626", "license": "CC0 1.0", "commercial": true },
+    { "name": "Conch shell", "source": "RoofDog, freesound.org/people/RoofDog/sounds/78974", "license": "CC0 1.0", "commercial": true },
+    { "name": "Ankle bells (ghungroo)", "source": "Calcuttan, freesound.org/people/Calcuttan/sounds/257914", "license": "CC0 1.0", "commercial": true },
+    { "name": "Indian market", "source": "kyles, freesound.org/people/kyles/sounds/451351", "license": "CC0 1.0", "commercial": true }
   ]
 }

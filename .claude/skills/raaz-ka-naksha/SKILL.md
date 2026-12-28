@@ -1,0 +1,72 @@
+---
+name: raaz-ka-naksha
+description: Makes videos for the user's Hindi mystery channel "Raaz Ka Naksha" (राज़ का नक्शा) from idea to finished MP4 - one made-up case per video, told on a lit miniature model of the crime place on a detective's desk, with walking people, clue cards, a trail on the map and a fair answer. Use it whenever the user talks about this channel, a case, a mystery, a map video, Master ji, Pihu, suspects, clues, "केस", "नक्शा", "राज़", wants a new episode or Short, a new place, person, thing or clue picture for it, or says one of its videos looks or sounds wrong, even if they do not name the skill. For the older story films (soft and ink drawing) use hindi-story-video instead.
+---
+
+# Raaz Ka Naksha
+
+Every video is one case. The place stands as a small lit model on the desk of a detective. We see who was where, the lamps go out, somebody is gone. The viewer gets every clue, then Master ji shows on the map what really happened.
+
+The promise to the viewer: **हर नक्शे में छुपा है एक राज़।** The answer is always on the map, and it was always possible to find it.
+
+The engine (`engine/`) is common for all channels. Everything that makes this channel look and sound like itself is in `box/` next to this file. Nothing is an AI picture: people, things and light are drawn by code.
+
+## Read first
+
+1. `engine/CLAUDE.md`: approvals, originality, saving the chat. It is stronger than this file.
+2. `engine/lessons.md`: what the user likes and hates. They rejected flat code shapes ("so simple no one can watch it") and still pictures that only slide. Rich, lit, moving.
+3. Then only what the job needs:
+
+| Job | Read |
+|---|---|
+| New case, hook, clues, the answer, titles | [references/case-writing.md](references/case-writing.md) |
+| `film.json`, camera, walking, cards, marks | [references/map-and-shots.md](references/map-and-shots.md) |
+| Every action once, spelled right | [references/every-move.json](references/every-move.json) |
+| New place, person, thing, clue picture; light; "looks bad" | [references/look-and-drawing.md](references/look-and-drawing.md) |
+| Narration, voices, a new voice tool, sounds, music | [references/voice-and-sound.md](references/voice-and-sound.md) |
+
+**Look at the sample pictures before you write a shot**: `box/samples/people.png`, `things.png`, `clues.png`, `acts.png`, `outfits.png`, `cards.png`, and `place-<id>.png` (a plan in metres with every spot, door and crowd area). They save guessing. After a change in the box, draw them again: `node src/cli.ts samples raaz-ka-naksha`.
+
+## Make a video
+
+Run commands in `engine/` with `node src/cli.ts <command>`.
+
+1. **Story.** Follow `engine/docs/STORY-ENGINE.md` with `node src/cli.ts write …`: ideas, card, titles, map, script, viewers, breaker, repairs, Shorts, report. case-writing.md is for what only this channel needs: the map, fair clues, true times. Then wait for the user's yes to the script (chat or website). `write status <video>` shows where it stands.
+2. **Case sheet for the film.** From the finished script: a table of time, person and spot, for the `case` block. The words of the film are the words of `story/script.md`.
+3. **Film.** `new <name> --channel raaz-ka-naksha` makes `videos/raaz-ka-naksha/<name>/film.json`. Write scenes and shots, and the `case` block.
+4. **Check.** `check <name>` finds wrong names, people outside of the picture, cut cards, impossible walks and clues that come after the answer. Fix every line it prints, warnings too, or know why not.
+5. **Stills.** `stills <name>`, then open the picture and look at it with the list below. Fix. Again.
+6. **First seconds.** `preview <name> --shot a,b,c` for the hook. For a new look, place or voice, show the user 10 to 20 seconds and wait for a yes before you make more. A full film before that yes was a real mistake here.
+7. **Preview.** `preview <name>`, look at one picture per second, listen with `listen <name>`. The user watches.
+8. **Final.** `final <name>`, look again, then the user approves. `export <name>` makes the upload folder. Never run `approve` without their yes.
+
+## Is the picture good?
+
+Look at real frames and ask, shot by shot:
+
+- Do I know in one second **where** I am and **whom** to look at? If not: nearer, or a tag, a spot, less crowd.
+- Is there a **light idea**? Night with warm windows, a power cut with only the fire, one lamp in a dark room. Flat light everywhere is the boring version.
+- Does something **move for a reason** in every shot: a person, a door, a trail, a card, the camera?
+- Is the speaker near enough that we see the mouth? Size `person` or `group`.
+- Does a card or the caption lie on the thing that matters? Move the card to the other side.
+- Three shots with the same camera size in a row? Change one: wide, then close.
+- Would a stranger stop scrolling at the first picture?
+
+And for the sound: does the first word come in the first second, is there a silence before the big word, does the party stop when the lamps go out?
+
+## Pace
+
+- Hook in 3 seconds, the question by second 8, title by second 15. A new fact, turn or question every 20 seconds.
+- A shot lasts 2.5 to 4.5 seconds, a dialogue shot up to 6. In a 10-minute case that is 130 to 180 shots.
+- Long video 8 to 12 minutes, 16:9. Short 30 to 55 seconds, 9:16 (`--format short`): one clue or one tiny case, not a cut-down film.
+
+## When something is missing
+
+- A thing, place, person or clue picture: draw it in code in `box/` (look-and-drawing.md). A new thing takes minutes. Keep it for the next cases.
+- Something all channels could use (a new camera move, a sound, a card type): put it in `engine/`, not here, and run `npm run typecheck` and `npm test`.
+- The friend's kits in `friend-examples/` are for learning only. Never copy from them.
+
+## Decided, and still open
+
+Decided: name of the skill, **map look and pace (the user approved the sample `500-gawah` on 27 December 2026)**, night light, no AI pictures, one case per video, Kokoro voices for now.
+Open, ask before you treat it as fixed: the channel's public name (the handle "Raaz Ka Naksha" was already taken when checked on 26 December 2026), Master ji and Pihu as the regular pair, the voice tool that comes after Kokoro.

@@ -1,2 +1,26 @@
 # only on this computer, never uploaded
 test-samples/
+
+# videos: the script, the pictures and the voice recordings are kept; big files that can be made again are not
+videos/*/*/renders/
+videos/*/*/cache/
+videos/*/*/build/
+videos/*/*/export/
+videos/**/*.mp4
+videos/**/*.wav
+!videos/*/*/voice/recorded/*
+
+# the family's own voices: this repo is public, so they stay here until the user says yes
+videos/stories/my-film-30s/voice/
+
+# talks with Claude and what they used: only on this computer
+videos/*/*/story/claude.json
+videos/*/*/story/talk.jsonl
+videos/*/*/check/usage.json
+
+# the bin of the website
+videos/_bin/
+
+# keys and passwords, if there is ever such a file
+.env
+.env.*

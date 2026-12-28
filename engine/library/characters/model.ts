@@ -1,8 +1,8 @@
 // The puppet model: body sizes from a character's DNA, joint positions (forward kinematics),
 // reaching for a point (inverse kinematics) and named body landmarks.
 // Coordinates: character-local, origin on the ground between the feet, y down, the character faces +x.
-import type { CharacterDNA } from '../../engine/types.ts';
-import { clamp, css, mixc, shade } from '../../engine/util.ts';
+import type { CharacterDNA } from '../../src/types.ts';
+import { clamp, css, mixc, shade } from '../../src/util.ts';
 
 export type HandShape = 'open' | 'fist' | 'point' | 'hold' | 'pray' | 'relaxed';
 export interface P { x: number; y: number }
@@ -28,6 +28,8 @@ export interface Rig {
   ground: boolean;                 // keep the lowest foot on the floor
   sit: number;                     // 0..1
   seat: number;                    // seat height
+  kneel?: number;                  // 0..1 down on the knees
+  only?: 'far';                    // draw nothing but the far arm (a hug: this arm goes behind the other person)
   face: Face;
   props: { near?: string; far?: string };
   sway: number;                    // hair and cloth swing (about -2.2..2.2 while walking)
@@ -83,6 +85,8 @@ export function colorsOf(dna: CharacterDNA): Colors {
 }
 
 // ------------------------------------------------------------------ kinematics
+/** How far the hips sink when someone is on their knees. */
+export const kneelDrop = (b: Body) => b.hipRest - b.thigh * 0.98 - b.kneeW * 0.9;
 export const dir = (a: number): P => ({ x: Math.sin(a), y: Math.cos(a) });
 const add = (p: P, q: P, k = 1): P => ({ x: p.x + q.x * k, y: p.y + q.y * k });
 
@@ -99,10 +103,10 @@ export function solve(b: Body, r: Rig): Skeleton {
   let hip: P = { x: r.hipX, y: (-b.hipRest + r.hipY) * (1 - r.sit) + seatHip * r.sit };
   const turnShift = b.shW * 0.13 * r.turn, squeeze = 1 - 0.22 * r.turn;
   const thighScale = 1 - 0.28 * r.sit;  // thighs pointing at the camera look shorter
-  const legs = (h: P) => {
+  const legs = (h: P, l = r.legs) => {
     const hipJ = { near: add(add(h, side, -b.hipW * 0.55 * squeeze), side, turnShift * 0.4), far: add(add(h, side, b.hipW * 0.55 * squeeze), side, turnShift * 0.4) };
-    const knee = { near: add(hipJ.near, dir(r.legs.near.a), b.thigh * thighScale), far: add(hipJ.far, dir(r.legs.far.a), b.thigh * thighScale) };
-    const ankle = { near: add(knee.near, dir(r.legs.near.a + r.legs.near.b), b.shin), far: add(knee.far, dir(r.legs.far.a + r.legs.far.b), b.shin) };
+    const knee = { near: add(hipJ.near, dir(l.near.a), b.thigh * thighScale), far: add(hipJ.far, dir(l.far.a), b.thigh * thighScale) };
+    const ankle = { near: add(knee.near, dir(l.near.a + l.near.b), b.shin), far: add(knee.far, dir(l.far.a + l.far.b), b.shin) };
     return { hipJ, knee, ankle };
   };
   if (r.sit > 0.01 && r.seat > 20) {   // seated: feet flat on the floor when they can reach it, dangling when the seat is high
@@ -116,6 +120,12 @@ export function solve(b: Body, r: Rig): Skeleton {
     const low = Math.max(L.ankle.near.y, L.ankle.far.y), dy = -b.footH - low;
     hip = { x: hip.x, y: hip.y + dy * (1 - r.sit * 2) };
     L = legs(hip);
+  }
+  const down = r.kneel ?? 0;
+  if (down > 0.001 && r.sit < 0.5) {   // on the knees: the hips sink, the feet slide back and turn over, the knees land on the floor
+    const from = L.ankle, to = { x: hip.x, y: hip.y + kneelDrop(b) * down }, J = legs(to).hipJ, up1 = Math.sin(down * Math.PI) * b.footL * 0.6;
+    const leg = (s: 'near' | 'far', back: number): Limb => { const q = reach(J[s], { x: from[s].x + (J[s].x - b.shin * back - from[s].x) * down, y: from[s].y + (-b.ankleW * 1.1 - from[s].y) * down - up1 }, b.thigh, b.shin, 0, -1); return { ...r.legs[s], a: q.a, b: q.b }; };
+    hip = to; L = legs(hip, { near: leg('near', 0.97), far: leg('far', 0.86) });
   }
   const lift = r.shrug * b.torso * 0.07 + r.breath * b.torso * 0.012;
   const shoulderC = add(add(hip, up, b.torso + lift), side, turnShift);

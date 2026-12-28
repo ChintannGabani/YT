@@ -3,8 +3,10 @@
 An engine that turns a **script file** into a **finished Hindi animated video** for YouTube: voice, moving characters, lip movement, captions, music, sound effects, thumbnail and subtitles.
 
 - Everything runs on your own computer. No paid service and no API key.
-- Every picture, tune and sound effect is made by the code in this repo.
+- Every picture and tune is made by the code in this repo. No AI pictures.
 - Makes wide videos (1920x1080, 24 fps) and Shorts (1080x1920, 30 fps).
+- One engine for several channels: every channel is a [Claude skill](../.claude/skills/) with its own box of people, places, things, voices and colours.
+- Three drawing styles: `map` (a small lit model on a detective's desk), `ink` (printed comic) and `soft`.
 
 ```
 idea -> film.json (script) -> voice -> timeline -> pictures + sound -> video -> you approve -> upload folder
@@ -18,7 +20,7 @@ idea -> film.json (script) -> voice -> timeline -> pictures + sound -> video -> 
 |---|---|
 | Main program, timing, camera, characters | Node.js 22 + TypeScript (Node runs the `.ts` files directly, there is no build step) |
 | Drawing | [`@napi-rs/canvas`](https://www.npmjs.com/package/@napi-rs/canvas) (Skia) |
-| Music and sound effects | Made in TypeScript code, no samples |
+| Music and sound effects | Music is made in TypeScript code. Effects are made in code or come from public domain recordings (`assets/sounds/`) |
 | Hindi voice | Python 3.12 + [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) |
 | Time of every word, clarity check | Python + [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (small model) |
 | Joining picture and sound | FFmpeg |
@@ -41,7 +43,7 @@ idea -> film.json (script) -> voice -> timeline -> pictures + sound -> video -> 
 
 ## Setup, step by step
 
-Do this once. Use **PowerShell**.
+Do this once. Use **PowerShell**. For a second own computer (engine **and** website, with a first message for Claude) follow [docs/OFFICE-SETUP.md](docs/OFFICE-SETUP.md) instead.
 
 ### 1. Install the programs
 
@@ -64,16 +66,16 @@ cd YT/engine
 ### 3. Install the Node.js packages
 
 ```powershell
-npm install
+npm.cmd ci
 ```
 
-If PowerShell says that running scripts is disabled, use `npm.cmd install`.
+`ci` installs exactly the versions of `package-lock.json`.
 
 ### 4. Install the voice tools
 
 ```powershell
 py -3.12 -m venv voice\.venv
-voice\.venv\Scripts\python.exe -m pip install -r voice\requirements.txt
+voice\.venv\Scripts\python.exe -m pip install -r voice\requirements-exact.txt
 ```
 
 This is a big download and can take several minutes.
@@ -101,7 +103,7 @@ For the full 1080p video:
 .\studio final aakhri-diya
 ```
 
-The video is saved in `films\aakhri-diya\renders\`.
+The video is saved in `..\videos\stories\aakhri-diya\renders\`.
 
 ---
 
@@ -111,7 +113,7 @@ The video is saved in `films\aakhri-diya\renders\`.
 .\studio new my-film --title "मेरी कहानी" --format wide
 ```
 
-Use `--format short` for a Short, and `--shape kindness` to start from a full story skeleton (`.\studio show shapes` lists them). This makes `films\my-film\film.json` with a small working script. Edit that file, then:
+Use `--format short` for a Short, and `--shape kindness` to start from a full story skeleton (`.\studio show shapes` lists them). This makes `..\videos\stories\my-film\film.json` with a small working script. For a video of a channel add its name: `.\studio new my-case --channel raaz-ka-naksha`. Edit that file, then:
 
 | Step | Command | What it does |
 |---|---|---|
@@ -122,7 +124,7 @@ Use `--format short` for a Short, and `--shape kindness` to start from a full st
 | 5 | `.\studio review my-film` | watch it and write notes |
 | 6 | `.\studio final my-film` | full quality video |
 | 7 | `.\studio approve my-film final` | say yes after you have watched it |
-| 8 | `.\studio export my-film` | makes the upload folder in `films\my-film\export\` |
+| 8 | `.\studio export my-film` | makes the upload folder `export\` in the folder of the film |
 
 The upload folder has the video, Hindi subtitles (`.srt`), a thumbnail, the title and description text, and a list of rights. Uploading to YouTube is done by hand.
 
@@ -137,7 +139,8 @@ The upload folder has the video, Hindi subtitles (`.srt`), a thumbnail, the titl
 | `.\studio list` | your films |
 | `.\studio show characters` | what a script can use. Also: moods, gestures, poses, props, worn, places, sounds, music, camera, voices, looks, style, shapes, beats, cards |
 | `.\studio character maa` | a picture of one character in every mood |
-| `.\studio new <film>` | starts a new film |
+| `.\studio new <film>` | starts a new film. `--channel <name>` for a channel |
+| `.\studio samples <channel>` | draws pictures of everything a channel has |
 | `.\studio check <film>` | checks the script |
 | `.\studio story <film>` | points for the shape of the story |
 | `.\studio stills <film>` | one picture per shot |
@@ -163,9 +166,10 @@ npm run typecheck
 
 | Folder or file | What is inside |
 |---|---|
-| `engine/` | the engine code |
-| `library/` | characters, props, places, looks and story shapes |
-| `films/` | one folder per film. Three sample films are included |
+| `src/` | the engine code |
+| `library/` | drawing: characters, props, places, looks, story shapes, the ink style, the map style |
+| `../videos/` | one folder per film, sorted by channel. Three sample story films are included |
+| `../.claude/skills/` | one skill per channel, with its box |
 | `settings/` | style, voices, how names are spoken, rights |
 | `voice/` | Python voice tools |
 | `assets/fonts/` | Hindi fonts |
@@ -191,13 +195,13 @@ Finished videos, voice files, `node_modules` and `.venv` are not in the repo. Th
 | The first voice line takes minutes | Normal. The voice model is loading |
 | Making the video is slow | Use `preview` while you work. A final wide video takes about 4 minutes per minute of video on a 4-core laptop |
 
-**Mac and Linux:** not tested. The code has paths for them. Use `node engine/cli.ts` in place of `.\studio`, and `voice/.venv/bin/python` in place of `voice\.venv\Scripts\python.exe`.
+**Mac and Linux:** not tested. The code has paths for them. Use `node src/cli.ts` in place of `.\studio`, and `voice/.venv/bin/python` in place of `voice\.venv\Scripts\python.exe`.
 
 ## Licences of the parts used
 
 | Part | Licence |
 |---|---|
-| Noto Sans Devanagari, Tiro Devanagari Hindi, Fraunces (fonts) | SIL Open Font License 1.1 |
+| Noto Sans Devanagari, Tiro Devanagari Hindi, Fraunces, Rozha One, Khand, Kalam (fonts) | SIL Open Font License 1.1 |
 | Kokoro-82M (voice model) | Apache 2.0 |
 
 `settings/rights.json` keeps this list, and every export includes a copy.

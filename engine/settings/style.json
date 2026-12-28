@@ -12,5 +12,7 @@
   "musicVolume": 0,
   "duckDb": -12,
   "handheld": 1,
-  "breaths": true
+  "breaths": true,
+  "sounds": "real",
+  "life": true
 }
