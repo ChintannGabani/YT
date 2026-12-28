@@ -1,71 +1,96 @@
 # Office PC: setup
 
-Do part 1 to 4 one time. After that only part 5.
+For the office PC with **Ubuntu Linux**. For a Windows PC use the [commands at the end](#the-same-on-a-windows-pc). Do part 1 to 4 one time. After that only part 5.
+
+**The easy way:** do part 1 "Claude Code" and part 2, then give Claude the message from part 4. It checks the rest and does it with you.
 
 ## 1. Install these programs
 
-| Program | Version | Command (PowerShell) |
-|---|---|---|
-| Git | any new one | `winget install --id Git.Git -e` |
-| Node.js | **22** (22.22 or newer) | `winget install --id OpenJS.NodeJS.22 -e` |
-| Python | **3.12**, not newer | `winget install --id Python.Python.3.12 -e` |
-| FFmpeg | full build | `winget install --id Gyan.FFmpeg -e` |
-| MongoDB | **7.0** | `winget install --id MongoDB.Server -e --version 7.0.28` |
-| VS Code | any new one | `winget install --id Microsoft.VisualStudioCode -e` |
-| Claude Code | any new one | `winget install --id Anthropic.ClaudeCode -e` |
+First look what is there: `lsb_release -rs; node -v; ffmpeg -version | head -1; mongod --version | head -1; claude --version; uv --version`
 
-- Skip a program that is already there in the right version.
-- In VS Code also install the extension **Claude Code**.
-- Then close all terminals and open a new one.
+| Program | Version | Command |
+|---|---|---|
+| Git, FFmpeg, curl | the ones of Ubuntu | `sudo apt update && sudo apt install -y git ffmpeg curl` |
+| Node.js | **22** (22.22 or newer) | `nvm install 22 && nvm alias default 22` |
+| uv (brings the right Python) | any new one | `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
+| Claude Code | any new one | `curl -fsSL https://claude.ai/install.sh \| bash` |
+| MongoDB | **7.0** (Ubuntu 22.04) or **8.0** (Ubuntu 24.04) | see below |
+| VS Code with the extension **Claude Code** | any new one | |
+
+- Skip a program that is already there in the right version. Then open a new terminal.
+- Python **3.12** comes in part 3. The Python of Ubuntu stays as it is.
 - Type `claude` one time in a terminal and log in with your Claude account. No API key.
+
+**MongoDB on Ubuntu 22.04** ([official page](https://www.mongodb.com/docs/v7.0/tutorial/install-mongodb-on-ubuntu/)):
+
+```bash
+curl -fsSL https://www.mongodb.org/static/pgp/server-7.0.asc | sudo gpg -o /usr/share/keyrings/mongodb-server-7.0.gpg --dearmor
+echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-7.0.gpg ] https://repo.mongodb.org/apt/ubuntu jammy/mongodb-org/7.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-7.0.list
+sudo apt-get update && sudo apt-get install -y mongodb-org
+sudo systemctl enable --now mongod
+```
+
+**Ubuntu 24.04:** version 7.0 is not made for it. Use 8.0 from [this page](https://www.mongodb.com/docs/v8.0/tutorial/install-mongodb-on-ubuntu/). Every PC has its own database, so another version there does no harm.
 
 ## 2. Get the code
 
 Make a new, empty outer folder. Do not put other projects into it.
 
-```powershell
-mkdir C:\YouTube\Lto1
-cd C:\YouTube\Lto1
+```bash
+mkdir -p ~/YouTube/Lto1 && cd ~/YouTube/Lto1
 git clone https://github.com/ChintannGabani/YT.git YouT
 cd YouT
 git config user.name "ChintannGabani"
 git config user.email "140685717+ChintannGabani@users.noreply.github.com"
 ```
 
-- In VS Code open the **outer** folder `C:\YouTube\Lto1`, not `YouT`. Then the chats of the website can be opened in VS Code.
-- An old copy from before 28 December can stay until the new one works. Many folders have moved since then, so do not mix them.
+- In VS Code open the **outer** folder `~/YouTube/Lto1`, not `YouT`. Then the chats of the website can be opened in VS Code.
+- **The old copy from 24 December:** leave it until the new one works, and do not mix them, because many folders have moved. First run `git status` in it: is there unsaved work? Then ask Claude before you delete anything.
 
 ## 3. Install the parts
 
-```powershell
-cd C:\YouTube\Lto1\YouT\engine
-npm.cmd ci
-py -3.12 -m venv voice\.venv
-voice\.venv\Scripts\python.exe -m pip install -r voice\requirements-exact.txt
-.\studio doctor
+```bash
+cd ~/YouTube/Lto1/YouT/engine
+npm ci
+uv venv --python 3.12 voice/.venv
+uv pip install --python voice/.venv/bin/python torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+uv pip install --python voice/.venv/bin/python -r voice/requirements-exact.txt
+node src/cli.ts doctor
 ```
 
-- Use `npm.cmd ci`, not `npm install`. `ci` installs exactly the same versions as at home.
-- `requirements-exact.txt` does the same for the voice tools. It is a big download and takes some minutes.
+- Use `npm ci`, not `npm install`. `ci` installs exactly the same versions as at home. `requirements-exact.txt` does the same for the voice tools.
+- The line with `torch` comes first. Without it, some GB of graphics card programs are downloaded that we do not need.
 - `doctor` must show no red line.
-- For the website double-click `OPEN-WEBSITE.cmd`. The first time it installs its own parts. Then http://localhost:4400 opens.
 - The first voice downloads the voice models (about 800 MB, one time).
+
+Open the website:
+
+```bash
+cd ~/YouTube/Lto1/YouT
+node website/open.mjs
+```
+
+The first time it installs its own parts. Then http://localhost:4400 opens. For changing the code: `npm run dev` in `website`.
+
+On Linux write `node src/cli.ts <command>` where a text says `.\studio <command>`.
 
 ## 4. First message to Claude in the office
 
 Copy this into a new Claude chat in VS Code:
 
 ```
-This is my office PC. Read YouT/engine/docs/OFFICE-SETUP.md and check part 1 to 3:
-which program is missing or has a wrong version? Show me a short list and wait for
-my yes before you install or delete anything.
+This is my office PC (Ubuntu). Read YouT/engine/docs/OFFICE-SETUP.md and check part 1
+to 3: which program is missing or has a wrong version? Show me a short list and wait
+for my yes before you install or delete anything.
 
 Then read YouT/engine/CLAUDE.md, YouT/START-HERE.md, YouT/engine/lessons.md and
 Part 1 of YouT/engine/docs/PROJECT-CONTEXT.md. The engine and the website are
 already built: do not rebuild them.
 
-At the end run "studio doctor", the tests in engine and website, open the website,
-and tell me in simple English what works and what does not.
+They were made and tested on Windows. So at the end run "node src/cli.ts doctor" and
+"npm test" in engine, "npm test" in website, open the website, and make the preview of
+500-gawah. Repair what fails only on Linux, but keep it working on Windows. Then tell
+me in simple English what works and what does not.
 ```
 
 ## 5. Every day
@@ -73,11 +98,12 @@ and tell me in simple English what works and what does not.
 | When | Do |
 |---|---|
 | Before you start | `git pull` in the folder `YouT` |
-| After a pull, if `package-lock.json` in `engine` changed | `npm.cmd ci` in `engine` (the website does this by itself) |
+| After a pull, if `engine/package-lock.json` changed | `npm ci` in `engine` (the website does this by itself) |
 | When you stop | tell Claude: "save the chat, commit and push" |
 
 - Work on one PC at a time. Push there, then pull here.
 - If `git pull` shows an error or "conflict": stop and ask Claude. Never use "force" or "reset".
+- `git push` asks for your GitHub login the first time.
 
 ## What is not on GitHub
 
@@ -85,7 +111,7 @@ and tell me in simple English what works and what does not.
 |---|---|
 | `engine/node_modules`, `website/node_modules`, `website/dist` | made in part 3 |
 | `engine/voice/.venv` and the voice models | made in part 3 |
-| `videos/*/*/renders`, `cache`, `build`, `export` (finished videos) | make again with `studio final <name>`, or copy the MP4 by hand |
+| `videos/*/*/renders`, `cache`, `build`, `export` (finished videos) | make again with `final <name>`, or copy the MP4 by hand |
 | `story/claude.json`, `story/talk.jsonl` | nothing. The website starts a new chat for each video and reads the story files |
 | `check/usage.json`, `website/.cache`, `videos/_bin` | nothing |
 | the family voices of `my-film-30s` | stay at home. The repo is public |
@@ -97,10 +123,31 @@ The MongoDB database is also not on GitHub. The website makes its list again fro
 
 | Problem | Repair |
 |---|---|
-| `Unknown file extension ".ts"` or "Node.js is too old" | install Node.js 22 (part 1) |
-| "running scripts is disabled" | use `npm.cmd` instead of `npm` |
-| pip finds no fitting version | the `.venv` was made with another Python. Delete `voice\.venv` and make it again with `py -3.12` |
-| the website says the database is not connected | start the Windows service **MongoDB** |
+| `Unknown file extension ".ts"` or "Node.js is too old" | `nvm use 22` |
+| a voice package finds no fitting version | the `.venv` has another Python. Delete `voice/.venv` and do part 3 again with `--python 3.12` |
+| the website says the database is not connected | `sudo systemctl start mongod` |
 | Claude does not start from the website | type `claude` in a terminal and log in |
 | "Port 4400 is busy" | the website is open already |
-| "Another program keeps the new video open" | the virus scanner reads it. Wait a minute and run the same command again, nothing is drawn twice |
+
+## The same on a Windows PC
+
+```powershell
+winget install --id Git.Git -e
+winget install --id OpenJS.NodeJS.22 -e
+winget install --id Python.Python.3.12 -e
+winget install --id Gyan.FFmpeg -e
+winget install --id MongoDB.Server -e --version 7.0.28
+winget install --id Anthropic.ClaudeCode -e
+```
+
+Open a new terminal, get the code like in part 2 into `C:\YouTube\Lto1`, then:
+
+```powershell
+cd C:\YouTube\Lto1\YouT\engine
+npm.cmd ci
+py -3.12 -m venv voice\.venv
+voice\.venv\Scripts\python.exe -m pip install -r voice\requirements-exact.txt
+.\studio doctor
+```
+
+For the website double-click `OPEN-WEBSITE.cmd`. "Another program keeps the new video open" means that the virus scanner reads it: wait a minute and run the same command again, nothing is drawn twice.

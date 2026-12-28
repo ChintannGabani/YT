@@ -195,7 +195,7 @@ Finished videos, voice files, `node_modules` and `.venv` are not in the repo. Th
 | The first voice line takes minutes | Normal. The voice model is loading |
 | Making the video is slow | Use `preview` while you work. A final wide video takes about 4 minutes per minute of video on a 4-core laptop |
 
-**Mac and Linux:** not tested. The code has paths for them. Use `node src/cli.ts` in place of `.\studio`, and `voice/.venv/bin/python` in place of `voice\.venv\Scripts\python.exe`.
+**Linux:** the office PC runs Ubuntu, see [docs/OFFICE-SETUP.md](docs/OFFICE-SETUP.md). The first engine worked there on 24 December, the version of 28 December is not tested there yet. **Mac:** not tested. Use `node src/cli.ts` in place of `.\studio`, and `voice/.venv/bin/python` in place of `voice\.venv\Scripts\python.exe`.
 
 ## Licences of the parts used
 

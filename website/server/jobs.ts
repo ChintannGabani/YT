@@ -54,7 +54,7 @@ async function next() {
     if (s.startsWith('› ')) { job.step = s.slice(2); job.left = ''; if (/^(Sound|Voice)/.test(job.step)) job.percent = null; } job.log.push(s); if (job.log.length > 500) job.log.splice(0, 100); tell();
   };
   const code = await new Promise<number | null>(ok => {
-    const child = spawn(process.execPath, ['src/cli.ts', ...args], { cwd: ENGINE, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, NO_COLOR: '1', PYTHONUTF8: '1' } }); me.child = child;
+    const child = spawn(process.execPath, ['src/cli.ts', ...args], { cwd: ENGINE, windowsHide: true, detached: GROUP, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, NO_COLOR: '1', PYTHONUTF8: '1' } }); me.child = child;
     for (const out of [child.stdout, child.stderr]) { let rest = ''; out.setEncoding('utf8'); out.on('data', (d: string) => { const l = (rest + d).split(/\r?\n|\r/); rest = l.pop()!; l.forEach(line); }); out.on('end', () => { if (rest) line(rest); }); }
     child.on('error', e => { line(`✗ ${e.message}`); ok(1); }); child.on('close', ok);
   });
@@ -78,8 +78,10 @@ async function finish(job: Job) {
   if (job.action === 'approve' && job.state === 'done') await diary('yes', `You said yes to the ${job.options.stage}`, job.video);
 }
 
+/** Linux and Mac: a started program gets its own group, so that "stop" also ends its helpers (voice, FFmpeg, drawing). Windows does this with taskkill. */
+export const GROUP = process.platform !== 'win32';
 /** Ends only the process that this website started, with its helpers. */
-export const kill = (child: ChildProcess | null) => new Promise<void>(ok => { if (!child?.pid || child.exitCode !== null) return ok(); if (process.platform === 'win32') execFile('taskkill', ['/PID', String(child.pid), '/T', '/F'], { windowsHide: true }, () => ok()); else { child.kill('SIGTERM'); ok(); } });
+export const kill = (child: ChildProcess | null) => new Promise<void>(ok => { if (!child?.pid || child.exitCode !== null) return ok(); if (process.platform === 'win32') execFile('taskkill', ['/PID', String(child.pid), '/T', '/F'], { windowsHide: true }, () => ok()); else { try { process.kill(-child.pid, 'SIGTERM'); } catch { child.kill('SIGTERM'); } ok(); } });
 export async function stop(id: string) {
   if (current?.job._id === id) { current.stopping = true; await kill(current.child); return; }
   const r = await Jobs.updateOne({ _id: id, state: 'waiting' }, { state: 'stopped', ended: new Date().toISOString(), step: 'You took it off the list', seen: true }); if (!r.matchedCount) throw new Problem('This work is not running.', 409); changed('Jobs');

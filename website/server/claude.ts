@@ -8,7 +8,7 @@ import path from 'node:path';
 import readline from 'node:readline';
 import { CLAUDE, DESK, ENGINE, SKILLS } from './config.ts';
 import { Tasks, Videos, diary, recall, remember } from './db.ts';
-import { kill, working as engineWorks } from './jobs.ts';
+import { GROUP, kill, working as engineWorks } from './jobs.ts';
 import { changed, taskNews } from './live.ts';
 import { scanVideo } from './scan.ts';
 import { videoDir } from './store.ts';
@@ -80,7 +80,7 @@ async function next(): Promise<void> {
     if (task.video) { if (!(await Videos.exists({ _id: task.video }))) throw new Error('The video is not there any more.'); const c = await patchClaude(task.video, x => ({ session: x?.session || session, made: x?.made ?? new Date().toISOString(), begun: x?.begun ?? false, ...(x?.guide === undefined ? {} : { guide: x.guide }), clicks: x?.clicks ?? [], last: x?.last ?? null })); session = c.session; begun = c.begun; guided = begun && (c.guide ?? true); clicks = clickText(c.clicks); const busy = begun ? await busyElsewhere(session) : null; if (busy) throw new Error(busy); }
     const { allow, deny } = mayDo(task), model = (await recall<string>('model')) ?? 'opus', heard = clicks ? (await readClaude(task.video))!.clicks.length : 0;
     const run = (resume: boolean, prompt: string) => new Promise<number | null>(ok => {
-      const child = spawn(prog.cmd, [...prog.first, '-p', ...(resume ? ['--resume', session] : ['--session-id', session, '--name', `Story: ${task.title || TASKS[task.kind].name}`.slice(0, 80)]), '--model', model, '--tools', 'Read,Glob,Grep,Edit,Write,Bash,WebSearch', '--permission-mode', 'dontAsk', '--allowedTools', allow.join(','), '--disallowedTools', deny.join(','), '--strict-mcp-config', '--append-system-prompt', RULES, '--output-format', 'stream-json', '--verbose'], { cwd: DESK, env: surroundings(), windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] }); me.child = child; const tooLong = setTimeout(() => { err = 'It took longer than three hours.'; void kill(child); }, HOURS);
+      const child = spawn(prog.cmd, [...prog.first, '-p', ...(resume ? ['--resume', session] : ['--session-id', session, '--name', `Story: ${task.title || TASKS[task.kind].name}`.slice(0, 80)]), '--model', model, '--tools', 'Read,Glob,Grep,Edit,Write,Bash,WebSearch', '--permission-mode', 'dontAsk', '--allowedTools', allow.join(','), '--disallowedTools', deny.join(','), '--strict-mcp-config', '--append-system-prompt', RULES, '--output-format', 'stream-json', '--verbose'], { cwd: DESK, env: surroundings(), windowsHide: true, detached: GROUP, stdio: ['pipe', 'pipe', 'pipe'] }); me.child = child; const tooLong = setTimeout(() => { err = 'It took longer than three hours.'; void kill(child); }, HOURS);
       child.on('error', e => { err = e.message; ok(1); }); child.on('close', c => { clearTimeout(tooLong); ok(c); }); child.stdin.on('error', () => {}); child.stdin.end(prompt); child.stderr.setEncoding('utf8').on('data', d => { err = (err + d).slice(-1500); });
       readline.createInterface({ input: child.stdout }).on('line', l => {
         let j: Out; try { j = JSON.parse(l); } catch { return; }

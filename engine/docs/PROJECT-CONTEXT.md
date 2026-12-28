@@ -1,6 +1,6 @@
 # YouTube animation project: summary and full chats
 
-Last updated on 28 December 2026, 09:30 (Indian time). Start with [the current films](#films-on-this-pc), [the workflow](#how-one-script-becomes-a-video) or [open decisions](#3-what-is-waiting). The dated chats follow Part 1.
+Last updated on 28 December 2026, 09:58 (Indian time). Start with [the current films](#films-on-this-pc), [the workflow](#how-one-script-becomes-a-video) or [open decisions](#3-what-is-waiting). The dated chats follow Part 1.
 
 | Part | When | Where | What |
 |---|---|---|---|
@@ -12,7 +12,7 @@ Last updated on 28 December 2026, 09:30 (Indian time). Start with [the current f
 | 6 | 25 December 08:26 to 26 December 09:33, 2026 | home laptop | Folder rename, research, skill, first film “कल की चिट्ठी”, ink drawing, movement, picture checks and a 30-second cut |
 | 7 | 26 December 2026, 10:16 to 10:54 | Windows, Codex | Reviewed the project and made a separate 30-second preview with new voices and pictures. |
 | 8 | 26 December 2026, 01:06 to 11:58 | home laptop, second Claude chat | The Notion tool list, three sound repos checked, real sounds built into the engine |
-| 9 | 26 December 10:23 to 28 December 09:30, 2026 | home laptop | Canva check, 15 channel ideas ranked, rejected samples, then Raaz Ka Naksha: one engine with one skill for each channel, the lit map drawn by code, the look sample, the options for a story engine, and the website Sutradhar |
+| 9 | 26 December 10:23 to 28 December 09:58, 2026 | home laptop | Canva check, 15 channel ideas ranked, rejected samples, then Raaz Ka Naksha: one engine with one skill for each channel, the lit map drawn by code, the look sample, the options for a story engine, and the website Sutradhar |
 
 **How this file is kept up to date:** the user wants every new chat added here each time, by date and time. The rule is number 10 in `../CLAUDE.md`. New chats go at the end, and Part 1 is corrected at the same time.
 
@@ -22,7 +22,7 @@ Last updated on 28 December 2026, 09:30 (Indian time). Start with [the current f
 2. Read `STORY-ENGINE-OPTIONS.md` when the user names a pack or numbers. Read `../../START-HERE.md` (folders), `../CLAUDE.md` (workflow), `../lessons.md` (feedback), `ENGINE-GUIDE.md` (script and commands), `ENGINE-PLAN.md` (decisions), `RND.md` (research) and `PENDING.md` (later work). For a video of the channel, use `../../.claude/skills/raaz-ka-naksha/`; for the older story films `../../.claude/skills/hindi-story-video/`. Check the current code, film and reports for changes since those documents were written.
 3. If you only have this file, you do **not** have the engine code. Ask the user for the `engine` folder (called `YT` in the old chats below, and `our-engine` for a few hours) before you change anything.
 4. Do not start new work until the user says yes. Section 3 lists what is waiting.
-5. **On the office PC, after pulling:** do the one-time step in section 7 first, because the engine folder has a new name.
+5. **On the office PC (Ubuntu):** follow [OFFICE-SETUP.md](OFFICE-SETUP.md): a new clone, exact versions, then all tests. The version of 28 December was made on Windows and is not tested on Linux yet.
 
 ---
 
@@ -79,7 +79,7 @@ idea → story engine: script, Shorts, report (user says yes) → film.json → 
 
 **Export is blocked for the two versions of कल की चिट्ठी.** `src/originality.ts` sees them as two almost equal stories (72%, the limit is 50%).
 
-**Working on another computer.** Follow [OFFICE-SETUP.md](OFFICE-SETUP.md): programs, exact versions, first message for Claude, daily steps. All work up to 28 December 2026, 09:30 is on GitHub (`main`). Not there: rendered videos, caches, installed tools, `test-samples/`, the Claude chat numbers of the website and the family voices of `my-film-30s`. The folders were moved on 26 December (`engine/films/` is now `videos/stories/`, `engine/engine/` is now `engine/src/`), see `ENGINE-PLAN.md`.
+**Working on another computer.** Follow [OFFICE-SETUP.md](OFFICE-SETUP.md): programs, exact versions, first message for Claude, daily steps. All work up to 28 December 2026, 09:58 is on GitHub (`main`). Not there: rendered videos, caches, installed tools, `test-samples/`, the Claude chat numbers of the website and the family voices of `my-film-30s`. The folders were moved on 26 December (`engine/films/` is now `videos/stories/`, `engine/engine/` is now `engine/src/`), see `ENGINE-PLAN.md`.
 
 ## 2. Decisions and opinions so far
 
@@ -249,12 +249,7 @@ The [Windows setup guide](../README.md) covers Node.js 22.18 or newer, FFmpeg, P
 
 **How to check a change.** Start with `check` and `story`, then `stills`. Use `--shot s12` for six stills of the hug. Preview consecutive shots together for sound. Selections with gaps render silently. Use the [frame strip tool](../../.claude/skills/hindi-story-video/scripts/strip.mjs) to inspect the actual video. See the [script guide](ENGINE-GUIDE.md) and the [film skill](../../.claude/skills/hindi-story-video/SKILL.md) for direction and examples.
 
-**One-time step on the office PC (Linux) after pulling this version**
-
-1. Save (commit) any unsaved work **before** the pull.
-2. Git moves the code from `YT/` to `engine/`, but not the installed tools and videos. If they are still in the old folder, move them: `YT/node_modules` to `engine/node_modules`, `YT/voice/.venv` to `engine/voice/.venv`, and each `YT/films/<name>/renders` to `videos/stories/<name>/renders`. Or install again with the README steps.
-3. Inside `engine`, run `node src/cli.ts doctor`. Every line should be green.
-4. Look at what is left in the old `YT` folder, list it for the user, and delete it only after a yes.
+**Office PC (Ubuntu):** the folders moved too much for a normal pull into the old copy of 24 December. Make a new clone with [OFFICE-SETUP.md](OFFICE-SETUP.md). Before the old copy is deleted: save its unsaved work, move the finished videos (`YT/films/<name>/renders`) to `videos/stories/<name>/renders`, list what is left for the user, and wait for a yes.
 
 On Windows type `.\studio <command>`. On Linux type `node src/cli.ts <command>`. Both work inside the `engine` folder of the repo.
 
@@ -4227,7 +4222,7 @@ All ten lines of `my-film-30s` are now real voices, recorded in three files (Nar
 
 ---
 
-# Part 9: 26 December 2026, 10:23 to 28 December 2026, 09:30 (home laptop)
+# Part 9: 26 December 2026, 10:23 to 28 December 2026, 09:58 (home laptop)
 
 The same chat as Part 6. It went on while the chats in Parts 7 and 8 were running.
 
@@ -6885,7 +6880,8 @@ This uses some of your weekly limit, because Claude also runs the viewers and th
 **Everything is on GitHub now, and the office guide is ready:** [OFFICE-SETUP.md](OFFICE-SETUP.md), in the same folder as the project context.
 
 - The guide has the programs with their versions, the commands to get the code, the installation, the first message for the office Claude, and what to do every day.
-- **Versions:** `npm ci` and the new list `voice/requirements-exact.txt` install exactly what runs at home. MongoDB must be 7.0.28 by the command in the guide, because the normal command installs a newer one.
+- **Versions:** `npm ci` and the new list `voice/requirements-exact.txt` install exactly what runs at home. Each PC has its own MongoDB database, so another version there does no harm.
 - **Not on GitHub** (`.gitignore`): installed parts, finished videos, caches, chat numbers of Claude, voice tests, the family voices, and passwords.
 - Tested with a fresh copy on the home laptop: installation, all tests, all website pages, and a real preview video. The test found one mistake, now repaired: a virus scanner could stop the last step of a video. The real office PC was not tested.
+- The office PC is Ubuntu, so the guide is for Ubuntu first, with the Windows commands at the end. Buttons of the website that worked only on Windows ("show in folder", open the browser, stop a work with its helpers) now have a Linux way. The package lists were checked for Linux, but nothing ran on Linux yet: the first message for the office Claude asks for all tests there.
 - The repo is public, so everybody can read the channel ideas and the bride story with its answer. It can be made private in the settings of GitHub.

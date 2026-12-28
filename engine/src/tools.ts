@@ -14,7 +14,7 @@ export function findTool(name: 'ffmpeg' | 'ffprobe'): string {
   const link = path.join(base, 'Links', exe); if (fs.existsSync(link)) return (found[name] = link);
   const pk = path.join(base, 'Packages');
   if (fs.existsSync(pk)) for (const d of fs.readdirSync(pk)) if (d.startsWith('Gyan.FFmpeg')) for (const v of fs.readdirSync(path.join(pk, d))) { const p = path.join(pk, d, v, 'bin', exe); if (fs.existsSync(p)) return (found[name] = p); }
-  throw new StudioError(`${name} was not found. Install it with: winget install Gyan.FFmpeg   then open a new terminal.`);
+  throw new StudioError(`${name} was not found. Install it with: ${process.platform === 'win32' ? 'winget install Gyan.FFmpeg   then open a new terminal' : 'sudo apt install ffmpeg'}.`);
 }
 
 /** Gives a file its final name. Windows says "busy" for a moment while a virus scanner or the website reads a new file, so it tries again for about 6 seconds. */
@@ -27,7 +27,7 @@ export function rename(from: string, to: string) {
 
 export function pythonPath(): string {
   const p = process.platform === 'win32' ? path.join(ROOT, 'voice', '.venv', 'Scripts', 'python.exe') : path.join(ROOT, 'voice', '.venv', 'bin', 'python');
-  if (!fs.existsSync(p)) throw new StudioError('The voice tools are not installed. Run:\n  py -3.12 -m venv voice\\.venv\n  voice\\.venv\\Scripts\\python.exe -m pip install -r voice\\requirements-exact.txt');
+  if (!fs.existsSync(p)) throw new StudioError(process.platform === 'win32' ? 'The voice tools are not installed. Run:\n  py -3.12 -m venv voice\\.venv\n  voice\\.venv\\Scripts\\python.exe -m pip install -r voice\\requirements-exact.txt' : 'The voice tools are not installed. The commands are in docs/OFFICE-SETUP.md, part 3.');
   return p;
 }
 

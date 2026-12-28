@@ -14,7 +14,7 @@ From a terminal, in `YouT/website`:
 | `npm run dev` | server (4400, restarts after a change) and page (http://localhost:4401, live reload) together. For changing the code |
 | `npm run build`, then `npm start` | the finished page and the server in one process on http://localhost:4400 |
 
-The first start on a computer installs the parts and builds the page (about half a minute here). It needs **Node.js 22.22 or newer**, **MongoDB Community Server** (running as a Windows service) and **FFmpeg**.
+The first start on a computer installs the parts and builds the page (about half a minute here). It needs **Node.js 22.22 or newer**, **MongoDB Community Server** (running as a service) and **FFmpeg**. On Linux start it with `node website/open.mjs`, see [OFFICE-SETUP.md](../engine/docs/OFFICE-SETUP.md).
 
 ## Learn it
 

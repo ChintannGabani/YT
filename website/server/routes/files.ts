@@ -83,10 +83,11 @@ files.put('/channel-logo/:id', async (q, r) => {
   try { await pipeline(q, createWriteStream(tmp)); await thumb(tmp, 160, null); await move(tmp, path.join(dir, name)); } catch (e) { await fs.rm(tmp, { force: true }); throw e; }
   const old = (await Channels.findById(id).lean())?.logo; await patchChannel(id, { logo: `${id}/${name}` }); if (old?.startsWith(`${id}/logo-`)) await fs.rm(path.join(VIDEOS, old), { force: true }); await scanChannel(id); r.status(201).json({ logo: `${id}/${name}` });
 });
-/** Shows a file or folder in the Windows Explorer. */
+/** Shows a file or folder in the file window of this computer (on Linux and Mac: the folder it is in). */
 files.post('/show', async (q, r) => {
-  const f = resolveIn(text(q.body.place, 20) || 'videos', text(q.body.path, 400)); if (!(await exists(f.abs))) throw new Problem('This is not there any more.', 404); if (process.platform !== 'win32') throw new Problem('This only works on Windows.'); const dir = (await fs.stat(f.abs)).isDirectory();
-  spawn('explorer.exe', [dir ? `"${f.abs}"` : `/select,"${f.abs}"`], { detached: true, stdio: 'ignore', windowsVerbatimArguments: true }).unref(); r.json({ ok: true, path: f.abs });
+  const f = resolveIn(text(q.body.place, 20) || 'videos', text(q.body.path, 400)); if (!(await exists(f.abs))) throw new Problem('This is not there any more.', 404); const dir = (await fs.stat(f.abs)).isDirectory();
+  const p = process.platform === 'win32' ? spawn('explorer.exe', [dir ? `"${f.abs}"` : `/select,"${f.abs}"`], { detached: true, stdio: 'ignore', windowsVerbatimArguments: true }) : spawn(process.platform === 'darwin' ? 'open' : 'xdg-open', [dir ? f.abs : path.dirname(f.abs)], { detached: true, stdio: 'ignore' });
+  await new Promise<void>((ok, no) => { p.once('spawn', ok); p.once('error', () => no(new Problem('This computer has no program to show folders.', 500))); }); p.unref(); r.json({ ok: true, path: f.abs });
 });
 
 // ------------------------------------------------------------------ texts
