@@ -1,8 +1,12 @@
 // Where everything is. Only this file knows the folders; all other files ask here.
+import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { parseEnv } from 'node:util';
 
-const env = (k: string) => process.env[k]?.trim() || undefined;
+/** website/.env: own settings of this computer, for example another database. Git ignores it. It is not put into process.env, so the engine and Claude never get the password. */
+const own = (() => { try { return parseEnv(fs.readFileSync(path.resolve(import.meta.dirname, '..', '.env'), 'utf8')); } catch { return {}; } })();
+const env = (k: string) => process.env[k]?.trim() || own[k]?.trim() || undefined;
 
 export const SITE = path.resolve(import.meta.dirname, '..');
 /** The main folder (YouT). The tests give another one, so they never touch real videos. */
@@ -23,6 +27,9 @@ export const CLAUDE_HOME = path.resolve(env('SUTRADHAR_CLAUDE_HOME') ?? path.joi
 export const PHONE_PORT = Number(env('SUTRADHAR_PHONE_PORT') ?? 4410);
 export const PORT = Number(env('SUTRADHAR_PORT') ?? 4400);
 export const DB = env('SUTRADHAR_DB') ?? 'mongodb://127.0.0.1:27017/sutradhar';
+/** The same address without name and password. Only this one may be shown on a page or in a message. */
+export const withoutLogin = (s: string) => s.replace(/(mongodb(?:\+srv)?:\/\/)[^/]*@/g, '$1');
+export const DB_SHOWN = withoutLogin(DB);
 
 /** The places that the Files page shows. "allow" says which files of a place may be seen at all. */
 export interface Place { id: string; name: string; about: string; dir: string; write: boolean; allow: (rel: string) => boolean }

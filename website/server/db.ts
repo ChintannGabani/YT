@@ -1,7 +1,7 @@
 // MongoDB. The folders hold the truth (videos, texts, ideas, notes); the database is the fast index over them
 // and also keeps what has no folder: old versions of texts, the engine queue, the diary and the settings.
 import mongoose, { Schema, model } from 'mongoose';
-import { DB } from './config.ts';
+import { DB, withoutLogin } from './config.ts';
 import { newId } from './util.ts';
 import { changed } from './live.ts';
 import type { Activity as ActivityT, Channel as ChannelT, FileInfo, Idea as IdeaT, Job as JobT, Note as NoteT, Settings as SettingsT, Task as TaskT, Video as VideoT } from '../shared/types.ts';
@@ -47,8 +47,8 @@ export const dbText = () => (dbReady() ? 'connected' : lastError || 'not connect
 /** Tries to connect; the page shows a clear message while it does not work. */
 export async function openDb(): Promise<boolean> {
   if (dbReady()) return true;
-  try { await mongoose.connect(DB, { serverSelectionTimeoutMS: 2500, maxPoolSize: 6 }); for (const m of all) await (m as typeof Channels).createIndexes(); lastError = ''; return true; }
-  catch (e) { lastError = (e as Error).message.split('\n')[0]; await mongoose.disconnect().catch(() => {}); return false; }
+  try { await mongoose.connect(DB, { serverSelectionTimeoutMS: DB.startsWith('mongodb+srv:') ? 10_000 : 2500, maxPoolSize: 6 }); for (const m of all) await (m as typeof Channels).createIndexes(); lastError = ''; return true; }
+  catch (e) { lastError = withoutLogin((e as Error).message.split('\n')[0]); await mongoose.disconnect().catch(() => {}); return false; }
 }
 export const closeDb = () => mongoose.disconnect();
 export const collections = () => all.map(m => m.collection.name);

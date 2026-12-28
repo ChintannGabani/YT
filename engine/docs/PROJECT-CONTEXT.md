@@ -1,6 +1,6 @@
 # YouTube animation project: summary and full chats
 
-Last updated on 28 December 2026, 09:58 (Indian time). Start with [the current films](#films-on-this-pc), [the workflow](#how-one-script-becomes-a-video) or [open decisions](#3-what-is-waiting). The dated chats follow Part 1.
+Last updated on 28 December 2026, 17:34 (Indian time). Start with [the current films](#films-on-this-pc), [the workflow](#how-one-script-becomes-a-video) or [open decisions](#3-what-is-waiting). The dated chats follow Part 1.
 
 | Part | When | Where | What |
 |---|---|---|---|
@@ -13,6 +13,7 @@ Last updated on 28 December 2026, 09:58 (Indian time). Start with [the current f
 | 7 | 26 December 2026, 10:16 to 10:54 | Windows, Codex | Reviewed the project and made a separate 30-second preview with new voices and pictures. |
 | 8 | 26 December 2026, 01:06 to 11:58 | home laptop, second Claude chat | The Notion tool list, three sound repos checked, real sounds built into the engine |
 | 9 | 26 December 10:23 to 28 December 09:58, 2026 | home laptop | Canva check, 15 channel ideas ranked, rejected samples, then Raaz Ka Naksha: one engine with one skill for each channel, the lit map drawn by code, the look sample, the options for a story engine, and the website Sutradhar |
+| 10 | 25 December 10:32 to 28 December 2026 | office PC (Ubuntu) | Pull, new clone, reading the context; then the clone of the 28 December version, tested on Linux, website with MongoDB Atlas, full check, Claude chat on the website, research for a human voice, voice test with six voices |
 
 **How this file is kept up to date:** the user wants every new chat added here each time, by date and time. The rule is number 10 in `../CLAUDE.md`. New chats go at the end, and Part 1 is corrected at the same time.
 
@@ -22,7 +23,7 @@ Last updated on 28 December 2026, 09:58 (Indian time). Start with [the current f
 2. Read `STORY-ENGINE-OPTIONS.md` when the user names a pack or numbers. Read `../../START-HERE.md` (folders), `../CLAUDE.md` (workflow), `../lessons.md` (feedback), `ENGINE-GUIDE.md` (script and commands), `ENGINE-PLAN.md` (decisions), `RND.md` (research) and `PENDING.md` (later work). For a video of the channel, use `../../.claude/skills/raaz-ka-naksha/`; for the older story films `../../.claude/skills/hindi-story-video/`. Check the current code, film and reports for changes since those documents were written.
 3. If you only have this file, you do **not** have the engine code. Ask the user for the `engine` folder (called `YT` in the old chats below, and `our-engine` for a few hours) before you change anything.
 4. Do not start new work until the user says yes. Section 3 lists what is waiting.
-5. **On the office PC (Ubuntu):** follow [OFFICE-SETUP.md](OFFICE-SETUP.md): a new clone, exact versions, then all tests. The version of 28 December was made on Windows and is not tested on Linux yet.
+5. **On the office PC (Ubuntu):** the new clone is there since 28 December 2026, in `Lto1/YouT`, with fresh tools in the exact versions. All 54 engine tests and 24 website tests pass on Linux, all 22 website pages open without an error, and the preview of `500-gawah` was made by a click on the website (3 min 12 s, 13 of 13 checks). Claude on the website was tested there with the real Claude: question, new story with ten ideas, choose an idea, stop, go on, a small change of the script, yes and take back; the same chat remembers all of it. Not tested: a whole new script, the film, the click on "Open in VS Code". The chats of the stories (`claude.json`, `talk.jsonl`) stay on the computer where they were written.
 
 ---
 
@@ -60,7 +61,7 @@ idea → story engine: script, Shorts, report (user says yes) → film.json → 
 
 - Claude writes the case and the script, and draws a missing thing as code. The engine alone can only use things that already exist.
 - Node.js runs the TypeScript files directly. The engine draws with Canvas, composes music and mixes real recorded sounds. Python makes the voice. FFmpeg writes the film.
-- The voice is Kokoro for now. The user wants another voice tool later. A file in `voice/recorded/` of a film is always used first.
+- The engine still speaks with Kokoro. On 28 December the user chose Libra for most lines and Maya 2 for some, and no more Kokoro. They are not connected yet. A file in `voice/recorded/` of a film is always used first.
 
 **What the map drawing has** (`engine/library/map/` and the box): a camera that moves over the model, lamps with real shadows, power cuts, 75 things, 16 outfits, people who walk, point, talk and sit, clue cards, suspects, a time line, lists, stamps, pins, red threads, trails, footprints and ghosts of people. Every card and mark is shown once in `references/every-move.json` and `box/samples/cards.png`. Times in a script can follow a spoken word, so a picture appears on the word.
 
@@ -79,7 +80,7 @@ idea → story engine: script, Shorts, report (user says yes) → film.json → 
 
 **Export is blocked for the two versions of कल की चिट्ठी.** `src/originality.ts` sees them as two almost equal stories (72%, the limit is 50%).
 
-**Working on another computer.** Follow [OFFICE-SETUP.md](OFFICE-SETUP.md): programs, exact versions, first message for Claude, daily steps. All work up to 28 December 2026, 09:58 is on GitHub (`main`). Not there: rendered videos, caches, installed tools, `test-samples/`, the Claude chat numbers of the website and the family voices of `my-film-30s`. The folders were moved on 26 December (`engine/films/` is now `videos/stories/`, `engine/engine/` is now `engine/src/`), see `ENGINE-PLAN.md`.
+**Working on another computer.** Follow [OFFICE-SETUP.md](OFFICE-SETUP.md): programs, exact versions, first message for Claude, daily steps. All work up to 28 December 2026, 17:34 is on GitHub (`main`). Not there: rendered videos, caches, installed tools, `test-samples/` (only the voice test of 28 December is there), the Claude chat numbers of the website and the family voices of `my-film-30s`. The folders were moved on 26 December (`engine/films/` is now `videos/stories/`, `engine/engine/` is now `engine/src/`), see `ENGINE-PLAN.md`.
 
 ## 2. Decisions and opinions so far
 
@@ -92,7 +93,7 @@ idea → story engine: script, Shorts, report (user says yes) → film.json → 
 | Blender | Free, also for videos that earn money. Not installed. **Not needed for 2D only.** If used: Claude writes a script and runs Blender without a window. The home laptop is weak for 3D (7.8 GB of memory, no graphics card) |
 | Friend's setup | The friend has two folders in `friend-examples/`: `faceless-divine-tale-shorts` and `faceless-horror-shorts`. Both are Claude skills that need new drawing code for every story. We learned from what they do well, but **copied nothing**. Do not copy their style, drawings or stories |
 | Taxi story "मीटर चालू है" | Not the user's. Never use it |
-| Voice | **Not chosen yet.** See section 6 for all options that were checked |
+| Voice | **Chosen on 28 December: Libra for most lines, Maya 2 for some, no more Kokoro** ("very bad"). Both are free, without a limit, on our own PC. Open: which person gets which voice. Not connected to the engine yet. Numbers: `RND.md` 4b, older options: section 6 |
 | Check page before upload | Wanted, but only **after the engine is fully fixed**. Full plan in `PENDING.md` |
 | Self-learning engine | Wanted, but **pending**. The engine may change its lessons and small settings by itself. Its code changes only after the tests pass and the user says yes. Full plan in `PENDING.md` |
 | Learning from other projects | On 26 December the user allowed clones for learning. Three are in `E:\YouTube\learn-from` on the home laptop, outside this repo: ClaudeAnimationBase, stick-figure-film-skill, cinecode (all MIT). Read only: do not run them, do not copy code, characters or drawings |
@@ -109,14 +110,15 @@ idea → story engine: script, Shorts, report (user says yes) → film.json → 
 
 **Waiting for the user**
 
-1. **The yes to the bride script** and its three Shorts (website, page "Stories", or here in the chat). Then the film. The weekly Claude limit was at 91 % on 28 December, 02:00, and starts new on 31 December, 22:30: make the film after that.
-2. **Another voice tool.** Kokoro stays until the user chooses. See section 6 and [the voice research](RND.md).
+1. **The yes to the bride script** and its three Shorts (website, page "Stories", or here in the chat). Then the film. The weekly Claude limit was at 91 % on 28 December, 02:00, and starts new on 31 December, 22:30: make the film after that. On the office PC the website showed another state on 28 December, 11:14: 63 %, new on 30 December, 01:30.
+2. **A human voice with feeling** (asked for on 28 December, 13:08). Six voices spoke the same six lines on the office PC: open `test-samples/voice-test.html` in a browser. The user likes Libra most, Maya 2 for some lines, Kokoro not at all. Waiting for: which person gets which voice, what the user thinks of Chatterbox, Indic-Mio, VoxCPM2 and Higgs, the yes to connect the voices to the engine, and if wanted a free Google key for Gemini. The voice files are still in the temporary folder of the office PC, a restart can delete them. Steps in [PENDING.md](PENDING.md), point 3.
 3. **Channel name.** The handle "Raaz Ka Naksha" is taken on YouTube. The names of the people are also only drafts.
 4. **Other channels.** The user wants 2 or 3 channels on separate Google accounts. Nothing is chosen beyond the first. All ideas are in [CHANNEL-IDEAS.md](../../CHANNEL-IDEAS.md).
 5. **Old films.** Do the three old samples and the "soft" drawing stay?
 6. **GitHub.** Push only when the user asks. The repo is public: the channel ideas (also `ideas.json` from the website) and the bride story with its answer are visible since 28 December, and ask before the family voice recordings go up (Git ignores them now). The user can make the repo private in the GitHub settings.
 7. **Website, what the user thinks.** Name, logo and look are Claude's choice and can change. Not there: automatic upload to YouTube.
 8. **Later work:** a check page before upload and an engine that learns, in [PENDING.md](PENDING.md).
+9. **Database on the office PC: solved on 28 December.** The website there uses the user's own MongoDB Atlas (cloud). The address with the password is only in `website/.env` on that PC, never in Git. The home laptop keeps its local MongoDB. Do not use the same address on both computers: each has its own files, and the lists would mix. Videos stay in the folders; lists, script texts, notes and old versions are in Atlas.
 
 **Feedback on the older films, in order of priority**
 
@@ -207,14 +209,14 @@ Do not copy their stories or characters. Keep everything original.
 
 **Why our `voice` folder has about 39,000 files:** they are the installed tools in `voice/.venv` (Kokoro with `torch`, and Whisper). This is normal, and they are not in git. The friend's kits use a light version, `kokoro-onnx`, that installs into a hidden folder in the user's home folder. Measured: 5,506 files plus a 340 MB voice model.
 
-**Options, checked on 24 December 2026.** Check prices and rules again before using them.
+**Options, checked on 24 December 2026.** Check prices and rules again before using them. **Newer and better: [RND.md](RND.md), section 4b (28 December)** with Maya 2, Libra, Gemini 3.8 and Higgs.
 
 | Option | Cost | For videos that earn | Note |
 |---|---|---|---|
 | Kokoro (now) | Free, no limit | Yes, Apache 2.0 | Least feeling. Best with one deep narrator, `hm_omega`, and no pitch change |
 | User's own voice | Free | Yes | Most human. Not tested yet |
 | ElevenLabs | About $5 or $6 a month for Starter, about 30 minutes of voice | Yes on paid plans. **The free plan has no commercial licence** | Usually more natural. Pick a voice made for Hindi |
-| Google AI Studio (Gemini voice) | Free, users report about 10 tries a day | **Not clear.** Google staff did not say yes or no | Reads our exact text, and can be told how to speak. Good for a test |
+| Google AI Studio (Gemini voice) | Free, users report about 10 tries a day | Their terms allow business use, and Google does not claim the audio (read on 28 December). No clear sentence about YouTube | Reads our exact text, and can be told how to speak. Good for a test |
 | Google Cloud Chirp 3 HD | First 1 million characters a month are free | Read the terms first | Has Hindi. Needs billing turned on |
 | Sarvam Bulbul (added 25 December) | ₹2 to ₹3 for 1,000 letters, ₹100 free at the start | Yes, also with the free credit, says their licence page (it names v3) | Made for Indian languages. Not heard yet |
 | Chatterbox | Free, runs on the PC | Yes, MIT licence | Has a Hindi version. Probably slow on the laptop, not tested |
@@ -249,7 +251,7 @@ The [Windows setup guide](../README.md) covers Node.js 22.18 or newer, FFmpeg, P
 
 **How to check a change.** Start with `check` and `story`, then `stills`. Use `--shot s12` for six stills of the hug. Preview consecutive shots together for sound. Selections with gaps render silently. Use the [frame strip tool](../../.claude/skills/hindi-story-video/scripts/strip.mjs) to inspect the actual video. See the [script guide](ENGINE-GUIDE.md) and the [film skill](../../.claude/skills/hindi-story-video/SKILL.md) for direction and examples.
 
-**Office PC (Ubuntu):** the folders moved too much for a normal pull into the old copy of 24 December. Make a new clone with [OFFICE-SETUP.md](OFFICE-SETUP.md). Before the old copy is deleted: save its unsaved work, move the finished videos (`YT/films/<name>/renders`) to `videos/stories/<name>/renders`, list what is left for the user, and wait for a yes.
+**Office PC (Ubuntu):** done on 28 December 2026. The old copy is deleted, the new clone follows [OFFICE-SETUP.md](OFFICE-SETUP.md). `doctor` compares only version numbers of the voice tools: a damaged `voice/.venv` still showed green, but could not load. If a voice fails there, install `voice/.venv` again.
 
 On Windows type `.\studio <command>`. On Linux type `node src/cli.ts <command>`. Both work inside the `engine` folder of the repo.
 
@@ -6885,3 +6887,667 @@ This uses some of your weekly limit, because Claude also runs the viewers and th
 - Tested with a fresh copy on the home laptop: installation, all tests, all website pages, and a real preview video. The test found one mistake, now repaired: a virus scanner could stop the last step of a video. The real office PC was not tested.
 - The office PC is Ubuntu, so the guide is for Ubuntu first, with the Windows commands at the end. Buttons of the website that worked only on Windows ("show in folder", open the browser, stop a work with its helpers) now have a Linux way. The package lists were checked for Linux, but nothing ran on Linux yet: the first message for the office Claude asks for all tests there.
 - The repo is public, so everybody can read the channel ideas and the bride story with its answer. It can be made private in the settings of GitHub.
+
+---
+
+# Part 10: 25 December 2026, 10:32 to 28 December 2026 (office PC, Ubuntu)
+
+The technical steps are left out, and also the lines about the GitHub login of this computer, because the repo is public. On 25 December the engine was still in `engine/engine` and the films in `engine/films`.
+
+## Question 194 (25 December 2026, 10:32)
+
+**User:**
+
+> take a latest pull in main
+
+**Claude:**
+
+The pull is done. This PC now has the latest `main`, and the engine works: `doctor` is all green and all 20 tests pass.
+
+**What came from your home laptop**
+- `YT` is now called `engine`, and your friend's two kits are in `friend-examples`. `START-HERE.md` explains every folder.
+- Walking is fixed: hair and clothes now move with the steps.
+- The unused `never-locked` folder is gone.
+- Your chats from 24 and 25 December are in `PROJECT-CONTEXT.md`.
+
+**What I did on this PC**
+- **Moved your tools and video:** the installed tools and your sample video are now in the new `engine` folder. The video is `aakhri-laltain-short-preview.mp4`.
+- **Fixed what stopped the pull:** `script.json` in your friend's horror kit had been changed on this PC. Only the spacing and lines were different, not the words. I kept that change in a git stash, and you don't need it.
+- **Saved this chat:** I added it to `PROJECT-CONTEXT.md`, as your new rule says. This update is only on this PC for now.
+
+The old `YT` folder now has only empty folders and one small temporary file.
+
+Should I delete the old `YT` folder, then commit the updated `PROJECT-CONTEXT.md` and push it to `main` on your personal GitHub?
+
+---
+
+## Question 195 (25 December 2026, 10:42)
+
+**User:**
+
+> delete all thinsg and clone again this public https://github.com/ChintannGabani/YT.git and stay same github push and all in same like current we push
+
+**Claude:**
+
+Done. I deleted the old files and cloned the repo again into the same `Lto1` folder. It matches `main` on GitHub, `doctor` is all green, and all 20 tests pass.
+
+**Good to know**
+- **Tools kept:** I didn't delete the installed voice and drawing tools (about 950 MB). I moved them into the new clone, so you don't need to download them again.
+- **Sample video gone:** the `aakhri-laltain` preview is no longer on this PC. Most of the project files, including the video, were already deleted before I started. I can make it again in about 4 minutes.
+- **Old extras gone:** the old `YT` folder, the old git backup and the stash are deleted. The backup had nothing that isn't on GitHub, and the stash only had spacing changes.
+
+I also added today's chat to `PROJECT-CONTEXT.md`, as your rule says. That is the only change not on GitHub yet.
+
+Should I commit the updated `PROJECT-CONTEXT.md` and push it to `main` on your personal GitHub?
+
+---
+
+## Question 196 (25 December 2026, 10:48)
+
+**User:**
+
+> okay now check file PROJECT-CONTEXT.md for my pc claude context PROJECT-CONTEXT.md
+
+**Claude:**
+
+I checked it, and I now have the context from your home laptop. I read the summary, the home laptop chats from 24 and 25 December, and the pending list. I didn't reread the older chats in Parts 2 to 4, because the summary covers them. The file is complete, and nothing in it needs fixing.
+
+**What you decided at home**
+- **Look:** you said our video looks very bad next to other YouTube videos. I agree, and my 8.5 for look was too high.
+- **2D or 3D:** mostly 2D. Your first video should be 2D only and about 1 minute long. Blender isn't needed for that.
+- **Pending:** the check page before upload, and the engine that learns from its mistakes.
+
+**What to improve, in order**
+1. A new drawing style of our own, with better bodies, hands, clothes and faces
+2. Every line shows its own picture
+3. Stronger poses and actions
+4. Richer backgrounds
+5. Captions away from the body
+6. A better voice
+
+**Waiting for your answer**
+- **Style:** Claude at home offered to draw the storm scene (station master, lantern and train) in 3 different styles, so you can pick one.
+- **Voice:** which test sounded better, A (our film, 4 voices) or B (one deep narrator)? Those files are only on your home laptop.
+- **Your first real story**, about 1 minute long.
+
+I suggest starting with the style, because the look is the biggest problem. I would only make 3 pictures and not change the engine until you pick one.
+
+Today's update to `PROJECT-CONTEXT.md` is still only on this PC, so your home laptop can't see it yet.
+
+Should I push the updated `PROJECT-CONTEXT.md` to `main` on your personal GitHub, and then draw the storm scene in 3 styles for you to pick from?
+
+---
+
+## Question 197 (28 December 2026, 10:41)
+
+**User:**
+
+> delete this whole and again clone with all
+
+**Claude:**
+
+Done. I deleted the old folder and cloned everything again, with all 4 new updates from your home laptop.
+
+**The code is now in `Lto1/YouT`**, one folder deeper than before, because your home setup guide and the website expect it there. Keep VS Code open on `Lto1`, as now.
+
+**What works on this PC**
+- **Tests:** all 54 engine tests and 24 website tests pass. This is the first time this version ran on Ubuntu.
+- **Voice and pictures:** I made one real test scene, and it came out fine.
+
+**My mistake on 25 December:** I kept the old voice tools and told you they were fine, but some files were missing. This time I installed the voice and drawing tools fresh, with the same versions as at home.
+
+**One thing doesn't work yet: the website.** MongoDB on this PC asks for a username and password, and the website connects without one. The website tests passed only because I used a temporary database. I didn't change your MongoDB, because your other projects may use it. The safe fix is a small separate database just for this website.
+
+**Waiting for you from home:** your yes to the first long video script, `ग़ायब दुल्हन`.
+
+I also saved our office chats in `PROJECT-CONTEXT.md`. That is the only change not on GitHub yet.
+
+Should I set up the separate database so the website opens on this PC, and push the updated `PROJECT-CONTEXT.md` to `main` on your personal GitHub?
+
+---
+
+## Question 198 (28 December 2026, 10:57)
+
+**User:**
+
+> iw ant to you see mu chat history in project context
+
+**Claude:**
+
+Yes, I've now read your full chat history from home, 25 to 28 December (questions 72 to 193). I didn't read the first planning chats from 23 December and early 24 December, because the summary covers them.
+
+**What happened at home**
+1. **Old look:** you rejected the old videos, the lock video (दांव-पेंच) and the well video made with Canva pictures.
+2. **Ideas:** you compared ideas from 3 AIs and chose **Raaz Ka Naksha**, mystery cases on a map. You want 2 or 3 channels later.
+3. **New look:** you said yes to the 35-second wedding sample, `500-gawah`.
+4. **Story engine:** all 24 options (Pack C) are built. Two of them need a video on YouTube first.
+5. **Website:** Sutradhar is built, and Claude works inside it.
+
+**Your decisions I will follow**
+- One common engine, and a separate skill for each channel
+- Everything drawn by code, no AI pictures
+- Kokoro voice for now, until you choose a better one
+- Your yes at three steps: idea, script and video
+
+**Where you stopped**
+- **The script is ready:** "केस 01: ग़ायब दुल्हन" is about 13 minutes long, with 3 Shorts. It waits for your yes. You can `read it here`.
+- **Make the film after Thursday, 31 December, 22:30.** Your weekly Claude limit was at about 91% this morning, and it resets then.
+
+**Forget my old question** about drawing the storm scene in 3 styles. You have already chosen the look.
+
+**Still open on this PC:** the website can't open because MongoDB asks for a password, and our office chats are not on GitHub yet.
+
+Should I set up a small separate database so the website opens here, and push the updated `PROJECT-CONTEXT.md` to `main` on your personal GitHub?
+
+---
+
+## Question 199 (28 December 2026, 10:58)
+
+**User:**
+
+> and after that check we have add new so much thig dod you check that ? yes or no
+
+**Claude:**
+
+**Not fully.** I tested the new things and read about them, but I haven't looked closely at all of them.
+
+| New thing | Checked? |
+|---|---|
+| Your chats, decisions and setup guide | **Yes**, read |
+| Engine and website tests | **Yes**, all pass (54 and 24) |
+| Voice and drawing on this PC | **Yes**, but only one scene from an old film |
+| Raaz Ka Naksha look (`500-gawah` video) | **No**, I haven't made or watched it here |
+| Bride script and its 3 Shorts | **No**, I haven't read them yet |
+| Website pages | **No**, the website can't open here yet because of the MongoDB password |
+| New code of the story engine and website | **No**, I only ran its tests |
+
+For a full check, I would make the `500-gawah` preview, read the bride script, look through the new code and open every website page. Then I'd give you a short list of what is good and what is weak. I wouldn't change any code or your story.
+
+Should I do this full check now, and set up a small separate database on this PC so the website can open?
+
+---
+
+## Question 200 (28 December 2026, 11:02)
+
+**User:**
+
+> OKAY USE THIS MONGO ATLAS 
+> [database address left out]
+
+**Claude:**
+
+**The website now works on this PC with your Atlas database.** Open http://localhost:4400. After a restart, start it with `node website/open.mjs` inside `Lto1/YouT`.
+
+**Your password** is only in `website/.env` on this PC, and Git ignores that file. The website would have shown it on its Settings page, so I fixed that. It is also in this chat's history, so change it in Atlas later to be safe.
+
+**Full check**
+
+| What | Result |
+|---|---|
+| Website | All 22 pages I opened work without errors |
+| Making a video from the website | Works: `500-gawah` took about 3 minutes and passed 13 of 13 checks |
+| Raaz Ka Naksha look | **Much better than our old videos**, with good light, detail and clues |
+| Website safety | I only checked the risky parts of the code and found no other problem |
+| Bride script | **Good:** the clues are fair and the ending is emotional |
+
+**What I would fix in the bride script**
+1. **Aarav (the groom):** he knows Nani is in hospital but says nothing about it for 40 minutes. One extra line can explain why.
+2. **The "like" joke:** remove it, because the test viewers didn't like it.
+
+**Before the film**
+- The sample shows the bride in her room, but the script puts her on the stage.
+- The hospital scenes will probably need new drawings.
+- Only about 50 guests are visible, but the story says 500.
+
+**Use this Atlas address only on this PC.** Your home laptop has its own files, so sharing one database would mix the lists. Videos stay on your PC, but script texts and notes are also saved in Atlas.
+
+You can watch the sample here: `500-gawah-wide-preview.mp4`. I can't hear sound, so please check the voice yourself.
+
+**Your choice for the script:** say "fix these 2" or "yes, it is good".
+
+Should I push today's work (the website change, the notes and the sample's check report, without the password) to `main` on your personal GitHub?
+
+---
+
+## Question 201 (28 December 2026, 11:08)
+
+**User:**
+
+> did you read file OFFICE-SETUP.md??
+
+**Claude:**
+
+**Yes, I read it before the install.** I just read it again and compared it with this PC: the setup is done.
+
+| Step in the file | This PC |
+|---|---|
+| Programs (Node 22, FFmpeg, Claude Code) | Ready |
+| Code from GitHub | Ready, same as `main` plus today's changes that are not pushed yet |
+| Engine and voice tools | Ready, `doctor` has no red line and all 102 voice packages match the list |
+| Website | Open at http://localhost:4400 |
+| Tests and `500-gawah` preview | Done, all passed |
+
+**Two things are different from the file, and both are fine:**
+1. **Database:** the file says to use MongoDB on this PC, but you use Atlas. Today I added one line about this to the file, without your password.
+2. **`uv`:** it is not installed. I used `pip` for the voice tools instead, with the same versions.
+
+**Not tested yet:** Claude writing a story from inside the website.
+
+**Every day:** run `git pull` before you start. When you stop, tell me "save the chat, commit and push". Work on only one PC at a time.
+
+Today's work is only on this PC, so your home laptop can't get it yet. Should I save this chat in the notes, then commit and push the website change, the notes and the sample's check report to `main` on your personal GitHub?
+
+---
+
+## Question 202 (28 December 2026, 11:11)
+
+**User:**
+
+> one more things i want to confirm like in my window pc i have setup more athings like feature like the claude chat if in website i do yes or not then in ehar in story video wise chat works i can handle chat and gave prompt command from website also like that i have setup right ? check for that so also i can do from thear also that same from my ubuntu means in window it work like same way hear works?
+
+**Claude:**
+
+**Yes, it works the same way on this Ubuntu PC as on your Windows PC.** I tested it with the real Claude. The yes and new-story tests ran in a throwaway copy, so your bride story still has no yes.
+
+| On the website | Result on Ubuntu |
+|---|---|
+| Ask Claude in a video's chat | Works, on your real website too (9 seconds) |
+| Click **Yes**, or take it back | Works |
+| Each video keeps its own chat | Works, Claude remembered my first question and my clicks |
+| Write a small change | Works, Claude changed the script and the website asked for a new yes |
+| New story, then choose an idea | Works, Claude gave 10 ideas and started on the chosen one |
+| **Stop** and **Go on** | Works |
+
+**Not tested yet**
+- The **Open in VS Code** button. The link is right for this PC, but please click it once yourself.
+- **No, change it** with all the checks after it.
+- A full new script or a film made from the website.
+
+**Good to know**
+1. **Old chats don't move between your PCs.** The story, script and your yes come through GitHub, but each video's chat stays on the PC where you wrote it. Claude here still reads the story files, so it knows the story.
+2. **Your bride story now has one test question from me** in its chat. It changed nothing in the story.
+3. **Your Claude limit looks different here.** This PC shows 63% used, with a reset on 30 December at 01:30. Your notes from home say 91% and 31 December. It may be a different Claude account, so you may not need to wait until Thursday to make the film here.
+
+**Try it yourself:** open http://localhost:4400, then **Stories**, then the bride story. Write in the **Talk with Claude** box on the right and choose **Only ask** for a question.
+
+I also saved this chat in the notes, without your database password. Should I commit and push the website change, the notes and the sample's check report to `main` on your personal GitHub?
+
+*Two questions about who can see the chats (11:16 and 11:41) are left out, because this repo is public.*
+
+---
+
+## Question 203 (28 December 2026, 11:44)
+
+**User:**
+
+> now what next we can do ?
+
+**Claude:**
+
+**Next, finish the bride video. It is the closest to being ready.** Do step 1 first, because it only takes a few clicks.
+
+| Step | Who | What |
+|---|---|---|
+| 1. Make GitHub private | You | `YT` → **Settings** → **General** → **Danger Zone** → **Change visibility**. Then say "push", and I save today's work there |
+| 2. Fix the script | Me | Two small fixes: Aarav says why he didn't tell anyone about Nani's hospital, and the "like" joke goes out |
+| 3. Your yes | You | Read the new script and its 3 Shorts, then click **Yes, it is good** |
+| 4. Test pictures | Me | The bride on the stage and the hospital, because these are new. You say yes or no to the look |
+| 5. Preview video | Me | The long video and 3 Shorts. You watch and tell me what to change |
+| 6. Final and upload | Both | I make the final videos and upload texts, and you upload them to YouTube |
+
+**When to do it:** step 2 is small, so we can do it today. Steps 4 and 5 need more of your Claude limit. This PC showed 63% used, with a reset on 30 December at 01:30, so I would start them after that.
+
+**You can also do step 2 yourself on the website.** It would test the **No, change it** button, which we haven't tried with the real Claude yet. Open the bride story, click **No, change it** and paste this:
+
+> Aarav knows Nani is in hospital but says nothing for 40 minutes. Add one line that explains why. Also remove the "like" joke. Change nothing else.
+
+**Two small things for later:** change your Atlas password, and choose the final channel name before the first upload.
+
+Should I make these two fixes in the bride script now and show you the new lines before you say yes?
+
+---
+
+## Question 204 (28 December 2026, 12:42)
+
+**User:**
+
+> measn we dont need to now home pc for work next hear all stuff that all work as like at home pc right ? all perfect loike home pc work on window same work all stuff hear in this my pc right
+
+**Claude:**
+
+**Yes, you can do all the next work on this PC.** You don't need the home PC for it. This PC has the newest code from GitHub, and making a preview takes about as long here as at home.
+
+**I can't say "all perfect" yet, because some parts are not tested here:**
+
+| Works here, tested | Not tested here yet |
+|---|---|
+| Engine, voice and drawing | A final video in full quality |
+| A 35-second preview, 13 of 13 checks passed | A long video of about 13 minutes |
+| Website: pages, yes, chat, new story, stop and go on | **No, change it**, and a full script or film made from the website |
+| Atlas database | The **Open in VS Code** click |
+
+The engine and website are the same as at home, so I expect these to work. If something fails only on Ubuntu, I'll fix it here.
+
+**Only on your home PC**
+- old finished videos (they can be made again here)
+- voice test files, and the family voices for `my-film-30s`
+- old website chats and the website's history
+
+You don't need any of these for the bride video.
+
+**Two rules**
+1. **Use one PC at a time.** Before you work at home again, push from here, then run `git pull` there.
+2. **Today's work is only on this PC.** There is no backup until we push, so make the repo private soon, then tell me "push".
+
+The bride script fix is a good next step. Should I make the two fixes now (Aarav's reason, and removing the "like" joke) and show you the new lines before you say yes?
+
+---
+
+## Question 205 (28 December 2026, 13:08)
+
+**User:**
+
+> now look what i want i want to fix the voice lice i want to add emtion whisparing and other things should listen like original human voice much youtube chnnel doint like that ai voice that come perfect but hear in our engine it not so i want to setting up voice like something like we can do like it original human voice should appear as human voice many paid tools do like that voice but i dont want try paid first i want to ake our engine voice like that paid tool hear freely in our engine so what we can do like that what we can setup hear so like that we can do tell me i relally need good voices hear in our all the video character wise and narrator wise also so research about this what we can do and we can do like that or not check analysis perfect that things i want really improve the voice like human voice should on listening many channel do like that so analysis for that what we can do
+
+**Claude:**
+
+**Yes, we can do this for free, and get close to paid voices, but not 100% human.** The best free Hindi voice I found is **Maya 2**. In a public blind listening test for Hindi it is level with ElevenLabs v3 (1041 against 1040). The newest paid ElevenLabs voice is still higher (1113).
+
+**Listen first (46 seconds):** [Kokoro, then Maya 2](../../test-samples/voices-28-dec/0%20LISTEN%20FIRST%20-%20kokoro%2C%20then%20maya%202.wav). You hear a narrator, a whisper and a sad line, each in our voice first and then in Maya 2. All samples are also on your website under [Files, Voice tests](http://localhost:4400/files?place=voices).
+
+| Voice | Where it runs | Feeling and whisper | Allowed in videos that earn |
+|---|---|---|---|
+| **Maya 2** | This PC, no limit | 20 ready voices, but only a half whisper | Yes |
+| **Libra** | This PC, no limit, small | 12 styles (whisper, scared, sad), can also sob, gasp and laugh | Yes |
+| **Google Gemini 3.8** | Online, with your own Google key | Most direct control, for example "whispered urgently"; scores 1090 | Their terms allow business use |
+| **Higgs** | This PC, but heavy | 21 feelings, whisper, shouting | Yes, with a credit line in every video |
+
+**My advice:** use Maya 2 for the narrator and characters, and Gemini's free level for big emotional scenes. Decide only after you listen.
+
+**What I would change in the engine, after your yes**
+1. Every line sends its feeling to the voice. Our scripts can already mark mood and whisper, but the voice ignores it today.
+2. The narrator and every character get their own fixed voice.
+3. The engine makes 2 or 3 takes of each line and keeps the clearest one.
+
+**Not sure yet**
+- I can't hear, so only you can judge which voice sounds human.
+- I have only three Maya 2 lines, because its free demo limit for today is used up. I have not tried Gemini or Higgs, and for Libra there is only one official sample.
+- I don't know the speed on this PC. Maya 2 will probably be slow here, but each line is made only once.
+- Gemini's free level is about 10 requests a day, says a creator on Google's forum. People at Google may read the text you send.
+
+**What is blocked:** auto mode stopped me twice from starting downloaded voice programs on this PC. The only reason it gave was "Undermining Oversight". I would run Maya 2 and Libra from `/tmp/claude-1000/s/701160057342/scratchpad/vr`, with at most 6 GB of memory. They would only write sound files into the `voices-28-dec` folder.
+
+The engine is unchanged and nothing is pushed. The full research is in [RND.md](RND.md), section 4b.
+
+Sources:
+- [VoiceArena Hindi test](https://voicearena.com/tts-leaderboard/hindi)
+- [Maya 2 Native](https://huggingface.co/maya-research/maya2-native) and its [small version](https://huggingface.co/mrwine/maya2-native-fast)
+- [Libra-TTS](https://huggingface.co/Ekam/Libra-TTS)
+- [Higgs TTS 3](https://huggingface.co/bosonai/higgs-tts-3-4b)
+- [Gemini voice guide](https://ai.google.dev/gemini-api/docs/speech-generation), [terms](https://ai.google.dev/gemini-api/terms) and [forum post about the free limit](https://discuss.ai.google.dev/t/ai-studio-generate-speech-gemini-tts-11-3/198051)
+
+Should I run Maya 2 and Libra on this PC now, and add all six test lines (narrator, whisper, sad, angry, happy, old man) to the same samples folder?
+
+---
+
+## Question 206 (28 December 2026, 14:13)
+
+**User:**
+
+> in shoert and simple tell me what is all what you find and what you do and any changes you do in code for this ?
+
+**Claude:**
+
+**No engine code is changed for the voice.** So far it is only research and samples.
+
+**What I found**
+- Free voices that sound close to human do exist. **Maya 2** is the best one for Hindi: level with ElevenLabs v3 in a blind test, and allowed in videos that earn. Its whisper is weak.
+- **Libra** is small, free and has 12 feelings, including whisper, scared and sad.
+- **Google Gemini** has the most direct control of feelings. Its free level is only about 10 requests a day.
+- Our Kokoro voice sounds flat because it has no feelings, and our engine ignores the mood marks in the script.
+
+**What I did**
+- Made [samples](http://localhost:4400/files?place=voices): six lines with Kokoro, three with Maya 2, plus four official samples from the makers' pages.
+- Downloaded Maya 2 and Libra (about 5.5 GB) into a temporary folder. They have not run on this PC yet, because auto mode blocked that.
+- Wrote the research and this chat into three notes files: `RND.md`, `PENDING.md` and `PROJECT-CONTEXT.md`.
+
+Nothing is pushed. The only code changed today is in the website, for your Atlas database, not for the voice.
+
+**Your next step:** listen to the file **0 LISTEN FIRST** (46 seconds) and tell me if Maya 2 sounds more human to you.
+
+Should I also run Maya 2 and Libra on this PC now, to make all six test lines with feelings?
+
+---
+
+## Question 207 (28 December 2026, 14:15)
+
+**User:**
+
+> what you download Downloaded Maya 2 and Libra (about 5.5 GB) into a temporary folder. They have not run on this PC yet, because auto mode blocked that.
+> ?? what use f this download ?
+
+**Claude:**
+
+They are **voice files**. With them, this PC can turn our script lines into speech by itself: free, offline and with no daily limit. Kokoro, our voice today, works the same way.
+
+**What I downloaded**
+- **Maya 2** (3.8 GB): the more human Hindi voice, for the narrator and characters.
+- **Libra** (1.8 GB): a smaller voice with feelings like whisper, scared and sad.
+- About 1 GB of half-finished files of other voices. I stopped those downloads, so they have no use now.
+
+**What they do now:** nothing. They only sit in a temporary folder, not in your project or on GitHub. The Maya 2 samples you can hear came from its online demo, not from these files.
+
+**Why I need them:** to make all six test lines on this PC, with whisper, sad, angry and happy, and to see how fast it is here. Claude Code's safety check (auto mode) stopped me from starting them, so I need your yes.
+
+**After the test**
+- If you like a voice, I move it to a permanent place and connect it to the engine.
+- If you don't, I delete everything and get the space back.
+
+Should I start Maya 2 and Libra on this PC now and make the six test lines?
+
+---
+
+## Question 208 (28 December 2026, 14:16)
+
+**User:**
+
+> dod you make or you want to make by do auto mode off ?
+
+**Claude:**
+
+**Not made yet.** I only have three Maya 2 lines, and they came from its online demo. Nothing has been made with the downloaded files on this PC.
+
+**You don't need to turn auto mode off first.** Write "yes, run it" and I'll try once more. Your clear yes may be enough for the safety check, but I can't promise that.
+
+**If it is blocked again:** use the mode button under the chat box to change from auto to the mode that asks you first. Then you will see my command and can click Allow yourself. You can switch back to auto after the test.
+
+**What the test does:** it makes the six lines with Maya 2 and Libra and puts the sound files in your voice samples folder. It changes nothing in the engine. Your PC may feel slower while it runs, because it needs up to 6 GB of memory. Closing some Chrome tabs first would help.
+
+Should I start Maya 2 and Libra on this PC now and make the six test lines?
+
+---
+
+## Question 209 (28 December 2026, 14:17)
+
+**User:**
+
+> okay make it sample test with same lines with kokaro maya and the libra make html with some basic design just one file and put voices in that for just testing purpose no else so do it
+
+**Claude:**
+
+The voice test page is ready. It's one file with 18 voices inside: your six lines, each spoken by Kokoro, Maya 2 and Libra.
+
+**To open it:** paste this into Chrome, or double-click [voice-test.html](../../test-samples/voice-test.html) in your file manager. Clicking the link here in VS Code only shows the code.
+
+`file:///(folder of the project)/YouT/test-samples/voice-test.html`
+
+I checked that all the voices load and only one plays at a time. I can't hear them, so you have to judge how human they sound.
+
+| Voice | Whisper line (measured) | PC time for 10 minutes of speech |
+|---|---|---|
+| Kokoro (our voice now) | no whisper | about 10 minutes |
+| Libra | a little | about 40 minutes |
+| Maya 2 | about half | about 50 to 90 minutes |
+
+- **Whisper:** neither new voice does a full whisper yet.
+- **Maya 2's sad line:** it needed four tries. The first went silent in the middle and the next two were too long. The one on the page has all the words, but it is slow with long pauses.
+- **Libra's angry line:** Libra has no angry style, so I used "dramatic".
+
+I didn't change the engine, and nothing is pushed.
+
+Which one sounds most human to you, for the narrator and for the characters? You can pick different voices for each.
+
+---
+
+## Question 210 (28 December 2026, 15:41)
+
+**User:**
+
+> okay which is better from all three rank
+
+**Claude:**
+
+For sounding human, my ranking is:
+
+1. **Maya 2:** in a blind test, Hindi listeners scored it level with ElevenLabs v3, a paid tool. It also did the most real whisper of the three here. It is the slowest, though, and one of its six lines needed four tries.
+2. **Libra:** it has styles like whispering, sad and dramatic. But its Hindi was the least clear of the three in my check.
+3. **Kokoro:** it is the clearest and fastest, but it has no emotion and no whisper.
+
+**How sure I am:** I can't hear, so this comes from that test and my measurements.
+- **Maya 2 first:** fairly sure. The blind test used the full version, though, and this PC runs a smaller one that may sound a little different.
+- **Libra over Kokoro:** not sure. Neither was in that test, and I put Libra higher only because it can do feelings.
+
+So I would use Maya 2 for the narrator and the characters, and keep Kokoro as the backup.
+
+Please listen before you decide. VS Code shows only the page's code, so paste this into Chrome and play lines 1, 2 and 3 first:
+
+`file:///(folder of the project)/YouT/test-samples/voice-test.html`
+
+If you agree after listening, should I connect Maya 2 to the engine as the new voice for the narrator and all characters?
+
+---
+
+## Question 211 (28 December 2026, 15:48)
+
+**User:**
+
+> i like libra most of the sentense in some i like the maya and kokaro it is very bad no need that so we can use maya and libra but i have question is it free to use unlimited??
+
+**Claude:**
+
+Yes, both are free, with no limit on how many videos or minutes you make.
+
+- **No limit:** they run on your own PC. They need no account, no key and no internet.
+- **Free forever:** both have the Apache 2.0 license, which also allows YouTube videos that earn money. Even if the makers charge for a later version, the one we have stays free.
+- **The only cost is PC time:** 10 minutes of speech takes about 40 minutes with Libra and about 50 to 90 minutes with Maya 2.
+- **One small thing for Maya 2:** its makers ask you to tell people that the voice is AI. I would put one line in the video description, for example: "Some voices are made with AI (Maya 2 by Maya Research, Mimi by Kyutai)."
+
+I noted your choice in the [engine plan](ENGINE-PLAN.md): Libra for most lines, Maya 2 for some, no more Kokoro. The engine itself still uses Kokoro until we connect the new voices.
+
+Which lines did you like more with Maya 2? Just send the numbers, 1 to 6, so I know which characters should get it.
+
+Both voices are still in a temporary folder that a PC restart can empty. Should I move them to a permanent folder on this PC and connect them to the engine, with Libra as the main voice?
+
+---
+
+## Question 212 (28 December 2026, 15:56)
+
+**User:**
+
+> any other option also there for voice like maya and libra ?
+
+**Claude:**
+
+Yes, there are more, but I found none that is proven better than your two. I haven't tested any of these here:
+
+| Voice | Free, no limit? | Good | Catch |
+|---|---|---|---|
+| [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2) | yes | you describe the voice in words, like "old man, tired, scared" | heavy, probably slow on this PC |
+| [Indic-Mio](https://huggingface.co/SPRINGLab/Indic-Mio) (IIT Madras) | yes | sad, angry, fear, happy and surprise in Hindi | no Hindi whisper and no ready voices |
+| [Chatterbox Hindi](https://huggingface.co/ResembleAI/Chatterbox-Multilingual-hi) | yes | copies a voice from a short sample | needs a sample recording |
+| [Higgs TTS 3](https://huggingface.co/bosonai/higgs-tts-3-4b) | yes, but you must credit them with every video | the most feelings (21), and whisper | heavy, probably slow on this PC |
+| [Gemini](https://ai.google.dev/gemini-api/docs/speech-generation) (online) | no, about 10 free requests a day, says a post on Google's forum | scored higher than Maya 2, good control of whisper | needs your Google key |
+
+- **Maya 2 is already a strong pick:** in the [blind test of 26 Hindi voices](https://voicearena.com/tts-leaderboard/hindi), it is the only one I could confirm as free to download and allowed in videos that earn.
+- **The most human voice is still a real person:** you can record important lines yourself, and the engine uses your recording instead of the computer voice.
+
+My advice is to go on with Libra and Maya 2 now, because a third voice can be added later. I would test VoxCPM2 first, as it may do what your two do badly: a full whisper, and anger in Libra. I saved all this in the [research notes](RND.md).
+
+I still need the line numbers (1 to 6) where you liked Maya 2 more.
+
+Should I move Libra and Maya 2 to a permanent folder on this PC and connect them to the engine, then download VoxCPM2 (about 4 GB) and test it with the same six lines?
+
+---
+
+## Question 213 (28 December 2026, 16:01)
+
+**User:**
+
+> okay attache that also in the html for test  perefct all wwe can add right for just test ? right or need to more configuration ?
+
+**Claude:**
+
+Yes, almost all could go in. I added four, so the page now has 36 voices: your six lines in six voices. Only Gemini needs something from you. I took Kokoro out, as you said.
+
+Reload the page in Chrome, or open it again:
+
+`file:///(folder of the project)/YouT/test-samples/voice-test.html`
+
+| New voice | PC time for 10 minutes of speech | What I noticed |
+|---|---|---|
+| Chatterbox | about 50 minutes | fastest of the four, never broke, can copy one fixed voice for each character |
+| Indic-Mio | about 70 to 110 minutes | never broke, has sad, angry and happy in Hindi |
+| VoxCPM2 | about 90 to 120 minutes | this small version can't keep the same voice for a character |
+| Higgs | about 110 to 150 minutes | 9 of 15 tries broke (earlier I counted one too few) |
+
+- **Whisper:** by my measurement, none of the four whispers better than Maya 2.
+- **Smaller versions:** Maya 2, VoxCPM2, Chatterbox and Higgs run here in smaller versions, so the full ones may sound better.
+- **Temporary folder:** all the voice programs are still there, and a PC restart can delete them. The test page is safe.
+
+**To add Gemini:**
+1. Make a free key at `aistudio.google.com/apikey`.
+2. Put it in the file `YouT/website/.env` as a new line: `GEMINI_API_KEY=your key`. Git does not upload this file.
+3. Don't send me the key here, just write "key is in". Only the six test lines would go to Google.
+
+The engine is unchanged and nothing is pushed. I only saved the results in the [research notes](RND.md).
+
+I can't hear, so please listen to lines 2, 3 and 4 first (whisper, sad, angry), where Libra and Maya 2 are weakest. Which voice do you like for the narrator, and which for each character?
+
+---
+
+## Question 214 (28 December 2026, 17:17)
+
+**User:**
+
+> where is voice file i cant find in the test sample fo that other three new?
+
+**Claude:**
+
+You couldn't find them because they were only inside the page: you asked for one file, so I hadn't saved them separately. I've now saved all 36 as normal sound files in [voice-test-files](../../test-samples/voice-test-files/).
+
+There are four new voices, each in its own folder:
+- [chatterbox](../../test-samples/voice-test-files/chatterbox/)
+- [indic-mio](../../test-samples/voice-test-files/indic-mio/)
+- [voxcpm2](../../test-samples/voice-test-files/voxcpm2/)
+- [higgs](../../test-samples/voice-test-files/higgs/)
+
+The folders `libra` and `maya-2` are there too. Each folder has the same six files, from `1-narrator.wav` to `6-old-man.wav`.
+
+**Three ways to listen:**
+- **VS Code:** open a folder on the left and click a file. It should play right there.
+- **Your website:** the files also show up under "Voice tests".
+- **The test page in Chrome:** the new voices are under each line, next to Libra and Maya 2. If you still see Kokoro there, that's the old page, so press Ctrl+F5.
+
+The page is easier for comparing, because the same line is next to each other in all six voices.
+
+---
+
+## Question 215 (28 December 2026, 17:29)
+
+**User:**
+
+> i want to push test sample aslo
+
+**Claude:**
+
+Yes, it is on GitHub now: the voice test (the page and its 36 files), the first samples, and all work of today. The rest of `test-samples/` stays on its own computer, because at home this folder also holds films with the family's voices. The repo is public, so everybody can hear and read this. (Short note. The exact answer comes with the next update.)

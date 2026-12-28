@@ -230,9 +230,9 @@ The user asked for it before the story engine: one local admin panel for all cha
 
 ## 14. Still open
 
-0. **Is the look of the map right?** The user got one picture and a sample of about 32 seconds. No full case before a yes. Also open: the public name of the channel ("Raaz Ka Naksha" is taken as a handle), the detective pair, the next voice tool.
+0. **Is the look of the map right?** The user got one picture and a sample of about 32 seconds. No full case before a yes. Also open: the public name of the channel ("Raaz Ka Naksha" is taken as a handle), the detective pair.
 
 1. What kind of stories does the user want first, and how long?
 2. Acted film or illustrated narration for the first real film?
-3. Voice: the user has not chosen yet. All sample films use the computer voices.
+3. **Voice, chosen on 28 December 2026** after the same six lines in three voices (`../test-samples/voice-test.html`): Libra for most lines, Maya 2 for some, Kokoro no more. Both run on our own PC, are free and have no limit (Apache 2.0). Maya 2 asks for a line in the video description that the voice is made by AI. Later that day four more were tested (Chatterbox, Indic-Mio, VoxCPM2, Higgs), numbers in `RND.md` 4b. Still open: which characters get which voice. Not connected to the engine yet, so films still speak with Kokoro.
 4. Does the user already have a YouTube channel? The file `YT channels` in the repo root lists Chhayavatar (Hindu mythology in Hindi), Day One film (the reference channel, do not copy) and Maya Effect.

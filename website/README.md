@@ -57,6 +57,8 @@ The folders are the truth. MongoDB is a fast list of them, so everything can als
 
 If the database is deleted, the page reads the folders again. Only the last row is lost then.
 
+**Another database** (MongoDB with a password, or Atlas): write one line into the file `website/.env`: `SUTRADHAR_DB=` and the full address, with `/sutradhar` as the name of the database. Git ignores this file, and the page never shows the password. Use a different database on every computer.
+
 ## Good to know
 
 - It answers only on this computer. Other computers and other websites cannot use it, except your phone when you switch it on.

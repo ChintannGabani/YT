@@ -55,6 +55,67 @@ Seen as weak: the burst with "रुको!" goes over the top edge of the safe 
 
 **Opinion:** try your own voice for one line, and hear Sarvam with the same line in its [free playground](https://indus.sarvam.ai/api-playground/text-to-speech). Claude cannot hear, so only the user can decide this.
 
+### 4b. Human-like free voices with feeling (28 December 2026)
+
+**Asked by the user:** free voices that sound like real people, with whisper and feelings, for the narrator and every character, inside our engine. No paid tool first.
+
+**Short answer:** possible. The best free Hindi voice that may be used in videos that earn is **Maya 2 Native**. In a blind listening test it is level with ElevenLabs v3. Its weak point is acting: whisper and crying are only "best effort". Google's Gemini voice has a higher score and direct control for whisper, gasp and laugh, and a free level with a small daily limit. We have not tried it yet.
+
+**Blind test for Hindi** ([VoiceArena](https://voicearena.com/tts-leaderboard/hindi), people choose between two voices without names, read on 28 December 2026). Only a selection: Gemini is number 4 and Maya 2 number 10 of the whole list.
+
+| Voice | Score | Cost |
+|---|---|---|
+| Eleven v4 | 1113 | paid |
+| Gemini 3.8 Flash TTS | 1090 | paid, with a free level |
+| **Maya 2 Native** | **1041** | **free, open** |
+| ElevenLabs v3 | 1040 | paid |
+| Sarvam Bulbul v3 | 953 | paid, ₹100 free at the start |
+| OpenAI | 833 | paid |
+
+Kokoro, Libra, Higgs, VoxCPM2, ZONOS3 and Drama-3 are not in this list.
+
+**Free, and allowed in videos that earn**
+
+| Voice | Licence | Feeling and whisper | On our PCs |
+|---|---|---|---|
+| **[Maya 2 Native](https://huggingface.co/maya-research/maya2-native)** | Apache 2.0 | 20 ready voices (narrators Anirban, Vasant, Malini). `[whispers]`, `[sad]`, `[laughs]`, `[sighs]`, `[excited]`, only best effort | [Small version for a normal processor](https://huggingface.co/mrwine/maya2-native-fast): 3.7 GB, 4.5 GB of memory, 2.2 seconds of work for 1 second of speech on an Apple M5. It needs only packages that `voice/.venv` already has. Its makers have not checked its Hindi |
+| **[Libra-TTS](https://huggingface.co/Ekam/Libra-TTS)** | Apache 2.0 | 8 voices, 12 styles (whispering, frightened, sad, dramatic, documentary, no angry), and `<laugh>`, `<sob>`, `<gasp>`, `<sigh>`, `<shout>` inside a line | 1.8 GB, faster than real time on a Mac processor. Also only packages that we have |
+| **[Gemini 3.8 Flash TTS](https://ai.google.dev/gemini-api/docs/speech-generation)** (online) | [Terms](https://ai.google.dev/gemini-api/terms): business use, Google does not claim the audio, no ban for the free level | from its guide, not tried by us: a style for each part ("whispered urgently"), `<gasp>`, `<laugh>`, 30 voices, a library with hundreds, or a voice from a description | Needs a Google key of the user. Free: [10 requests a day, says a creator on Google's forum](https://discuss.ai.google.dev/t/ai-studio-generate-speech-gemini-tts-11-3/198051), it was cut on 3 November. People at Google may read the free texts. [Paid](https://ai.google.dev/gemini-api/docs/pricing): about $0.27 for 10 minutes of speech from January 2027 |
+| [Higgs TTS 3](https://huggingface.co/bosonai/higgs-tts-3-4b) | Free for creators, but every video needs a visible credit line | the most tags: 21 feelings, whispering, shouting, pauses | 5.1 GB, probably slow |
+| [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2) | Apache 2.0 | makes a voice from a description | 3 GB and more, probably slow |
+| [ZONOS3-Mini](https://huggingface.co/Zyphra/ZONOS3-Mini) | Apache 2.0 | weak: its makers measured that "scared" is heard as fear in 8 % of tries, "angry" in 17 % | 1.2 GB |
+| [Indic-Mio](https://huggingface.co/SPRINGLab/Indic-Mio) (IIT Madras) | Apache 2.0 | `<happy> <sad> <angry> <fear> <surprise>` for Hindi, whisper only in English | small |
+| [Chatterbox Hindi](https://huggingface.co/ResembleAI/Chatterbox-Multilingual-hi) | MIT | copies a voice from a short sample, with a dial for strong or weak feeling. Puts a mark into every sound that nobody hears | 2 to 3.6 GB |
+| [Mithi v2 Flash](https://huggingface.co/Oomni/mithi-v2-flash) | Apache 2.0 | nothing to set. 10 voices, built with Maya 2 | 0.2 GB, fast on a normal processor |
+
+**Not allowed in videos that earn:** OmniVoice, Voxtral 4B TTS, Rumik-OSS-1, DhVaani, Breeze-TTS-2, Fish S2 Pro, Gradium Phonon, XTTS v2, voxtream3. **Too big for us:** Drama-3, ZONOS3-Small.
+
+**Free graphics cards online:** [Google Colab](https://research.google.com/colaboratory/faq.html) works for made-up voices (no copies of real people), but a card is not promised. [Kaggle](https://www.kaggle.com/terms) is only for "personal, non-commercial use", so not for our channels.
+
+**Measured on the office PC** (i5-6500, no graphics card), 28 December 2026. Six new lines (not from any story of ours), all in one page: `../../test-samples/voice-test.html`, also on GitHub (Kokoro is no longer in it).
+
+| Voice | Work for 1 second of speech | Memory | Letters that Whisper small heard wrong, average | Whisper line: how much is still normal voice (a real whisper is near 0) | Broken tries |
+|---|---|---|---|---|---|
+| Kokoro | about 1 s | not measured | 14 % | 94 % | none |
+| **Libra** | about 4 s | 2.3 GB | 21 % | 63 % | none |
+| **Maya 2**, small version | 5 to 9 s | 4.2 GB | 17 % | 44 % | 3 of 9 |
+| [Chatterbox v3](https://huggingface.co/Masterx/chatterbox-multilingual-v3-ONNX), small version | about 5 s | 2.1 GB | 18 % | 84 % | none |
+| Indic-Mio | 7 to 11 s | 4.1 GB | 20 % | 75 % | none |
+| [VoxCPM2](https://huggingface.co/danyalmalik/VoxCPM2-ONNX-WebGPU), small version | 9 to 12 s | 2.4 GB | 21 % | 81 % | none |
+| [Higgs 3](https://huggingface.co/onnx-community/higgs-audio-v3-tts-4b), small version | 11 to 15 s | 4.6 GB | 18 % | 88 % | 9 of 15 |
+
+None of the four newer ones whispers better than Maya 2. Chatterbox, Indic-Mio and Higgs copied made-up Libra voices from a short sample. The small VoxCPM2 cannot copy a voice, and its page says that the voice can change from one line to the next, so it does not fit a character with many lines. The small Chatterbox has no hidden mark in the sound, its makers ask to add it.
+
+**The user listened and chose:** Libra for most lines, Maya 2 for some, Kokoro is "very bad". Claude cannot hear.
+
+**To remember for the engine:** the sad line of Maya 2 needed four tries (one went silent in the middle, two were too long), so every take needs a check for silence and length. The sad line of Libra was the least clear (38 % wrong letters). Libra has no angry style.
+
+**More options, looked up on 28 December 2026:** of the 26 voices in the blind test for Hindi, Maya 2 is the only one that we could confirm as a free download that may be used in videos that earn. The credit for Higgs may stand in the video description, but not hidden at the bottom.
+
+**Not tested:** Gemini (needs a Google key of the user), the full versions of Maya 2, VoxCPM2, Chatterbox and Higgs, Mithi.
+
+**How it would go into the engine:** a line already has `mood` and `whisper` in `src/types.ts`, but `src/voice.ts` does not send them to the voice. So: send them, add them to the cache key, write one function for the new voice in `voice/tts.py`, and give every person in the box one fixed voice. Make two or three takes of each line and keep the clearest one.
+
 ## 5. YouTube
 
 *Read* on YouTube's own [monetization page](https://support.google.com/youtube/answer/1311392). These do not earn:

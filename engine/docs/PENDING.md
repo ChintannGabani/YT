@@ -121,3 +121,24 @@ It cannot know by itself if a story is boring or a face looks strange. That need
 
 - Which settings it may change alone, and the limits for each.
 - How many tries before it stops and asks.
+
+---
+
+## 3. A human voice with feeling
+
+**Status:** started. Asked for on 28 December 2026. The research and all numbers are in [RND.md](RND.md), section 4b.
+**Chosen by the user on 28 December:** Libra for most lines, Maya 2 for some, no more Kokoro ("very bad"). The engine still speaks with Kokoro.
+
+### The steps
+
+1. Done: Libra, Maya 2, Chatterbox, Indic-Mio, VoxCPM2 and Higgs spoke the same six lines on the office PC. Listen: `test-samples/voice-test.html` in a browser, or `test-samples/voice-test-files/`.
+2. The user says which voice the narrator and each person gets (which lines were better with Maya 2, and if one of the four newer voices is good).
+3. If the user makes a free Google key: the same lines with Gemini 3.8 Flash TTS. The key goes into `website/.env`, never into Git.
+4. With a yes: move the voice files from the temporary folder of the office PC to a permanent place. A restart can delete them, then they are downloaded again (Libra 1.8 GB, Maya 2 3.8 GB).
+5. Connect them: `mood` and `whisper` of a line go to the voice, one fixed voice for each person, a check of every take for silence and length.
+6. Make 10 to 20 seconds of a real scene. Only after a yes: the whole video.
+
+### Still to decide
+
+- One voice tool for everything, or Gemini for the big scenes and an offline voice for the rest.
+- Whether a line in the video description that names the voice tool is fine (Higgs needs it).

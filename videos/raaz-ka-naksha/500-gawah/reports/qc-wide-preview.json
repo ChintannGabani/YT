@@ -12,13 +12,13 @@
       "name": "frames",
       "ok": true,
       "level": "error",
-      "text": "757 of 757 frames"
+      "text": "843 of 843 frames"
     },
     {
       "name": "frame rate",
       "ok": true,
       "level": "error",
-      "text": "24.00050727624362 per second"
+      "text": "23.99703951113979 per second"
     },
     {
       "name": "format",
@@ -36,7 +36,7 @@
       "name": "length",
       "ok": true,
       "level": "error",
-      "text": "31.54 s, planned 31.54 s"
+      "text": "35.13 s, planned 35.13 s"
     },
     {
       "name": "black picture",
@@ -54,13 +54,13 @@
       "name": "loudness",
       "ok": true,
       "level": "error",
-      "text": "-14.1 LUFS, target -14"
+      "text": "-14.2 LUFS, target -14"
     },
     {
       "name": "peak",
       "ok": true,
       "level": "error",
-      "text": "-1.7 dB"
+      "text": "-1.8 dB"
     },
     {
       "name": "silence",
@@ -72,15 +72,15 @@
       "name": "voice is clear",
       "ok": true,
       "level": "warn",
-      "text": "voice is 10.2 dB above music and effects"
+      "text": "voice is 10.1 dB above music and effects"
     },
     {
       "name": "real voice",
       "ok": true,
       "level": "warn",
-      "text": "6 lines"
+      "text": "9 lines"
     }
   ],
   "passed": true,
-  "time": "2026-12-26T19:26:48.720Z"
+  "time": "2026-12-28T05:37:15.156Z"
 }

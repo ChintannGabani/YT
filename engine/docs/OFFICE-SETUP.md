@@ -115,7 +115,7 @@ me in simple English what works and what does not.
 | `story/claude.json`, `story/talk.jsonl` | nothing. The website starts a new chat for each video and reads the story files |
 | `check/usage.json`, `website/.cache`, `videos/_bin` | nothing |
 | the family voices of `my-film-30s` | stay at home. The repo is public |
-| `test-samples` | stay at home |
+| `test-samples`, except the voice test of 28 December | stay on their own computer |
 
 The MongoDB database is also not on GitHub. The website makes its list again from the folders. Only its history, old text versions, settings and the phone password start new.
 
@@ -126,6 +126,7 @@ The MongoDB database is also not on GitHub. The website makes its list again fro
 | `Unknown file extension ".ts"` or "Node.js is too old" | `nvm use 22` |
 | a voice package finds no fitting version | the `.venv` has another Python. Delete `voice/.venv` and do part 3 again with `--python 3.12` |
 | the website says the database is not connected | `sudo systemctl start mongod` |
+| MongoDB asks for a user name and password, or you want Atlas | write `SUTRADHAR_DB=<full address>/sutradhar` into `website/.env`. Never into another file: the repo is public |
 | Claude does not start from the website | type `claude` in a terminal and log in |
 | "Port 4400 is busy" | the website is open already |
 

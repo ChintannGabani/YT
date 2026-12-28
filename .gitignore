@@ -1,5 +1,10 @@
-# only on this computer, never uploaded
-test-samples/
+# test clips stay on their own computer: this folder can hold private sounds, on the home laptop also the family's voices
+test-samples/*
+# only these voice tests go to GitHub (the user asked for it on 28 December 2026)
+!test-samples/README.md
+!test-samples/voice-test.html
+!test-samples/voice-test-files/
+!test-samples/voices-28-dec/
 
 # videos: the script, the pictures and the voice recordings are kept; big files that can be made again are not
 videos/*/*/renders/
