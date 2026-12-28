@@ -115,7 +115,7 @@ me in simple English what works and what does not.
 | `story/claude.json`, `story/talk.jsonl` | nothing. The website starts a new chat for each video and reads the story files |
 | `check/usage.json`, `website/.cache`, `videos/_bin` | nothing |
 | the family voices of `my-film-30s` | stay at home. The repo is public |
-| `test-samples`, except the voice test of 28 December | stay on their own computer |
+| the older clips in `test-samples` | still only on the home laptop. Git no longer ignores the folder, so they come with the next push from there. Delete this line then |
 
 The MongoDB database is also not on GitHub. The website makes its list again from the folders. Only its history, old text versions, settings and the phone password start new.
 

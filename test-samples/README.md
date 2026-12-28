@@ -1,6 +1,10 @@
-# Voice tests
+# Test samples
 
-**All voices here are made by AI. The Higgs sounds were created with Boson AI's Higgs Audio: https://www.boson.ai/higgs-audio.** They are only for comparing. The voices that copy used made-up Libra voices, not a real person.
+Everything in this folder goes to GitHub, and the repo is public. A single file must stay under 100 MB.
+
+## Voice tests of 28 December 2026
+
+**All voices in these tests are made by AI. The Higgs sounds were created with Boson AI's Higgs Audio: https://www.boson.ai/higgs-audio.** They are only for comparing. The voices that copy used made-up Libra voices, not a real person.
 
 | What | How to use it |
 |---|---|
@@ -19,4 +23,8 @@
 | Kokoro | [hexgrad](https://huggingface.co/hexgrad/Kokoro-82M) | Apache 2.0 |
 | Svara, one official sample | [Kenpath](https://huggingface.co/kenpath/svara-tts-v1) | Apache 2.0 |
 
-The results are in [engine/docs/RND.md](../engine/docs/RND.md), section 4b. Only these files of the folder go to GitHub, everything else in it stays on its own computer.
+The results are in [engine/docs/RND.md](../engine/docs/RND.md), section 4b.
+
+## Older clips
+
+The older tests (sounds, drawing styles, stories, first voices) are still only on the home laptop. They come with the next push from there.

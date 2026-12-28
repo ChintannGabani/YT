@@ -32,7 +32,7 @@ YouT/
 | `website/` | The code of the website | No, Claude changes it |
 | [engine/docs/OFFICE-SETUP.md](engine/docs/OFFICE-SETUP.md) | **Another computer (office):** what to install, how to get the code, the first message for Claude there | Yes, one time on each new computer |
 | `friend-examples/` | A friend's two kits (divine and horror) | Only to look at. Not ours, do not copy |
-| `test-samples/` | Voice tests. The one of 28 December is on GitHub ([what is what](test-samples/README.md)), everything else in it stays on its own computer | Only to listen |
+| `test-samples/` | Tests of voices, sounds and pictures ([what is what](test-samples/README.md)). Everything in it goes to GitHub | Only to look and listen |
 
 `YT channels` is a list of YouTube channels to look at. `CREDITS.md` says who made what.
 

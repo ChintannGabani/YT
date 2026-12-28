@@ -1,6 +1,6 @@
 # YouTube animation project: summary and full chats
 
-Last updated on 28 December 2026, 17:34 (Indian time). Start with [the current films](#films-on-this-pc), [the workflow](#how-one-script-becomes-a-video) or [open decisions](#3-what-is-waiting). The dated chats follow Part 1.
+Last updated on 28 December 2026, 17:40 (Indian time). Start with [the current films](#films-on-this-pc), [the workflow](#how-one-script-becomes-a-video) or [open decisions](#3-what-is-waiting). The dated chats follow Part 1.
 
 | Part | When | Where | What |
 |---|---|---|---|
@@ -80,7 +80,7 @@ idea → story engine: script, Shorts, report (user says yes) → film.json → 
 
 **Export is blocked for the two versions of कल की चिट्ठी.** `src/originality.ts` sees them as two almost equal stories (72%, the limit is 50%).
 
-**Working on another computer.** Follow [OFFICE-SETUP.md](OFFICE-SETUP.md): programs, exact versions, first message for Claude, daily steps. All work up to 28 December 2026, 17:34 is on GitHub (`main`). Not there: rendered videos, caches, installed tools, `test-samples/` (only the voice test of 28 December is there), the Claude chat numbers of the website and the family voices of `my-film-30s`. The folders were moved on 26 December (`engine/films/` is now `videos/stories/`, `engine/engine/` is now `engine/src/`), see `ENGINE-PLAN.md`.
+**Working on another computer.** Follow [OFFICE-SETUP.md](OFFICE-SETUP.md): programs, exact versions, first message for Claude, daily steps. All work up to 28 December 2026, 17:40 is on GitHub (`main`). Not there: rendered videos, caches, installed tools, the older clips of `test-samples/` (still only on the home laptop), the Claude chat numbers of the website and the family voices of `my-film-30s`. The folders were moved on 26 December (`engine/films/` is now `videos/stories/`, `engine/engine/` is now `engine/src/`), see `ENGINE-PLAN.md`.
 
 ## 2. Decisions and opinions so far
 
@@ -115,7 +115,7 @@ idea → story engine: script, Shorts, report (user says yes) → film.json → 
 3. **Channel name.** The handle "Raaz Ka Naksha" is taken on YouTube. The names of the people are also only drafts.
 4. **Other channels.** The user wants 2 or 3 channels on separate Google accounts. Nothing is chosen beyond the first. All ideas are in [CHANNEL-IDEAS.md](../../CHANNEL-IDEAS.md).
 5. **Old films.** Do the three old samples and the "soft" drawing stay?
-6. **GitHub.** Push only when the user asks. The repo is public: the channel ideas (also `ideas.json` from the website) and the bride story with its answer are visible since 28 December, and ask before the family voice recordings go up (Git ignores them now). The user can make the repo private in the GitHub settings.
+6. **GitHub.** Push only when the user asks. The repo is public: the channel ideas (also `ideas.json` from the website) and the bride story with its answer are visible since 28 December, and ask before the family voice recordings of `my-film-30s` go up (Git ignores them now). On 28 December, 17:38, the user decided that the whole folder `test-samples/` goes to GitHub, so it is no longer in `.gitignore`. The older clips come with the next push from the home laptop. `test-samples/voice-test/` there has the real voices of the family (for example `3-all-your-voices.mp4`): say this to the user in one line before that push. The user can make the repo private in the GitHub settings.
 7. **Website, what the user thinks.** Name, logo and look are Claude's choice and can change. Not there: automatic upload to YouTube.
 8. **Later work:** a check page before upload and an engine that learns, in [PENDING.md](PENDING.md).
 9. **Database on the office PC: solved on 28 December.** The website there uses the user's own MongoDB Atlas (cloud). The address with the password is only in `website/.env` on that PC, never in Git. The home laptop keeps its local MongoDB. Do not use the same address on both computers: each has its own files, and the lists would mix. Videos stay in the folders; lists, script texts, notes and old versions are in Atlas.
@@ -7550,4 +7550,24 @@ The page is easier for comparing, because the same line is next to each other in
 
 **Claude:**
 
-Yes, it is on GitHub now: the voice test (the page and its 36 files), the first samples, and all work of today. The rest of `test-samples/` stays on its own computer, because at home this folder also holds films with the family's voices. The repo is public, so everybody can hear and read this. (Short note. The exact answer comes with the next update.)
+**Done, the test samples are on GitHub now:** [test-samples](https://github.com/ChintannGabani/YT/tree/main/test-samples)
+
+- **What went up:** the voice test page, its 36 voice files and the first samples. Today's chat notes and the website change for MongoDB Atlas went up too, about 47 MB in total. I checked every file, and your database login is not in any of them.
+- **What did not go up:** all other clips in `test-samples`. On your home laptop that folder also has films with your family's voices, so I changed [.gitignore](../../.gitignore) to let only these voice tests through.
+- **To listen at home:** run `git pull`, then open `test-samples/voice-test.html` in a browser. GitHub itself only shows the page's code.
+
+**Your repo is public:** anyone can download these voices and read the chat notes. To change that, go to Settings → General → Change visibility on GitHub.
+
+Next I need your choice: which voice should the narrator get, and which one each character?
+
+---
+
+## Question 216 (28 December 2026, 17:38)
+
+**User:**
+
+> fully remor test sample remove git igonre let it push on github
+
+**Claude:**
+
+Done: `test-samples/` is out of `.gitignore`, so everything in this folder goes to GitHub from now on. On the office PC all of it was there already. The older clips are only on the home laptop and come with the next push from there. One of them has the real voices of the family, and the repo is public. (Short note. The exact answer comes with the next update.)
