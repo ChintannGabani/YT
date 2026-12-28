@@ -128,6 +128,7 @@ It cannot know by itself if a story is boring or a face looks strange. That need
 
 **Status:** started. Asked for on 28 December 2026. The research and all numbers are in [RND.md](RND.md), section 4b.
 **Chosen by the user on 28 December:** Libra for most lines, Maya 2 for some, no more Kokoro ("very bad"). The engine still speaks with Kokoro.
+**29 December:** the user has the ElevenLabs Starter plan, with half price through the MCP until 31 December. The first scripts get ElevenLabs voices, saved as files in `voice/recorded/` of the film. Libra and Maya 2 stay the free way for later. Details: Part 1 of [PROJECT-CONTEXT.md](PROJECT-CONTEXT.md).
 
 ### The steps
 

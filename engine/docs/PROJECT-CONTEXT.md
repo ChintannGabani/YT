@@ -1,6 +1,6 @@
 # YouTube animation project: summary and full chats
 
-Last updated on 28 December 2026, 17:45 (Indian time). Start with [the current films](#films-on-this-pc), [the workflow](#how-one-script-becomes-a-video) or [open decisions](#3-what-is-waiting). The dated chats follow Part 1.
+Last updated on 29 December 2026, 01:47 (Indian time). Start with [the current films](#films-on-this-pc), [the workflow](#how-one-script-becomes-a-video) or [open decisions](#3-what-is-waiting). The dated chats follow Part 1.
 
 | Part | When | Where | What |
 |---|---|---|---|
@@ -14,6 +14,7 @@ Last updated on 28 December 2026, 17:45 (Indian time). Start with [the current f
 | 8 | 26 December 2026, 01:06 to 11:58 | home laptop, second Claude chat | The Notion tool list, three sound repos checked, real sounds built into the engine |
 | 9 | 26 December 10:23 to 28 December 09:58, 2026 | home laptop | Canva check, 15 channel ideas ranked, rejected samples, then Raaz Ka Naksha: one engine with one skill for each channel, the lit map drawn by code, the look sample, the options for a story engine, and the website Sutradhar |
 | 10 | 25 December 10:32 to 28 December 2026 | office PC (Ubuntu) | Pull, new clone, reading the context; then the clone of the 28 December version, tested on Linux, website with MongoDB Atlas, full check, Claude chat on the website, research for a human voice, voice test with six voices |
+| 11 | 28 December 10:00 to 29 December 01:47, 2026 | home laptop | Pull of the office work, scores of the voices, ElevenLabs connected, its plans, the Starter plan and the half price until 31 December, plan for three scripts |
 
 **How this file is kept up to date:** the user wants every new chat added here each time, by date and time. The rule is number 10 in `../CLAUDE.md`. New chats go at the end, and Part 1 is corrected at the same time.
 
@@ -47,6 +48,16 @@ YouT/
 ```
 
 **Current work: the first long video, "केस 01: ग़ायब दुल्हन".** Before it came the look sample `500-gawah` (35 seconds, wide); the user said yes to this look on 27 December and wants long videos in this style. On 28 December the script was written through the new story engine: about 12.9 minutes and three Shorts in [case-01-dulhan/story](../../videos/raaz-ka-naksha/case-01-dulhan/story/script.md), 99 points, no stop sign. **It waits for the user's yes** (chat or website). No film before that yes.
+
+**Plan until 31 December 2026 (agreed on 29 December): first scripts, then their voices.** The user bought the ElevenLabs Starter plan. Until 31 December, voices, music and sound effects made through the ElevenLabs MCP in Claude cost **half the credits**. Tested on 29 December: 30 characters used 15 credits on Eleven v4.
+
+- Credits on 29 December, 01:30: about 39,480. The month ends on 29 January 2027, about 01:15. The user must cancel before that (by 27 January) to avoid the full price of ₹528.
+- Order: 1. the user's yes to the bride script (two proposed fixes: a clearer reason for Aarav about Nani's hospital, and no "like" joke), 2. two more ideas and scripts, 3. one short test line for each person, 4. all voices, two tries for each line, before the evening of 31 December. No voice before the final yes. Pictures and video come after.
+- Only voices made while the plan is paid may be used in videos that earn. The five first test lines were made on the Free plan: only for testing.
+- Speech costs 1 credit for each character (spaces, matras and mood tags count too). The website and the API of ElevenLabs have no discount.
+- **On the office PC the MCP is not connected yet.** Tell Claude there: "Set up ElevenLabs using the guide at https://github.com/elevenlabs/plugin/blob/main/INSTALL.md", then sign in with the same ElevenLabs account in the browser. No key is needed.
+- Scores by measurement (Claude can't hear; five lines, without the sad one): ElevenLabs v4 8.0, Libra 7.6, Maya 2 6.8, Indic-Mio 6.5, Higgs 6.1, Chatterbox 5.8, VoxCPM2 5.6. Voices used in the test: Viraj (narrator), Meher (whisper), Danish Khan (angry), Munni (child), Grandpa Danish (old man), Vidya (planned for the mother).
+- The page with ElevenLabs inside (`test-samples/voice-test.html` and `voice-test-files/elevenlabs/`) is only on the home laptop. The page on GitHub still has six voices.
 
 **The story engine is built (28 December, Pack C, options 1 to 24).** `studio write …`, guide: [STORY-ENGINE.md](STORY-ENGINE.md). Card, ten titles, question map, script, four fresh viewers, story breaker, repairs, two or three Shorts, one-page report, rule book, exam. 18 and 23 only have a place for numbers until videos are uploaded.
 
@@ -7612,3 +7623,1248 @@ Still open: which voice should the narrator get, and which one each character?
 **Claude:**
 
 No, `.gitignore` needs nothing more. What is left in it must stay: tools that each PC installs itself, finished videos and temporary files, private chats, the database login and the family recordings of `my-film-30s`. Both PCs make the same video: `500-gawah` has 843 frames and 35.13 seconds at home and here. What is still different is in the new table in Part 1, "Are both PCs the same?". (Short note. The exact answer comes with the next update.)
+
+---
+
+# Part 11: 28 December 2026, 10:00 to 29 December 2026, 01:47 (home laptop)
+
+The technical steps are left out. The first messages were written before the pull of the office work. At 09:58 the user also said: "Do fast ypu take 1 hour for it": small requests must be done fast. The user sometimes sent screenshots; the answers say what was in them.
+
+---
+
+## Question 218 (28 December 2026, 10:00)
+
+**User:**
+
+> Did you write the md file right yea or no?
+
+**Claude:**
+
+Yes. It is on GitHub too: [OFFICE-SETUP.md](../../engine/docs/OFFICE-SETUP.md)
+
+One thing is still open: I could not test its steps on a real Ubuntu PC.
+
+---
+
+## Question 219 (28 December 2026, 10:01)
+
+**User:**
+
+> I dont need to ise i just want to enhance the our engine story script engine and overall engine so for that its fine right?
+
+**Claude:**
+
+**Yes, that's fine.** To improve the story engine and the main engine, you need less setup:
+
+| Need | Skip for now |
+|---|---|
+| Git, Node 22, FFmpeg, Claude Code | MongoDB and the website |
+| `npm ci` in `engine` | Voice tools (only needed for videos with voice) |
+
+Without the voice tools, `doctor` shows one red line for them. You can ignore it. The engine tests passed here without them.
+
+Get the code as in part 2 of the file, then give the office Claude this message instead of the one in part 4:
+
+```
+This is my office PC (Ubuntu). I only want to improve the story engine and the main
+engine. Skip MongoDB, the website and the voice tools.
+
+Read YouT/engine/CLAUDE.md, YouT/engine/docs/STORY-ENGINE.md and Part 1 of
+YouT/engine/docs/PROJECT-CONTEXT.md. Check Git, Node 22, FFmpeg and Claude Code, and
+ask me before you install anything. Then run "npm ci" and "npm test" in YouT/engine
+and tell me the result. Do not rebuild the engine, only improve it.
+```
+
+- **Claude limit:** writing or checking a real story uses your weekly limit. It was at about 91 % last night and starts new on Thursday, 31 December, 22:30. Code changes use it too, but `npm test` doesn't.
+- **Website:** it uses the same engine. If you change the story engine in the office, run the website tests at home after the pull.
+
+---
+
+## Question 220 (28 December 2026, 19:47)
+
+**User:**
+
+> i have do pull now check the all the new stuff that come and read project context file i have research about the voice and fron my office pc i have found multiple thing you can check that and get context what we have new and list out the new things which come in pull
+
+**Claude:**
+
+**I have read everything from the office, and the pulled version works here:** all tests pass (55 engine, 24 website). The website is running again with the new code.
+
+## What is new
+| What | Detail |
+|---|---|
+| **Voice test page** | Your six lines in six voices. Open [voice-test.html](../../test-samples/voice-test.html) in Chrome |
+| **Voice files** | The same 36 sounds in [voice-test-files](../../test-samples/voice-test-files/), plus the first samples in `voices-28-dec` |
+| **Voice research** | [RND.md](../../engine/docs/RND.md) section 4b, and the next steps in [PENDING.md](../../engine/docs/PENDING.md) point 3 |
+| **Website** | Can use MongoDB Atlas through `website/.env` and never shows the password. No database login is in the pulled files. Home keeps its local MongoDB |
+| **Ubuntu** | Engine, website, Claude chat and the `500-gawah` preview work there |
+| **Git** | `test-samples` is no longer ignored |
+| **Project context** | Your office chats, and a table of what differs between the two PCs |
+
+## Voice: what you found
+- **Your choice:** Libra for most lines, Maya 2 for some, no more Kokoro. Both are free without a limit and allowed in videos that earn.
+- **Weak points:** neither does a full whisper. Libra has no angry style, and its sad line was the least clear. Maya 2 broke in 3 of 9 tries.
+- **Time on the office PC:** 10 minutes of speech takes about 40 minutes with Libra and 50 to 90 with Maya 2.
+- **Not connected yet:** the engine still speaks with Kokoro and doesn't send mood or whisper to the voice.
+
+## Be careful
+1. **Family voices:** `test-samples/voice-test/` on this laptop has your family's real voices. Git would now upload them to your **public** repo. I will not push that folder without your clear yes.
+2. **Voice programs:** Libra and Maya 2 are only in a temporary folder on the office PC. A restart there can delete them, and then they must be downloaded again (5.6 GB).
+
+## Still waiting for you
+- Which of the six lines were better with Maya 2? Then I know who gets which voice.
+- The bride script: the office Claude suggests two small fixes. Aarav should say why he hid that Nani is in hospital, and the "like" joke should go.
+
+**My advice:** connect the voices first, because the bride film needs them. I would start with Libra on this laptop: it needs about 2.3 GB of memory, while Maya 2 needs 4.2 GB, which is tight here.
+
+Should I download Libra (1.8 GB) to this laptop, connect it to the engine with mood and whisper, and make a 10 to 20 second test scene for you?
+
+---
+
+## Question 221 (28 December 2026, 19:56)
+
+**User:**
+
+> See this youtube video and tell me who create ot ai or human hand ? Or voice from ai or human and also want to check ot 2d or 3d check for that just 
+> 
+> https://youtu.be/PLCLZe3Wdm4?si=okOxpY9WNckBltDI
+
+**Claude:**
+
+**My best guess is a mix: a person or team with software and probably some AI, in a 2D-looking style with 3D rooms.** I looked at still pictures from the video. I can't hear sound, and the page doesn't say how it was made.
+
+| Question | My answer | How sure |
+|---|---|---|
+| **Who made it?** | The French channel [TOI](https://www.youtube.com/@TOI-Histoire), 645k subscribers. No person or studio is named | Sure |
+| **AI or human hand?** | The animation looks like **reusable characters moved with software**, not drawn by hand frame by frame and not made by an AI video tool. The faces, clothes and rooms stay the same across the pictures, and AI video often changes them | Fairly sure |
+| **Thumbnail** | **Probably an AI picture**: its style is very different from the video | Fairly sure |
+| **Script** | It could be human or AI. I can't see that | Not known |
+| **Voice** | **I can't tell**, because I can't hear it. The original is French. If you heard English, that was a dubbed track, and YouTube can make those with AI | Not known |
+| **2D or 3D?** | **Both:** the characters look flat 2D with dark outlines. The rooms look 3D, with real depth, light, shadows and blur. The characters could also be 3D models drawn to look 2D | Fairly sure |
+
+**To check the voice yourself:** choose the French audio track in the video settings, then listen for breathing, small mistakes and real changes of feeling. If every line has the same rhythm, it's probably AI.
+
+**For our engine:** this style is simple but looks good. The characters are easy (round head, simple hands), and most of the quality comes from the rooms, light and camera. We could use that idea with our own characters, without copying theirs.
+
+---
+
+## Question 222 (28 December 2026, 20:16)
+
+**User:**
+
+> We can make visually same like this video from our engine after enhance engine to make engine like this chnages for visual ? The we can do or not ?means current engine not capable for that visual and object but how much we can do lile that ? From 100% gave percentage from 100% how much we can generate same same ? Like that !
+
+**Claude:**
+
+**Yes, we can. Today our engine could reach about 35% of this look, and after improving it about 80 to 85%.** These numbers are my estimate from still pictures, not a measurement.
+
+| Part of the look | Now | After improving | What is needed |
+|---|---|---|---|
+| Characters (round head, outline, simple hands) | 50% | 90% | A new, simple character set |
+| Faces and feelings | 50% | 90% | Bigger eyes, brows and mouth shapes |
+| Walking and acting | 40% | 75% | More poses and smoother movement |
+| Rooms with real depth | 15% | 80% | **The biggest change:** real 3D rooms |
+| Light, shadow, blur | 40% | 85% | Comes mostly with the 3D rooms |
+| Camera moving through the room | 20% | 85% | Also comes with the 3D rooms |
+| Phones, money, signs, text | 60% | 95% | Small work |
+| Big crowds and many different places | 25% | 65% | Every new place must be built |
+
+**Why not 100%?** Their acting and many detailed places need a lot of handwork. That last 15 to 20% is the hardest part.
+
+**How I would do it:** the rooms become real 3D, made by code, and the characters stay 2D inside them. This still follows your rule: everything drawn by code, no AI pictures. The engine would keep its story, voice, sound and checking parts. We would add a new drawing style next to the map style.
+
+**Be careful**
+- **Style yes, copy no:** we can use this kind of look, but with our own characters and rooms. Their white-headed boy in blue is theirs.
+- **Speed:** 3D is slower, and this laptop has no graphics card. I must test how long one minute takes before I promise anything.
+- **Raaz Ka Naksha:** its map look is already approved by you. This new look would fit better for a **second channel**, for example "What if..." stories in Hindi.
+
+**My advice:** don't change the whole engine first. Start with one small test: one room, one own character, 10 seconds of walking and talking. If you like it, we build the rest. If not, we lose little.
+
+Should I make this 10-second test as a separate sample, without changing the current engine?
+
+---
+
+## Question 223 (28 December 2026, 20:17)
+
+**User:**
+
+> And we can do it in our what if channel like bheed lab and i choose that right in that we can do this right ?
+
+**Claude:**
+
+**Yes, we can use this look for a "what if" channel. But I think you mean Kal Subah Se, not Bheed Lab.** You have two "what if" ideas, and only one fits this video:
+
+| | **Kal Subah Se** (your own idea) | **Bheed Lab** |
+|---|---|---|
+| Question | "What if one rule of the world changes tomorrow morning?" | "What if a whole crowd does the same thing?" |
+| What we see | The same five people, their home and street, their feelings | Hundreds of small people, seen from above |
+| This video's look | **Fits very well** | **Fits badly.** Big 3D crowds are heavy for this laptop |
+| Nearest to "$1 for every step" | **Yes, the same kind of story** | No |
+
+**About your choice:** in my notes, only Raaz Ka Naksha is chosen as your first channel. The second one is still open, with no "yes" to Bheed Lab or Kal Subah Se. If you decide now, I'll save it.
+
+**My advice:** take **Kal Subah Se** as your second channel with this new look. The same five people and the same few places come back in every video. So we build them once and use them again, which saves a lot of work.
+
+**One warning:** Hindi already has many "what if" channels. What makes yours different is that a rule can stay in the world for all later videos, and that the story is about an Indian family.
+
+**The order I suggest**
+1. A 10-second test of the new look: one Indian room and one own character.
+2. If you like it, build the five people and their home and street, as a separate channel skill on the same engine.
+3. The first story.
+
+Raaz Ka Naksha keeps its map look, and the bride script still waits for your yes.
+
+Which one do you choose for the second channel: **Kal Subah Se** or **Bheed Lab**?
+
+---
+
+## Question 224 (28 December 2026, 20:36)
+
+**User:**
+
+> okay i want to you check this all voice what is better and best order wise list out that gave number 1,2,3,4,5,6 ... like that and i want tone wise number out means if narrator then number gave with starts from 10 start if sad then gave number with start whataver better like that for all and i want overall number also general number and also i want to know like any other tool for voice more or not and if like that then its better than this or bad just tell me no change do
+
+**Claude:**
+
+**Overall winner for our use: Libra, then Maya 2.** This matches your own choice. I can't hear, so the scores are my estimate from measuring all 36 files (clear words, pitch movement, whisper, speed), plus the problems noted in your office tests. If your ears disagree, trust your ears.
+
+## Overall
+| Rank | Voice | Score out of 10 | Why |
+|---|---|---|---|
+| **1** | **Libra** | **7.4** | Most feeling, never broke |
+| **2** | **Maya 2** | **7.0** | Best narrator and whisper, but some tries break |
+| 3 | Indic-Mio | 6.6 | Good for angry, happy and sad |
+| 4 | Higgs | 5.9 | 9 of 15 tries broke, very slow, needs a credit line |
+| 5 | Chatterbox | 5.7 | Stable, but many words unclear in the narrator line |
+| 6 | VoxCPM2 | 5.6 | Clear, but the voice can change from line to line |
+
+I left Kokoro out because you rejected it.
+
+## By tone (out of 10)
+| Tone | 1st | 2nd | 3rd | 4th | 5th | 6th |
+|---|---|---|---|---|---|---|
+| **Narrator** | Maya 2: 8.5 | Libra: 8 | Higgs: 7 | Indic-Mio: 6.5 | VoxCPM2: 6.5 | Chatterbox: 5.5 |
+| **Whisper** | Maya 2: 7 | Libra: 6.5 | Indic-Mio: 4.5 | Chatterbox: 4 | VoxCPM2: 4 | Higgs: 3.5 |
+| **Sad** | Maya 2: 8 | Indic-Mio: 7 | Libra: 6.5 | VoxCPM2: 5.5 | Chatterbox: 5 | Higgs: 5 |
+| **Angry** | Indic-Mio: 7 | Libra: 7 | Maya 2: 6.5 | Higgs: 6 | Chatterbox: 6 | VoxCPM2: 5.5 |
+| **Happy** | Libra: 8.5 | Indic-Mio: 8 | Chatterbox: 6.5 | Higgs: 6.5 | Maya 2: 6 | VoxCPM2: 5.5 |
+| **Old man** | Libra: 8 | Higgs: 7.5 | Chatterbox: 7 | Indic-Mio: 6.5 | VoxCPM2: 6.5 | Maya 2: 6 |
+
+It is only one line per tone, so small differences like 7 and 6.5 mean little.
+
+## Other tools
+Yes, there are better ones, but they are online and paid or limited. In a [blind test with Hindi listeners](https://voicearena.com/tts-leaderboard/hindi), Maya 2 is number 10 of 26. Libra and the other four are not in that test.
+
+| Tool | Points there | Compared with ours | Cost |
+|---|---|---|---|
+| **ElevenLabs v4** | 1113 (1st) | **Better** | The [free plan doesn't allow videos that earn](https://dupple.com/learn/is-elevenlabs-free). The cheapest plan that does is about $6 a month |
+| Smallest AI Lightning 3.1 Pro | 1108 | Better | Online, price not checked |
+| **Google Gemini 3.8** | 1090 (4th) | **Better** | About 10 free requests a day, by a forum post. Needs your Google key |
+| Maya 2 | 1041 (10th) | Ours | Free, no limit |
+| [Svara](https://www.kenpath.io/en/open-source/svara), [Veena](https://huggingface.co/maya-research/Veena), [Indic Parler](https://huggingface.co/ai4bharat/indic-parler-tts) | Not in the test | Not proven better | Free |
+
+That test asks which voice sounds more natural, not which one acts better.
+
+**My advice:** use Maya 2 for the narrator, whisper and sad lines, and Libra for the other characters. Keep one fixed voice for each person, or they will sound like different people. Indic-Mio is a good third voice for angry lines. If you ever pay, test ElevenLabs v4 first.
+
+I changed nothing in the project.
+
+---
+
+## Question 225 (28 December 2026, 20:43)
+
+**User:**
+
+> Can i open that html file hear from ip direct ?
+
+**Claude:**
+
+**Yes, you can listen on your phone. I just sent the page here**, so tap the file card above and press play. It's one 6 MB file with all the voices inside.
+
+**With remote desktop:**
+1. In the remote desktop, open Chrome on the laptop.
+2. Paste this into the address bar:
+   ```
+   file:///E:/YouTube/Lto1/YouT/test-samples/voice-test.html
+   ```
+3. If you hear nothing, turn on sound in the settings of your remote desktop app. The laptop may be playing it instead of the phone.
+
+**By IP: not right now.** No web server is running for this page. The laptop's address is `172.20.10.3`, on your iPhone's hotspot, but Windows Firewall blocks Node.js on this network, so your phone probably couldn't open a page from it.
+
+If neither way plays sound, tell me what you see.
+
+---
+
+## Question 226 (28 December 2026, 20:47)
+
+**User:**
+
+> If we rank elevan lab then on place it comes?
+
+**Claude:**
+
+**ElevenLabs v4 would most likely be number 1 in our list.** This is my estimate, because we haven't tested it with your six lines.
+
+| Rank | Voice | Score out of 10 | Cost |
+|---|---|---|---|
+| **1** | **ElevenLabs v4** | **about 8.5 to 9** | Paid, from about $6 a month |
+| 2 | Libra | 7.4 | Free, no limit |
+| 3 | Maya 2 | 7.0 | Free, no limit |
+| 4 | Indic-Mio | 6.6 | Free, no limit |
+| 5 | Higgs | 5.9 | Free, needs a credit line |
+| 6 | Chatterbox | 5.7 | Free, no limit |
+| 7 | VoxCPM2 | 5.6 | Free, no limit |
+
+**Why number 1:** it is first of 26 in the [blind test with Hindi listeners](https://voicearena.com/tts-leaderboard/hindi), with 1113 points. Maya 2 has 1041. It also [takes feeling commands](https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/how-do-audio-tags-work-with-eleven-v3-and-v4) like `[whispers]`, so I expect it to be strongest where our voices are weak.
+
+**The older ElevenLabs v3** has 1040 points, almost the same as our free Maya 2. So only v4 is worth paying for.
+
+**The catch is the limit.** The $6 plan has [about 30,000 credits a month](https://dupple.com/learn/is-elevenlabs-free). If one letter costs one credit, that is roughly 30 to 40 minutes of speech, or 2 to 3 long videos. Check the price on their site before you pay.
+
+**You can test it for free:** put your six lines into the free plan and compare them with Libra and Maya 2. The free plan is only for testing, because it doesn't allow videos that earn money.
+
+**My advice:** start with Libra and Maya 2 for free. Pay for ElevenLabs only if you clearly hear a big difference in that test.
+
+---
+
+## Question 227 (28 December 2026, 23:55)
+
+**User:**
+
+> okay i want to add one more voice in this with this siz for comparision ana again after that again i want to scoring har each voice wise all 7 again so how i can elevan lab use hear ? or you can do that by using eleven lab ?? what i should do ?? and also i ahev question like that all 6 that voice tool that download in this pc or it just downalod in my office need to doenload in this my pc laptop ?
+
+**Claude:**
+
+## 1. Are the voice tools on this laptop?
+**No. All six are only on your office PC**, in a temporary folder. This laptop has only their finished sound files, which came with the pull, and the old Kokoro voice.
+
+You don't need the tools for this comparison. Only when we connect voices to the engine must I download the ones you choose: Libra (1.8 GB) and Maya 2 (3.8 GB).
+
+## 2. How to add ElevenLabs
+I can't create an account for you, so **you make the six sounds and I do the rest.**
+
+1. Open [elevenlabs.io](https://elevenlabs.io) and make a free account.
+2. Open **Text to Speech** and choose the model **Eleven v4**. If the free plan doesn't offer v4, tell me.
+3. Paste each line below, choose a fitting voice, and download it with the file name from the table.
+4. Put all six files into `E:\YouTube\Lto1\YouT\test-samples\voice-test-files\elevenlabs`. I made this folder for you.
+
+| File name | Voice | Text to paste |
+|---|---|---|
+| `1-narrator` | Deep man | [suspenseful] रात के ठीक दो बजे, उस बंद कमरे का दरवाज़ा अपने आप खुल गया। अंदर कोई नहीं था। पर मेज़ पर रखी चाय... अभी भी गर्म थी। |
+| `2-whisper` | Young woman | [whispers] धीरे बोलो। वो यहीं कहीं है। मैंने अभी उसके क़दमों की आवाज़ सुनी। |
+| `3-sad` | Older woman | [sad] जाते समय उसने बस इतना कहा था... माँ, मैं कल लौट आऊँगा। वो कल, आज तक नहीं आया। |
+| `4-angry` | Man | [angry] झूठ! सब झूठ है! तुमने मुझसे सच क्यों छुपाया? बोलो, क्यों छुपाया? |
+| `5-happy` | Girl | [excited] अरे वाह! सच में? हम कल मेले में जा रहे हैं? मैं तो सबसे बड़ा झूला झूलूँगी! |
+| `6-old-man` | Old man | [tired] बेटा, इस हवेली की दीवारें सब सुनती हैं। मैंने पचास साल यहाँ गुज़ारे हैं, पर वैसी रात फिर कभी नहीं देखी। |
+
+MP3 is fine. All six lines together are under 1,000 letters, so the free plan should be enough.
+
+## 3. Then write "files are in"
+I will:
+- add ElevenLabs to the test page, so you can compare all seven
+- measure its files the same way as the others
+- score all seven again, by tone and overall
+
+I still can't hear, so please also tell me your favourite for each line. Your ears should count more than my numbers.
+
+**Only for testing:** the free plan doesn't allow these sounds in videos that earn. I also won't push them to your public GitHub without asking you.
+
+---
+
+## Question 228 (28 December 2026, 23:57)
+
+**User:**
+
+> can you do that diercet from elevan lab by mcp ?
+
+**Claude:**
+
+**Yes, it's possible, but not right now: ElevenLabs isn't connected to me.** It has its own MCP server, and that needs your account and an API key. I can't make those for you.
+
+**You don't need MCP for this test.** With an API key, I can make the six sounds with a small script. It's the same result with less setup.
+
+**What you do (one time)**
+1. Make a free account on [elevenlabs.io](https://elevenlabs.io).
+2. In the settings there, open **API Keys** and create a key. If it asks for permissions, allow **Text to Speech** and reading **Voices**. If it offers a credit limit, set a small one.
+3. On this laptop, run this in PowerShell. Click **Yes** if Notepad asks to create the file:
+   ```powershell
+   notepad E:\YouTube\Lto1\YouT\website\.env
+   ```
+4. Write this line, then save:
+   ```
+   ELEVENLABS_API_KEY=your key
+   ```
+5. Write here: **"key is in"**.
+
+**Never paste the key in this chat.** Git ignores the `.env` file, so the key won't go to GitHub.
+
+**Then I do the rest:** I choose the voices, make the six lines with Eleven v4, add them to the test page, and score all seven again. Only these six test lines go to ElevenLabs.
+
+**It may not work on the free plan:** v4 or some voices may be closed for API keys there. If so, I'll tell you, and you can make the six files on their website instead.
+
+| Way | Good for |
+|---|---|
+| **API key and script** | This test, and later the engine if you choose ElevenLabs |
+| **MCP** | Asking for single sounds in the chat |
+| **By hand on their website** | If you don't want to make a key |
+
+**My advice:** use the API key.
+
+---
+
+## Question 229 (28 December 2026, 23:58)
+
+**User:**
+
+> i can use mcp and connect by you and you direct generated that 6 line right ?
+
+**Claude:**
+
+**Yes, right.** Once the ElevenLabs MCP is connected, I can make all six lines directly from this chat. You still need a free account and an API key, because the MCP uses them too.
+
+**What you do**
+1. Make the account and the API key on [elevenlabs.io](https://elevenlabs.io).
+2. Open a **normal PowerShell window**, not this chat, and install the helper program `uv`:
+   ```powershell
+   winget install --id astral-sh.uv -e
+   ```
+3. Open a new PowerShell window and connect the MCP, with your own key in place of `YOUR_KEY`:
+   ```powershell
+   claude mcp add elevenlabs --scope user -e ELEVENLABS_API_KEY=YOUR_KEY -- uvx elevenlabs-mcp
+   ```
+4. Check it. The list should show `elevenlabs` as connected:
+   ```powershell
+   claude mcp list
+   ```
+5. Reload VS Code (`Ctrl+Shift+P`, then **Reload Window**), open this chat again and write **"mcp is connected"**.
+
+**Then I do:** choose the voices, make the six lines, add them to the test page, and score all seven again.
+
+**Good to know**
+- **Key:** never paste it in this chat. The command saves it in your own Claude settings on this laptop, outside the project, so it doesn't go to GitHub.
+- **Credits:** each sound uses your ElevenLabs credits. I'll make only these six lines and ask you before I make more.
+- **Not sure yet:** I haven't tested whether this MCP and the free plan allow **Eleven v4**. If I only get an older model, I'll tell you before I score it, because that would not be a fair test.
+
+If step 2 or 3 shows an error, send me the text, but remove your key from it first.
+
+---
+
+## Question 230 (29 December 2026, 00:06)
+
+**User:**
+
+> currnt we can use free plan right for test that same as paid plan we test same right  and if we need to buy then which we have to buy ?
+
+**Claude:**
+
+**Yes, use the free plan for the test.** It has 10,000 credits and API access, and our six lines need fewer than 1,000 if one letter costs one credit.
+
+**Is it the same voice as the paid plan?** The same model should sound the same, as far as I know. Your screenshot shows more credits, a commercial license and higher audio quality on paid plans, but no "better voice". It doesn't mention v4, so we'll see in the test if the free plan allows it.
+
+**If you buy later, take Starter:**
+
+| Plan | Price | Credits a month | Long videos like the bride story (about 13 min) | Videos that earn |
+|---|---|---|---|---|
+| Free | ₹0 | 10,000 | Only for testing | **Not allowed** |
+| **Starter** | **₹88 first month, then ₹528** | 30,000 | about 2 to 3 | Allowed |
+| Creator | ₹968 first month, then ₹1,936 | 121,000 | about 10 to 12 | Allowed |
+| Pro | ₹8,712 | 600,000 | Far more than we need | Allowed |
+
+The video numbers are my estimate and include some lines made again.
+
+- **Starter** is enough for one channel with 2 or 3 long videos a month.
+- **Creator** only makes sense if you make more than that every month, for example with 2 or 3 channels.
+- **To save credits:** use ElevenLabs only for the narrator and big emotional lines, and free Libra and Maya 2 for the rest.
+
+**Don't buy anything yet.** First we test the six lines for free. If you clearly hear a big difference, take Starter for one month at ₹88. Before you pay, check when it renews, because the next month costs ₹528.
+
+**Your next step:** create the API key and connect the MCP as I described, then write "mcp is connected".
+
+---
+
+## Question 231 (29 December 2026, 00:08)
+
+**User:**
+
+> why it say like video that earn not allowed they cant come to see like we use the paid plan or free then why they tell like that  /
+
+**Claude:**
+
+**It's a license rule, not a technical block.** ElevenLabs lets you try the voices for free, and you pay when you use them to earn money. By making an account, you agree to that rule.
+
+**Can they find out?** Nobody probably checks every video, but it is possible:
+- They may keep a record of what your account made and on which plan.
+- They have a tool that can recognise sound made with ElevenLabs.
+- YouTube can ask you to prove that you have the rights to the sound in your video.
+
+**What could happen**
+- They could close your ElevenLabs account.
+- They could ask YouTube to remove the video, and that can give your channel a copyright strike.
+- You could lose the earnings of a channel you worked on for months.
+
+I don't know how often this really happens. But the risk is big and Starter costs only ₹88 for the first month, so it isn't worth it.
+
+**The simple rule for us**
+
+| Use | Plan |
+|---|---|
+| Testing the six lines | Free is fine |
+| A video on your channel | Starter or higher, **bought before** you make the voice |
+| No cost at all | Libra and Maya 2. Their license allows videos that earn |
+
+Buying a plan later may not cover sounds you made earlier on the free plan. So for a real video, we would make the voice again after you pay.
+
+So for now, only do the free test. Real videos can start with Libra and Maya 2 at no cost.
+
+---
+
+## Question 232 (29 December 2026, 00:10)
+
+**User:**
+
+> Set up ElevenLabs in this coding agent using the guide at https://github.com/elevenlabs/plugin/blob/main/INSTALL.md. Install the ElevenLabs plugin, then start the ElevenLabs MCP sign-in so I can approve it in my browser.
+
+**Claude:**
+
+**The ElevenLabs plugin is installed. Now it waits for your sign-in.**
+
+I opened a new PowerShell window on the laptop, and it should open the ElevenLabs sign-in in your browser. I can't see your screen, so please check there.
+
+**Your steps**
+1. In the browser, log in to ElevenLabs and click **Allow** or **Authorize**.
+2. If no browser page opened, look in the new PowerShell window. Copy the link it shows into your browser. If it asks for a "redirect URL", paste the address of the page you land on after you approve. Paste it in that window, not in this chat.
+3. When the window says it worked, come back here and type:
+   ```
+   /reload-plugins
+   ```
+   If that doesn't work in VS Code, press `Ctrl+Shift+P` and choose **Reload Window**, then open this chat again.
+4. Write **"mcp is connected"**.
+
+**If you closed the window by mistake,** run this in PowerShell:
+```powershell
+claude mcp login plugin:elevenlabs:elevenlabs
+```
+
+**You don't need an API key or `uv` any more.** This official way uses only the browser sign-in, so skip those steps from my earlier message.
+
+After that I'll check if your free plan allows Eleven v4, then make only the six test lines.
+
+---
+
+## Question 233 (29 December 2026, 00:13)
+
+**User:**
+
+> okay mcp connect now add the line voices in that html so i can check that
+
+**Claude:**
+
+ElevenLabs is now the 7th voice in [voice-test.html](../../test-samples/voice-test.html), but **only for 4 of the 6 lines**. The narrator and sad lines failed because the free service was busy, and it told me not to try again in the same turn. Those two spots say "Not made yet".
+
+The four lines cost 379 of your 10,000 free credits. I set them to the same loudness as Libra, so the comparison is fair.
+
+**Scores for the 4 lines that all 7 voices have (out of 10)**
+
+| Rank | Voice | Whisper | Angry | Happy | Old man | Average |
+|---|---|---|---|---|---|---|
+| 1 | **ElevenLabs v4** | 7 | 7.5 | 8.5 | 8.5 | **7.9** |
+| 2 | Libra | 6.5 | 7 | 8.5 | 8 | **7.5** |
+| 3 | Indic-Mio | 4.5 | 7 | 8 | 6.5 | **6.5** |
+| 4 | Maya 2 | 7 | 6.5 | 6 | 6 | **6.4** |
+| 5 | Higgs | 3.5 | 6 | 6.5 | 7.5 | **5.9** |
+| 5 | Chatterbox | 4 | 6 | 6.5 | 7 | **5.9** |
+| 7 | VoxCPM2 | 4 | 5.5 | 5.5 | 6.5 | **5.4** |
+
+- **How I scored:** I can't hear the sounds. These are my estimates from measurements like clear words, pitch movement, pauses and real whispering, so your ears decide.
+- **Maya 2 looks low here:** its two best lines, narrator and sad, are not in this table. With all six lines it was 2nd, after Libra.
+- **ElevenLabs vs Libra:** the gap is small, only 0.4. From these numbers, I would not buy a plan yet.
+
+**When you listen:** compare ElevenLabs and Libra on line 2 (whisper) and line 4 (angry). Those need the most acting.
+
+**Before any push:** this page now has the ElevenLabs sounds inside it, and your GitHub repo is public. The free plan is only for testing, so I will not push the page without asking you.
+
+Say "make the other 2" in a minute or so. I will then add the narrator and sad lines (about 250 credits) and give you the final score for all six.
+
+---
+
+## Question 234 (29 December 2026, 00:18)
+
+**User:**
+
+> can ypu try again for that ?
+
+**Claude:**
+
+The narrator line worked and is now in [voice-test.html](../../test-samples/voice-test.html). The sad line failed again because the free service is busy, and it told me not to try again in this turn. The failed try cost nothing. You have used 507 of your 10,000 credits so far.
+
+**Scores for the 5 lines that all 7 voices have (out of 10)**
+
+| Rank | Voice | Narrator | Whisper | Angry | Happy | Old man | Average |
+|---|---|---|---|---|---|---|---|
+| 1 | **ElevenLabs v4** | 8.5 | 7 | 7.5 | 8.5 | 8.5 | **8.0** |
+| 2 | Libra | 8 | 6.5 | 7 | 8.5 | 8 | **7.6** |
+| 3 | Maya 2 | 8.5 | 7 | 6.5 | 6 | 6 | **6.8** |
+| 4 | Indic-Mio | 6.5 | 4.5 | 7 | 8 | 6.5 | **6.5** |
+| 5 | Higgs | 7 | 3.5 | 6 | 6.5 | 7.5 | **6.1** |
+| 6 | Chatterbox | 5.5 | 4 | 6 | 6.5 | 7 | **5.8** |
+| 7 | VoxCPM2 | 6.5 | 4 | 5.5 | 5.5 | 6.5 | **5.6** |
+
+- **Narrator:** ElevenLabs moves its voice more than Libra (3.5 against 2.2) and has good pauses. I scored it the same as Maya 2.
+- **Overall:** ElevenLabs is still 1st, but only 0.4 ahead of Libra, which is free. I still would not buy a plan yet.
+- These are my estimates from measurements, because I can't hear the sounds. Your ears decide.
+
+Say "try the sad line" in a few minutes and I will add the last one. Until then, listen to line 1 and compare ElevenLabs, Maya 2 and Libra. The narrator speaks most in your videos, so that line matters most.
+
+---
+
+## Question 235 (29 December 2026, 00:36)
+
+**User:**
+
+> the elevanlab voice we count it as orignal voice but it take too much monry for plas so i have question like s=can we make something like that engine voice engine eleval lab v4 like that for alle motion voice wise can we make it hear for free or not possible ?
+
+**Claude:**
+
+**Making our own model like ElevenLabs v4 from zero: not possible for us.** It needs a huge amount of recorded speech, many costly graphics cards and an expert team. Our PCs can't train that.
+
+**Making our own free voice engine that comes close: yes, possible.** We build it on top of Libra and Maya 2, which are already trained. Both are free, and their licence allows videos that earn. In my scores Libra is only 0.4 behind ElevenLabs (7.6 against 8.0).
+
+**What our voice engine would do**
+1. **Pick the voice by emotion:** each script line gets a mood, and the engine uses the voice that is best at it. From my scores, that is Maya 2 for narrator, whisper and sad, and Libra for angry, happy and old man.
+2. **Make 3 to 5 tries for each line:** it checks clear words, pauses and pitch, then keeps the best one. ElevenLabs charges for every try, but ours are free.
+3. **Finish the sound:** same loudness, natural pauses, breaths, room echo and light background sound. This hides a lot of the "AI" feeling.
+4. **Let you replace a line:** you listen, and it makes only the bad line again.
+
+**What it can't fully match**
+- Very strong acting, like crying, screaming or laughing in the middle of a line, will probably stay better in ElevenLabs.
+- It will be slow, because this laptop has no graphics card.
+- We can't use ElevenLabs sounds to train our own voice. As far as I know, their rules don't allow it.
+
+**What ElevenLabs would really cost:** our narrator line used 128 credits for 11 seconds, so a 10-minute video needs about 7,000 credits. The Starter plan (₹528 for 30,000 credits) is then about 4 videos a month, or **around ₹130 a video**, with one try for each line.
+
+**My advice:** build the free engine and use it for every line. Later, if a few very emotional lines still sound weak, buy Starter only for those.
+
+The first step is to download Libra (1.8 GB) and Maya 2 (3.8 GB), connect both to our engine, and make these same six lines with several tries each. Then you can compare them with ElevenLabs on the same page.
+
+Do you want me to download Libra and Maya 2 on this laptop and connect them to our engine?
+
+---
+
+## Question 236 (29 December 2026, 00:42)
+
+**User:**
+
+> explain me this all the plans
+
+**Claude:**
+
+**Credits** are what you spend to make voice. In our test, 1 minute of Hindi voice used about 700 credits, so a 10-minute video needs about 7,000.
+
+| Plan | Price per month | Credits | Voice you get | 10-minute videos | Can the video earn? |
+|---|---|---|---|---|---|
+| **Free** | ₹0 | 10,000 | about 14 min | 1 | **No** |
+| **Starter** | ₹88 first month, then ₹528 | 30,000 | about 43 min | 4 | Yes |
+| **Creator** | ₹968 first month, then ₹1,936 | 121,000 | about 170 min | 17 | Yes |
+| **Pro** | ₹8,712 | 600,000 | about 14 hours | 85 | Yes |
+| **Scale** | ₹26,312 | 1,800,000 | about 43 hours | 257 | Yes |
+
+These counts are for one try per line. With 2 tries for each line, you get half as many videos.
+
+**What each plan adds**
+- **Free:** all the main tools, but no commercial licence. Use it only for testing.
+- **Starter:** the commercial licence, a quick copy of your own voice (Instant Voice Cloning), and the dubbing studio, which puts a video into other languages.
+- **Creator:** a better copy of your voice (Professional Voice Cloning), clearer 192 kbps sound, and the option to buy more credits when they run out.
+- **Pro:** many more credits and the highest sound quality through the API. It is for companies or very big channels.
+- **Scale:** even more credits and team features. You don't need it.
+
+**Be careful**
+- ₹88 and ₹968 are only for the **first month**. After that, the full price is charged unless you cancel.
+- Tax may be added at payment. I can't see that in the picture.
+
+**My advice:** stay on Free now. When your first video is ready to publish, and if you still like ElevenLabs more than Libra, buy **Starter for ₹88**. It is enough for about 4 videos. Creator only makes sense if you publish more than 4 long videos a month with ElevenLabs.
+
+---
+
+## Question 237 (29 December 2026, 00:46)
+
+**User:**
+
+> what if i buy the starter plan and afte that 10000 +30000 means 40000total right and afte that i use all 40000 for the youtube video all credit got licensed?
+
+**Claude:**
+
+**Mostly yes.** What matters is **when you make the voice**, not which credits you use.
+
+**1. Will you get 40,000 credits?**
+Probably close to it. ElevenLabs says unused credits are added to the new plan when you upgrade. You have already used 507, so it should be about **39,500**. But another help page says free credits don't roll over, so the 9,500 from Free is not certain. The 30,000 from Starter is certain. You will see the real number on the Subscription page after you pay.
+
+**2. Can you use all of them for YouTube videos that earn?**
+
+| When you make the voice | Can the video earn? |
+|---|---|
+| Now, on the Free plan | **No** |
+| After you buy Starter, while it is active | **Yes** |
+| After you cancel, back on Free | **No** |
+
+If your old free credits move into Starter, voices you make with them **after** you upgrade should be fine too, because you are on a paid plan at that time. I found no page that says this directly about old free credits.
+
+**3. The six test lines are different.**
+The five we have were made on Free. I found nothing that says they get a licence after you upgrade, so keep them only for testing. If you want one in a video, we make it again after you buy.
+
+**4. If you cancel later**
+- You keep the right to use the voices you made while you were paying, **forever**. That help page is old, so check the current terms before you pay.
+- You lose the credits you did not use, so use them before the month ends.
+
+**How to get the most for ₹88:** finish 4 or 5 scripts first, then buy Starter, make all the voices in that month, and cancel before it renews at ₹528. About 39,500 credits is around **5 videos** of 10 minutes, with one try for each line.
+
+Sources:
+- [What happens to my credits when I upgrade or downgrade](https://help.elevenlabs.io/hc/en-us/articles/13416127759121-What-happens-to-my-credits-when-I-upgrade-or-downgrade-my-subscription)
+- [How does credit rollover work](https://help.elevenlabs.io/hc/en-us/articles/27561768104081-How-does-credit-rollover-work)
+- [ElevenLabs pricing](https://elevenlabs.io/pricing)
+- [What happens to my content after my subscription ends](https://help.elevenlabs.io/hc/en-us/articles/15993008593297-What-happens-to-my-content-after-my-subscription-ends)
+- [How do I cancel my subscription](https://help.elevenlabs.io/hc/en-us/articles/13313868884241-How-do-I-cancel-my-subscription)
+
+---
+
+## Question 238 (29 December 2026, 00:48)
+
+**User:**
+
+> and i can make multiple account and use that for this 88 first month offer can i do like that right ?
+
+**Claude:**
+
+**I don't advise it.** You may be able to open another account, but the ₹88 price is meant for a new customer's first month. Using many accounts to get it again and again is misusing the offer. I have not checked the exact line in their terms, but companies like this normally don't allow it.
+
+**What can go wrong**
+- They can see the same card, phone or PC, and refuse the offer or **block all your accounts**.
+- If they say you broke their terms, your **commercial licence** for those voices could be in doubt. That is a big risk for a channel that earns.
+- Your voices and credits would be spread over many accounts, and you could lose them in the middle of a video.
+
+**Honest ways to pay less**
+1. **Use the ₹88 month once, and use it well:** have 4 or 5 scripts ready, make all the voices in that month, then cancel.
+2. **Pay only in the months you need it:** ₹528 for about 4 videos is around ₹130 a video. In the other months, stay on Free.
+3. **Mix the voices:** use Libra and Maya 2 (free) for most lines, and ElevenLabs only for the very emotional ones. If that is about 20% of the lines, 30,000 credits can cover around **20 videos** instead of 4.
+
+I would choose number 3. Your cost would be about ₹26 a video, with no risk to your channel.
+
+For that, the free voices must work in our engine first. Do you want me to download Libra and Maya 2 on this laptop and connect them to our engine?
+
+---
+
+## Question 239 (29 December 2026, 00:53)
+
+**User:**
+
+> i have one more question hear in elevan lab like what if my credit it remail and month over then it goes to next month or it just wiped out and what if i remail credit and dont buy next month that plan again the also i can use remain in for next month ?
+
+**Claude:**
+
+**1. You keep paying each month: the leftover credits move to the next month.**
+They stay for up to 2 months, and your total can't go above 3 times your plan. For Starter, that is 90,000 credits.
+
+Example: you use 20,000 of 30,000, so 10,000 are left. Next month you have 30,000 + 10,000 = **40,000**.
+
+**2. You don't buy the next month: the leftover credits are wiped out.**
+When you cancel, you can still use them until the last day of the month you paid for. Then you go back to Free and **lose all the credits that are left**. You only get the normal 10,000 free credits, and those are not for videos that earn.
+
+| What you do | Leftover credits |
+|---|---|
+| Pay again next month | Kept, for up to 2 months |
+| Cancel, but the month is not over | You can still use them |
+| Cancel, and the month is over | **Gone** |
+| Stay on the Free plan | They don't move to the next month |
+
+**Two tips**
+- **Use all your credits before the last day** if you plan to cancel. You can make voices for future videos early and save the files on your PC. The voices you made while paying stay yours to use, also in videos that earn.
+- **The plan renews by itself.** If you want only the ₹88 month, cancel a few days before it ends, or you will be charged ₹528.
+
+Sources:
+- [How does credit rollover work](https://help.elevenlabs.io/hc/en-us/articles/27561768104081-How-does-credit-rollover-work)
+- [How do I cancel my subscription](https://help.elevenlabs.io/hc/en-us/articles/13313868884241-How-do-I-cancel-my-subscription)
+- [What happens to my content after my subscription ends](https://help.elevenlabs.io/hc/en-us/articles/15993008593297-What-happens-to-my-content-after-my-subscription-ends)
+
+---
+
+## Question 240 (29 December 2026, 00:54)
+
+**User:**
+
+> means w month fou up to kept means ?
+
+**Claude:**
+
+It means each month's leftover credits stay alive for **2 more months**, as long as you keep paying. After that, they are deleted.
+
+**Example with Starter (30,000 each month):**
+
+| Month | What happens to January's leftover 10,000 |
+|---|---|
+| **January** | You use 20,000, so 10,000 are left |
+| **February** (you pay) | You can use them |
+| **March** (you pay) | You can still use them, this is the last month |
+| **April** (you pay) | **Deleted**, if you did not use them |
+
+So January's leftover credits must be used by the end of March.
+
+If you **stop paying** in February, you don't get the 2 months. The leftover credits are deleted when your paid January month ends.
+
+In short: **keep paying = 2 extra months to use them. Stop paying = they are gone when that month ends.**
+
+---
+
+## Question 241 (29 December 2026, 00:55)
+
+**User:**
+
+> give me example with number all scenario for this
+
+**Claude:**
+
+These examples use the **Starter plan**: 30,000 credits a month, ₹88 for the first month, then ₹528.
+
+| # | What you do | What happens | You pay |
+|---|---|---|---|
+| **1** | January: use all 30,000. Pay in February | February starts with **30,000** | ₹88 + ₹528 |
+| **2** | January: use 20,000, so 10,000 are left. Pay in February | February starts with 30,000 + 10,000 = **40,000** | ₹88 + ₹528 |
+| **3** | January: 10,000 left. You **cancel** | You can use the 10,000 until your January month ends. Then they are **deleted**, and you get 10,000 free credits (not for videos that earn) | ₹88 |
+| **4** | January: 10,000 left. You cancel, then **buy again in March** | The old 10,000 **don't come back**. March starts with 30,000, plus any free credits if they get added | ₹88 + ₹528 |
+| **5** | Pay for January and February. 15,000 left in February, then you **cancel** | The 15,000 are **deleted** when your February month ends | ₹88 + ₹528 |
+| **6** | January: all 30,000 are finished on day 15 | Wait for the next month, or move to a bigger plan like Creator. Buying extra credits also starts from Creator | ₹88 |
+
+**Scenario 7: you pay every month but use nothing**
+
+| Month | Credits you have | Why |
+|---|---|---|
+| January | 30,000 | new plan |
+| February | 60,000 | 30,000 old + 30,000 new |
+| March | **90,000** | 60,000 old + 30,000 new, and this is the maximum |
+| April | **90,000** | January's 30,000 are deleted and 30,000 new are added |
+
+You never get more than 90,000, so paying without using is a waste.
+
+**Best for you is number 3, but with 0 left:** prepare 4 scripts, buy for ₹88, use all 30,000 credits in that month, and cancel before it renews. You get voices for about 4 videos of 10 minutes, and nothing is wasted.
+
+"January" here means one month from the day you buy. If you buy on 10 January, your month ends around 10 February.
+
+---
+
+## Question 242 (29 December 2026, 00:59)
+
+**User:**
+
+> what time line for this offer when it end that first month discount offer when end?
+
+**Claude:**
+
+**The newest reports say 12 January 2027, but I can't confirm it.** Reports from 24 and 25 December give that date. Reports from 21 and 22 December said **29 December, which is today**. I could not open the ElevenLabs price page myself.
+
+**How to check:** look at the banner at the top of the ElevenLabs pricing page. It should say "Ends ..." with the date. The payment page will also show the real price before you pay.
+
+**The offer keeps getting extended.** Earlier pages showed 1 November, then 15 December, then 29 December, and now 12 January. It may be extended again, but nobody can promise that.
+
+**Rules of the offer, from these reports**
+- It is for **new paid users**, on the monthly plan only.
+- You get it **one time per account**.
+- Tax is extra, and the full price starts from the second month unless you cancel.
+
+**Should you buy today? I say no.** Your month starts on the day you pay, and no script is approved yet, so part of the month would be wasted. If the offer ends, Starter costs ₹528, so you lose ₹440 at most.
+
+**Better plan:** check the banner now. If it says 12 January, we finish 4 scripts first, and you buy a day or two before that date. The bride script is already waiting for your yes, so that can be the first one.
+
+Sources:
+- [DEV Community: ElevenLabs pricing in December 2026](https://dev.to/paullovelace/elevenlabs-pricing-in-december-2026-1-first-month-until-dec-29-11-full-seats-on-every-plan-and-3eom)
+- [PromoClock: Starter first month for $1](https://promoclock.co/en/deals/elevenlabs-starter-1-first-month-2026/)
+- [TopUseAI: Starter $1 until Nov 1](https://www.topuseai.com/blog/elevenlabs-starter-1-dollar-first-month-november-1-credits)
+- [Aliteq: ElevenLabs promo code, 22 December](https://aliteq.com/elevenlabs-promo-code)
+- [AI Funnel Insider: $1 first month](https://aifunnelinsider.com/elevenlabs-black-friday/)
+
+---
+
+## Question 243 (29 December 2026, 01:05)
+
+**User:**
+
+> so 29 dec is last date right ?
+
+**Claude:**
+
+**This page does not show an end date.** It only says "First month for ₹88", so the offer is still active for you now (29 December, 1:06 AM). The date may be on the public page: open **elevenlabs.io/pricing** and look for a line at the top like "Ends ...". If it doesn't show there, try a private window (Ctrl + Shift + N), because the page can look different when you are signed in.
+
+**I need to correct one number.** Your screenshot shows how many minutes ElevenLabs itself counts:
+
+| Plan | ElevenLabs says | I said (from our test) |
+|---|---|---|
+| Free | about 10 min | 14 min |
+| Starter | about **30 min** | 43 min |
+| Creator | about 121 min | 170 min |
+
+Our test lines are slow and have pauses, so they used fewer credits per minute. To be safe, count Starter as **3 videos of 10 minutes**, and 4 if the voice is slow like in our test. That makes it about ₹130 to ₹175 a video at the full price.
+
+**My advice is the same: don't buy tonight.** No script is approved yet, and your 30 days start when you pay. If the public page says 12 January, you have two weeks to get 3 scripts ready first. If the offer does end today, you lose ₹440 one time.
+
+---
+
+## Question 244 (29 December 2026, 01:09)
+
+**User:**
+
+> i can buy iy 88 for now and if it extend then we canbuy again another plan for 968
+
+**Claude:**
+
+**You can buy the ₹88 plan now, but you probably won't get Creator for ₹968 after that.** The reports I found say the first-month discount is **one time per account**. ElevenLabs' help page is quoted as saying that anyone who already got it won't get it again. So after Starter, Creator would most likely cost the full **₹1,936**.
+
+You have to choose one:
+
+| | Starter at ₹88 | Creator at ₹968 |
+|---|---|---|
+| Credits | 30,000 | 121,000 |
+| 10-minute videos | about 3 | about 12 |
+| Cost per video | **about ₹29** | about ₹80 |
+| Next month, if you don't cancel | ₹528 | ₹1,936 |
+
+**Starter for ₹88 is the better choice.** It is cheaper for each video, and you won't make 12 long videos in your first month.
+
+**Should you buy it now?** ₹88 is a small risk, so it is fine if you don't want to miss the offer. But your 30 days start today, so we have to work in this order:
+1. **You approve the bride script** (it is waiting for your yes).
+2. We write 2 more scripts in the next 2 weeks.
+3. We make all the voices before about **25 January**.
+4. **Cancel before 28 January**, or you will be charged ₹528. You can also cancel right after you buy, because the plan should stay active until the month ends.
+
+Before you pay, check that the payment page really shows ₹88, plus tax if they add it.
+
+If you are not sure you can finish 2 or 3 scripts this month, wait. Paying ₹528 later, when the scripts are ready, is better than wasting this month.
+
+---
+
+## Question 245 (29 December 2026, 01:10)
+
+**User:**
+
+> okay so if plan as it is i can buy that from another avvount another device compelte new another accouunt from ther thats ookay ?
+
+**Claude:**
+
+**No, I still don't recommend it.** A new device and a new account don't change the rule: the offer is for new customers, and you would be the same person taking it twice. It may work technically, but they can still connect the accounts, for example by your card or phone number.
+
+**The risk is bigger than the saving.** You would save ₹968 one time. But if they block the accounts, you could lose your credits, and the licence for voices in your published videos could be questioned. If your channel earns, that is a bad risk to take.
+
+**You probably won't need Creator anyway:**
+- **1 to 3 long videos a month:** Starter is enough, ₹528 a month.
+- **More videos than that:** use Libra and Maya 2 for most lines and ElevenLabs only for the emotional ones. Then Starter can cover about 15 videos.
+- **If you really need 121,000 credits later:** you will be making around 12 videos a month. Paying ₹1,936 then is about ₹160 a video.
+
+**So the simple plan is:** one account, Starter for ₹88, and the free voices for the rest. If you want to be fully sure about the Creator discount, ask ElevenLabs support: "If I use the first-month offer on Starter, can I still get it on Creator later?" Their answer is the final one.
+
+The next step that really matters is the bride script, because no voice can be made for a video before it. Do you approve the bride script, with my two fixes: a clearer reason for Aarav about Nani's hospital, and the "like" joke removed?
+
+---
+
+## Question 246 (29 December 2026, 01:21)
+
+**User:**
+
+> what is that plan and i have clear upgrade hear for so current i have credit and i upgraed then it add more right no wipe out
+
+**Claude:**
+
+**Yes, when you upgrade, your credits should be added, not wiped out.** ElevenLabs' pricing page says unused credits carry over when you move to a higher plan, and your new month starts on that day.
+
+**Your case now, Free to Starter (₹88):**
+
+| | Credits |
+|---|---|
+| Left on Free now | 9,493 |
+| Starter adds | + 30,000 |
+| **Total you should see** | **about 39,493** |
+
+The 30,000 is certain. The 9,493 is **very likely, but not 100% sure**, because another help page says free credits don't roll over from month to month. Look at "Credits used" on the same page after you pay. If the 9,493 is missing, you lose nothing that you paid for.
+
+**Later, Starter to Creator:** if you have 10,000 left, you get 10,000 + 121,000 = **131,000**. This one is clearer, because both are paid plans.
+
+**When credits are wiped out:** only when you cancel and the paid month ends, or when they get too old (2 months).
+
+**The plan I mean is Starter:** ₹88 for the first month, then ₹528. It gives you 30,000 credits, about 30 minutes of voice, and the licence to use it in videos that earn.
+
+If you click **Upgrade** under Starter, check two things before you pay: the price is ₹88, and it says **Monthly**, not Yearly.
+
+Sources:
+- [ElevenLabs pricing](https://elevenlabs.io/pricing)
+- [What happens to my credits when I upgrade or downgrade](https://help.elevenlabs.io/hc/en-us/articles/13416127759121-What-happens-to-my-credits-when-I-upgrade-or-downgrade-my-subscription)
+- [How does credit rollover work](https://help.elevenlabs.io/hc/en-us/articles/27561768104081-How-does-credit-rollover-work)
+
+---
+
+## Question 247 (29 December 2026, 01:23)
+
+**User:**
+
+> no mens i have starter plan and now i upgrade to creator plan right so i have 39493+121000 credit both add like 121000+39493 like that right ?
+
+**Claude:**
+
+**Yes, right.** If you have not used any credits: 39,493 + 121,000 = **160,493**.
+
+Only the credits you have **left** are added. For example:
+
+| Used on Starter | Left | After upgrade to Creator |
+|---|---|---|
+| 0 | 39,493 | **160,493** |
+| 20,000 | 19,493 | **140,493** |
+| all 39,493 | 0 | **121,000** |
+
+The 9,493 from your Free plan is the only part that is not 100% sure. Without it, the first total is 151,000.
+
+**Three things to know**
+- **A new month starts on the day you upgrade.** The days left in your Starter month are not added, so upgrade when your Starter credits are almost finished.
+- **The price will probably be ₹1,936, not ₹968**, because you already used the first-month offer on Starter. The payment page will show the real price before you pay.
+- **Don't cancel with credits left.** When the paid month ends after you cancel, all the leftover credits are deleted, including the old ones.
+
+So start with Starter, and move to Creator only if your credits finish before the month ends.
+
+---
+
+## Question 248 (29 December 2026, 01:24)
+
+**User:**
+
+> what is this check for this offer
+
+**Claude:**
+
+**This is a real offer, and it is good for us.** When voices are made through the MCP (the connection we set up between Claude and ElevenLabs), they use **half the credits**, until **31 December 2026**.
+
+**But it did not work on your Free plan.** I checked our test lines: the narrator line has 128 letters and used 128 credits, which is the full price. Two unofficial sources say the offer is only for **paid plans, Starter and above**, and that matches what we saw.
+
+**What it could mean on Starter (₹88)**
+
+| | Normal | With 50% off |
+|---|---|---|
+| 10-minute video | 7,000 to 10,000 credits | 3,500 to 5,000 credits |
+| Videos from 30,000 credits | 3 to 4 | **6 to 8** |
+
+**What is not sure**
+- The banner says "eligible generations", and I found no official list. So I can't promise that Eleven v4 speech is included.
+- You can check it: click **Terms apply** on that banner and send me a screenshot.
+
+**Is it worth buying today for this?** Only if we make voices **before 31 December**, so in the next 3 days. Right now only one script is close to ready, the bride one, and that saves about 3,500 to 5,000 credits. That is nice, but not a reason to hurry 6 scripts.
+
+**My advice:**
+1. Read the bride script today and tell me yes, or what to change.
+2. If you say yes, buy Starter for ₹88.
+3. I check the price of one line first, which is free. If it shows half, I make the whole bride video's voice before 31 December.
+
+Do you approve the bride script, with my two fixes: a clearer reason for Aarav about Nani's hospital, and the "like" joke removed?
+
+Sources:
+- [ElevenCreative on X: Opus 5.6 article](https://x.com/ElevenCreative/article/2135105165820842010)
+- [Token Promos](https://tokenpromos.com/en)
+- [ElevenLabs on TikTok](https://www.tiktok.com/@elevenlabs)
+
+---
+
+## Question 249 (29 December 2026, 01:27)
+
+**User:**
+
+> ElevenLabs MCP Promotion Terms
+> Offer valid from Dec 10, 2026 to Dec 31, 2026 for self-serve ElevenLabs users on a paid plan (Starter and above); the Free plan, Enterprise, custom-contract, reseller and partner accounts are excluded.
+> 
+> Eligible generations made through the ElevenLabs or ElevenCreative MCP in Claude, ChatGPT or Grok Build use 50% fewer credits. Voice, music and sound effects have no cap. Image and video generations are discounted for your first 50 images and 10 videos per user, across both MCP connectors combined; after that, standard rates apply. The discount applies to MCP usage only, not to subscription fees, the web app or the API, and it can’t be combined with other offers. It has no cash value, isn’t transferable, and unused allowances expire at the end of the offer. ElevenLabs may limit, suspend or end the offer at any time, including for abuse or misuse. These terms supplement the ElevenLabs Terms of Service
+
+**Claude:**
+
+**Good news: voice is included, with no limit.** These terms confirm most of what we need.
+
+| Question | Answer from the terms |
+|---|---|
+| Which plan? | Starter or above. **Free is not included**, which is why our test used full credits |
+| Does it work in Claude? | **Yes**, through the MCP we already connected |
+| Voice, music, sound effects | **Half credits, no limit** |
+| Images and videos | Half credits for the first 50 images and 10 videos only |
+| ElevenLabs website or API | **No discount**, so the voices must be made here by me |
+| Last day | **31 December 2026**, but they can stop it earlier |
+
+**One line is a risk for you:** "it can't be combined with other offers". The ₹88 first month is also an offer, so they may not give you half credits in that month. The terms don't say it clearly. I can check it after you buy: I ask for the price of the narrator line, which is free. If it says **64** credits, the discount works. If it says **128**, it does not.
+
+**If it works, use these 3 days like this**
+1. **Voices** for every script you have approved by then.
+2. **Sound effects and music** we can use in many videos: door, footsteps, wind, heartbeat, suspense music. You can keep using them after you cancel, because they are made while you pay.
+
+**Should you buy now?** If you approve the bride script, **yes, ₹88 is worth it**, even if the 50% does not work. If no script will be ready by 31 December, the 50% offer only helps with sounds and music, so there is no hurry for it.
+
+Buy it yourself on the Subscription page: **Starter, Monthly, ₹88**. Then tell me "done", and I will check the price of one line before I use any credits.
+
+Do you approve the bride script, with my two fixes: a clearer reason for Aarav about Nani's hospital, and the "like" joke removed?
+
+---
+
+## Question 250 (29 December 2026, 01:29)
+
+**User:**
+
+> okay we can test now use one line generate text to speech for this so we can confirm from that anything line text to sppech generate by elevn lab do that one small sentense from that we can verify this
+
+**Claude:**
+
+**Yes, it is confirmed. The 50% discount works on your account, together with the ₹88 offer.**
+
+| Check | Result |
+|---|---|
+| Your plan | **Starter, active** |
+| Your credits | **39,493**: your 9,493 free credits were added too |
+| Test line | "उस रात, दरवाज़ा किसने खोला था?" has 30 letters |
+| Credits used | **15**, so exactly half |
+| Voice | Viraj, the suspense narrator, on Eleven v4 |
+
+The account still showed 0 used right after the test, so the 15 will probably appear a little later. ElevenLabs' own reply also says the speech price includes the 50% discount.
+
+**What you can make now**
+- **Until 31 December, made here by me:** 39,493 credits are about 79,000 letters. That is around **80 to 110 minutes** of voice, or **8 to 11 videos** of 10 minutes.
+- **From 1 January:** the normal price, so half of that.
+
+**Two dates to remember**
+- **31 December:** the half price ends.
+- **29 January, about 1:15 AM:** your month ends. Cancel **by 27 January** if you don't want to pay ₹528.
+
+**What to do in these 3 days:** the bride script is the only one close to ready, so its voices come first. I can also make the missing sad line for the comparison page, which costs about 50 credits.
+
+Do you approve the bride script, with my two fixes (a clearer reason for Aarav about Nani's hospital, and the "like" joke removed), so I can make its voices with ElevenLabs before 31 December?
+
+---
+
+## Question 251 (29 December 2026, 01:31)
+
+**User:**
+
+> how it count the 	"उस रात, दरवाज़ा किसने खोला था?" has 30 letters has 30 letter ?
+
+**Claude:**
+
+It counts every **character**, not only the letters you see. In Hindi, each matra, the nukta (dot), every space and every mark like `,` or `?` counts as 1.
+
+| Word | Characters | Count |
+|---|---|---|
+| उस | उ + स | 2 |
+| रात, | र + ा + त + , | 4 |
+| दरवाज़ा | द + र + व + ा + ज + ़ + ा | 7 |
+| किसने | क + ि + स + न + े | 5 |
+| खोला | ख + ो + ल + ा | 4 |
+| था? | थ + ा + ? | 3 |
+| Spaces between the words | | 5 |
+| **Total** | | **30** |
+
+Normally 1 character = 1 credit, so 30 credits. With the 50% offer it is **15**.
+
+You are a developer, so you can check any line in the browser console:
+
+```js
+"उस रात, दरवाज़ा किसने खोला था?".length  // 30
+```
+
+**Good to know**
+- **Mood tags also count.** `[whispers]` is 10 characters, so 5 credits with the offer.
+- **Every new try costs again.** 3 tries of one line cost 3 times the credits.
+- Hindi uses more characters than it looks, because of the matras. That is why I count the script this way before I make any voice, and tell you the credits first.
+
+---
+
+## Question 252 (29 December 2026, 01:33)
+
+**User:**
+
+> why there are nothing hear in this manual hostory  in mcp history all generated stuff ther but hear not why ?
+
+**Claude:**
+
+Because I made those voices in a different part of ElevenLabs. The MCP puts them in **Flows**, and this History seems to show only the voices you make by hand on the **Text to Speech** page. You have not made any there, so it is empty. Nothing is lost.
+
+**Where to find them**
+1. Click **Flows** in the left menu.
+2. Open the newest flow. All our lines are in this one: open our flow
+3. You will see 6 voices there: narrator, whisper, angry, happy, old man, and the small test line. One extra narrator box may be empty, because it was only a price check.
+
+They may also show in **Assets**, but I have not checked that.
+
+**The files are on your PC too,** in [the elevenlabs folder](../../test-samples/voice-test-files/elevenlabs/), so you don't need the website to hear them.
+
+**Important about credits:** if you type text on this page and generate it yourself, it costs the **full price**. The half price works only through the MCP, which means when I make it here. So use this page only to listen to and choose voices, and let me make the real lines before 31 December.
+
+---
+
+## Question 253 (29 December 2026, 01:38)
+
+**User:**
+
+> now voice is 50% dicount so we can use 3 days only for script generation and the perfect scrip generation for starting video and direct we can make voices for that after perfect script generation in next 3 days with offer 50% off right ?
+
+**Claude:**
+
+**Yes, that is the right plan.** For these 3 days we do only scripts and voices. The pictures and the video have no deadline, so we make them after.
+
+**Plan**
+
+| Day | Work | You do |
+|---|---|---|
+| **29 Dec** (today) | Fix the bride script, choose its voices, make its voices. I also give you ideas for the next videos | Say yes to the script, choose 2 ideas |
+| **30 Dec** | Write scripts 2 and 3, then fix what you don't like | Read both and say yes or what to change |
+| **31 Dec**, before evening | Make the voices for 2 and 3, listen, and remake the weak lines | Listen and tell me the bad lines |
+
+**Credits:** a 10-minute script needs about 3,500 to 5,000 credits at half price. Three scripts with **2 tries for each line** need about 21,000 to 30,000, and you have about 39,480. That leaves some to remake weak lines.
+
+**3 good scripts are better than 8 fast ones.** The story decides if people keep watching. If a script is not really good by 31 December, we don't make its voice just because it is cheap. A 10-minute voice at the normal price is about 7,000 to 10,000 credits, and your plan can still pay for that in January.
+
+**Two rules to save credits**
+- **No voice before your final yes.** If we change a line later, we pay for it again.
+- **First we fix one voice for each person** with one short line each. Then we make the full script.
+
+We finish by the evening of 31 December, because I don't know which time zone their offer uses.
+
+Do you approve the bride script, with my two fixes: a clearer reason for Aarav about Nani's hospital, and the "like" joke removed? If you want to read it again first, say "show me" and I will put the full script here.
+
+---
+
+## Question 254 (29 December 2026, 01:43)
+
+**User:**
+
+> i want to add usage credit so if i add 5 doller then how much it gave what it gave usage measn in short what how i can use it more ot resert limit reduce fill limit or what it will do ? ?
+
+**Claude:**
+
+**It does not reset or increase your limit.** It is a wallet: when your Pro limit is finished, Claude keeps working and takes money from the $5. When your limit resets, you use the normal Pro limit again and the wallet stops being used.
+
+**What $5 gives you** (you pay $5.90 with GST)
+
+| Model | Reading (input) | Writing (output) | $5 is about |
+|---|---|---|---|
+| **Opus 5.6** (this chat) | $4 per 1M tokens | $20 per 1M tokens | 250,000 tokens of writing only |
+| **Sonnet 5.6** | $2 per 1M tokens | $10 per 1M tokens | 500,000 tokens of writing only |
+
+In real work you get less, because Claude also reads the whole chat again for every message. I can't give an exact number of messages. **$5 is small:** it helps you finish a script or a few tasks, not days of big work.
+
+**How to make it last longer**
+- **Start a new chat for the scripts.** This chat is very long, so every message here costs more. My notes and the project files stay, so I can continue there.
+- **Use `/model` to choose Sonnet** for small questions, and keep Opus for script writing.
+- **Set a monthly spending limit** and keep **auto-reload off**, so it can't take more money by itself.
+
+**Should you buy it?** Not yet. First use your Pro limit, and check in Settings > Usage when it resets. Buy $5 only if the limit stops you before 31 December while we are making scripts or voices. The page shows when the credits expire before you pay.
+
+These credits are only for Claude. They are separate from your ElevenLabs credits.
+
+Sources:
+- [Manage usage credits for paid Claude plans](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans)
+- [Use Claude Code with your Pro, Max, or Ultra plan](https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan)
+
+---
+
+## Question 255 (29 December 2026, 01:46)
+
+**User:**
+
+> okay git add and git push the code whataver we write and also this chat update in project context.md file also so i can work from office also after the pull
+
+**Claude:**
+
+Pushed: this chat and the new plan are in the project context file, and the open points are updated. No engine code changed in this chat. The comparison page with the ElevenLabs sounds and the family voices were not pushed, because the repo is public. At the office: `git pull`, then connect ElevenLabs there once. (Short note. The exact answer comes with the next update.)
