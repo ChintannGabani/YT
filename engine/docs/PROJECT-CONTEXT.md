@@ -1,6 +1,6 @@
 # YouTube animation project: summary and full chats
 
-Last updated on 28 December 2026, 17:40 (Indian time). Start with [the current films](#films-on-this-pc), [the workflow](#how-one-script-becomes-a-video) or [open decisions](#3-what-is-waiting). The dated chats follow Part 1.
+Last updated on 28 December 2026, 17:45 (Indian time). Start with [the current films](#films-on-this-pc), [the workflow](#how-one-script-becomes-a-video) or [open decisions](#3-what-is-waiting). The dated chats follow Part 1.
 
 | Part | When | Where | What |
 |---|---|---|---|
@@ -69,6 +69,8 @@ idea → story engine: script, Shorts, report (user says yes) → film.json → 
 
 ### Films on this PC
 
+The finished videos are on the home laptop. The office PC only has the preview of `500-gawah`.
+
 | Script | What | Video in `renders/` |
 |---|---|---|
 | [500-gawah](../../videos/raaz-ka-naksha/500-gawah/film.json) | Raaz Ka Naksha, look sample | wide, final |
@@ -80,7 +82,25 @@ idea → story engine: script, Shorts, report (user says yes) → film.json → 
 
 **Export is blocked for the two versions of कल की चिट्ठी.** `src/originality.ts` sees them as two almost equal stories (72%, the limit is 50%).
 
-**Working on another computer.** Follow [OFFICE-SETUP.md](OFFICE-SETUP.md): programs, exact versions, first message for Claude, daily steps. All work up to 28 December 2026, 17:40 is on GitHub (`main`). Not there: rendered videos, caches, installed tools, the older clips of `test-samples/` (still only on the home laptop), the Claude chat numbers of the website and the family voices of `my-film-30s`. The folders were moved on 26 December (`engine/films/` is now `videos/stories/`, `engine/engine/` is now `engine/src/`), see `ENGINE-PLAN.md`.
+**Working on another computer.** Follow [OFFICE-SETUP.md](OFFICE-SETUP.md): programs, exact versions, first message for Claude, daily steps. All work up to 28 December 2026, 17:45 is on GitHub (`main`). The folders were moved on 26 December (`engine/films/` is now `videos/stories/`, `engine/engine/` is now `engine/src/`), see `ENGINE-PLAN.md`.
+
+### Are both PCs the same?
+
+**The user wants no mismatch between the home laptop and the office PC** (28 December 2026). So: `git pull` before work, save the chat and push after work, one PC at a time.
+
+**Checked on 28 December:** `.gitignore` needs no more changes. Code, scripts, papers, reports, fonts and the exact versions of the tools come from GitHub. All file names and line endings work on Windows and Ubuntu. The same script gives the same video on both: `500-gawah` has 843 frames, 35.13 seconds and nine spoken lines.
+
+What is still different:
+
+| What | Where | What to do |
+|---|---|---|
+| Older clips in `test-samples/` | only at home | they come with the next push from home. `voice-test/` has the real voices of the family: tell the user first |
+| Family voices of `my-film-30s` (`.gitignore`) | only at home | do not make this film in the office: without the recordings the engine takes the computer voice. Copy `voice/` by hand, or push it when the user says yes |
+| Finished videos, caches | each PC has its own | `final <name>` makes them again, or copy the MP4 |
+| Database, history and Claude chats of the website | each PC has its own | nothing. Stories, notes and reports are in the folders |
+| `website/.env` (login for Atlas) | only in the office | stays there, never in Git |
+| Voice files of Libra and Maya 2 | only in the office, in a temporary folder | [PENDING.md](PENDING.md), point 3. When they are connected to the engine, the home laptop needs them too |
+| FFmpeg | 9.1 at home, 4.4.2 in the office | nothing, all tests and checks pass with both |
 
 ## 2. Decisions and opinions so far
 
@@ -7570,4 +7590,25 @@ Next I need your choice: which voice should the narrator get, and which one each
 
 **Claude:**
 
-Done: `test-samples/` is out of `.gitignore`, so everything in this folder goes to GitHub from now on. On the office PC all of it was there already. The older clips are only on the home laptop and come with the next push from there. One of them has the real voices of the family, and the repo is public. (Short note. The exact answer comes with the next update.)
+**Done: `test-samples` is fully out of [.gitignore](../../.gitignore), and the change is pushed.** Anything you put in that folder can now go to GitHub.
+
+- **This PC:** all 52 files in the folder are already on GitHub.
+- **Home laptop:** the older clips are only there. Run `git pull`, then commit and push from there, and they go up too.
+
+**Before you push from home:** the folder `test-samples/voice-test` there has your family's real voices, for example in `3-all-your-voices.mp4`. Your repo is public, so anyone could download them. If you don't want that, move that folder out first or make the repo private. I also put this in the project notes, so Claude at home should remind you.
+
+I removed only the `test-samples` lines. The rest of `.gitignore` has to stay, because it keeps your database login off GitHub.
+
+Still open: which voice should the narrator get, and which one each character?
+
+---
+
+## Question 217 (28 December 2026, 17:42)
+
+**User:**
+
+> anythings else we do in git ignore i dont want like mismatch between my home pc and this pc and also update the project context file
+
+**Claude:**
+
+No, `.gitignore` needs nothing more. What is left in it must stay: tools that each PC installs itself, finished videos and temporary files, private chats, the database login and the family recordings of `my-film-30s`. Both PCs make the same video: `500-gawah` has 843 frames and 35.13 seconds at home and here. What is still different is in the new table in Part 1, "Are both PCs the same?". (Short note. The exact answer comes with the next update.)
