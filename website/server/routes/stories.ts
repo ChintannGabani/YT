@@ -1,0 +1,78 @@
+// The story engine on the page: new story, choose an idea, talk to Claude, steps and report, test with real people, YouTube curve, rule book, exam, phone.
+import { Router } from 'express';
+import { spawn } from 'node:child_process';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { CACHE, ENGINE } from '../config.ts';
+import * as claude from '../claude.ts';
+import { Channels, Ideas, Tasks, Videos, diary, recall, remember } from '../db.ts';
+import { changed } from '../live.ts';
+import { phoneState, setPhone } from '../phone.ts';
+import { scanChannel, scanIdeas, scanVideo } from '../scan.ts';
+import { alone, changeIdeas, patchMeta, videoDir } from '../store.ts';
+import { patchClaude, talePage } from '../tale.ts';
+import { Problem, isFolderName, newId, number, one, readJson, slugify, text, today, writeJson, writeText } from '../util.ts';
+import { TASKS, type Exam, type PersonTest, type RuleBook, type StoryRule, type TaleIdea, type TalePage } from '../../shared/types.ts';
+import { freeSlug, moveVideo, need } from './videos.ts';
+
+export const stories = Router();
+const idOf = (p: Record<string, string | string[]>) => `${p.channel}/${p.slug}`;
+/** Runs one free command of the story engine and gives back what it wrote. */
+const engine = (...args: string[]) => new Promise<{ code: number | null; lines: string[] }>(ok => { const c = spawn(process.execPath, ['src/cli.ts', 'write', ...args], { cwd: ENGINE, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, NO_COLOR: '1' } }); let out = ''; for (const s of [c.stdout, c.stderr]) s.setEncoding('utf8').on('data', d => { out += d; }); c.on('error', e => ok({ code: 1, lines: [e.message] })); c.on('close', code => ok({ code, lines: out.split(/\r?\n/).filter(l => l.trim() && !/Warning|--trace/.test(l)) })); });
+const must = async (...args: string[]) => { const r = await engine(...args); if (r.code !== 0) throw new Problem(r.lines.filter(l => l.startsWith('✗')).map(l => l.slice(2)).join(' ') || r.lines.at(-1) || 'The engine had an error.', 422); return r.lines; };
+
+// ------------------------------------------------------------------ Claude: what works, what waits, the limit
+stories.get('/desk', async (_q, r) => r.json(await claude.desk()));
+stories.patch('/desk', async (q, r) => { await claude.setModel(one(q.body.model, ['opus', 'sonnet'], 'The model')); r.json(await claude.desk()); });
+stories.post('/tasks/:id/stop', async (q, r) => { await claude.stop(q.params.id); r.json({ ok: true }); });
+stories.post('/tasks/:id/again', async (q, r) => r.json(await claude.again(q.params.id)));
+stories.delete('/tasks/:id', async (q, r) => { await claude.remove(q.params.id); r.json({ ok: true }); });
+stories.post('/seen', async (_q, r) => { await Tasks.updateMany({ seen: false, state: { $in: ['done', 'failed', 'stopped'] } }, { seen: true }); changed('Home', 'Desk'); r.json({ ok: true }); });
+
+// ------------------------------------------------------------------ rule book, exam, teacher videos, phone
+const book = async (): Promise<RuleBook> => { const f = path.join(ENGINE, 'settings', 'story-rules.json'), b = await readJson<{ version: number; rules: StoryRule[] }>(f), old = (await fs.readFile(path.join(ENGINE, 'settings', 'story-rules-history.jsonl'), 'utf8').catch(() => '')).trim().split('\n').filter(Boolean); let last = ''; try { last = old.length ? (JSON.parse(old.at(-1)!) as { why: string }).why : ''; } catch { /* unreadable row */ } return { version: b?.version ?? 0, rules: b?.rules ?? [], older: old.length, last }; };
+stories.get('/rules', async (_q, r) => r.json({ book: await book(), exam: await recall<Exam>('exam') }));
+stories.post('/rules', async (q, r) => {
+  const what = one(q.body.what, ['add', 'yes', 'off', 'good', 'bad', 'back'], 'The change'), id = text(q.body.id, 10); if (what !== 'add' && what !== 'back' && !/^r\d+$/.test(id)) throw new Problem('This rule does not exist.', 404);
+  await alone('rules', async () => { if (what === 'add') { const t = text(q.body.text, 300, 'The rule').replace(/\s+/g, ' ').trim(); if (!t || t.startsWith('--')) throw new Problem('Write the rule first.'); await must('rules', 'add', t, '--source', 'you', '--genre', one(q.body.genre ?? 'all', ['all', 'suspense', 'horror', 'divine', 'family', 'comedy', 'facts'], 'The kind')); } else if (what === 'back') await must('rules', 'back'); else await must('rules', what, id); });
+  if (what === 'yes' || what === 'back' || what === 'off') await runExam(); changed('Rules'); r.json({ book: await book(), exam: await recall<Exam>('exam') });
+});
+async function runExam(): Promise<Exam> { const x = await engine('exam'), e: Exam = { ok: x.code === 0, at: new Date().toISOString(), lines: x.lines }; await remember('exam', e); changed('Rules'); return e; }
+stories.post('/exam', async (_q, r) => r.json(await runExam()));
+stories.post('/lesson', async (q, r) => { const u = text(q.body.link, 300, 'The link').trim(); if (!/^https:\/\/(www\.|m\.)?(youtube\.com\/(watch\?|shorts\/|live\/)|youtu\.be\/)[^\s"'`]+$/.test(u)) throw new Problem('This is not a link to a YouTube video.'); r.status(201).json(await claude.add('lesson', '', `Link: ${u}`)); });
+stories.get('/phone', async (_q, r) => r.json(await phoneState()));
+stories.post('/phone', async (q, r) => r.json(await setPhone(!!q.body.on, q.body.password === undefined || q.body.password === '' ? undefined : text(q.body.password, 100, 'The password'))));
+
+// ------------------------------------------------------------------ a new story
+stories.post('/', async (q, r) => {
+  const channel = text(q.body.channel, 64), wish = text(q.body.wish, 6000, 'Your wish').trim(), own = !!q.body.own; if (!isFolderName(channel) || !(await Channels.exists({ _id: channel }))) throw new Problem('Choose a channel.'); if (own && wish.length < 15) throw new Problem('Tell your idea in one or two sentences.');
+  if (!claude.program()) throw new Problem('The claude program was not found on this computer. Open a terminal, type "claude" and sign in once.', 503); const slug = await freeSlug(`story-${today()}`), id = `${channel}/${slug}`; await fs.mkdir(path.join(videoDir(id), 'story'), { recursive: true }); await patchMeta(id, () => ({ title: text(q.body.title, 200).trim() || (own ? wish.split(/[.\n।]/)[0].slice(0, 60) : 'New story'), made: new Date().toISOString() }));
+  const from = text(q.body.idea, 60); if (from) { const i = await Ideas.findById(from).lean(); if (i) { await changeIdeas(i.channel, all => all.map(x => (x._id === from ? { ...x, state: 'used', video: id, changed: new Date().toISOString() } : x))); await scanIdeas(i.channel); } }
+  await patchClaude(id, c => c ?? { session: '', made: new Date().toISOString(), begun: false, clicks: [], last: null }); await scanChannel(channel); await scanVideo(id); await diary('new', 'New story begun', id); await claude.add(own ? 'story' : 'ideas', id, own ? `This is my own idea:\n${wish}` : wish); r.status(201).json(await Videos.findById(id).select('-all').lean());
+});
+
+stories.get('/:channel/:slug', async (q, r) => {
+  const id = idOf(q.params), v = await need(id), films = (await Videos.find({ parent: id }).select('slug').lean()).map(f => ({ id: f._id, slug: f.slug })), page: TalePage = { ...(await talePage(id, films)), task: await Tasks.findOne({ video: v._id }).sort({ made: -1 }).lean() }; r.json(page);
+});
+/** One of the ideas becomes the story. The other good ones go to the ideas of the channel, so nothing is lost. */
+stories.post('/:channel/:slug/choose', async (q, r) => {
+  const id = idOf(q.params), v = await need(id), pick = text(q.body.id, 40), wish = text(q.body.wish, 3000).trim(), f = path.join(videoDir(id), 'story', 'ideas.json'), all = await readJson<{ best: string[]; chosen?: string; ideas: TaleIdea[] }>(f); const i = all?.ideas?.find(x => x.id === pick); if (!all || !i) throw new Problem('This idea does not exist.', 404); if (all.chosen) throw new Problem('An idea is chosen already.', 409); if (await Tasks.exists({ video: id, state: { $in: ['waiting', 'working', 'paused'] } })) throw new Problem('Claude is still working. Wait a moment.', 409);
+  await writeJson(f, { ...all, chosen: pick }); const have = new Set((await Ideas.find({ channel: v.channel }).select('title').lean()).map(x => x.title)), now = new Date().toISOString(), rest = all.ideas.filter(x => x.id !== pick && all.best.includes(x.id) && !have.has(x.title)); if (rest.length) { await changeIdeas(v.channel, l => [...l, ...rest.map(x => ({ _id: newId(), channel: v.channel, title: x.title, hook: x.first, note: [x.strange, x.why, `Last surprise: ${x.last}`].filter(Boolean).join('\n'), stars: 0, state: 'good' as const, checked: false, video: null, made: now, changed: now }))]); await scanIdeas(v.channel); }
+  await patchMeta(id, m => ({ ...m, title: i.title })); let to = id; if (/^story-\d{4}-\d\d-\d\d(-\d+)?$/.test(v.slug)) { const slug = await freeSlug(slugify(i.title)); await moveVideo(id, `${v.channel}/${slug}`); to = `${v.channel}/${slug}`; } else await scanVideo(id);
+  await claude.click(to, `chose the idea "${i.title}" (${i.id})`); await diary('yes', `You chose the idea: ${i.title}`, to); await claude.add('story', to, [`Chosen idea: ${i.title}\nFirst line: ${i.first}\nLast surprise: ${i.last}`, wish].filter(Boolean).join('\n\n')); r.json(await Videos.findById(to).select('-all').lean());
+});
+stories.post('/:channel/:slug/task', async (q, r) => { const id = idOf(q.params); await need(id); r.status(201).json(await claude.add(one(q.body.kind, (Object.keys(TASKS) as (keyof typeof TASKS)[]).filter(k => k !== 'lesson'), 'The work'), id, text(q.body.text, 8000, 'Your text'))); });
+stories.post('/:channel/:slug/title', async (q, r) => {
+  const id = idOf(q.params), f = path.join(videoDir(id), 'story', 'titles.json'), n = number(q.body.index, 'The title', 50); await need(id); const t = await alone(f, async () => { const j = await readJson<{ titles: { text: string }[]; chosen: number }>(f); if (!j?.titles?.[n ?? -1]) throw new Problem('This title does not exist.', 404); j.chosen = n!; await writeJson(f, j); return j.titles[n!].text; });
+  const rep = path.join(videoDir(id), 'check', 'report.json'), j = await readJson<{ title: string; titles: { chosen: boolean }[] }>(rep).catch(() => null); if (j?.titles) { j.title = t; j.titles.forEach((x, i) => { x.chosen = i === n; }); await writeJson(rep, j); } await claude.click(id, `chose the title "${t}"`); r.json({ ok: true });
+});
+stories.post('/:channel/:slug/people', async (q, r) => {
+  const id = idOf(q.params), f = path.join(videoDir(id), 'check', 'people.json'), b = q.body as Record<string, unknown>; await need(id); await alone(f, async () => { const all = (await readJson<PersonTest[]>(f)) ?? []; if (b.remove) { await writeJson(f, all.filter(x => x.id !== b.remove)); return; } const name = text(b.name, 60, 'The name').trim(); if (!name) throw new Problem('Who was it? A first name is enough.'); await writeJson(f, [...all, { id: newId(), name, date: today(), want: text(b.want, 600), guess: text(b.guess, 600), dull: text(b.dull, 600), unclear: text(b.unclear, 600), goOn: one(b.goOn, ['yes', 'maybe', 'no'], 'The answer') }].slice(-30)); });
+  if (!b.remove) await claude.click(id, `wrote down a test with a real person (check/people.json)`); changed('Tales'); r.json({ ok: true });
+});
+/** The curve from YouTube Studio, or a finished title test. The engine puts it next to the lines. */
+stories.post('/:channel/:slug/numbers', async (q, r) => {
+  const id = idOf(q.params), v = await need(id), title = q.body.test as { kind?: unknown; tried?: unknown[]; note?: unknown } | undefined, f = path.join(CACHE, `numbers-${newId()}.${title ? 'json' : 'txt'}`); let body = text(q.body.text, 60_000, 'The numbers');
+  if (title) body = JSON.stringify({ kind: one(title.kind, ['title', 'thumbnail'], 'The test'), tried: (Array.isArray(title.tried) ? title.tried : []).slice(0, 3).map(x => { const o = x as Record<string, unknown>; return { text: text(o.text, 200, 'The title'), share: number(o.share, 'The share', 100) ?? 0 }; }).filter(x => x.text.trim()), note: text(title.note, 500) }); else if (!body.trim()) throw new Problem('Paste the numbers first.');
+  await writeText(f, body); try { await must('numbers', v.slug, f); } finally { await fs.rm(f, { force: true }); } await scanVideo(id); changed('Tales'); await diary('numbers', title ? 'Title test from YouTube saved' : 'YouTube curve saved', id); await claude.click(id, title ? 'saved a title test from YouTube (numbers/title-tests.json)' : 'saved the YouTube curve (numbers/retention.json)'); r.json({ ok: true });
+});

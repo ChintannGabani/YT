@@ -1,0 +1,26 @@
+/* All colours, sizes and fonts of the website. Change the look here. */
+@font-face { font-family: Anek; src: url(../fonts/Anek.ttf); font-weight: 100 800; font-stretch: 75% 125%; font-display: swap; }
+@font-face { font-family: Mukta; src: url(../fonts/Mukta-Regular.ttf); font-weight: 400; font-display: swap; }
+@font-face { font-family: Mukta; src: url(../fonts/Mukta-Medium.ttf); font-weight: 500; font-display: swap; }
+@font-face { font-family: Mukta; src: url(../fonts/Mukta-SemiBold.ttf); font-weight: 600; font-display: swap; }
+@font-face { font-family: Mukta; src: url(../fonts/Mukta-Bold.ttf); font-weight: 700; font-display: swap; }
+
+:root {
+  --head: Anek, 'Nirmala UI', system-ui, sans-serif; --text: Mukta, 'Nirmala UI', system-ui, sans-serif; --mono: 'Cascadia Mono', Consolas, monospace;
+  --navy: #14213d; --navy-2: #1c2c4e; --navy-3: #263a63; --on-navy: #eaf0fa; --on-navy-2: #a9b8d3; --on-navy-3: #7d8fb1;
+  --sun: #f6be3b; --sun-deep: #e3a51a; --on-sun: #241a02;
+  --r-s: 8px; --r: 12px; --r-l: 18px; --side: 236px; --top: 62px; --fast: 140ms; --calm: 260ms; --ease: cubic-bezier(.2, .8, .2, 1);
+}
+:root, [data-theme='light'] {
+  color-scheme: light; --bg: #f3f5fa; --card: #fff; --card-2: #f8f9fc; --well: #eceff6; --line: #e0e5ef; --line-2: #c9d1e0; --ink: #16202e; --ink-2: #48566b; --ink-3: #66748a;
+  --sun-soft: #fff3d3; --sun-ink: #7a5200; --good: #17784b; --good-soft: #def4e8; --bad: #bf3127; --bad-soft: #fde7e4; --info: #235fc4; --info-soft: #e3edfd; --focus: #235fc4;
+  --shade: 0 1px 2px rgb(20 33 61 / .05); --lift: 0 10px 30px -8px rgb(20 33 61 / .2), 0 2px 6px rgb(20 33 61 / .06); --veil: rgb(16 25 45 / .5);
+  --red: #ec4647; --blue: #257de0; --aqua: #00b894; --yellow: #f2a600; --violet: #6a4ce2; --green: #008a17; --magenta: #ee7fac; --orange: #f47230;
+}
+[data-theme='dark'] {
+  color-scheme: dark; --bg: #0c1220; --card: #141d30; --card-2: #19243a; --well: #0f1728; --line: #26334d; --line-2: #3a4a6a; --ink: #edf2fa; --ink-2: #b6c2d6; --ink-3: #8b99b1;
+  --navy: #0f1830; --navy-2: #182544; --sun-soft: #3a2f12; --sun-ink: #ffd675; --good: #58cf95; --good-soft: #12342a; --bad: #ff8a7e; --bad-soft: #43201f; --info: #86b3ff; --info-soft: #1a2c50; --focus: #86b3ff;
+  --shade: none; --lift: 0 14px 40px -8px rgb(0 0 0 / .65), 0 0 0 1px rgb(255 255 255 / .04); --veil: rgb(4 8 16 / .66);
+  --red: #eb6263; --blue: #338ced; --aqua: #00a888; --yellow: #d28e05; --violet: #9887ef; --green: #0aac23; --magenta: #e24d8b; --orange: #e76624;
+}
+.c-red { --c: var(--red); } .c-blue { --c: var(--blue); } .c-aqua { --c: var(--aqua); } .c-yellow { --c: var(--yellow); } .c-violet { --c: var(--violet); } .c-green { --c: var(--green); } .c-magenta { --c: var(--magenta); } .c-orange { --c: var(--orange); } .c-none { --c: var(--ink-3); }

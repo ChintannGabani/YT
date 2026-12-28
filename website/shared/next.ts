@@ -1,0 +1,35 @@
+// The one next step of a video. The page and the server use the same answer, so "what now?" is never different in two places.
+import type { Action, Video } from './types.ts';
+
+export interface Step { tone: 'bad' | 'now' | 'next' | 'soft'; title: string; text: string; button: string; tab: '' | 'story' | 'upload' | 'numbers'; run?: Action }
+export const days = (from: string, to: string) => Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000);
+const readTime = (words: number) => (words < 200 ? 'a minute' : `about ${Math.max(2, Math.round(words / 180))} minutes`);
+
+export function nextStep(v: Video, today: string): Step {
+  if (v.scriptError) return { tone: 'bad', title: 'The script has a mistake', text: v.scriptError, button: 'Open the script', tab: 'story' };
+  if (v.stage === 'story' && v.tale && !v.has.script) {
+    const t = v.tale; if (t.stage === 'choose') return { tone: 'now', title: 'Choose one of the ideas', text: 'Claude found the best three. You choose, then it writes.', button: 'See the ideas', tab: 'story' };
+    if (t.stage === 'ready' || t.stage === 'changed') return { tone: 'now', title: t.stage === 'changed' ? 'The script changed after your yes' : 'Read the script and say yes', text: `${t.points ?? 0} points${t.minutes ? `, about ${t.minutes} minutes` : ''}${t.shorts ? `, ${t.shorts} ${t.shorts === 1 ? 'Short' : 'Shorts'}` : ''}. Yes, no, or tell Claude what to change.`, button: 'Read the script', tab: 'story' };
+    if (t.stage === 'yes') return { tone: 'next', title: 'Now the film', text: 'The script has your yes. Claude can make the pictures and the preview.', button: 'Open the story', tab: 'story' };
+    return { tone: 'soft', title: 'The story is being written', text: 'Watch the steps, or go on when it stopped.', button: 'See the steps', tab: 'story' };
+  }
+  if (v.stage === 'story') {
+    if (!v.has.script && (!v.has.story || v.words < 40)) return { tone: 'next', title: 'Write the story', text: 'Write it here, or let Claude write it.', button: 'Start writing', tab: 'story' };
+    if (v.yes.story.state !== 'yes') return { tone: 'now', title: v.yes.story.state === 'changed' ? 'The story changed after your yes' : 'Read the story and say yes', text: `${v.words} words, ${readTime(v.words)} to read.`, button: 'Read the story', tab: 'story' };
+    if (!v.has.script) return { tone: 'soft', title: 'Now the script', text: `The story has your yes. Tell Claude: "make the script for ${v.slug}".`, button: 'Open the story', tab: 'story' };
+    return { tone: 'next', title: 'Make a preview', text: 'The script is there. The engine can make a small video to watch.', button: 'Make the preview', tab: '', run: 'preview' };
+  }
+  if (v.stage === 'film') {
+    if (!v.main) return v.has.script ? { tone: 'next', title: 'Make a preview', text: 'The pictures are there. Now a small video with voice.', button: 'Make the preview', tab: '', run: 'preview' } : { tone: 'next', title: 'Now the script', text: `Tell Claude: "make the script for ${v.slug}".`, button: 'Open the story', tab: 'story' };
+    if (!v.has.final && v.yes.preview.state !== 'yes') return { tone: 'now', title: v.yes.preview.state === 'changed' ? 'There is a new preview' : 'Watch the preview', text: 'Write notes at any second, or say yes.', button: 'Watch it', tab: '' };
+    if (!v.has.final) return v.has.script ? { tone: 'next', title: 'Make the final video', text: 'The preview has your yes.', button: 'Make the final video', tab: '', run: 'final' } : { tone: 'next', title: 'Add the final video', text: 'Put the finished video into the folder "renders".', button: 'Open it', tab: '' };
+    return { tone: 'now', title: 'Watch the final video', text: 'Then move it to "Ready".', button: 'Watch it', tab: '' };
+  }
+  if (v.stage === 'ready') {
+    if (v.has.final && v.yes.final.state !== 'yes') return { tone: 'now', title: v.yes.final.state === 'changed' ? 'There is a new final video' : 'Watch the final video and say yes', text: 'Once, from start to end, with headphones.', button: 'Watch it', tab: '' };
+    if (v.kitDone < v.kitAll) return { tone: 'next', title: 'Get it ready for YouTube', text: `${v.kitDone} of ${v.kitAll} things are done.`, button: 'Fill in the texts', tab: 'upload' };
+    return { tone: 'now', title: 'Upload it to YouTube', text: 'Everything is ready. Copy the texts and paste the link afterwards.', button: 'Open the upload page', tab: 'upload' };
+  }
+  const last = v.numbers.at(-1)?.date; if (!last || days(last, today) >= 7) return { tone: 'soft', title: 'Write down the numbers', text: last ? `The last ones are ${days(last, today)} days old.` : 'Views, clicks and how much people watch.', button: 'Add numbers', tab: 'numbers' };
+  return { tone: 'soft', title: 'All done', text: 'The numbers are up to date.', button: 'See the numbers', tab: 'numbers' };
+}

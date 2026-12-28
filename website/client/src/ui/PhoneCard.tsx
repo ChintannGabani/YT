@@ -1,0 +1,13 @@
+// Settings: open this website on your phone, in your own Wi-Fi, with a password.
+import { useState } from 'react';
+import { Smartphone, TriangleAlert } from 'lucide-react';
+import { usePhoneQuery, useSetPhoneMutation } from '../app/tales.ts';
+import { run } from './ask.ts';
+import { Btn, CopyBtn, Field } from './parts.tsx';
+
+export function PhoneCard() {
+  const { data: p } = usePhoneQuery(), [save, { isLoading }] = useSetPhoneMutation(), [pass, setPass] = useState(''), [change, setChange] = useState(false); if (!p) return null; const ask = !p.password || change, put = async (on: boolean) => { if (await run(save({ on, ...(pass ? { password: pass } : {}) }), on ? 'The phone can open it now' : 'The phone door is closed')) { setPass(''); setChange(false); } };
+  return <section className="card pad stack"><div className="row wrap"><div className="grow"><h2><Smartphone size={18} style={{ display: 'inline', verticalAlign: '-3px' }} /> On your phone</h2><p className="small soft">Read scripts, watch, say yes or no, and write to Claude from the sofa. It works only in your home Wi-Fi and while this computer is on. Deleting, files and settings stay on the computer.</p></div>{p.on ? <Btn kind="bad s" busy={isLoading} onClick={() => void put(false)}>Switch off</Btn> : null}</div>
+    {p.on && p.problem ? <p className="talk-busy small"><TriangleAlert size={15} />{p.problem}</p> : null}{p.on && p.ready ? p.addresses.length ? <ul className="stack">{p.addresses.map(a => <li key={a} className="row wrap"><b className="mono" style={{ fontSize: 16 }}>{a}</b><CopyBtn text={a} what="The address" /></li>)}</ul> : <p className="small soft">This computer is not in a Wi-Fi network right now.</p> : null}{p.on ? <p className="tiny faint">Type this address in the browser of the phone. If Windows asks about the firewall, allow "private networks". Only do this at home, not in a public Wi-Fi.</p> : null}
+    {ask ? <form className="row wrap" style={{ alignItems: 'flex-end' }} onSubmit={e => { e.preventDefault(); void put(true); }}><div style={{ width: 280 }}><Field label={p.password ? 'New password' : 'Password for the phone'} help="At least 8 letters or numbers"><input className="input" type="password" autoComplete="new-password" value={pass} maxLength={100} onChange={e => setPass(e.target.value)} /></Field></div><Btn type="submit" kind="sun" busy={isLoading} disabled={pass.length < 8}>{p.on ? 'Save' : 'Switch on'}</Btn>{change ? <Btn kind="plain" onClick={() => { setChange(false); setPass(''); }}>Cancel</Btn> : null}</form> : <div className="row">{p.on ? null : <Btn kind="sun s" busy={isLoading} onClick={() => void put(true)}>Switch on</Btn>}<Btn kind="s" onClick={() => setChange(true)}>Change the password</Btn></div>}</section>;
+}
