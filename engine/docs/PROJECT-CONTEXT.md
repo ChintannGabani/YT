@@ -1,6 +1,6 @@
 # YouTube animation project: summary and full chats
 
-Last updated on 29 December 2026, 01:47 (Indian time). Start with [the current films](#films-on-this-pc), [the workflow](#how-one-script-becomes-a-video) or [open decisions](#3-what-is-waiting). The dated chats follow Part 1.
+Last updated on 29 December 2026, 01:52 (Indian time). Start with [the current films](#films-on-this-pc), [the workflow](#how-one-script-becomes-a-video) or [open decisions](#3-what-is-waiting). The dated chats follow Part 1.
 
 | Part | When | Where | What |
 |---|---|---|---|
@@ -14,7 +14,7 @@ Last updated on 29 December 2026, 01:47 (Indian time). Start with [the current f
 | 8 | 26 December 2026, 01:06 to 11:58 | home laptop, second Claude chat | The Notion tool list, three sound repos checked, real sounds built into the engine |
 | 9 | 26 December 10:23 to 28 December 09:58, 2026 | home laptop | Canva check, 15 channel ideas ranked, rejected samples, then Raaz Ka Naksha: one engine with one skill for each channel, the lit map drawn by code, the look sample, the options for a story engine, and the website Sutradhar |
 | 10 | 25 December 10:32 to 28 December 2026 | office PC (Ubuntu) | Pull, new clone, reading the context; then the clone of the 28 December version, tested on Linux, website with MongoDB Atlas, full check, Claude chat on the website, research for a human voice, voice test with six voices |
-| 11 | 28 December 10:00 to 29 December 01:47, 2026 | home laptop | Pull of the office work, scores of the voices, ElevenLabs connected, its plans, the Starter plan and the half price until 31 December, plan for three scripts |
+| 11 | 28 December 10:00 to 29 December 01:52, 2026 | home laptop | Pull of the office work, scores of the voices, ElevenLabs connected, its plans, the Starter plan and the half price until 31 December, plan for three scripts |
 
 **How this file is kept up to date:** the user wants every new chat added here each time, by date and time. The rule is number 10 in `../CLAUDE.md`. New chats go at the end, and Part 1 is corrected at the same time.
 
@@ -57,7 +57,7 @@ YouT/
 - Speech costs 1 credit for each character (spaces, matras and mood tags count too). The website and the API of ElevenLabs have no discount.
 - **On the office PC the MCP is not connected yet.** Tell Claude there: "Set up ElevenLabs using the guide at https://github.com/elevenlabs/plugin/blob/main/INSTALL.md", then sign in with the same ElevenLabs account in the browser. No key is needed.
 - Scores by measurement (Claude can't hear; five lines, without the sad one): ElevenLabs v4 8.0, Libra 7.6, Maya 2 6.8, Indic-Mio 6.5, Higgs 6.1, Chatterbox 5.8, VoxCPM2 5.6. Voices used in the test: Viraj (narrator), Meher (whisper), Danish Khan (angry), Munni (child), Grandpa Danish (old man), Vidya (planned for the mother).
-- The page with ElevenLabs inside (`test-samples/voice-test.html` and `voice-test-files/elevenlabs/`) is only on the home laptop. The page on GitHub still has six voices.
+- The page `test-samples/voice-test.html` now has seven voices (ElevenLabs without the sad line). It is on GitHub since 29 December, with the ElevenLabs files and, by the user's decision, the older family voice tests in `test-samples/voice-test/`.
 
 **The story engine is built (28 December, Pack C, options 1 to 24).** `studio write …`, guide: [STORY-ENGINE.md](STORY-ENGINE.md). Card, ten titles, question map, script, four fresh viewers, story breaker, repairs, two or three Shorts, one-page report, rule book, exam. 18 and 23 only have a place for numbers until videos are uploaded.
 
@@ -7626,7 +7626,7 @@ No, `.gitignore` needs nothing more. What is left in it must stay: tools that ea
 
 ---
 
-# Part 11: 28 December 2026, 10:00 to 29 December 2026, 01:47 (home laptop)
+# Part 11: 28 December 2026, 10:00 to 29 December 2026, 01:52 (home laptop)
 
 The technical steps are left out. The first messages were written before the pull of the office work. At 09:58 the user also said: "Do fast ypu take 1 hour for it": small requests must be done fast. The user sometimes sent screenshots; the answers say what was in them.
 
@@ -8867,4 +8867,68 @@ Sources:
 
 **Claude:**
 
-Pushed: this chat and the new plan are in the project context file, and the open points are updated. No engine code changed in this chat. The comparison page with the ElevenLabs sounds and the family voices were not pushed, because the repo is public. At the office: `git pull`, then connect ElevenLabs there once. (Short note. The exact answer comes with the next update.)
+**Pushed. You can pull at the office now.** The commit is `bf056c5` on `main`.
+
+**What went up**
+- **[PROJECT-CONTEXT.md](../../engine/docs/PROJECT-CONTEXT.md):** all our chats up to now (questions 218 to 255), and the plan until 31 December at the top.
+- **[PENDING.md](../../engine/docs/PENDING.md):** a note about the ElevenLabs plan.
+
+We changed no engine code in this chat, so there was no code to push.
+
+**What I did not push, because your repo is public**
+- **The voice page with ElevenLabs inside:** those sounds were made on the Free plan. The page on GitHub still has the old six voices.
+- **`test-samples/voice-test`:** it has your family's real voices.
+
+**At the office**
+1. Run `git pull` in the `YouT` folder.
+2. Open Claude there and send this:
+
+> Read engine/docs/PROJECT-CONTEXT.md Part 1. Then set up ElevenLabs using the guide at https://github.com/elevenlabs/plugin/blob/main/INSTALL.md and start the sign-in.
+
+3. Sign in with the **same ElevenLabs account** in the browser. You don't need an API key. The half price should work there too, because it belongs to your account, but ask Claude to check the price of one line first.
+
+A new chat at the office also uses less of your Claude limit than this long one.
+
+**The first job there is the bride script**, because its voices must be ready before the evening of 31 December. Read [script.md](../../videos/raaz-ka-naksha/case-01-dulhan/story/script.md) and tell Claude yes, or what to change.
+
+Do you want me to also push the voice page with the ElevenLabs sounds to your public GitHub repo, so you can listen at the office?
+
+---
+
+## Question 256 (29 December 2026, 01:50)
+
+**User:**
+
+> you push it still shoe change git
+
+**Claude:**
+
+**That is normal. The push worked.** These 17 files are the ones I left out on purpose, so VS Code still shows them as not committed. They are only on this laptop.
+
+| Files | How many | Why I left them out |
+|---|---|---|
+| `test-samples/voice-test/` | 5 | It has your **family's real voices**, for example in `3-all-your-voices.mp4` |
+| `voice-test-files/elevenlabs/` | 11 | ElevenLabs test sounds, 10 of them made on the Free plan |
+| `voice-test.html` | 1 | The page now has those ElevenLabs sounds inside it |
+
+`U` means Git does not track the file yet, and `M` means the file is changed.
+
+**Be careful:** don't click the blue **Commit** button now. If you have not chosen any files, VS Code can commit all 17, and the next push would put your family's voices on public GitHub.
+
+**My advice**
+- **Family voices:** keep them on this laptop only. I can add that one folder to `.gitignore`, so it goes away from this list and nobody can push it by mistake.
+- **ElevenLabs page and sounds:** push them only if you want to listen at the office. You already have the page on your phone from here, so you may not need it.
+
+Do you want me to add the family voices folder `test-samples/voice-test` to `.gitignore` and push that change?
+
+---
+
+## Question 257 (29 December 2026, 01:51)
+
+**User:**
+
+> why you left i want to push this also
+
+**Claude:**
+
+All 17 files are pushed, as the user decided after the warning: the ElevenLabs sounds, the page with seven voices and the family voices in `test-samples/voice-test/`. The repo is public. (Short note. The exact answer comes with the next update.)
