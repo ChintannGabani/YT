@@ -1,0 +1,174 @@
+# Research and development: how to make our videos good
+
+25 December 2026, home laptop. The user asked to research everything that can improve the engine and our way of working. This file has the results. The rules for daily work that came out of it are in the skill `../../.claude/skills/hindi-story-video/`.
+
+**Words used here:** *tested* = done on this laptop. *Read* = from the page that is linked. *Opinion* = Claude's view.
+
+## 1. Short answer
+
+1. **The engine's base is fine. The picture is the problem.** Script, voice timing, sound, checks and fast redraw stay. People, movement, shots and captions must be made new.
+2. **A better look works on this laptop, and it is fast.** *Tested:* 7 seconds of moving ink comic, 3 shots, 1080 x 1920, needed 31 seconds to draw.
+3. **No free project solves this for us.** The best one moves people well, but then our people would look like everybody's.
+4. **We do not need Blender, a graphics card or AI video** for this.
+5. **Biggest wins, in this order:** drawing style, one new picture for every line, strong poses and movement, voice.
+
+## 2. The moving test
+
+`test-samples/new-styles/moving-test-ink.mp4` (only on the home laptop, with its code in `code/moving/`). An old station master lifts his lantern, shouts "रुको!", and the train brakes.
+
+| What we wanted to know | Result |
+|---|---|
+| Can the ink style move without flicker? | Yes, when every shadow line keeps its place and only changes its length a little |
+| Is this laptop fast enough? | Yes. About 0.17 s for each frame in each of 3 drawing programs. 1 minute of such video would need about 4 to 5 minutes. This is a calculation from the 7 seconds, and pictures with more people will need more |
+| Does a close-up work with the same drawing? | Yes. The face was made 3 times larger and stayed sharp |
+| Can we bend a finished arm drawing? | Only a little. At 90 degrees it looked broken. **Arms and legs must be built from bones** |
+| What makes it feel alive? | Light that follows the lantern, a small dip before the arm goes up, the hand coming later than the arm, a lantern that swings by itself |
+
+Not tested: two people together, talking for a long time, walking in this style, women and children, day scenes.
+Seen as weak: the burst with "रुको!" goes over the top edge of the safe box, and shots 1 and 3 use the same pose.
+
+## 3. What to improve, in order
+
+| # | Today | Do this | We know it from |
+|---|---|---|---|
+| 1 | block heads, tube arms, no real hands | new drawing kit: flowing outlines, bones, black brush shadows, light from the story's own light | tested |
+| 2 | same person, same place in almost every shot | a shot plan before the script: one row per line with "what we see" | our last film: the station master is in 15 of 16 shots |
+| 3 | stiff poses, everything moves at once | prepare, go, settle. Body first, then arm, then hand. Cloth and hair last | tested, and [limited animation craft](https://motionographer.com/2023/03/21/7-ways-to-mix-frame-by-frame-and-rigged-animation) |
+| 4 | empty backgrounds | near, middle, far, with 2 or 3 real details | opinion, from looking at strong films |
+| 5 | captions at about y 1330, on the body | captions inside the safe box, y 1090 to 1240, centre x 468 | measured from [Google's template](https://support.google.com/google-ads/answer/13547298). It is made for ads, and there is no official one for normal Shorts |
+| 6 | voice clear but flat | see section 4 | user's opinion |
+| 7 | loudness and errors are checked, beauty is not | look at frame strips with a fixed question list | the new skill |
+
+**How to build it without breaking things:** add the new kit next to the old one and choose it with `look`. The old films stay as they are. Draw only the people and places that the first story needs, not all 27 characters.
+
+## 4. Voice
+
+| Way | Cost | May earn on YouTube? | Notes |
+|---|---|---|---|
+| Your own recording | free | yes | The most human. The engine already takes it, not tried with a real file yet |
+| **Sarvam Bulbul** (Indian company) | ₹2 for 1,000 letters (v4 Flash), ₹3 (v3). **₹100 free at the start** | **Yes, also with the free credit** ([their page](https://docs.sarvam.ai/api/getting-started/commercial-licensing), it names v3) | 37 voices in v3 and more than 200 in v4. They call `varun` (v3) "deep, dramatic", for suspense |
+| ElevenLabs | from about $5 to $6 a month | only on a paid plan | Known for feeling. Its Hindi was not compared here |
+| Google Cloud Chirp 3 HD | 1 million letters a month free, card needed | yes | Not heard yet |
+| Kokoro (now) | free | yes | Clear, not much feeling |
+
+*Calculation:* `aakhri-laltain` (1 min 6 s) has about 530 spoken letters. That is less than ₹2 a film before tax, so ₹100 is enough for about 60 films of that length if no line is made twice.
+
+**Opinion:** try your own voice for one line, and hear Sarvam with the same line in its [free playground](https://indus.sarvam.ai/api-playground/text-to-speech). Claude cannot hear, so only the user can decide this.
+
+## 5. YouTube
+
+*Read* on YouTube's own [monetization page](https://support.google.com/youtube/answer/1311392). These do not earn:
+
+- videos that look made with a template or feel the same after a few of them
+- "characters are put in the same situation over and over again with the same outcome"
+- slideshows and templated storylines
+- AI content from generic templates without the creator's own ideas
+
+So one look for the channel is good. One story again and again is dangerous. Animated, unrealistic video needs [no AI label](https://support.google.com/youtube/answer/14328491).
+
+For the first seconds of a Short there are many numbers on blogs, but we found none from YouTube, so we do not use them. What they agree on: start inside the action, no greeting, show the payoff early.
+
+## 6. Other projects we looked at
+
+| Project | Good at | For us |
+|---|---|---|
+| [CharAI](https://github.com/riponcm/CharAI) (Apache-2.0) | walking, hugging, talking, 132 free people, written as a Claude skill | Learn the method: a person is described once, feet stay planted, hair follows. Do not use its people: everybody can have them |
+| [code-cartoon](https://github.com/famfamfam/code-cartoon) (MIT) | pencil, chalk, print styles, strict self-check before showing the user | We took the idea of looking at strips and crops |
+| [ClaudeAnimationBase](https://github.com/JohnHeibel/ClaudeAnimationBase) (MIT) | one character with 31 acted emotions | Idea: a sheet of acted feelings for every main person |
+| [functional-emotions-video](https://github.com/ledbetterljoshua/functional-emotions-video) (MIT) | real brush-stroke painting, short shots, always moving | Needs a strong graphics chip. Its author first got a "too still" result and fixed it with shorter shots |
+| [animation-styles](https://github.com/deenukhan/animation-styles) (MIT) | 39 looks for one small film | Ideas for title pictures |
+
+Nothing was copied or installed. Only pages, guides and sample pictures were read.
+
+## 6b. A Short with 16.7 million views, made with AI video
+
+Checked on 25 December 2026 from its page, preview pictures and public comments. Not played, no sound heard.
+
+[Hanuman, a bridge and a pebble](https://youtube.com/shorts/G9QbTleckSY) by Jimmy the Saul: 30 seconds, published 22 December (Indian time), 16.7 million views, 281,000 likes. The channel has 35 Shorts and 19,700 subscribers.
+
+- **Picture:** 2D anime look, made by an AI video model. The [creator's Short of 15 December](https://youtube.com/shorts/RRpiYxj4cbg) says "Animated with Seedance 2.5. Voices, music, and sound effects created with @ElevenCreative MCP". This Short does not name its tools, but it has the same look.
+- **A typical AI mistake:** the squirrel already has its stripes at about 6 s and 18 s, before Rama gives them at about 20 s.
+- **Form:** a wide picture in a square 1080 x 1080 video with black bars, one title line on top all the time, small captions. No narrator. The characters speak a few short English lines.
+- **Story:** one small, old legend. Problem in the first second ("wait, that stone is loose"), 7 shots, one act of kindness, a magic moment, then a joke at the end (Hanuman wants stripes too).
+- **Cost:** the creator's own [template](https://elevenlabs.io/app/templates/0qkAotV3Y7ouUoP9L7Qb) makes such a film from one sentence for about 85,000 ElevenLabs credits. At [their prices](https://elevenlabs.io/pricing) that is about $14 to $15.50 for each try.
+
+**What the channel's numbers show**
+
+| What they made | Views |
+|---|---|
+| Badger and dragon cartoons, more than 15 Shorts | about 1,000 to 8,000 each |
+| Science facts | about 9,000 to 26,000 |
+| "What if Hanuman ate the Sun", coded in three.js, voice from ElevenLabs | 36,000 |
+| Hanuman legends as AI anime, first four | 67,000 to 2.2 million |
+| The same kind, a few days later | up to 16.7 million |
+
+Opinion: a loved character, a small true legend and a strong feeling did more than the tool, because the early cartoons with other stories stayed small. But the anime picture is also much better than code can do today. One channel is not proof.
+
+**Risk of this way:** everybody can use the same template, and YouTube does not pay for videos that look made from one.
+
+**For us:** code stays free and fully ours. AI video for the 1 or 2 most emotional shots is possible later, if the user agrees to the cost.
+
+## 6c. The "Claude Video Editor Vault" list (26 December 2026)
+
+A public Notion page from an Instagram reel with 15 GitHub links. Read on GitHub, nothing was installed.
+
+| Repo | What it is for | For us |
+|---|---|---|
+| yt-dlp | downloads videos | No. Other people's videos are not ours |
+| openai/whisper | speech to text | We already have faster-whisper |
+| kajisho5/ffmpeg-skill (MIT), ychoi-kr/claude-ffmpeg-skill (MIT) | cutting and captions of filmed video | No, the engine does its own cutting and captions |
+| kurbaitaev/ghost-editor (MIT) | talking-head reels, Mac first | No |
+| AgriciDaniel/claude-shorts (MIT) | cuts long videos into Shorts, needs WSL on Windows | Maybe later, when we have long films |
+| CloudAI-X/threejs-skills (MIT), Three.js-Claude-Skill-Package (MIT) | 3D web pages | Only if we ever do 3D |
+| iart-ai/motion-skills (MIT), Barty-Bart/motion-graphics (MIT) | charts, product films | No. Barty-Bart has free CC0 sound effects, useful later |
+| mattypark/Motion-graphics-skill | motion graphics | No licence, and its install line points to another account that is gone. Do not install |
+| LPengYang/MotionClone = Bujiazi/MotionClone | research code for AI video, old (2024) | No. Needs a strong graphics card, no licence. One project listed twice |
+| heygen-com/hyperframes (Apache-2.0) | turns web pages into video | No, we have our own drawing code |
+| zhuyansen/awesome-claude-video-skills | list of 750 repos (its short description still says 180) with a "Stories & animation" part | **Yes, to find ideas** |
+
+From that last list, the ones near our ink style:
+
+| Repo | Why |
+|---|---|
+| [celshorts](https://github.com/BaselAshraf81/celshorts) (MIT, small and new, marked CAUTION in the list) | ink cartoon Shorts drawn by code: few locked colours, two-tone light, big caricature faces, detail shots between faces |
+| [claude-animation-skill](https://github.com/buildwithhanif/claude-animation-skill) (MIT) | hand-drawn detail: base, then texture, then edge on every surface. Node and FFmpeg only, no graphics card |
+| [toon-pov](https://github.com/haiderfarooq3/toon-pov) (MIT) | hands that really hold things, many insert shots of objects |
+| [cartoon-shorts-kit](https://github.com/WinkLore/cartoon-shorts-kit) (MIT) | flat people in a 3D world, a check that hands and feet really touch. Heavy for the home laptop |
+
+A test by the list's author: 16 of these skills and Claude with no skill made the same short promo, and all passed the same checks. So a skill alone does not make a video good. Style, drawing and story do.
+
+## 6d. Inside awesome-claude-video-skills (26 December 2026)
+
+Read on GitHub, nothing was installed. It is a list of links, updated all the time: 750 projects in 10 groups, 55 of them under "Stories & animation". The safety grade comes from an automatic check of each project, so read the code before using any of it. A search for "Hindi" and "India" found one project, and that one edits filmed video.
+
+| Project | Licence | What we can learn |
+|---|---|---|
+| [ClaudeAnimationBase](https://github.com/JohnHeibel/ClaudeAnimationBase) | MIT | acting: 31 emotions shown with the whole body, and a written guide with rules for movement. Do not use its character. Its watercolour is slow without a graphics card |
+| [stick-figure-film-skill](https://github.com/lauroguedes/stick-figure-film-skill) | MIT | movement: parts that follow later, stretched frames in fast moves, real jumps, hands that stay on what they hold, and a check for joints that jump or go through the floor |
+| [cinecode](https://github.com/zakariaf/cinecode) | MIT | works like our engine (script file, check, voice, stills, video). Its automatic check finds heads cut by the edge, captions over faces, floating feet and jump cuts. It writes down each spoken line and tries again if a word is wrong. Voice is Gemini, needs a key |
+| [screenwriting-skills](https://github.com/jtydhr88/screenwriting-skills) | MIT | 27 skills for writing stories and dialogue. The text is Chinese |
+
+Two results from others that agree with our plan: in the list's own test, Claude without any skill made a film that passed the same checks as 16 skills. And the author of [make-the-film](https://github.com/JamesDimachkie/make-the-film) saw starter code copy itself into all 10 films that used it. So we learn methods and write our own code.
+
+**Done on 26 December 2026:** we read the guides of the first three and built our own version of the ideas: acting with the whole body, prepare and settle, parts that follow later, and an automatic picture check. Details: [ENGINE-PLAN.md](ENGINE-PLAN.md), part 13d. Not taken: stretched frames in fast moves, real jumps, writing down each spoken line and trying again.
+
+## 7. The plan
+
+| Step | Work | Finished when |
+|---|---|---|
+| 1 | The user picks the style: 1 painted, 2 ink comic, 3 miniature | **done 26 December:** ink comic, next to the old style |
+| 2 | One page story, then a shot plan | **done:** "कल की चिट्ठी" (`videos/stories/my-film`), 2 minutes instead of 1 |
+| 3 | New drawing kit, with only the people and places of this story | **built** in `library/ink/`, all characters, 5 places. The user has not judged it yet |
+| 4 | Movement, close-ups, captions in the safe box | **captions and close-ups done.** **Movement done:** whole body acting, own walks, talking hands, soft looks. The user has not judged it yet |
+| 5 | Voice test, one line in 3 ways | the user picks a voice |
+| 6 | The first real Short, about 45 to 60 seconds | the user watches it and approves |
+| 7 | More people, places and stories, only when a story needs them | goes on |
+
+Not needed now: Blender or 3D, AI video, a new framework (Remotion and others), a new computer.
+
+## 8. Still not known
+
+- If the ink style becomes the normal style of the channel.
+- How the voices sound to the user, and how much feeling Sarvam has in a story.
+- How viewers react. No research can answer this, only real uploads.
+- If the new skill works well in a fresh chat. It was checked for correct form and its tool was tested, but no other chat has used it yet.

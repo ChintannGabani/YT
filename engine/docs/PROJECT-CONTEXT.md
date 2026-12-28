@@ -1,6 +1,6 @@
 # YouTube animation project: summary and full chats
 
-Last updated on 25 December 2026, 08:56 (Indian time). This file gives a new Claude the full context. Everything is in date and time order:
+Last updated on 28 December 2026, 09:30 (Indian time). Start with [the current films](#films-on-this-pc), [the workflow](#how-one-script-becomes-a-video) or [open decisions](#3-what-is-waiting). The dated chats follow Part 1.
 
 | Part | When | Where | What |
 |---|---|---|---|
@@ -9,14 +9,17 @@ Last updated on 25 December 2026, 08:56 (Indian time). This file gives a new Cla
 | 3 | 24 December 2026, 00:36 to 09:21 | home laptop | The first engine was built and put on GitHub |
 | 4 | 24 December 2026, daytime | office PC | The engine was checked, compared with a friend's, improved and cleaned |
 | 5 | 24 December 2026, 20:21 to 23:20 | home laptop | 2D and 3D, other channels, voices, the walking fix, clearer folders |
-| 6 | 25 December 2026, from 08:26 | home laptop | Saved on GitHub, folder renamed to `engine`, this file updated |
+| 6 | 25 December 08:26 to 26 December 09:33, 2026 | home laptop | Folder rename, research, skill, first film “कल की चिट्ठी”, ink drawing, movement, picture checks and a 30-second cut |
+| 7 | 26 December 2026, 10:16 to 10:54 | Windows, Codex | Reviewed the project and made a separate 30-second preview with new voices and pictures. |
+| 8 | 26 December 2026, 01:06 to 11:58 | home laptop, second Claude chat | The Notion tool list, three sound repos checked, real sounds built into the engine |
+| 9 | 26 December 10:23 to 28 December 09:30, 2026 | home laptop | Canva check, 15 channel ideas ranked, rejected samples, then Raaz Ka Naksha: one engine with one skill for each channel, the lit map drawn by code, the look sample, the options for a story engine, and the website Sutradhar |
 
 **How this file is kept up to date:** the user wants every new chat added here each time, by date and time. The rule is number 10 in `../CLAUDE.md`. New chats go at the end, and Part 1 is corrected at the same time.
 
-**For Claude in a new session:**
+**For a new session**
 
 1. Read Part 1 first. If a later part says something different, follow Part 1.
-2. If you have the project folder, also read `../../START-HERE.md` (what every folder is), `../CLAUDE.md`, `../lessons.md`, `ENGINE-GUIDE.md` (how to use the engine), `ENGINE-PLAN.md` (decisions) and `PENDING.md` (work for later). Where they differ from this file, they win.
+2. Read `STORY-ENGINE-OPTIONS.md` when the user names a pack or numbers. Read `../../START-HERE.md` (folders), `../CLAUDE.md` (workflow), `../lessons.md` (feedback), `ENGINE-GUIDE.md` (script and commands), `ENGINE-PLAN.md` (decisions), `RND.md` (research) and `PENDING.md` (later work). For a video of the channel, use `../../.claude/skills/raaz-ka-naksha/`; for the older story films `../../.claude/skills/hindi-story-video/`. Check the current code, film and reports for changes since those documents were written.
 3. If you only have this file, you do **not** have the engine code. Ask the user for the `engine` folder (called `YT` in the old chats below, and `our-engine` for a few hours) before you change anything.
 4. Do not start new work until the user says yes. Section 3 lists what is waiting.
 5. **On the office PC, after pulling:** do the one-time step in section 7 first, because the engine folder has a new name.
@@ -27,57 +30,64 @@ Last updated on 25 December 2026, 08:56 (Indian time). This file gives a new Cla
 
 ## 1. Where we are now
 
-**Goal:** an engine that makes original animated story videos in **Hindi** for YouTube. Every video has a new story, characters and places. It must look like real human work, follow YouTube's rules, and get better from the user's feedback.
+**Goal:** faceless YouTube channels with videos made by AI, Hindi first, English later. Every video has a new story. It must look rich and carefully made, follow YouTube's rules, and get better from the user's feedback.
 
-**The engine is built and works.** It is called Hindi Story Studio and lives in the `engine` folder (called `YT` until 24 December 2026). **The user thinks the videos still look bad.** The drawing is the next big thing to improve, see section 3.
+**The plan (decided on 26 December): one common engine and one separate Claude skill for each channel.** The first channel, and the only one for now, is **Raaz Ka Naksha** (राज़ का नक्शा): mystery cases that are told on a lit model of the place, with small people, clues and red routes. Each channel has its own "box" in its skill: colours, voices, drawing things, people, places and sample pictures. The engine opens the box that the film script names, so two channels do not look the same.
+
+**Everything is drawn by code. No AI pictures** (decided by the user on 26 December, at night). The user rejected flat code shapes (`daav-pench`) and also AI pictures that were moved by code (the well film). So the new drawing has light, shadow, many small things and people with hands and faces.
 
 ```
-idea -> film.json (script) -> check -> voice -> timing -> pictures + sound -> video -> the user approves -> upload folder
+YouT/
+├── OPEN-WEBSITE.cmd, website/               the website "Sutradhar" for all channels
+├── engine/                                  the same for all channels
+├── .claude/skills/raaz-ka-naksha/           the channel: SKILL.md, references/, box/
+├── .claude/skills/hindi-story-video/        the older story films (soft and ink)
+└── videos/raaz-ka-naksha/500-gawah/         one folder for each video
 ```
 
-- One script file, `films/<name>/film.json`, describes the whole video. No new code is needed for a new story.
-- TypeScript on Node.js 22.18 or newer draws everything and makes the music and sound effects. Python makes the voice. FFmpeg joins the video.
-- The voice is **Kokoro**: free, on the user's own PC, 4 Hindi voices turned into 13 by changing speed and pitch. **Whisper** (also free and local) finds the time of each word.
-- The user can use their own recordings: `films/<name>/voice/recorded/<line id>.wav` or `.mp3`. Lips, captions and timing follow them. Not tested with a real recording yet.
+**Current work: the first long video, "केस 01: ग़ायब दुल्हन".** Before it came the look sample `500-gawah` (35 seconds, wide); the user said yes to this look on 27 December and wants long videos in this style. On 28 December the script was written through the new story engine: about 12.9 minutes and three Shorts in [case-01-dulhan/story](../../videos/raaz-ka-naksha/case-01-dulhan/story/script.md), 99 points, no stop sign. **It waits for the user's yes** (chat or website). No film before that yes.
 
-**What it has now**
+**The story engine is built (28 December, Pack C, options 1 to 24).** `studio write …`, guide: [STORY-ENGINE.md](STORY-ENGINE.md). Card, ten titles, question map, script, four fresh viewers, story breaker, repairs, two or three Shorts, one-page report, rule book, exam. 18 and 23 only have a place for numbers until videos are uploaded.
 
-| Part | Now | Before 24 December |
+**The website is built (27 December): Sutradhar.** `OPEN-WEBSITE.cmd` opens http://localhost:4400: a local admin panel for all channels, made with React, Node and MongoDB. Ideas, videos by step, player with notes at a second, story editor, upload texts, calendar, files with preview of video and sound, engine buttons with progress, channels, rules, bin and search. The folders are the truth, the database `sutradhar` is only an index. Guide: [website/README.md](../../website/README.md), decisions: `ENGINE-PLAN.md` 13g. **Since 28 December Claude works inside it:** page "Stories", live steps, report, yes / change / ask, one Claude session for each video through the local `claude` program with the user's own login (no API key), "Open in VS Code", Shorts beside the long video, a place for YouTube numbers, and a phone door with a password (port 4410). Tested on the home laptop: 24 automatic tests, all pages, one real question to Claude. Not tested: a real phone, the VS Code link by hand, a whole story or film made only by the website.
+
+**How a video is made**
+
+```
+idea → story engine: script, Shorts, report (user says yes) → film.json → check → stills → preview → user review
+     → final → quality check → user approval → export → manual upload
+```
+
+- Claude writes the case and the script, and draws a missing thing as code. The engine alone can only use things that already exist.
+- Node.js runs the TypeScript files directly. The engine draws with Canvas, composes music and mixes real recorded sounds. Python makes the voice. FFmpeg writes the film.
+- The voice is Kokoro for now. The user wants another voice tool later. A file in `voice/recorded/` of a film is always used first.
+
+**What the map drawing has** (`engine/library/map/` and the box): a camera that moves over the model, lamps with real shadows, power cuts, 75 things, 16 outfits, people who walk, point, talk and sit, clue cards, suspects, a time line, lists, stamps, pins, red threads, trails, footprints and ghosts of people. Every card and mark is shown once in `references/every-move.json` and `box/samples/cards.png`. Times in a script can follow a spoken word, so a picture appears on the word.
+
+**Automatic tests:** 54 in the engine and 24 in the website, all passing on 28 December.
+
+### Films on this PC
+
+| Script | What | Video in `renders/` |
 |---|---|---|
-| Characters | 27 | 8 |
-| Places | 16 | 3 |
-| Props | 18 | 12 |
-| Looks (light and colour styles) | 7: cinema, storybook, divine, horror, memory, monsoon, plain | 1 |
-| Story shapes (skeletons to start from) | 6: kindness, misjudged, object, rule, promise, wonder | none |
-| Automatic tests | 20, all passing | 13 |
+| [500-gawah](../../videos/raaz-ka-naksha/500-gawah/film.json) | Raaz Ka Naksha, look sample | wide, final |
+| [my-film-30s](../../videos/stories/my-film-30s/film.json) | कल की चिट्ठी, 32 s Short, ink, recorded by the family | preview |
+| [my-film](../../videos/stories/my-film/film.json) | कल की चिट्ठी, 1 min 54 s, soft and ink | previews |
+| [aakhri-laltain](../../videos/stories/aakhri-laltain/film.json), [aakhri-diya](../../videos/stories/aakhri-diya/film.json), [aadhi-chhatri](../../videos/stories/aadhi-chhatri/film.json) | old samples, soft drawing | open question: keep or delete |
 
-**Sample films** (all original, made to test the engine; the user has approved none of them)
+**Removed because the user did not like them:** the Codex cut `my-film-30s-cinema`, the samples `daav-pench-30s`, `kuan-10s` and `kuan-1min`. Do not make them again.
 
-| Film | Format | State |
-|---|---|---|
-| `aadhi-chhatri` | wide, 53 s | final made with the old look |
-| `aakhri-diya` | Short, 28 s | final made with the old look |
-| `aakhri-laltain` | Short, 1 min 6 s | newest, with the new look. Only a preview is made, no final |
+**Export is blocked for the two versions of कल की चिट्ठी.** `src/originality.ts` sees them as two almost equal stories (72%, the limit is 50%).
 
-Video files are not kept in git. They are on the home laptop in `engine/films/<name>/renders/`. Make them again with the commands in section 7.
-
-**What changed on the home laptop, evening of 24 December and 25 December**
-
-| Change | Detail |
-|---|---|
-| Walking fixed | Hair and clothes now swing with the steps. The line that did it was inside a comment in `engine/engine/motion.ts` since the first version. Also: the far arm goes behind the body, the braid and its ribbon move together, and a saree or lehenga keeps the legs covered (`library/characters/draw.ts`). This fix has no automatic test yet |
-| Folders renamed | `YT/` is now `engine/`, the notes are in `engine/docs/`, the friend's kits are in `friend-examples/`, and `START-HERE.md` explains every folder |
-| `never-locked` deleted | Nothing used it. It is still in the git history (commit `b775e64`, folder `YT/never-locked/`) |
-| Old leftovers deleted | A second copy of the voice tools and old temporary files on the home laptop |
-| Pending plan added | Item 2 in `PENDING.md`: an engine that learns from its mistakes |
-| Voice tools installed on the laptop | `doctor` is all green. A preview of `aakhri-laltain` took 3 min 47 s, and the quality check passed 13 of 13 |
+**Working on another computer.** Follow [OFFICE-SETUP.md](OFFICE-SETUP.md): programs, exact versions, first message for Claude, daily steps. All work up to 28 December 2026, 09:30 is on GitHub (`main`). Not there: rendered videos, caches, installed tools, `test-samples/`, the Claude chat numbers of the website and the family voices of `my-film-30s`. The folders were moved on 26 December (`engine/films/` is now `videos/stories/`, `engine/engine/` is now `engine/src/`), see `ENGINE-PLAN.md`.
 
 ## 2. Decisions and opinions so far
 
 | Topic | Decided or said |
 |---|---|
-| One engine or many | **One engine for all kinds of stories.** Horror, divine and family films differ by look, places, cast, music and story shape. No separate engine for each |
-| How our video looks | On 24 December the user said it looks **very bad** next to other AI-made YouTube videos. Claude agreed. The earlier score of 8.5 was too high |
+| One engine or many | **One engine, and one skill with its own box for each channel.** First only Raaz Ka Naksha |
+| Pictures | **All drawn by code, no AI pictures**, detailed 2D with good light |
+| How our video looks | The user called the older films very bad, `daav-pench` too simple and the well film weird. **Do not call the engine "ready"** before the user says yes to a look. Show a still picture or a few seconds first, never a full video |
 | 2D or 3D | **Mostly 2D.** A good idea for later: 1 to 3 short 3D shots (3 to 5 seconds) in a video. The first video should be 2D only and about 1 minute long |
 | Blender | Free, also for videos that earn money. Not installed. **Not needed for 2D only.** If used: Claude writes a script and runs Blender without a window. The home laptop is weak for 3D (7.8 GB of memory, no graphics card) |
 | Friend's setup | The friend has two folders in `friend-examples/`: `faceless-divine-tale-shorts` and `faceless-horror-shorts`. Both are Claude skills that need new drawing code for every story. We learned from what they do well, but **copied nothing**. Do not copy their style, drawings or stories |
@@ -85,7 +95,10 @@ Video files are not kept in git. They are on the home laptop in `engine/films/<n
 | Voice | **Not chosen yet.** See section 6 for all options that were checked |
 | Check page before upload | Wanted, but only **after the engine is fully fixed**. Full plan in `PENDING.md` |
 | Self-learning engine | Wanted, but **pending**. The engine may change its lessons and small settings by itself. Its code changes only after the tests pass and the user says yes. Full plan in `PENDING.md` |
+| Learning from other projects | On 26 December the user allowed clones for learning. Three are in `E:\YouTube\learn-from` on the home laptop, outside this repo: ClaudeAnimationBase, stick-figure-film-skill, cinecode (all MIT). Read only: do not run them, do not copy code, characters or drawings |
+| Free character packs | Do not use them, for example CharAI. Everybody can have the same people. Learn only the method |
 | Folders | Must stay easy to understand. Keep `START-HERE.md` correct when something moves |
+| Website | One local admin panel for all channels, first impression "I can manage all stuff from here". React, Node, MongoDB with Compass, our folders as storage |
 | Views and money | Never promise them |
 
 **Rating, Claude's own opinion.** The office chat gave our engine 8.5 for look. After looking at real YouTube videos on 24 December, Claude said that was too high. The friend's finished videos look better than ours today. Ours is stronger in timing, lip movement, sound mixing, checks and easy changes.
@@ -96,13 +109,16 @@ Video files are not kept in git. They are on the home laptop in `engine/films/<n
 
 **Waiting for the user**
 
-1. **A new drawing style (most important).** Claude offered to draw one storm scene (the station master, the lantern and the train) in **3 different styles of our own**. The user picks one, and only then the engine changes. No answer yet.
-2. **A choice of voice.** The user has two sound files to compare (home laptop only, `test-samples/voice-test/`): A is our film's way, B is one deep narrator with no pitch change. They may also test Google AI Studio.
-3. Changing the voices in `aakhri-laltain` to one deep narrator, to hear it with the pictures. Offered, no answer yet.
-4. Their opinion of `aakhri-laltain`: story and movement.
-5. Their own first real story. Best to start with about 1 minute, then 3, then 10.
+1. **The yes to the bride script** and its three Shorts (website, page "Stories", or here in the chat). Then the film. The weekly Claude limit was at 91 % on 28 December, 02:00, and starts new on 31 December, 22:30: make the film after that.
+2. **Another voice tool.** Kokoro stays until the user chooses. See section 6 and [the voice research](RND.md).
+3. **Channel name.** The handle "Raaz Ka Naksha" is taken on YouTube. The names of the people are also only drafts.
+4. **Other channels.** The user wants 2 or 3 channels on separate Google accounts. Nothing is chosen beyond the first. All ideas are in [CHANNEL-IDEAS.md](../../CHANNEL-IDEAS.md).
+5. **Old films.** Do the three old samples and the "soft" drawing stay?
+6. **GitHub.** Push only when the user asks. The repo is public: the channel ideas (also `ideas.json` from the website) and the bride story with its answer are visible since 28 December, and ask before the family voice recordings go up (Git ignores them now). The user can make the repo private in the GitHub settings.
+7. **Website, what the user thinks.** Name, logo and look are Claude's choice and can change. Not there: automatic upload to YouTube.
+8. **Later work:** a check page before upload and an engine that learns, in [PENDING.md](PENDING.md).
 
-**Why our videos look weak, and the order to improve them**
+**Feedback on the older films, in order of priority**
 
 | Order | Improve | Problem today |
 |---|---|---|
@@ -127,10 +143,9 @@ Video files are not kept in git. They are on the home laptop in `engine/films/<n
 - The voice has little feeling, and ध, ठ, भ can sound soft. In `aakhri-laltain`, the line "ये आवाज़... ट्रेन?" is hard to understand.
 - No back view and no lying down. Animals and vehicles are only in the background.
 - The new look takes about 2 times longer to draw than the old one.
-- Nothing longer than about 1 minute has been made. Estimates for a 5-minute video: 1 to 2 hours in 2D only, and 2 to 5 hours with two 4-second 3D shots (the 3D part is a guess).
-- `lessons.md` is still empty.
+- The longest verified preview is 114.07 seconds. Render times for longer films are estimates.
 
-## 4. YouTube earning rules
+## 4. YouTube earning rules from earlier research
 
 Checked on official YouTube pages on 23 December 2026, and partly again on 24 December. Check them again before relying on them.
 
@@ -166,7 +181,7 @@ Numbers are from 23 December 2026.
 
 Do not copy their stories or characters. Keep everything original.
 
-**Other videos the user sent on 24 December** (checked from YouTube's small preview pictures, not played, no sound)
+**Other videos the user sent on 24 and 25 December** (checked from YouTube's small preview pictures, not played, no sound)
 
 | Video | 2D or 3D | Voice and sound, from their own pages |
 |---|---|---|
@@ -174,6 +189,9 @@ Do not copy their stories or characters. Keep everything original.
 | [Maya Effects](https://youtu.be/yVuyfXvccU8), Ramayana | 2D, the opening pot looks 3D | Voice not named. Music: Eleven Music (AI). Has a "Made with AI" note |
 | [Day One Films](https://youtu.be/8atK0pF4oJY), DISCIPLINE | 2D | Voice not named. They say all sound is made from scratch |
 | [FaithvsFact](https://youtu.be/7GQ7L2ISORQ) | Mostly 2D, some battle scenes look 3D | Voice not named |
+| [Jimmy the Saul](https://youtube.com/shorts/G9QbTleckSY), Hanuman and the squirrel (sent on 25 December) | 2D anime look, made with AI video | Characters speak English. On another Short they name Seedance 2.5 (pictures) and ElevenLabs (voices, music, effects). See `RND.md`, section 6b |
+| [Andheri Kahani](https://youtu.be/chlt7IvK2ZA), horror, 11 minutes (sent on 25 December) | 2D, drawn by code | Voice not named anywhere |
+| [Creepy Crow](https://youtu.be/I0JH2yrgrI4), horror, "गिनती 99" (sent on 25 December) | **3D, Blender and Claude**, said by the creator | Voice not named. One part (about 2 minutes) takes the creator 6 hours |
 | [Narad Uvaach](https://youtu.be/C4AAVJEaGnY) | 2D, drawn by code | Almost fully AI: their sales page says Claude Code writes and animates it, the voice is text-to-speech (service not named), and a person approves |
 
 ## 6. Voice: what we checked
@@ -198,33 +216,62 @@ Do not copy their stories or characters. Keep everything original.
 | ElevenLabs | About $5 or $6 a month for Starter, about 30 minutes of voice | Yes on paid plans. **The free plan has no commercial licence** | Usually more natural. Pick a voice made for Hindi |
 | Google AI Studio (Gemini voice) | Free, users report about 10 tries a day | **Not clear.** Google staff did not say yes or no | Reads our exact text, and can be told how to speak. Good for a test |
 | Google Cloud Chirp 3 HD | First 1 million characters a month are free | Read the terms first | Has Hindi. Needs billing turned on |
+| Sarvam Bulbul (added 25 December) | ₹2 to ₹3 for 1,000 letters, ₹100 free at the start | Yes, also with the free credit, says their licence page (it names v3) | Made for Indian languages. Not heard yet |
 | Chatterbox | Free, runs on the PC | Yes, MIT licence | Has a Hindi version. Probably slow on the laptop, not tested |
 | Google NotebookLM, now "Gemini Notebook" | Free, about 3 a day | Not checked fully | **Does not fit.** It writes its own talk about a document and does not read our script |
 
-Any of these can be used today without new code: save one sound file per line in `films/<name>/voice/recorded/`.
+Any of these can be used today without new code: save one sound file per line in `videos/<channel>/<name>/voice/recorded/`.
 
 ## 7. Setup and commands
 
-`engine/README.md` has the full setup for Windows. In short: Node.js 22.18 or newer, FFmpeg, Python 3.12, `npm install`, then the voice tools from `voice/requirements.txt` in `voice/.venv`.
+The [Windows setup guide](../README.md) covers Node.js 22.18 or newer, FFmpeg, Python 3.12, `npm install` and the voice tools from `voice/requirements.txt` in `voice/.venv`.
+
+**Windows check on 26 December.** `studio doctor` found Node 22.24.0, FFmpeg 9.1, FFprobe, fonts, Canvas, Kokoro 0.9.4 and faster-whisper 1.2.1. It reported 0.8 GB free memory during the check. `npm.cmd run typecheck` and all 31 tests passed. The tests use temporary film folders. The preview measurements above come from the saved renders.
+
+### How one script becomes a video
+
+| Step | Where it happens | How it works |
+|---|---|---|
+| Write | `videos/<channel>/<name>/film.json`, `src/types.ts` | A scene owns a place, time, weather and mood. Each shot defines the camera, actors, lines, actions, pauses and story beat. Keep shot IDs stable because notes, timing and recordings use them. |
+| Load | `studio.cmd` → `src/cli.ts` → `src/film.ts` | Command options override the film. Drawing then falls back to `settings/style.json`, then `soft`. The short cut selects `ink` itself. Use `--drawing ink` for the long ink cut. The `look` setting controls colour and light. |
+| Check | `src/checks.ts`, `story.ts`, `originality.ts`, `pictures.ts` | Validate script fields, assets, names, timing and available drawings. Score the hook, cuts and payoff. Compare scripts. Sample poses and text positions through the renderer. View stills and motion to judge the acting. |
+| Speak | `src/voice.ts` → `voice/tts.py` | The first line in shot `s12` defaults to ID `s12-1`. The engine looks for WAV, FLAC, MP3 or OGG recordings, then uses Kokoro. `say` overrides pronunciation while `text` stays on screen. Whisper estimates word times. The audio also drives mouth shapes. Cache each line as WAV and JSON. |
+| Time | `src/timeline.ts` | Voice lengths, lead, pauses, holds and cards determine whole frames. `L1.w3` follows word three of line one. In `s12` Hari kneels at that cue and Meena starts the hug at `L1.end-0.75`. Drafts estimate missing speech. |
+| Act and draw | `src/motion.ts`, `camera.ts`, `frame.ts`, `text.ts` | Actors carry their state across shots in a scene. Shared poses, gaze, planted feet and expressions drive the character drawings. `library/characters/` holds the cast and movement rules. `library/ink/` supplies the comic drawing, scenery and lettering. |
+| Mix | `src/audio/` | `mix.ts` places voices, steps, effects, ambience and music on the timeline at 48 kHz. It lowers music and loud effects under speech, then adjusts the mix toward −14 LUFS. `studio listen` runs a separate speech recognition check on the mix. |
+| Render | `src/render.ts`, `worker.ts`, `tools.ts` | Workers draw changed shots into cached H.264 clips. FFmpeg joins them and adds AAC sound. Preview and final have separate caches. Short is 540×960 → 1080×1920 at 30 fps. Wide is 960×540 → 1920×1080 at 24 fps by default. |
+| Review | `src/qc.ts`, `review.ts`, `publish.ts` | Full renders get media checks and a history entry in `reports/`. `review` serves local videos on port 4310 and opens the newest matching format first. Check the filename. Feedback goes to `notes.jsonl`. Agreed general lessons go to `lessons.md`. |
+| Release | `src/cli.ts`, `publish.ts` | The user approves story, preview and final. Story approval covers the writing. Preview and final approvals are specific to format and drawing. Export checks script, rights, similarity, final approval and the inspected video. `export/<format[-ink]>/` gets the MP4, Hindi SRT, thumbnail, YouTube text and rights list. The user uploads manually. |
+
+**What gets reused.** Each film keeps voice lines, mixes and shot clips under `cache/voice/`, `cache/audio/` and `cache/video/`. A line edit can move later cues. A pose or prop can affect later shots in the same scene. Changing only the music level reuses the picture clips. If the complete voice cache is missing, `list` estimates the duration. This explains the difference from the saved finals for the umbrella and lamp samples. The current picture check also flags the title over Dadi's face in `aakhri-diya`, shot `r1`, using estimated timing.
+
+**Real sounds (finished 26 December, 11:12).** `assets/sounds/sources.json` lists where each sound comes from, `make.py` makes the files, `sounds.json` is the list the engine plays through `src/audio/samples.ts`. `"sounds": "made"` gives the older maths sounds. `life` adds far outdoor sounds in quiet gaps. The licences are in `settings/rights.json`, which `export` copies. The preview of `my-film-30s` was made again with them, and the earlier one is deleted. `my-film` still has the old sounds in its saved previews.
+
+**How to check a change.** Start with `check` and `story`, then `stills`. Use `--shot s12` for six stills of the hug. Preview consecutive shots together for sound. Selections with gaps render silently. Use the [frame strip tool](../../.claude/skills/hindi-story-video/scripts/strip.mjs) to inspect the actual video. See the [script guide](ENGINE-GUIDE.md) and the [film skill](../../.claude/skills/hindi-story-video/SKILL.md) for direction and examples.
 
 **One-time step on the office PC (Linux) after pulling this version**
 
 1. Save (commit) any unsaved work **before** the pull.
-2. Git moves the code from `YT/` to `engine/`, but not the installed tools and videos. If they are still in the old folder, move them: `YT/node_modules` to `engine/node_modules`, `YT/voice/.venv` to `engine/voice/.venv`, and each `YT/films/<name>/renders` to `engine/films/<name>/renders`. Or install again with the README steps.
-3. Inside `engine`, run `node engine/cli.ts doctor`. Every line should be green.
+2. Git moves the code from `YT/` to `engine/`, but not the installed tools and videos. If they are still in the old folder, move them: `YT/node_modules` to `engine/node_modules`, `YT/voice/.venv` to `engine/voice/.venv`, and each `YT/films/<name>/renders` to `videos/stories/<name>/renders`. Or install again with the README steps.
+3. Inside `engine`, run `node src/cli.ts doctor`. Every line should be green.
 4. Look at what is left in the old `YT` folder, list it for the user, and delete it only after a yes.
 
-On Windows type `.\studio <command>`. On Linux type `node engine/cli.ts <command>`. Both work inside the `engine` folder of the repo.
+On Windows type `.\studio <command>`. On Linux type `node src/cli.ts <command>`. Both work inside the `engine` folder of the repo.
 
 | Command | What it does |
 |---|---|
 | `doctor` | checks that the computer is ready |
-| `new my-film --title "नाम" --shape kindness --format short` | starts a film from a story skeleton |
+| `new <case> --channel raaz-ka-naksha` | starts a new video of the channel |
+| `samples raaz-ka-naksha` | draws the picture sheets of everything the channel has |
+| `show things --channel raaz-ka-naksha` | what a map script can use. Also people, places, cards and more |
+| `new nayi-kahani --title "नाम" --shape kindness --format short` | starts a story film from a skeleton |
 | `check my-film` | finds script mistakes and copyright names |
 | `story my-film` | points for the shape of the story |
 | `stills my-film` | one picture per shot, in seconds |
-| `preview my-film` | small quick video with voice |
-| `final my-film` | full quality video |
+| `preview my-film-30s` | makes the short ink preview with voice |
+| `review my-film-30s` | watch the saved cut locally and leave notes |
+| `preview my-film --drawing ink` | makes the long ink preview |
+| `final my-film --drawing ink` | full quality long ink cut after the user approves that preview |
 | `show characters` | what a script can use. Also places, props, moods, sounds, style, shapes and more |
 
 The office PC is a Linux PC with 4 cores and 24 GB of memory. If it says Node is too old there, run `nvm use 22`. The home laptop is Windows 11 with 4 cores and 7.8 GB of memory. Section 13 of `ENGINE-PLAN.md` describes it.
@@ -2894,4 +2941,3951 @@ If there is unsaved work on the office PC, ask Claude there to save it **before*
 
 **Claude:**
 
-Done: this file was updated, the rule was added to `CLAUDE.md`, and everything was pushed to `main`. (Short note. The exact answer was written after the push.)
+Done. The full chat of 24 and 25 December is saved in `PROJECT-CONTEXT.md`, and everything is on GitHub in `main` (version `32371dd`).
+
+**What is in the file now**
+- **A new summary on top:** where we are, what you decided, what is waiting for you, all the voice options, and the videos you sent.
+- **All 74 questions and answers, in date and time order (Indian time):**
+
+| Date | Where |
+|---|---|
+| 23 December | Other PC |
+| 24 December, 00:36 to 09:21 | Home laptop |
+| 24 December, daytime | Office PC |
+| 24 December, 20:21 to 23:20 | Home laptop |
+| 25 December, from 08:26 | Home laptop |
+
+**The new rule:** it is number 10 in `CLAUDE.md`. Claude must add every new chat to this file with date and time, always before a push, without you asking again. I also saved it in my own memory on this laptop.
+
+**Good to know**
+- The older chats (23 December and the office chat) have only the date, because their exact times were not saved.
+- This last answer has only a short note in the file. The full text goes in at the next update.
+- The repo is public, so anyone can read these chats. I found no emails, passwords or keys in what I added. I left out the long ChatGPT texts, one note about your account settings, and a few greetings and repeated messages.
+
+**On your office PC**, save any unsaved work first, then paste this to Claude:
+
+> Pull the latest code from main. Read engine/CLAUDE.md and Part 1 of engine/docs/PROJECT-CONTEXT.md. Do the one-time office PC step in section 7, run the doctor check, then tell me in short where we are and what is waiting for me.
+
+The next big step is the better drawing style. When you are ready, tell me and I'll draw the storm scene in 3 styles for you to choose from.
+
+---
+
+## Question 75 (25 December 2026, 08:57)
+
+**User:**
+
+> okay pusg to github right
+
+**Claude:**
+
+Yes, it is all on GitHub. I checked again just now: your laptop and GitHub both have version `32371dd`, and nothing is left to push.
+
+You can pull it on your office PC now.
+
+---
+
+## Question 76 (25 December 2026, 20:45)
+
+**User:**
+
+> hi
+
+**Claude:**
+
+Hi! Everything is saved on GitHub, and the engine is ready to use.
+
+**Waiting for you**
+1. **Drawing style:** I can draw the storm scene in 3 styles of our own, and you pick one. This is the most important step, because the look is our weakest part.
+2. **Voice:** listen to files A and B in `YouT\test-samples\voice-test` and tell me which one is better.
+3. **Your first real story:** one line is enough, for a video of about 1 minute.
+
+I suggest starting with the drawing style. Should I draw the 3 style pictures now?
+
+---
+
+## Question 77 (25 December 2026, 21:16)
+
+**User:**
+
+> no engine is not ready it generate very bad video at all
+
+**Claude:**
+
+You were right: the videos look very bad, and I should not have said the engine was ready. I started on the biggest problem, the drawing. I drew the same storm scene in **3 new styles of our own**, next to a picture from our old video: `compare.png`
+
+| Style | Good for | Problem |
+|---|---|---|
+| **1. `Painted film`** | Emotional and family stories | Slow: about 24 seconds for one picture on this laptop |
+| **2. `Ink comic`** | Horror, family and action. Very clear on a phone | Few colours |
+| **3. `Indian miniature`** | Gods, kings and old tales. Looks very Indian | Less good for modern stories |
+
+Styles 2 and 3 take about 2 seconds for one picture.
+
+**What is better in all three**
+- A real body, with a strong pose, hands and clothes blowing in the wind
+- The picture tells the story: the train, the storm and the man stopping it
+- A full background, not empty space
+- No text on top of the body
+
+**My pick is number 2, ink comic.** It is strong, fast to draw and works for most stories. If you mainly want stories about gods, choose number 3.
+
+**These are only still pictures.** The engine is not changed yet, so it still makes the old look. After you pick:
+1. I make a **5-second moving test** in that style, and you check it.
+2. If you like it, I draw the engine's people and places again in that style. This is a big job, so I'll start with only the ones your first story needs.
+3. Then we fix the voice.
+
+Which one do you like: **1, 2 or 3**? If you like none of them, tell me what you don't like, or send me one video whose look you love.
+
+---
+
+## Question 78 (25 December 2026, 21:35)
+
+**User:**
+
+> okay now i want to know and i want to do RND all over whataver i want for that enhance this engine and enhance this skill hear
+
+**Claude:**
+
+The research is done. **The engine's base is good; the drawing is the main problem, and we can fix it on this laptop.** I haven't changed the engine's look yet, because you need to pick the style first.
+
+**Watch this first:** `moving-test-ink.mp4`. It is 7 seconds in ink comic style: the old man lifts his lantern, shouts "रुको!", and the train brakes. It took 31 seconds to draw. I can't hear the sound, so please listen to it.
+
+**What to improve, in this order**
+
+| # | Problem now | Fix |
+|---|---|---|
+| 1 | Block heads, tube arms | New drawing style with real bodies, hands and moving light |
+| 2 | Same man standing in almost every shot | A new picture for every spoken line |
+| 3 | Stiff movement | The body moves first, then the arm, then the hand; cloth moves last |
+| 4 | Empty backgrounds | Something near, in the middle and far away, with a few real details |
+| 5 | Captions sit on the body | Move them into the area YouTube's buttons don't cover |
+| 6 | Flat voice | Your own voice, or a better Hindi voice |
+
+**What I found**
+- **Voice:** [Sarvam](https://docs.sarvam.ai/api/getting-started/commercial-licensing), an Indian company, gives ₹100 free credit, and you can use that voice in videos that earn. That is about 60 one-minute stories. You can [try it with your own line](https://indus.sarvam.ai/api-playground/text-to-speech).
+- **YouTube:** using AI is not the problem, but repeating is. [YouTube's rules](https://support.google.com/youtube/answer/1311392) say videos with the same characters in the same situation again and again can't earn.
+- **Free character packs:** the best one is [CharAI](https://github.com/riponcm/CharAI), but anyone can use the same people. We should draw our own.
+- **Not needed:** Blender, AI video or a new computer.
+
+**What I made**
+- **A skill for Claude:** it has the steps for a good video, rules for story, shots, drawing and voice, and a check before I show you anything. It has not been used in a new chat yet.
+- **The full research and a 7-step plan:** `RND.md`.
+- **This chat is saved** for your office Claude. Nothing is on GitHub yet; say "push" when you want it there.
+
+**Next:** after you pick a style, I write a one-page story for your yes. Then I draw only the people and places that story needs.
+
+Which style do you want: **1 painted, 2 ink comic or 3 Indian miniature**? You can see all three in `compare.png`. My pick is still 2, now that I have seen it move.
+
+---
+
+## Question 79 (25 December 2026, 21:57)
+
+**User:**
+
+> Now see this video short in youtube and i want to know detail about this short video everything how it generated and wht use for visual 2d or 3d and boice from where and all about i want to know about this short so analysis this 
+> 
+> https://youtube.com/shorts/G9QbTleckSY?si=AQ48N3Lr1dib-4nZ
+
+**Claude:**
+
+**This Short is 2D anime style, and it was almost certainly made with an AI video tool, not drawn by hand or by code.** I checked its page, preview pictures and comments. I can't play it or hear the sound.
+
+| | |
+|---|---|
+| Video | [Hanuman, a bridge and a pebble](https://youtube.com/shorts/G9QbTleckSY), 30 seconds |
+| Channel | Jimmy the Saul, 35 Shorts, 19,700 subscribers |
+| Views | **16.7 million in 4 days**, 281,000 likes |
+| Picture | 2D anime, probably **Seedance 2.5** (AI video) |
+| Voice, music, sounds | Probably **ElevenLabs**. No narrator; the characters speak short English lines |
+| Shape | Wide picture in a square video, black bars, one title line always on top |
+
+**How I know the tools:** on [another Short](https://youtube.com/shorts/RRpiYxj4cbg) with the same look, the creator wrote "Animated with Seedance 2.5. Voices, music, and sound effects created with @ElevenCreative MCP". This Short doesn't name its tools. There is also a typical AI mistake: the squirrel already has its stripes before Ram gives them.
+
+**Correction:** while checking, I said it uses the song "Sunn Raha Hai". That was wrong; the credit belongs to the next video in the feed.
+
+**The story, in about 7 shots**
+1. **0 s:** a problem straight away: "wait, that stone is loose".
+2. **5 to 13 s:** the tiny squirrel fixes it with a pebble.
+3. **14 to 18 s:** Ram asks "who fixed it?" and says "thank you, little builder".
+4. **19 to 24 s:** his fingers leave three glowing stripes.
+5. **25 to 30 s:** a joke: Hanuman says "me too" and gets stripes from the squirrel.
+
+**Why it probably worked:** I think the story mattered more than the tool. The channel's badger and dragon cartoons got only 1,000 to 8,000 views each. Then it told small Hanuman legends, and several passed 1 million.
+
+**Cost:** the creator sells nothing here but shares an [ElevenLabs template](https://elevenlabs.io/app/templates/0qkAotV3Y7ouUoP9L7Qb) that makes a 30-second film from one sentence. It uses about 85,000 credits, which is roughly **$14 to $15.50 per try** at [their prices](https://elevenlabs.io/pricing).
+
+**What this means for us**
+- Our code can't draw this exact anime look today. Our ink style is different, free and fully ours.
+- We can use its lessons now: a problem in the first second, few words, one kind act, and a funny ending.
+- Don't use the same template. Anyone can, and YouTube doesn't pay for videos that look made from one.
+
+I saved this in `RND.md`, section 6b. It is not on GitHub yet.
+
+Which way do you want for our first real story: **1. our own ink style (free)**, or **2. AI video like this (about $14 or more per 30 seconds)**? My pick is 1, with AI video later for one or two special shots.
+
+---
+
+## Question 80 (25 December 2026, 22:02)
+
+**User:**
+
+> https://youtu.be/chlt7IvK2ZA?si=QmU8-LgGrA_5x_SO also check this and give only nessary info just what create this fully ai 2d or 3d or voice generated by whom voice check hard who generate voice
+
+**Claude:**
+
+| Question | Answer |
+|---|---|
+| 2D or 3D? | **2D** |
+| How are the pictures made? | **Drawn by code** from simple shapes, like our engine. It doesn't look like AI video like the Hanuman Short |
+| Fully AI? | **Very likely, but not proven.** Viewers ask for the "skill file", and the creator avoids the question |
+| Friend's horror kit? | **No**, the drawings are different |
+| Who made the voice? | **Not named anywhere, so I can't say** |
+
+**Where I looked for the voice:** the description, the channel page, the comments with the creator's replies, and YouTube's AI label. This is the channel's only video, so there are no other descriptions to check. One viewer says it was made with Gemini, but that is not from the creator. My guess is a computer voice, but I can't hear it, so I won't name one.
+
+**We can test for Kokoro, the free voice we use:**
+1. Play the video and record about 30 seconds of the voice on your phone or PC.
+2. Put the file in `YouT/test-samples/`.
+3. I make the same Hindi lines with Kokoro's 4 Hindi voices and compare them. If it is Kokoro at normal settings, the match should be very close.
+
+If it doesn't match, we will know it is probably not Kokoro, but not which tool it is. The other way is to ask the creator in a comment: "Voice kaunsa use kiya?"
+
+---
+
+## Question 81 (25 December 2026, 22:14)
+
+**User:**
+
+> Also check this 
+> 
+> https://youtu.be/I0JH2yrgrI4?si=vMxy--FRVuYEqEY2
+
+**Claude:**
+
+**This one is real 3D, made with Blender and Claude AI. The creator says so in the comments.**
+
+| Question | Answer |
+|---|---|
+| 2D or 3D? | **3D** |
+| How is it made? | "Hn blender+ claude" and "Claude ai se" (the creator's own replies) |
+| Fully AI? | **Mostly.** Claude helps build it, but Blender makes the pictures. It doesn't look like AI video |
+| How long does it take? | "Ek part banne m 6 ghnte lagte hai". One part is about 2 minutes of video |
+| Who made the voice? | **Not named anywhere, so I can't say** |
+
+**Where I looked for the voice:** the descriptions of all 4 videos, the channel page, and the 204 comments and replies I could load. Nobody asked about the voice directly, and the creator never mentions it.
+
+**Also useful**
+- The [video](https://youtu.be/I0JH2yrgrI4) got about 65,000 views in a day. It is on a small channel, Creepy Crow, with 2,690 subscribers.
+- The creator says they made 2D first, then slowly moved to 3D, all within about a month.
+- They sell their skill file for ₹1,000. **I wouldn't buy it.** Other buyers can make the same look, and we already have our own skill.
+
+**For us:** Claude and Blender can make this kind of video. But your home laptop has no graphics card, so 3D will be slow there. Your office PC has more memory, but I haven't tested Blender on either one. I would still start with our 2D ink style, then test one short 3D shot later.
+
+To find out about the voice, ask under the video: "Bhai voice kis tool se banayi?" This creator often replies.
+
+---
+
+## Question 82 (25 December 2026, 22:20)
+
+**User:**
+
+> okay now we make the engine for that in that i want to make the one video short small 2 min video i want to make so give step by step what and how i can do from using out engine common video generator engine make video how step by step give me step easy
+
+**Claude:**
+
+**You only need to talk to me in this chat. I do the typing and run the engine.** You choose the story, look at the pictures, and say yes or no.
+
+**One thing first:** the engine works, but its drawing style is still the old one you didn't like. The new ink style is only a test so far. I will add it to the engine while making this video, so this first video will take longer than the next ones.
+
+**Steps for a 2-minute video**
+
+| Step | You do | I do |
+|---|---|---|
+| 1. Story | Pick an idea or send your own | Write one page in simple Hindi |
+| 2. Script | Read it, say yes or what to change | Split it into about 30 lines, with a new picture for each line |
+| 3. Pictures | Look at them, say what looks bad | Draw the people and places, and fix them |
+| 4. Voice | Listen to 2 or 3 voices, pick one | Make the voice samples |
+| 5. Preview | Watch the small quick video, tell me the mistakes | Add movement, voice, music and captions, then fix your notes |
+| 6. Final | Watch it once, say yes | Make the full-quality video |
+| 7. Upload | Upload it to YouTube | Prepare the video, thumbnail, title and subtitles |
+
+Nothing moves to the next step until you say yes, so we find mistakes early.
+
+**If you want to run it yourself**
+
+Open PowerShell in `YouT\engine`. Replace `my-film` with your film's name:
+
+```
+.\studio check my-film
+.\studio stills my-film
+.\studio preview my-film
+.\studio review my-film
+.\studio final my-film
+```
+
+`review` opens the video in your browser, where you can write notes. The finished video is saved in `films\my-film\renders\`.
+
+**Start now: pick a story**
+
+1. **कल की चिट्ठी:** A postman finds a letter with his own name on it. The date on it is tomorrow. **(my pick)**
+2. **उल्टी घड़ी:** An old watch repairer gets a watch that runs backward. With every tick, he forgets one person.
+3. **आख़िरी घंटी:** A closed village school rings its bell every night at 2. One night, the guard goes inside to see who is ringing it.
+
+My pick is the postman because it needs only one main person and a few places. That makes it easier to draw well.
+
+I will make it vertical, in the ink style from the test clip. If you want a wide video or another style, tell me now.
+
+**Which story: 1, 2, 3, or your own?**
+
+---
+
+## Question 83 (25 December 2026, 22:22)
+
+**User:**
+
+> i want to make without using you direct from engine so i can do that ?
+
+**Claude:**
+
+**Yes, you can. The engine works without me.** It's free, uses no Claude tokens, and the voice is made on your laptop too. I just tested these steps with a 10-second film, and they work.
+
+**Steps**
+
+**1. Open PowerShell** and go to the engine folder:
+```
+cd E:\YouTube\Lto1\YouT\engine
+```
+
+**2. Make a new film** (the folder name must be in English):
+```
+.\studio new my-film --title "मेरी कहानी" --format short
+```
+
+**3. Write your story.** Open `films\my-film\film.json` in VS Code. It already has 2 small shots. For each new line, copy one shot, give it a new `id`, and change these:
+
+| Word in the file | What to write |
+|---|---|
+| `"text"` | the Hindi line to speak |
+| `"who"` | who speaks |
+| `"mood"` | happy, sad, scared, angry... |
+| `"place"` | village, room, station, forest... |
+| `"framing"` | wide, medium, close |
+
+If you use a new person, add them at the top in `"cast"` too. For 2 minutes you need about 30 lines. To see all the choices, type `.\studio show characters`, or use `places`, `props`, `moods` or `sounds`.
+
+**4. Run these one by one:**
+```
+.\studio check my-film
+.\studio stills my-film
+.\studio preview my-film
+.\studio final my-film
+```
+`check` finds typing mistakes, `stills` shows one picture per shot, `preview` makes a quick video and `final` makes the full video.
+
+Your video is saved in `films\my-film\renders\`. For 2 minutes on this laptop, I estimate about 10 to 15 minutes for the preview and 20 minutes for the final.
+
+**What you can't do without me**
+
+- **The look:** you get the old drawing style that you didn't like. The ink style is not in the engine yet.
+- **New places:** you have 27 people, 16 places and 18 props. You can copy a person's file and change their clothes and colours, but a new place or style needs code.
+- **Story quality:** the engine finds typing mistakes, but it can't tell you if the story is boring.
+
+**Make it easier**
+
+The hard part is `film.json`, because one wrong comma stops it. I can add a simple way where you write your story in a normal text file, like this:
+
+```
+जगह: गाँव, रात
+डाकिया (डरा हुआ): ये चिट्ठी... मेरे नाम की है?
+```
+
+The engine would turn that into the film by itself.
+
+**Do you want me to add this simple text file way to the engine?**
+
+---
+
+## Question 84 (25 December 2026, 22:32)
+
+**User:**
+
+> can you please write any store i have generate you can change it and write story for 2 min so can you please update that
+
+**Claude:**
+
+**I've written a 2-minute story into your `my-film`, called "कल की चिट्ठी". The quick video with voice and music is being made now.**
+
+The story: Postman Hari gets a letter with his own name on it, and the date on it is tomorrow. It says "मुझे पता है, तुम क्या छुपा रहे हो" and tells him to come to the old ghat at 5. He gets scared, because for two years he really has been hiding something.
+
+I'm not telling you the ending, so you can watch it fresh like a viewer.
+
+I've checked all the pictures and fixed the bad ones. When the video is ready, I'll put in the last fix (a better hug near the end), check the movement, and send it to you.
+
+---
+
+## Question 85 (25 December 2026, 22:44)
+
+**User:**
+
+> now what next step after film.json set ? or you direct generate the video by engine ? if yes then tell me how much time it will take ?
+
+**Claude:**
+
+**`film.json` is ready, so you don't need to do anything now. I'm already making the video with the engine.**
+
+| Step | Who | Time |
+|---|---|---|
+| 1. Voice and music | Engine | **Done**, took about 5 minutes |
+| 2. Quick video (preview) | Engine | About half of the shots are done, about 3 minutes left |
+| 3. Add the better hug and check the movement | Me | About 5 minutes |
+| 4. Watch the video and tell me what is bad | **You** | 2 minutes |
+| 5. Full-quality video (final) | Engine, after you say yes | About 15 to 20 minutes (my estimate) |
+
+So you can watch the preview in **about 8 to 10 minutes**. I'll send it here.
+
+**Please don't change `film.json` until then.** I still have to put the last fix into it, and your changes could be lost.
+
+Next time, you can do it yourself. After `film.json` is ready, run these in PowerShell inside `YouT\engine`:
+
+```
+.\studio check my-film
+.\studio preview my-film
+.\studio final my-film
+```
+
+Watch the preview before you run `final`. If you change one line later, only that part is made again, so it's much faster.
+
+**Your video is ready to watch: "कल की चिट्ठी", 1 minute 53 seconds, with voice, music and captions.** I sent it above. It's also saved here: `my-film-short-preview.mp4`
+
+This is the small quick version, so it's not sharp yet. The final will be full quality.
+
+**What I fixed after looking at the pictures:**
+- **Opening:** he now walks in, reads the letter and gets shocked. Before, he just stood still.
+- **Hug:** Meena now walks to him and hugs him. Before, his arms waved in the air.
+- **Crying faces:** they were cut off at the edge of the picture. I fixed this in the engine, so it helps your next videos too.
+
+**What is still weak:**
+- It's the **old drawing style** you didn't like. The story is new, but the look is not.
+- People still move a little stiffly.
+- I can't hear the voice. A computer listening check understood most of the words in every line, but only you can say if it sounds good.
+
+**What to do now:**
+1. Watch it once without stopping.
+2. Tell me what is bad, for example "0:35 is boring" or "Meena's voice is not good".
+3. I fix only those parts, which takes a few minutes.
+4. When you say yes, I make the final, in about 15 to 20 minutes.
+
+You can edit `film.json` again now. I have finished with it.
+
+**Is the story good, and should I make the final in this old style, or first add the new ink style and make this same story with it?** I would add the ink style first, because the look is the biggest problem.
+
+---
+
+## Question 86 (25 December 2026, 23:05)
+
+**User:**
+
+> the video made by you or the our engine who make this video 2 min ?
+
+**Claude:**
+
+**Our engine made the video. I wrote the story and told the engine what to show.**
+
+| Work | Who did it |
+|---|---|
+| Story, dialogues and shot plan (`film.json`) | Me (Claude) |
+| Hindi voice | Engine, with the free Kokoro voice on your laptop |
+| Drawing the people and places | Engine |
+| Movement, camera and lip movement | Engine |
+| Music, sounds and captions | Engine |
+| Joining it all into one video file | Engine |
+| Checking the pictures and fixing mistakes | Me (Claude) |
+
+It's like a film: I was the writer and director, and the engine was the actors, camera and music. No AI video website was used, and the engine itself costs nothing to run.
+
+**Can you make it without me?** Yes. `film.json` is already written, so run this in `YouT\engine` and the engine makes the same video by itself:
+
+```
+.\studio preview my-film
+```
+
+For a **new** video without me, you have to write the new story in `film.json` yourself. The engine can't think of a story. It only makes what is written in that file.
+
+---
+
+## Question 87 (25 December 2026, 23:06)
+
+**User:**
+
+> that hug still bad improve that in this see image so can we fix that in hear or not?
+
+**Claude:**
+
+(The user sent a picture of the hug.)
+
+**Yes, we can fix it, and I did. The hug looks real now.** I sent you a picture and the new video above. The hug starts at about 1:37.
+
+You were right that it was bad. The engine didn't have a real hug for two people: the girl's arms went out into the air, and the postman did nothing.
+
+| Before | Now |
+|---|---|
+| Her arms stuck out in the air | Their arms go around each other |
+| He just stood with his arms down | He kneels down to her height and holds her |
+| His face looked angry | Both close their eyes and smile a little |
+| The ends of her braids floated in the air | The braid ends are attached |
+
+**This works for all your future videos too.** I also tried it with a mother and daughter, a grandmother and boy, and two grown-ups, and it looks right. If you write the script yourself, use this line inside a shot's `"actions"`:
+
+```
+{ "at": "L1.end", "who": "meena", "do": "hug", "to": "dakiya", "dur": 3 }
+```
+
+The engine then does the walking, kneeling and hugging by itself.
+
+**I fixed one more problem:** if the old video is open in VLC, the engine could not save the new one. Now it saves the new one with `-new` in the name and tells you.
+
+**Still the same:** it's the old drawing style, and this is the small preview, not the final quality.
+
+Watch it once more. If you see anything else that looks bad, send me a screenshot like you did now, because that helps a lot.
+
+**Is the hug good now, and should I make the final in this style, or add the ink style first?**
+
+---
+
+## Question 88 (26 December 2026, 00:10)
+
+**User:**
+
+> i have this see from thr insta reel what i found see that image different claude so see that all and browser link is this see https://app.notion.com/p/42ab7012c9618195ad16d60475eafb6f?v=42ab7012c9618185a500000c6c7f73e1 see all 15 repo that Claude Video Editor Vault  what is this and first tell me all this is usable or not skill we can download it right for better ever video generation
+
+**Claude:**
+
+**This is only a list of links that someone collected in Notion. It's not a tool or a skill by itself.** All 15 can be downloaded for free, but most won't make your story videos better, so **don't install them all**.
+
+I took the names from your screenshot, because the Notion page didn't open for me. Then I checked each one on GitHub. I installed nothing.
+
+| No. | Name | What it does | For your story videos? |
+|---|---|---|---|
+| 1 | yt-dlp | Downloads videos | ❌ Using other people's videos is a copyright risk |
+| 2 | Whisper | Turns speech into text | ❌ Our engine already has this |
+| 3, 4 | FFmpeg skills | Cut and caption filmed videos | ❌ Our engine makes its own cuts and captions |
+| 5 | Ghost Editor | Edits videos of a person talking | ❌ Made for Mac |
+| 6 | Claude Shorts | Cuts a long video into Shorts | 🟡 Maybe later, when you have long videos |
+| 7, 8 | Three.js Skills | 3D for web pages | ❌ Only if we do 3D |
+| 9, 10 | Motion Skills, Motion Graphics | Charts, text and product ads | ❌ No. 10 has free sound effects we could use later |
+| 11 | Motion Graphics Skill (mattypark) | Same | ❌ **Don't install.** It has no licence, and its install link is dead |
+| 12, 13 | MotionClone | Old AI video research | ❌ Both are the same project, and it's not practical on your laptop |
+| 14 | HyperFrames | Turns web pages into video | ❌ Our engine already draws its own video |
+| 15 | Awesome Claude Video Skills | A list of 180 video projects | ✅ **The only useful one** |
+
+**The good part is inside no. 15**
+
+It has a "Stories & animation" section, which is exactly your topic. Two projects there are close to our ink style, free to use (MIT licence), and don't need a graphics card:
+
+- **[celshorts](https://github.com/BaselAshraf81/celshorts):** ink cartoon Shorts with few colours and big, funny faces. It's small and new, and the list marks it "CAUTION", so I would read it but not install it.
+- **[claude-animation-skill](https://github.com/buildwithhanif/claude-animation-skill):** hand-drawn detail on every surface.
+
+**Will a skill make better videos?**
+
+**Not by itself.** The author of that list gave the same short ad to 16 video skills and to Claude with no skill. All of them passed the same basic checks. A good style and a good story matter more.
+
+**My advice:** I learn the drawing methods from these two and build **our own** ink style in the engine. We don't copy their characters, so your channel looks different from others.
+
+**Should I start the ink style now, using "कल की चिट्ठी" as the first film?**
+
+---
+
+## Question 89 (26 December 2026, 00:17)
+
+**User:**
+
+> do this version also
+
+**Claude:**
+
+**The comic version of "कल की चिट्ठी" is made.** Your old video is still there too, so you can compare them:
+
+- **New:** `my-film-short-ink-preview.mp4`
+- **Old:** `my-film-short-preview.mp4`
+
+The story, voice and sound are the same. The people, places, light, captions and title are all drawn new. It is 1 min 54 s long and took about 4 minutes to make. This is a small preview, so the final will be sharper.
+
+**To make it yourself**, run this in `YouT\engine`:
+
+```
+.\studio preview my-film --drawing ink
+```
+
+Without `--drawing ink` you get the old style.
+
+I looked at pictures from all 32 shots and checked the main movements step by step. The hug looks right, the lines do not flicker, and the old style still draws the same.
+
+**Still weak:**
+- **Voice:** it is the same computer voice, with little feeling. I can't hear it, so please listen yourself.
+- **Movement:** people move the same way as in the old video. Only the drawing is better.
+- **Captions:** in some shots they sit on the body, but not on the face.
+- **Places:** the comic style has only 5 so far: village, room, market, ghat and courtyard. If a story needs another place, `check` tells you, and I have to draw it first.
+
+I also saved this chat and updated the guide. Nothing is on GitHub yet; say "push" when you want that.
+
+Please watch both videos on your phone. Which style do you want for your channel, old or comic? I would pick comic. If you agree, I'll make it the normal style, and the voice is the next thing to fix.
+
+---
+
+## Question 90 (26 December 2026, 00:57)
+
+**User:**
+
+> okay in think ink video who make this video you or our engine?
+
+**Claude:**
+
+**Our engine made the video.** I wrote the story and the code for the comic drawing style.
+
+| Work | Who did it |
+|---|---|
+| Story and script (`film.json`) | Me |
+| Comic drawing style (how people, places and light are drawn) | Me, as code that is now inside the engine |
+| Voice | Engine, with the free Kokoro voice on your PC |
+| Drawing all 3,422 frames, movement, music, sound, captions, joining the video | Engine, on your PC |
+
+No AI video tool was used, and no pictures were downloaded.
+
+**You can make it again without me.** Run this in `YouT\engine`; it uses no Claude tokens:
+
+```
+.\studio preview my-film --drawing ink
+```
+
+**For a new video**, someone has to write a new `film.json`, either you or me. The engine does the rest. You need me only for something the engine can't draw yet, like a new place in comic style (it has 5 now).
+
+The picture you have open, `stills-short-ink-t1-b3-d5-e1.png`, was one of my test pictures, and I have deleted it. One picture from every shot is in `stills-short-ink.png`.
+
+Did you mean that you choose the ink (comic) style? If yes, I'll make it the normal style for all new videos.
+
+---
+
+## Question 91 (26 December 2026, 00:58)
+
+**User:**
+
+> you write code rigth ? and now use token claude whataver that for write code now next time generate video cant take this much token just engine work on whataver code you write in that right ?
+
+**Claude:**
+
+**Yes, right.** The code is written once and stays in the engine. The next video uses the same code, so it needs far fewer Claude tokens.
+
+| Work for the next video | Claude tokens |
+|---|---|
+| Voice, drawing, sound, making the video | **Zero.** The engine does it on your PC |
+| Story and script, if you write it | **Zero** |
+| Story and script, if I write it | Some, much less than this time |
+| Me checking pictures and fixing small things | Some |
+| New place in comic style (school, station, temple...) | More, because I must write new code. Only once for each place |
+| Big change in style or movement | A lot, like this time |
+
+**To save tokens:**
+1. **Choose stories in the 5 ready places:** village, room, market, ghat, courtyard. All 27 characters already work in comic style.
+2. **Start a new chat for each video.** This chat is very long, and a long chat uses more tokens for every message. The important things are saved in the project files, so a new chat can continue from there.
+3. **Send all changes in one message,** not one by one.
+4. **Run the commands yourself:**
+
+```
+.\studio check my-film
+.\studio stills my-film --drawing ink
+.\studio preview my-film --drawing ink
+.\studio final my-film --drawing ink
+```
+
+The first few videos may still need some fixes from me, because this style is new and only one film has been made with it. After that, it should need less and less.
+
+---
+
+## Question 92 (26 December 2026, 00:59)
+
+**User:**
+
+> okay now i want to know about this 15	Awesome Claude Video Skills	A list of 180 video projects	✅ The only useful one this is useful right what its in insight?
+
+**Claude:**
+
+**Yes, it is useful, but only to get ideas.** It is not a tool. It is a free list of links on GitHub, and there is nothing in it to install.
+
+**A correction:** I told you 180 projects. The list now has **750**; I had repeated the old number from its description.
+
+**What is inside**
+
+| Group | Projects | For us? |
+|---|---|---|
+| **Stories & animation** | 55 | **Yes** |
+| Scripts & learning | 10 | A little |
+| Shorts & social | 109 | A little |
+| Frameworks, promo, explainers, editing, avatars, motion graphics, music videos | 576 | Mostly no |
+
+I found no Hindi story maker in it.
+
+**The best 3 for us** (all free, MIT licence)
+
+| Project | What we can learn |
+|---|---|
+| [ClaudeAnimationBase](https://github.com/JohnHeibel/ClaudeAnimationBase) | Acting: 31 emotions |
+| [stick-figure-film-skill](https://github.com/lauroguedes/stick-figure-film-skill) | Better movement: real jumps, fast actions, and hands that stay on what they hold |
+| [cinecode](https://github.com/zakariaf/cinecode) | It works a lot like our engine, and finds mistakes by itself, like a cut head or a caption over a face |
+
+I have only read their pages. I did not install or test them.
+
+**Two lessons from it**
+1. **A skill alone does not make a good video.** The list's owner tested 16 skills on the same short ad. Claude with no skill passed the same checks.
+2. **Ready-made code makes videos look the same.** Another maker saw their starter code copied into all 10 films that used it. So we should learn the method and write our own code.
+
+**My advice:** don't install any of them. Use these ideas to fix our weak point, movement: stronger acting, better walking, and an automatic check for picture mistakes. I would write this code once, and every later video would use it. It will take a good amount of tokens, but only this one time.
+
+Should I improve the movement in our engine this way?
+
+---
+
+## Question 93 (26 December 2026, 01:02)
+
+**User:**
+
+> okay so you tell like dont install that repo you check what in that repo and from that you enhance our engine and weak point so our engine make better video right ?
+
+**Claude:**
+
+**Yes, exactly right.** I read how they do it, then write our own code for our engine. We install nothing and copy no characters or drawings, so your videos keep their own look.
+
+**What I would improve**
+
+| Weak point now | What I will add |
+|---|---|
+| People mostly stand and move only an arm | Acting with the whole body: fear, sadness, joy, anger |
+| Movement starts and stops suddenly | A small preparation first, then the action, then a soft stop |
+| Hair, clothes and bag move too little | They follow a little later than the body, like in real life |
+| Walking looks the same for everyone | A different walk for a child, an old person, someone sad or in a hurry |
+| I have to look for mistakes by eye | The engine finds them itself: cut head, caption on a face, feet in the air |
+
+**How I would do it**
+1. Read the guides and code of those 3 projects.
+2. Write the new movement in our engine.
+3. Make "कल की चिट्ठी" again in comic style, so you can compare it with today's video.
+
+After that, every new video gets the better movement with no extra tokens.
+
+**What this will not fix**
+- **Voice:** this is a separate job. You need to choose the voice first.
+- **Story:** a weak story stays weak, even with good movement.
+
+I can't promise it will look perfect the first time. You watch it and tell me what is still bad, and I fix that.
+
+I have not started yet, because this work will use a good amount of tokens. Should I start improving the movement now?
+
+---
+
+## Question 94 (26 December 2026, 01:03)
+
+**User:**
+
+> how much time it will take all estimate time ?
+
+**Claude:**
+
+**About 45 minutes to 1 hour in total.** That is my estimate. I base it on the comic style work, which was a similar size and took about 40 minutes today, from your message to the finished video.
+
+| Step | Time |
+|---|---|
+| Read the 3 projects | about 5 min |
+| Write the new movement and the mistake checker | 15 to 20 min |
+| Test it, look at pictures, fix problems | 15 to 20 min |
+| Make "कल की चिट्ठी" again (about 4 min each time, maybe 2 or 3 times) | 8 to 12 min |
+
+If something looks wrong and needs more fixing, it can take up to 1 hour 30 minutes. If your Claude limit finishes in the middle, the work stops until the limit comes back. What is already done stays saved.
+
+**You don't have to do anything during this time.** Just keep the laptop on and connected to the internet, and don't let it go to sleep. At the end, you watch the 2-minute video.
+
+**After that, for each new 2-minute video:**
+
+| Work | Time |
+|---|---|
+| Voice | a few minutes |
+| Preview video in comic style | about 4 min |
+| Final full-quality video | longer than the preview; I have not measured it in comic style yet |
+
+Should I start improving the movement now?
+
+---
+
+## Question 95 (26 December 2026, 01:04)
+
+**User:**
+
+> okay do it if need then you can clone that repo in our folder on this path E:\YouTube and from there you can learn from there also
+
+**Claude:**
+
+**Done. The people now act with the whole body, and "कल की चिट्ठी" is made again with the new movement.**
+
+Watch `movement-old-and-new.mp4` first: old on the left, new on the right, same story and voice. The new video alone is `my-film-short-ink-preview.mp4`.
+
+| Before | Now |
+|---|---|
+| People stood with hanging arms | Each feeling has its own body: fear holds fists at the chest, anger leans in, sadness hangs down |
+| Arms moved suddenly | They prepare, move, then stop softly |
+| Hands moved only when the script asked | Hands move on some words, and the listener sometimes nods |
+| The head turned in one jump | Eyes go first, then the head |
+| Hair and bag moved almost together with the body | They follow later and swing out |
+| Everyone walked the same | Sad, angry, scared, old people and children walk differently |
+| Only one person moved when giving the letter | Both stretch out a hand |
+
+**The engine also checks its own pictures now.** `check` warns about cut faces, words on a face, jumping arms and feet off the floor. It takes about 3 seconds. It already found one real mistake in your older film `aakhri-diya`: the title covers the grandmother's mouth. I did not change that film.
+
+**Still weak:**
+- The voice is the same, with little feeling. I think this is now the biggest problem.
+- When Hari holds the letter, only one hand is free, so you see less change there.
+- The check finds mistakes, but it cannot say if a picture is beautiful.
+
+I cloned 3 projects into `E:\YouTube\learn-from` and only read them. Nothing was copied, installed or run. All 31 engine tests pass. Nothing is on GitHub yet; say "push" when you want that.
+
+Please watch the comparison and tell me: is the right side better, and does any movement look strange?
+
+---
+
+## Question 96 (26 December 2026, 08:28)
+
+**User:**
+
+> good morning and marry christmas
+
+**Claude:**
+
+Good morning, and Merry Christmas to you too! 🎄
+
+The new video is ready for you to watch:
+
+1. **Compare old and new:** `movement-old-and-new.mp4` (old on the left, new on the right)
+2. **New video alone:** `my-film-short-ink-preview.mp4`
+
+After you watch, tell me:
+- Is the new movement better?
+- Does anything look strange? Just give me the time, like "at 0:45 the hand looks wrong".
+- Do you want this comic style for your channel?
+
+I think the next thing to fix is the **voice**, because it still has little feeling. We can start that today if you want.
+
+---
+
+## Question 97 (26 December 2026, 09:26)
+
+**User:**
+
+> https://www.instagram.com/reel/DhSCYRrBs56/?hvrq=Z2w0enR0Z3oxc3lt
+> 
+> Check this Instagram reel video what make this and voice from where check and tell me
+
+**Claude:**
+
+**It is almost surely made with AI: AI pictures, turned into short moving clips by an AI video tool, then edited together. The voice is most likely AI too, but the maker does not name any tool.**
+
+It is "KARNA — The Weight of Gods" by **Fabulo Studios** (@fabulo.studios), posted on 22 December. It is 67 seconds long and has about 16 million views.
+
+**Why I say the pictures are AI**
+- They posted at least 6 such films in 5 days (20 to 24 December). Drawing this much detail by hand that fast is not realistic.
+- At about 0:09, mountains appear behind the chariot. The other shots of the same battlefield have no mountains. AI video often makes this mistake.
+- The same Krishna picture comes back many times with a small new movement. This is how picture-to-video AI is used.
+
+It is 2D anime style. I cannot tell which tool made it. Kling, Seedance or Veo can all make this kind of clip, but that is only a guess.
+
+**Voice**
+- My best guess is **ElevenLabs or a similar paid AI voice**. This is not proven.
+- I cannot listen like a person, so I measured the sound. The voice stops sharply at about 16 kHz, while the sound effects go up to 20 kHz or more. So the voice probably came as a separate compressed file, which is common with AI voice tools. A recorded human voice saved the same way would look the same.
+- Between the words there is almost no room noise, which also fits an AI voice or a good studio.
+
+I checked the captions of this reel and 5 of their other posts, and the comments I could see. No tool, voice artist or "AI info" label is shown. Only the maker can confirm it, so you can ask them in a comment.
+
+**For our engine:** it cannot make this painted look, because it draws with code. That look needs a paid AI picture and video tool. But we can copy the good habits for free: a new shot about every 2 seconds, big close faces, and strong sound. A better voice would help us most, so I still suggest we do that next.
+
+---
+
+## Question 98 (26 December 2026, 09:31)
+
+**User:**
+
+> okay so in how much time we can do that copy good habits?
+
+**Claude:**
+
+**About 30 minutes for all three**, on "कल की चिट्ठी". This is an estimate: last night's movement work was bigger and took about 50 minutes.
+
+| Work | Now in our video | Goal | Time |
+|---|---|---|---|
+| Faster shots | 32 shots, about 3.6 seconds each | about 45 to 50 shots, 2 to 2.5 seconds each | about 10 min |
+| Big close faces | 11 of 32 shots are close | about half | done together with the shots |
+| Stronger sound | soft effects and music | clear hits, small silences, music that rises at the big moment | about 10 min |
+| Check and new preview | | | about 10 min |
+
+- **Some shots should stay slow.** This is a sad, soft story, so the hug and the letter need time. The Karna reel is a war scene, so it can cut faster.
+- **It costs no money**, because our engine does all of it.
+- **The next videos get it too.** I will also write these habits into the engine's rules, so new stories start this way.
+- **It will not look like the Karna reel.** The video will feel faster and stronger, but the drawing style stays the same.
+
+The voice is separate work and is not in these 30 minutes.
+
+Should I start these three changes on "कल की चिट्ठी" now?
+
+---
+
+## Question 99 (26 December 2026, 09:33)
+
+**User:**
+
+> do kal ki chithi lenght 30 second generation now again count time
+
+**Claude:**
+
+**Done. The 30-second version of "कल की चिट्ठी" is ready, and it took about 13 minutes in total.** I had guessed 15.
+
+Watch: `YouT/engine/films/my-film-30s/renders/my-film-30s-short-ink-preview.mp4`
+
+| | 2-minute video | 30-second video |
+|---|---|---|
+| Length | 1 min 54 s | 30.1 s |
+| Shots | 32 | 13 |
+| One shot, on average | 3.6 s | 2.3 s |
+| Close faces | 11 of 32 | 7 of 13 |
+
+**Where the time went:** I made the video 4 times to fix small things. The first time took 4 min 11 s, and the last took 49 seconds, because the engine only draws the changed shots again.
+
+**What I changed**
+- The story is shorter: letter, secret, ghat, Meena, the truth, hug. The tea seller and the policeman are gone.
+- Hits on the cuts, and the music stops before the big moments.
+- The hug stays slow on purpose.
+- The end question has its own shot, so it does not cover their faces.
+
+**Still weak**
+- The voice is a little less clear over the sound than I want: 6.7 dB, and the engine's goal is 8. I only measured this, so please listen once with headphones.
+- The voice still has little feeling.
+- This is preview quality, not the final.
+
+Your 2-minute video is not changed. I also wrote these fast-shot habits into the engine's rules for the next videos.
+
+Please watch it and tell me: is the story still clear in 30 seconds, and is the speed good or too fast?
+
+---
+
+# Part 7: 26 December 2026, 10:16 to 10:54 (Windows, Codex)
+
+Times are IST. Links in the replies use repository paths for portability.
+
+## Question 100 (26 December 2026, 10:16)
+
+**User:**
+
+> hi
+
+**Codex:**
+
+Hi! What can I help with?
+
+---
+
+## Question 101 (26 December 2026, 10:17)
+
+**User:**
+
+> get the full this project context what is the all and how all works fully each detail get and fix in context so we can work further
+
+**Codex:**
+
+I saved the project context locally in [Part 1](#part-1-summary) and updated the [folder guide](../../START-HERE.md). It covers all five films, how Hindi Story Studio turns a script into a video, your feedback and the decisions still open.
+
+**All 31 tests passed**, along with TypeScript and Studio's setup checks. Studio reported 0.8 GB of free memory.
+
+The current film is **कल की चिट्ठी**. I checked frames from the 30-second ink preview. Its saved report puts speech 6.7 dB above the background, below the 8 dB target. That preview predates the sound updates in progress.
+
+**Export is blocked for both cuts.** The engine treats the 30-second and 1 min 54 s versions as separate stories and flags their similarity. Both are still available for review.
+
+---
+
+## Question 102 (26 December 2026, 10:34)
+
+**User:**
+
+> can you able to enhance that video 30 second visually and voice over i want perfecttine voice like some movie have like that can you able to do like that ?
+
+**Codex (10:35):**
+
+May I save three new Hindi voices for the narrator, Hari and Meena? The Sound skill requires permission because they stay in your private workspace and I have no delete tool. I can also enhance the existing local voices.
+
+**User (10:35):**
+
+> Yes, save three new Hindi voices
+
+**Codex:**
+
+[Watch the enhanced 30-second preview](../films/my-film-30s-cinema/renders/my-film-30s-cinema-short-ink-preview.mp4) · [Compare the original](../films/my-film-30s/renders/my-film-30s-short-ink-preview.mp4)
+
+I added a close-up of the letter, softer lighting at the river and more time for the hug. The narrator has a deeper Hindi voice, and Hari delivers his lines in a whisper. Dialogue is now 15.7 dB above the background, up from 6.7 dB.
+
+**Meena still sounds more synthetic.** Sound saved the narrator and Hari voices privately. Its content policy blocked saving Meena’s new voice, so I softened and rebalanced her original lines.
+
+The preview passed all 13 video checks. The original is untouched. Export remains blocked because Studio treats both edits as separate stories.
+
+---
+
+# Part 8: 26 December 2026, 01:06 to 11:58 (home laptop, a second Claude chat)
+
+This chat ran at the same time as the chats in Parts 6 and 7, so its first times are earlier than the end of Part 7. Left out: a phone screenshot of an Instagram reel (its list of three repos is in the answers).
+
+## Question 103 (26 December 2026, 01:06)
+
+**User:**
+
+> okay make this section one md file in docs
+>
+> This is only a list of links that someone collected in Notion. It's not a tool or a skill by itself. All 15 can be downloaded for free, but most won't make your story videos better, so don't install them all.
+>
+> I took the names from your screenshot, because the Notion page didn't open for me. Then I checked each one on GitHub. I installed nothing.
+>
+> No.	Name	What it does	For your story videos?
+> 1	yt-dlp	Downloads videos	❌ Using other people's videos is a copyright risk
+> 2	Whisper	Turns speech into text	❌ Our engine already has this
+> 3, 4	FFmpeg skills	Cut and caption filmed videos	❌ Our engine makes its own cuts and captions
+> 5	Ghost Editor	Edits videos of a person talking	❌ Made for Mac
+> 6	Claude Shorts	Cuts a long video into Shorts	🟡 Maybe later, when you have long videos
+> 7, 8	Three.js Skills	3D for web pages	❌ Only if we do 3D
+> 9, 10	Motion Skills, Motion Graphics	Charts, text and product ads	❌ No. 10 has free sound effects we could use later
+> 11	Motion Graphics Skill (mattypark)	Same	❌ Don't install. It has no licence, and its install link is dead
+> 12, 13	MotionClone	Old AI video research	❌ Both are the same project, and it's not practical on your laptop
+> 14	HyperFrames	Turns web pages into video	❌ Our engine already draws its own video
+> 15	Awesome Claude Video Skills	A list of 180 video projects	✅ The only useful one
+
+**Claude:**
+
+Written for: you, and the Claude on your office PC.
+
+**The file is made:** `VIDEO-TOOLS-LIST.md`, in the engine's `docs` folder. It has your section with the same table and advice.
+
+I made two changes:
+- **Links added:** every tool now has its GitHub link, and all 15 links open.
+- **One number corrected:** no. 15 now says 750 projects, not 180. The 180 was an old number from its description.
+
+**This chat is not in `PROJECT-CONTEXT.md` yet.** Your other chat is improving the movement now and will update that file too. If I add this chat now, its next update could delete it. When that work is finished, tell me here and I'll add it.
+
+Nothing is on GitHub yet. Say "push" when you want that, but let the other chat finish first.
+
+---
+
+## Question 104 (26 December 2026, 09:33)
+
+**User:**
+
+> do you have the knowledge about this engine ?
+
+**Claude:**
+
+**Yes, the main things.** In this chat I read the project rules, the current state, part of the research and some of your latest chats. I have not read the engine's code or the full guide yet.
+
+**What I know**
+- **What it does:** it turns one script file (`film.json`) into a Hindi story video. It makes the voice, drawings, movement, music, sound and captions on your PC.
+- **What it has:** 27 characters, 16 places, 18 props and 2 drawing styles: `soft` (old) and `ink` (comic). The ink style has 5 places so far.
+- **Your film:** "कल की चिट्ठी", 1 min 54 s, has a preview in both styles, but no final yet.
+- **Weak points:** the movement is stiff and the voice has little feeling. You also said the old videos look very bad.
+- **Your rules:** original stories only, nothing copyrighted, and you approve the story, preview and final.
+
+**What is still open**
+- Which style is your normal one, old or comic
+- Which voice to use
+- The better movement, which your other chat is working on now
+
+**Before I change anything**, I would read the full guide and the code for that part. The engine is already built, so I would not rebuild it.
+
+Please don't ask me for engine changes here until the other chat finishes, because we could overwrite each other's work. Questions or a new story idea are fine now.
+
+What do you want to do with the engine?
+
+---
+
+## Question 105 (26 December 2026, 09:43)
+
+**User:**
+
+> okay so can you please check this repo see the repo check repo for voice check alll if any useful found in this then we can implement in hear in our engine skill see this image and tell me we can impletment some skill script hear because in our this voices are very bad very bad and strat forward so can we improve or not just check that hear no do else
+
+**Claude:**
+
+**No, these 3 repos can't improve the voice.** They are all for sound effects (footsteps, rain, bells), and none of them makes speech. But **yes, we can improve our voice in another way.** I only checked: I installed and changed nothing.
+
+**The 3 repos**
+
+| Repo | What it is | For us? |
+|---|---|---|
+| [Openverse](https://github.com/WordPress/openverse) | Search engine for free sounds and pictures | 🟡 Good for finding real sounds, like a temple bell. We only use the website, and check the licence of each sound |
+| [Clipwing Real SFX](https://github.com/Clipwing/skills) | Claude skill that puts sound effects on a finished video | ❌ Our engine already places sounds. I also found no licence for it |
+| [earshot](https://github.com/Leonxlnx/earshot) | Makes 922 sound effects on your PC, free (MIT) | ✅ **The best one, but only for sound effects.** Its own page says it makes no speech |
+
+**Why our voice sounds flat**
+1. **Kokoro, our free voice, has little feeling.**
+2. **Emotion never reaches the voice.** The script says "worried" or "shocked", but the engine uses that only for the face.
+3. **We change the pitch** for children and old people, which probably makes them sound like a machine.
+
+**What can fix it**
+
+| Option | Cost | Feeling |
+|---|---|---|
+| **Your own voice** | Free | The most human. The engine already accepts recordings |
+| **[Sarvam](https://docs.sarvam.ai/api/getting-started/pricing)** (Indian company) | ₹3 for 1,000 letters, so I estimate ₹5 to ₹10 per 2-minute video. ₹100 free at the start | Made for Indian languages, and [says it has emotion](https://www.sarvam.ai/apis/text-to-speech/hindi) |
+| **[ElevenLabs](https://elevenlabs.io/v3)** | About $5 to $6 a month | You can write [tags like "whispers" or "sighs"](https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/how-do-audio-tags-work-with-eleven-v3-alpha) in the script |
+| **[Indic-Mio](https://huggingface.co/SPRINGLab/Indic-Mio)** | Free | Has emotion tags, but its example needs a graphics card, so it is probably too slow on your laptop |
+
+**My advice**
+Try **Sarvam first**. I can't hear, so you have to choose. Paste this line in their [free playground](https://indus.sarvam.ai/api-playground/text-to-speech) and try 2 or 3 voices:
+
+> डाकिये को आज अपने ही नाम की चिट्ठी मिली। और उस पर तारीख़ थी... कल की।
+
+If you like one, I can connect it to the engine and send each line's emotion too, if Sarvam allows that. Later, earshot can make the sound effects more real.
+
+**Which voice did you like best, or did all of them still sound bad?**
+
+---
+
+## Question 106 (26 December 2026, 10:04)
+
+**User:**
+
+> can we implement this three if something better in this then ?
+>
+> Openverse	Search engine for free sounds and pictures	🟡 Good for finding real sounds, like a temple bell. We only use the website, and check the licence of each sound
+> Clipwing Real SFX	Claude skill that puts sound effects on a finished video	❌ Our engine already places sounds. I also found no licence for it
+> earshot	Makes 922 sound effects on your PC, free (MIT)	✅ The best one, but only for sound effects. Its own page says it makes no speech
+>
+> check all thing safe then we can adapt this in our engine  and focus on sount specially for more
+
+**Claude:**
+
+**Done. Your engine now has 62 real sounds.** Two of the three repos passed the safety check and were useful. None of them can fix the voice.
+
+| Repo | Safe? | What I did |
+|---|---|---|
+| **earshot** | ✅ Free licence, and I found nothing harmful in its code | Made 58 of the sounds with it. It sits in its own folder, outside your engine |
+| **Openverse** | ✅ I checked the licence of each sound I took | Took 4 real recordings: temple aarti bells, shankh, ghungroo and an Indian market |
+| **Real SFX** | ❌ No licence | Not used. Our engine already places sounds at the right moment |
+
+**What is better now**
+- **Real sounds:** footsteps, doors, paper, dog, thunder, rain, fire, river and more. In a computer listening test, the new sound was better in 35 of 39 cases. I kept the old wind, breeze, birds, road and sigh, because the new ones were not clearly better.
+- **New sounds for stories:** gasp, laugh, baby crying, glass breaking, cow, rooster, train and others.
+- **Sounds of the place:** soft temple bells in the evening, or a far dog at night, only when nobody is speaking.
+- **Clearer voice:** in your first 30-second film, the voice went from 6.7 to 9.5 dB above the other sounds. The goal is 8.
+
+All 33 engine tests pass, and the old sounds are still there if you want them back.
+
+**Please listen with headphones, because I can't hear:**
+1. Every sound, old then new (`YouT/test-samples/sound-26-dec/3-every-sound-old-then-new.mp4`) (about 2 minutes)
+2. Your film with old sounds (`YouT/test-samples/sound-26-dec/1-film-old-sounds.mp4`)
+3. Your film with new sounds (`YouT/test-samples/sound-26-dec/2-film-new-sounds.mp4`)
+
+The film is the newer 30-second version that Codex made today, with its new voices. I remade its preview with the finished sounds and kept a copy of the Codex one. Your other two "कल की चिट्ठी" videos get the new sounds when you make them again.
+
+I also updated the guide and saved this chat. Nothing is on GitHub yet. **Please don't run two AI chats on the engine at the same time:** Codex and I were both changing it today. Nothing broke, but it could.
+
+**Which sounds feel wrong or too loud? And do you like the new Codex voice?**
+
+---
+
+## Question 107 (26 December 2026, about 11:14)
+
+**User:**
+
+> no i dont like that codex and now again i want to generate 30 second again what new voices added that  after that updated video for test i want so you generate ? or need to generate?
+
+> and aslo remove codex clip dont want that
+
+**Claude:**
+
+**I generated it, so you don't need to do anything.** The new 30-second video is ready:
+
+▶️ **New video with real sounds (`YouT/engine/films/my-film-30s/renders/my-film-30s-short-ink-preview.mp4`)**
+
+To compare, here is the same video before (`YouT/test-samples/sound-26-dec/my-film-30s-before-new-sounds.mp4`).
+
+| | Before | Now |
+|---|---|---|
+| Sounds (steps, paper, heartbeat, river) | Made by code | Mostly real |
+| Voice above the other sounds | 6.7 dB | **9.5 dB**, clearer (goal is 8) |
+| Quality check | 12 of 13 | **13 of 13** |
+| Pictures and story | | Same |
+| Voice | Kokoro | **Same Kokoro voice** |
+
+**Only the sounds are new, not the voice.** The people will still sound flat.
+
+**The Codex clip is removed.** The film, its voices and its video copies are in your **Recycle Bin**, so you can still get them back until you empty it. Codex also added some code to the engine. I left that in, because it doesn't change how your film looks.
+
+**Next is the voice, which is the biggest problem now.** I need you to choose, because I can't hear:
+1. **Your own voice (free, most human).** Record this one line on your phone and send me the file. I'll put it in the video so you can hear how it fits:
+   > डाकिये को आज अपने ही नाम की चिट्ठी मिली।
+2. **Sarvam (Indian AI voice).** Paste the same line in their [free playground](https://indus.sarvam.ai/api-playground/text-to-speech), try 2 or 3 voices, and tell me the name of the one you like.
+
+Watch the new video with headphones first. **Are the sounds good now, and which voice do you want to try, 1 or 2?**
+
+---
+
+## Question 108 (26 December 2026, 11:30)
+
+**User:**
+
+> WhatsApp Audio 2026-12-26 at 11.29.31 AM look at this i have record my voice put it on video so i can check it
+
+**Claude:**
+
+**Your voice is in the video now.** You speak the first line, and the other 9 lines are still the computer voice, so you can hear the difference in one video.
+
+▶️ **Video with your voice (`YouT/engine/films/my-film-30s/renders/my-film-30s-short-ink-preview.mp4`)** (your line is in the first 3 seconds)
+
+To compare: the same video with only the computer voice (`YouT/test-samples/voice-test/1-computer-voice.mp4`)
+
+**What I did**
+- Removed a little room noise and cut the empty end. I did not change how your voice sounds.
+- Changed the caption to your exact words, because this script had two words less. The words light up as you say them.
+- The video passed all 13 checks.
+
+**One problem:** the start of "डाकिये" is a little cut, because you spoke right when the recording started.
+
+**If you like it, record these 3 lines too.** Then the whole narrator is your voice:
+
+| Line | Say it like this |
+|---|---|
+| तारीख़ थी... कल की। | Slowly, like a secret, with a stop in the middle |
+| लिखा था... राज़ पता है। घाट पर आओ। | Low voice, a little scary |
+| पापा नहीं रहे। चिट्ठियाँ हरि लिखता था। | Sad and slow |
+
+Please say the first line again too: "डाकिये को आज अपने ही नाम की चिट्ठी मिली।"
+
+**For a better recording**
+1. Press record, **wait 1 second**, then speak. Wait 1 second at the end too.
+2. Turn off the fan and sit in a small room with curtains or a bed.
+3. Keep the phone about one hand away from your mouth.
+4. Speak slower than normal, like telling a story to a child.
+
+You can send all lines in one recording with a 2-second gap between them, and I will cut them. Hari and Meena can stay as the computer voice for now, or someone in your family can speak them.
+
+**How does your voice sound in the video? Should we use it for the narrator?**
+
+---
+
+## Question 109 (26 December 2026, about 11:37)
+
+**User:**
+
+> okay i want to full script 30 second want to check with voice full check so hear give me script i record and give you to attached and do alignment over on voice video wise right
+
+**Claude:**
+
+**Yes, right.** You record, and I do the rest: cut the lines, clean them, put each one at its place, and match the lips, captions and picture to your voice.
+
+**Script: "कल की चिट्ठी" (30 seconds, 10 lines)**
+
+| No. | Who | Line to say | How to say it | About |
+|---|---|---|---|---|
+| 1 | Narrator | डाकिये को आज अपने ही नाम की चिट्ठी मिली। | Surprised, like starting a secret story | 3 sec |
+| 2 | Narrator | तारीख़ थी... कल की। | Slow, stop in the middle | 2 sec |
+| 3 | Narrator | लिखा था... राज़ पता है। घाट पर आओ। | Low voice, a little scary | 3 sec |
+| 4 | **Hari** | कौन है वहाँ? | Afraid, almost a whisper | 1 sec |
+| 5 | **Meena** | मैं हूँ, चाचा। | Soft and calm | 1.5 sec |
+| 6 | **Meena** | ये चिट्ठियाँ... पापा ने नहीं लिखीं ना? | Sad, she already knows the answer | 2.5 sec |
+| 7 | Narrator | पापा नहीं रहे। चिट्ठियाँ हरि लिखता था। | Slow and heavy, stop after "रहे" | 3 sec |
+| 8 | **Hari** | तुझे कब पता चला? | Shocked, voice shaking a little | 1.5 sec |
+| 9 | **Meena** | पापा को लिखना आता ही नहीं था। | Quiet, with a small sad smile | 2.5 sec |
+| 10 | **Meena** | आज जन्मदिन है। चिट्ठी नहीं, आप चाहिए। | Full of love, almost crying | 3 sec |
+
+The times are only a guide. **Feeling matters more than speed**, because the picture will follow your voice. If the video becomes 32 or 33 seconds, that is okay.
+
+**Who speaks**
+- **Narrator:** you, in your normal voice.
+- **Hari:** you too, but softer and more afraid, so he sounds different from the narrator.
+- **Meena:** she is a little girl, so a girl or woman in your family is best. If nobody can do it, skip her 4 lines and I'll keep the computer voice for her.
+
+**How to record**
+1. Press record and **wait 1 second** before you speak.
+2. Say the lines in order, with a **2-second gap** after each one. Don't say the number or the name.
+3. If you make a mistake, wait 2 seconds and say the full line again. I'll use the last one.
+4. Turn off the fan, and keep the phone one hand away from your mouth.
+5. Wait 1 second before you stop.
+
+One recording for everything is fine. If Meena is a different person, send her lines as a second file. Save the files in **Downloads** like last time and tell me the names.
+
+---
+
+## Question 110 (26 December 2026, 11:43)
+
+**User:**
+
+> okay look i have record for all three differnt voice file so can you able to reorder one by one take voice from it ?
+
+> check download all three name vise voice file attache and i want to check
+
+**Claude:**
+
+All ten lines of `my-film-30s` are now real voices, recorded in three files (Narrator, Hari, Meena). Each line was cut out and put in its place, with small pauses added where the script has "..." or a full stop. Speed and pitch were not changed. Shots got a little more time between lines, so the film is 32 seconds. 13 of 13 checks passed. Copy for comparing: `../test-samples/voice-test/3-all-your-voices.mp4`. (Short note. The exact answer is added at the next update.)
+
+---
+
+# Part 9: 26 December 2026, 10:23 to 28 December 2026, 09:30 (home laptop)
+
+The same chat as Part 6. It went on while the chats in Parts 7 and 8 were running.
+
+## Question 111 (26 December 2026, 10:23)
+
+**User:**
+
+> do you have mcp of canva check once
+
+**Claude:**
+
+**No, Canva is not connected.** I checked: the only connector from your Claude account here is Claude Docs. I found no Canva tools.
+
+**You can connect it yourself.** Canva has an official connector for Claude:
+1. Open claude.ai in the browser, with the same account you use here.
+2. Go to **Settings → Connectors**.
+3. Find **Canva**, click **Connect**, and log in to Canva.
+4. Start a new chat here and ask me to check again.
+
+I did not test these steps today, so the button names may be a little different. What you can do also depends on your Canva plan.
+
+**Is it useful for us?**
+
+| Work | Canva |
+|---|---|
+| Thumbnail, channel banner, logo | Yes, useful |
+| Posts for Instagram | Yes |
+| Story animation, acting, lip movement | No, our engine does this |
+| Fixing our weak voice | I would not choose Canva for this |
+
+Our engine already makes a thumbnail, so you don't need Canva to make videos. It is a nice extra for the channel's design.
+
+If you use Canva's photos, music or templates in a video, check their licence first. Some music can get a copyright claim on YouTube.
+
+I would do the **voice** first and Canva later. What do you want to make with Canva?
+
+---
+
+## Question 112 (26 December 2026, 15:31)
+
+**User:**
+
+> okay now its time for the find any unqiue topik for youtube video unique concept for the youtube video do for that i want one pompt not that much complicated  simple prompt that i can gave different ai to that prompt for the find unique idea that generate by claude ai script and voice also from ai like that some unique idea i want to find 
+> 
+> so for that i want to ai to ai go throw the youtube channel new channel which upload the ai generated video or by making scripted video which have generate and get view get reference from that what we can do new from that and can take the views from that so i want to choose the unique topic for my youtube channel creation i want  help from 3 ai gemini chatgpt and claude in this three i want to put the prompt and they can deep research about the unique idea that generate video by claude or claude script and we can monetize our channel also from that and take referense like that channel from the youtube so we can get more idea what new we can implement and attract the youtube audiance so like that idea i want to find and i want to make prompt for that so i can put in all 3 ai and we can take idea from there 
+> 
+> before prompt i want to from you the what we can mention in prompt so all three ai can research perfect and hard for unique idea and also with the technology mention for that what we need touse claude skills script and any other ai for voice anything also should mention wwith idea means basic overview so gave me
+
+**Claude:**
+
+Written for: Gemini, ChatGPT and Claude, in a new chat that knows nothing about your project.
+
+**First the points to mention, then the prompt with all of them inside.**
+
+| Point | What I wrote | Why |
+|---|---|---|
+| Your situation | Alone, part time, small budget, no face | So the ideas are possible for you |
+| Language | Hindi, mainly for India | Changes the whole research |
+| Your technology | Claude writes the script and draws with code. Voice is AI or recorded | Code is good for 2D and comics, weak for realistic people |
+| Reference channels | Under 12 months old, made with AI or code, more views than subscribers | Shows what works for new channels now |
+| The gap | What nobody does yet in Hindi | This is where the unique idea comes from |
+| Earning rules | YouTube's rules for AI videos and the new 2027 limits | An idea that cannot earn is no use to you |
+| Overview of each idea | Tools, voice, cost, time, risk | The basic overview you asked for |
+| Proof | Real links, no guessed numbers | AI tools sometimes invent numbers |
+
+**Copy this prompt**
+
+```
+I want to start a new YouTube channel and I need a unique idea for it.
+First do deep research on YouTube and the web. Then give me ideas.
+
+ABOUT ME
+- I work alone, part time, with a small budget. I will not show my face.
+- The videos are in Hindi, mainly for viewers in India.
+- Claude writes the script and makes the animation with code (Claude skills). This is good for 2D drawings, comics, maps and diagrams. It is weak for realistic people.
+- The voice can be an AI voice or a recorded human voice.
+- I can use one or two other low-cost AI tools if the idea needs them.
+
+STEP 1: FIND 10 REFERENCE CHANNELS
+Find YouTube channels that:
+- started in the last 12 months
+- make videos with AI, or animation made from a script or code
+- have videos with many more views than the channel has subscribers
+Any language or country is fine. Examples of what I mean: Day One Films, Jimmy the Saul, Narad Uvaach. Find new ones, not these.
+For each channel give: link, start date, subscribers, best video and its views, how the videos are made, and why people watch.
+
+STEP 2: FIND THE GAP
+What do these channels all do the same? What do viewers ask for? What is nobody doing yet in Hindi?
+
+STEP 3: GIVE ME 5 UNIQUE IDEAS
+For each idea write:
+1. The idea in one or two sentences
+2. What is new, and which reference channel it learns from
+3. Who will watch, and why they will come back
+4. Five example video titles
+5. How to make it: script, animation, voice, music. Name the Claude skill or AI tool for each, and say if it is free or paid
+6. Cost and time for one video
+7. Long videos, Shorts, or both
+8. The biggest risk
+
+RULES
+- Do not copy any channel's stories, characters or style. Only learn why it works.
+- Search YouTube for each idea before you give it to me. If many channels already do it, drop it.
+- The channel must be able to earn money. Check YouTube's official monetization rules for AI videos. Every video needs its own story, not the same template again and again.
+- From 1 February 2027, a new channel needs 1,000 subscribers, plus 8,000 watch hours in a year or 20 million Shorts views in 90 days. Plan for this.
+- No AI "expert" giving advice on health, money, law or politics.
+- Give real links. If you cannot check a number, write "not checked". Do not guess.
+
+AT THE END
+Choose the best idea, tell me why, and list the first 5 videos to make.
+```
+
+**Where to put it**
+- **ChatGPT:** press **+**, choose **Deep research**, paste.
+- **Gemini:** press **Add files (+)**, choose **Deep Research**, paste, then press **Start research**.
+- **Claude:** press **+**, choose **Research**, paste. It needs a paid plan and uses your normal Claude limit.
+
+**Two things to know**
+- **The limits to earn from ads will double** on [1 February 2027](https://support.google.com/youtube/answer/12843009?hl=en), and a new channel will almost surely fall under them. Shorts alone will be hard, so I would prefer an idea that also works as long videos.
+- **The three examples are real.** I checked them today: Day One Films started on 27 September and has 129,000 subscribers. Jimmy the Saul started on 22 November and has 35 million views. Narad Uvaach started on 3 November and has 3.6 million views, in Hindi with Claude Code.
+
+**Before you paste, check three lines I guessed:** Hindi only, no face, and small budget. Change them if they are wrong.
+
+When you have the 3 answers, paste them here. I will open the channels they name, check the real numbers, remove the weak ideas and compare the best ones.
+
+---
+
+## Question 113 (26 December 2026, 15:42)
+
+**User:**
+
+> which language is better for video english or hindi ?
+
+**Claude:**
+
+**Hindi is better for you to start with.** English pays more for each view, but I think you have a better chance of making a good channel in Hindi.
+
+| | Hindi | English |
+|---|---|---|
+| Money per 1,000 views (long videos) | Low, about ₹25 to ₹150 in India | Much higher, about $7 to $14 in the USA |
+| Competition | Mostly Hindi channels | The whole world |
+| Checking the script and voice | You can hear at once if a line feels wrong | Harder, small mistakes are easy to miss |
+| Voice | You and your family already recorded real voices | You need a good English speaker or a paid AI voice |
+| Our engine | Already made for Hindi | Needs changes |
+
+The money numbers are [estimates from](https://upgrowth.in/youtube-cpm-india-guide/) a marketing blog, not from YouTube, and other sites give different numbers. The pay depends mostly on **where the viewer lives**, not only on the language.
+
+**Both languages can get views.** Two channels I checked today:
+- **Day One Films (English):** 17.9 million views in 3 months
+- **Narad Uvaach (Hindi):** 3.6 million views in less than 2 months
+
+**You can add English later.** YouTube lets you put a [second audio track](https://support.google.com/youtube/answer/13338784?hl=en) on the same video, and it also has [automatic dubbing](https://support.google.com/youtube/answer/15569972?hl=en). So choose an idea that people outside India can also understand.
+
+**Choose English first only if** money per view matters most to you, and you have someone who can check the English script and voice.
+
+**Change one line in the prompt.** Replace "The videos are in Hindi, mainly for viewers in India." with:
+
+```
+- The videos are in Hindi first, mainly for viewers in India. Prefer ideas that can also work in English later with a second audio track.
+```
+
+Then paste the prompt into the 3 AIs and bring me the answers.
+
+---
+
+## Question 114 (26 December 2026, 15:43)
+
+**User:**
+
+> okay so we can also after that switch to english after make channel right ?
+
+**Claude:**
+
+**Yes, you can. But don't switch the whole channel suddenly. Add English to the same channel instead.**
+
+If a Hindi channel suddenly posts only in English, many of your Hindi subscribers may stop watching.
+
+| Way | Good for you? |
+|---|---|
+| **1. Same videos, with English as a second audio track** | ✅ **Best.** One channel, one video, and the viewer can choose the language |
+| **2. A second channel in English** | 🟡 Good later, when the Hindi one is growing. It must reach YouTube's earning limits separately |
+| **3. Change the Hindi channel to English** | ❌ Risky, you can lose your Hindi viewers |
+
+**How way 1 works:** YouTube lets you [add an audio track](https://support.google.com/youtube/answer/13338784?hl=en) in another language to a video or a Short. You can also translate the title, so people can find it in English search. Your channel needs **Advanced features** for this, which means extra verification by YouTube.
+
+**Plan for this from the first video:**
+- Choose a story that people in any country can understand.
+- Give the channel a name that works in both languages.
+- Keep written Hindi inside the picture small. Our engine now puts Hindi captions **into the video**, so an English listener would still see them. Later we can turn those off and upload separate Hindi and English subtitles.
+- Keep every script saved, so we can translate it later.
+
+So start in **Hindi**, and add English when some videos are doing well. The prompt with the changed line already asks for ideas that work in both.
+
+---
+
+## Question 115 (26 December 2026, 15:50)
+
+**User:**
+
+> YOU MENTION  in the prompt like want unique idea like for ai genertation faceless video for that from ai script using ai mention like that in prompt right
+
+**Claude:**
+
+**It was there, but not clearly enough.** The old prompt said "I will not show my face" and "Claude writes the script", but it never said directly "faceless channel made with AI". Now the first lines say it.
+
+I also added the Hindi first, English later line. **Use this full prompt, not the old one:**
+
+```
+I want to start a new FACELESS YouTube channel where the videos are MADE WITH AI: AI script, AI animation and AI voice.
+I need a unique idea for this channel.
+First do deep research on YouTube and the web. Then give me ideas.
+
+ABOUT ME
+- I work alone, part time, with a small budget. I will not show my face.
+- Claude AI writes the script and makes the animation with code (Claude skills). This is good for 2D drawings, comics, maps and diagrams. It is weak for realistic people.
+- The voice is an AI voice, or sometimes a recorded human voice.
+- I can use one or two other low-cost AI tools if the idea needs them.
+- The videos are in Hindi first, mainly for viewers in India. Prefer ideas that can also work in English later with a second audio track.
+
+STEP 1: FIND 10 REFERENCE CHANNELS
+Find faceless YouTube channels that:
+- started in the last 12 months
+- make videos with AI, or animation made from a script or code
+- have videos with many more views than the channel has subscribers
+Any language or country is fine. Examples of what I mean: Day One Films, Jimmy the Saul, Narad Uvaach. Find new ones, not these.
+For each channel give: link, start date, subscribers, best video and its views, how the videos are made, and why people watch.
+
+STEP 2: FIND THE GAP
+What do these channels all do the same? What do viewers ask for? What is nobody doing yet in Hindi?
+
+STEP 3: GIVE ME 5 UNIQUE IDEAS
+Each idea must be possible as a faceless video made with AI. For each idea write:
+1. The idea in one or two sentences
+2. What is new, and which reference channel it learns from
+3. Who will watch, and why they will come back
+4. Five example video titles
+5. How to make it: script, animation, voice, music. Name the Claude skill or AI tool for each, and say if it is free or paid
+6. Cost and time for one video
+7. Long videos, Shorts, or both
+8. The biggest risk
+
+RULES
+- Do not copy any channel's stories, characters or style. Only learn why it works.
+- Search YouTube for each idea before you give it to me. If many channels already do it, drop it.
+- The channel must be able to earn money. Check YouTube's official monetization rules for AI videos. Every video needs its own story, not the same template again and again.
+- From 1 February 2027, a new channel needs 1,000 subscribers, plus 8,000 watch hours in a year or 20 million Shorts views in 90 days. Plan for this.
+- No AI "expert" giving advice on health, money, law or politics.
+- Give real links. If you cannot check a number, write "not checked". Do not guess.
+
+AT THE END
+Choose the best idea, tell me why, and list the first 5 videos to make.
+```
+
+**Is a faceless AI channel allowed to earn?** Yes, YouTube's rules allow AI videos. They do not pay for videos that look mass-made from one template, so the prompt asks for a new story in every video.
+
+Paste the same prompt into all 3 AIs with deep research on, then bring me the 3 answers.
+
+---
+
+## Question 116 (26 December 2026, 16:17)
+
+**User:**
+
+> okay now i gave you all the three different reposne gemini claude and chatgpt below 
+> 
+> please analysis perfect and as per our requirement and all stuff considering that which lidea is best out of best make one md file and number wise mention all 1,2,3,4.... so on first to last best idea from overall all three model ai research and all idea mention there and any other reserach also mention if any ai do and nessary for us then whatver info that i should know i can get idea about stuff like that some info also mention ai model wise which model which mwntion that also ai name with idea and all so if we choose then we can get more infor about that from there
+> 
+> [The three long answers of ChatGPT, Gemini and Claude were pasted here. They are saved word for word in `YouT/channel-ideas-full-answers/`.]
+> 
+> that all about research find out and make report about all idea and md file make in root and make sure all mention in that whataver all three ai gave all information with idea section wise mention in that if possible then make a pdf for that so i can read eaaily and with design make pdf easy design perfect icon navigation and with name with ai whataver ai gave reaserch for that make pdf beautifully and understandbale way and all 
+> 
+> and one more thing current dont see model what we have we will change everything as per idea choose so dont see that but like ai generated video faceless is final for now
+
+**Claude:**
+
+**The report is ready, as a PDF and as an MD file.** All 15 ideas are in one list, from best to last, and each idea shows which AI gave it.
+
+**My first choice is number 1, Raaz Ka Naksha.** It is a Hindi mystery channel where the viewer solves the case on a moving map before the answer comes. Hindi viewers already like to solve cases, and I found no Hindi channel that does one full case on a map.
+
+| No. | Idea | From | Why |
+|---|---|---|---|
+| 1 | **Raaz Ka Naksha** | ChatGPT | Best mix of all |
+| 2 | **घर के किरायेदार** | Claude | Characters that people can love |
+| 3 | **भीड़ लैब** | Claude | Very new, but test it first |
+| 4 | **System Ka X-Ray** | Gemini | People want it most, but it is not very new |
+
+Numbers 5 to 15 are in the report. The points are my opinion, not a promise of views.
+
+**Three things to know before you choose:**
+- **Don't use the example titles as they are.** For 10 of the 15 ideas, at least one title is already on YouTube in Hindi.
+- **One hit is not a channel.** 20 of the 29 channels that the AIs named now get under 15K views on a normal long video.
+- **YouTube's entry gets harder on 1 February 2027:** 8,000 watch hours. I checked this on YouTube's own page.
+
+**The PDF has 60 pages.** Tap a picture on the cover to open an idea, or use the numbers on the right side of every page. Each idea has its titles, tools, cost, time, risk and proof. The other research is there too: model channels, money rules, tools, a 30-day plan, and the mistakes I found in the three answers.
+
+I did not look at our present engine for the ranking, as you asked.
+
+Your files:
+- `CHANNEL-IDEAS.pdf`: the easy one to read
+- `CHANNEL-IDEAS.md`: the same text
+- `channel-ideas-full-answers`: the three AI answers, word for word
+
+I have not pushed anything to GitHub. That repo is public, so after a push everybody could read your ideas.
+
+**Read numbers 1 to 4 first. Which number do you like?** Then I plan the first video for it.
+
+---
+
+## Question 117 (26 December 2026, 17:55)
+
+**User:**
+
+> YOU MAKE THIS 15 ALL IDEA  we can mak long video in each idea like 10 to 15 min in each idea we can make long video is that possible because from the example i cant able to understand like we can make long from just this for example take this in this  
+> एक ही आवाज़ दो अलग-अलग कमर से कैसे आई?
+> 
+> or in this 
+> 
+> हवाई जहाज़ क खड़िकय गोल  होती ह? एक छोटी सी चौकोर
+> गलती
+> 2 
+> एक टूटा हुआ पुज़ और पूरा पुल सेकं ड म कैसे गर गया? (2D
+> Physics)
+> 3 
+> टाइिपंग कबोड म ABCDE सीधा  नह होता? | Design History
+> 4 
+> जब टेन क पटर पर एक मलीमीटर क चूक ने पूरा नयम बदल दया
+> 
+> or in this 
+> 
+>  
+> 500 मेहमान, 2 काउंटर: खाना िकसे मलेगा?
+> 2 
+> बक म कौन सी लाइन सबसे ज ी चलती है?
+> 3 
+> लफ्ट हमेशा ग़लत मंज़ल पर  होती है?
+> 4 
+> लेन तोड़ने से टैिफ़क तेज़ होता है या धीमा?
+> 5 
+> पहले उतरने द, तो टेन िकतनी ज ी चलेगी
+> 
+> i think from this topic we cant make 10 to 15 min or its possible for making script ?? possible ?
+
+**Claude:**
+
+**Yes, it is possible. 13 of the 15 ideas can give videos of 10 minutes or more.** But you are right about one thing: the title alone is not enough. If we only tell the answer, the video is over in 2 minutes.
+
+**The title is only the question. The long video is the way to the answer.** Here are your three examples as 10-minute videos:
+
+| Minutes | एक ही आवाज़, दो कमरे (idea 9) | प्लेन की खिड़की (idea 6) | 500 मेहमान, 2 काउंटर (idea 3) |
+|---|---|---|---|
+| 0 to 1 | At 2 at night, the same old song plays in two locked rooms | 1953: a new jet leaves Kolkata. Six minutes later its radio goes silent, and it falls | 500 guests, food for one hour. Who stays hungry? You guess |
+| 1 to 4 | The house on a map, and four people. Who was where? | The first passenger jet in the world. Everybody is proud of it | Test 1: two straight lines. Test 2: people push in |
+| 4 to 6 | First guess: two radios. It is wrong | Two more planes break in 1954. All of them must stop flying | Test 3: the VIP family comes |
+| 6 to 9 | New clue: the second sound came a little later | Experts put a whole plane in a water tank and test it until it breaks | Test 4: one counter only for roti. Test 5: the best idea from the viewers |
+| 9 to 11 | An old air pipe joins both rooms. We learn who played the song, and why | It broke at the corner of a window. So windows are round today | The result: what to do at the next wedding |
+
+I made up the first and third example now. The plane story is true, from the [American aviation office](https://www.faa.gov/lessons_learned/transport_airplane/accidents/G-ALYV).
+
+**Real videos about the same small questions:**
+- The first jet plane: [10:00 long, 6.5M views](https://www.youtube.com/watch?v=v0Cg2ZeYa5E)
+- One broken part, and the bridge falls: [10:26 long, 1.2M views](https://www.youtube.com/watch?v=_GoQmBhdr98)
+- Who should enter a plane first: [8:28 long, 37.7M views](https://www.youtube.com/watch?v=oAHbLRjF0vo)
+- Why the keyboard is not ABCDE: [8:10 long, 453K views](https://www.youtube.com/watch?v=mFkC3F0lmjA)
+- In Hindi, one small mistake and a plane crash: [14:00 long, 1.2M views](https://www.youtube.com/watch?v=ahfbAG2hJ-c)
+
+**Which ideas can be long? (my opinion)**
+
+| Long video? | Ideas | Why |
+|---|---|---|
+| ✅ Easy | 1 Raaz Ka Naksha, 2 घर के किरायेदार, 4 System Ka X-Ray, 6 Itihaas Ki Ek Galti, 7 Ek Ghatna Teen Sach, 8 Prachin Bharat Ke Engineers, 11 Ek Cheez Ka Safar, 12 मोहल्ला लीग | One story fills the whole video |
+| 🟡 With 4 or 5 parts | 3 भीड़ लैब, 5 Mini India Lab, 13 पिन कहाँ गिरा?, 14 अजब अदालत, 15 Dhaage Ki Duniya | One part is only 2 or 3 minutes. So bank line, lift, traffic and train go together in one video |
+| ❌ Hard | 9 Awaaz Mein Raaz, 10 Shabdon Ka Naksha | One such video can work, but not every week. Better for Shorts |
+
+**My advice: make 8 to 12 minutes, not 15.** From 8 minutes, YouTube lets you put [ads in the middle](https://support.google.com/youtube/answer/6175006?hl=en). If we stretch a small story to 15 minutes, people leave. A 10-minute script is about 1,200 Hindi words, at the speed of our own films.
+
+Do you want me to write one full 10-minute Hindi script, so you can see it yourself? I would take the wedding case from idea 1: 500 guests, and nobody saw the bride leave.
+
+---
+
+## Question 118 (26 December 2026, 18:01)
+
+**User:**
+
+> okay now i am give same prompt for pdf make to chatgpt also see this Hindi-YouTube-15-Ideas.pdf and compare both and what outcome after that what you say what is best ?
+
+**Claude:**
+
+**My final answer: don't choose only one. Join the two best ideas, Raaz Ka Naksha and घर के किरायेदार, into one channel.** Both PDFs have the same four ideas on top, only in a different order.
+
+| Idea | My PDF | ChatGPT's PDF |
+|---|---|---|
+| घर के किरायेदार | 2 | **1** |
+| Raaz Ka Naksha | **1** | 3 |
+| भीड़ लैब | 3 | 2 |
+| System Ka X-Ray | 4 | 4 |
+
+If I count both lists together, घर के किरायेदार and Raaz Ka Naksha are almost equal.
+
+**The joined channel:** one Indian housing society, with the same people and animals in every video. Each video is one new case. The viewer sees the building cut open like a map, gets the clues, and solves it before the end. The lizard on the wall can be the funny witness who saw everything.
+
+- **Why it is strong:** the case keeps people watching for 10 minutes, and the characters bring them back.
+- **Is it free?** In a few searches I found only tiny Shorts like this, no real channel.
+- **New proof:** [Raaz Chowk](https://www.youtube.com/@RaazChowk) started on 1 December with one cartoon detective and small daily questions. It already has 4.5M views, and its lizard Short got 287K.
+- **Warning:** those views are from Shorts. Its two long videos have under 200 views each, and one is marked as a children's story. So ours must be for adults, with a real case.
+
+**Which PDF is better?** I made one of them, so check this yourself:
+
+| | My PDF | ChatGPT's PDF |
+|---|---|---|
+| Best for | Checking if an idea is really new | Deciding quickly |
+| Good | Real YouTube numbers for every idea, pictures, easy English | Short, a clear test plan, all three full reports inside |
+| Weak | Long, no points for "can it be a long video" | It says that it did not check every claim. It gives no points for "do people want it" |
+
+**Where ChatGPT's PDF is too kind:** it gives System Ka X-Ray 5 of 5 for being new. I found small Hindi channels with almost the same titles. It also puts मोहल्ला लीग at 5, and I put it at 12, because each match can feel the same.
+
+**What I take from ChatGPT's PDF:**
+- First make a 45-second test scene and show it to five people.
+- Write the answer of the case first, then the clues.
+- Compare all videos after the same 7 days.
+
+All this is my opinion from the checks. Nobody can promise views.
+
+Shall I write the first 10-minute Hindi script for this joined idea? The case: a wedding in the society, 500 guests, and nobody saw the bride leave. Only the lizard saw one small thing.
+
+---
+
+## Question 119 (26 December 2026, 18:11)
+
+**User:**
+
+> can we make two channel atleat any 1 will work
+
+**Claude:**
+
+**Yes, YouTube allows two channels on the same Google account. But I say: test two ideas first, then open only one channel.**
+
+Two channels do not mean that one will surely work. Both can fail, because each one gets only half of your time.
+
+| | One channel | Two channels |
+|---|---|---|
+| Work for 1 video a week on each | About 7 to 10 hours | About 15 to 22 hours |
+| To start earning | Reach YouTube's limit once | Each channel must reach the limit alone |
+| If YouTube closes one channel for breaking rules | You lose that one | The ban covers your other channels too ([YouTube's rule](https://support.google.com/youtube/answer/2802168?hl=en)) |
+
+The hours are estimates from the three AI reports. You work alone and part time, so this is the biggest problem.
+
+**A better way to get your "any one will work":**
+
+1. **Make two small tests, 45 seconds each.**
+   - Test A: the joined idea (the society, a new case, the lizard as witness).
+   - Test B: भीड़ लैब (many small people on a map, "what happens if everybody does this?"). It is in the top 3 of both PDFs, and it is very different from A.
+2. **Show both to five people.** Ask only: "Which one do you want to see more of?"
+3. **Open one channel with the winner** and make about 8 to 10 videos.
+4. **Then decide about channel two.** If the first one is running well and you have free time, open it. If the first one is not working, change to idea B.
+
+This way you try two ideas, but you do not do double work for months.
+
+**If you still want two channels now:** use A and B, not Raaz Ka Naksha and घर के किरायेदार separately. Those two are stronger together. Make 4 videos on each, compare them after the same 7 days, and stop the weaker one.
+
+Shall I write the two 45-second Hindi test scripts, one for the society case and one for भीड़ लैब?
+
+---
+
+## Question 120 (26 December 2026, 18:13)
+
+**User:**
+
+> on same account no different account two different channel and two different idea with name each like that
+
+**Claude:**
+
+(The user stopped this before an answer and asked again in Question 121.)
+
+---
+
+## Question 121 (26 December 2026, 18:15)
+
+**User:**
+
+> what i want look i want to make 2 or 3 chanel in youtube with 3 idea differnt with differwnt account google and all different complete all content and all any one from that 3 should work hope like that possible to manage ?
+
+**Claude:**
+
+**Yes, you can manage 3 channels, if you make one video a week in total, not one a week for each channel.**
+
+| Your plan | Your work each week |
+|---|---|
+| 3 channels, 1 video a week on each | About 23 to 32 hours, too much for part time |
+| 3 channels, taking turns, 1 video a week in total | About 7 to 12 hours, possible |
+
+The hours are estimates from the AI reports.
+
+**The 3 channels.** These are the top 3 ideas in both PDFs, and they are very different from each other:
+
+| Google account | Idea | Name | What people watch |
+|---|---|---|---|
+| 1 | Raaz Ka Naksha | **Raaz Decode** | A mystery that the viewer solves on a map |
+| 2 | घर के किरायेदार | **Ghar Ke Kirayedar** | Funny stories of the lizard, ants and pigeon in our home |
+| 3 | भीड़ लैब | **Bheed Lab** | What happens if everybody does the same thing |
+
+These three names were free on YouTube when I checked today. Before, I said to join ideas 1 and 2. That is for one channel. For three channels, keep them separate.
+
+**How to run it:**
+
+1. Week 1: a video for channel 1. Week 2: channel 2. Week 3: channel 3. Then start again.
+2. After 12 weeks, each channel has 4 videos.
+3. Compare every video after its first 7 days: views, and how long people watched.
+4. Keep the best channel and give it all your time. Pause the other two.
+
+**Three things to know:**
+
+- Three ideas give you more tries, but no guarantee. All three can also fail.
+- Each channel will grow slowly at first, because it gets only one video in three weeks.
+- Different Google accounts do not protect you. If YouTube closes one channel for breaking rules, [the ban covers all your other channels](https://support.google.com/youtube/answer/2802168?hl=en). So keep all three clean, each with its own look, voice and stories.
+
+Shall I write the first 4 video ideas for each channel, 12 in total, with a title and a short story for each?
+
+---
+
+## Question 122 (26 December 2026, 18:19)
+
+**User:**
+
+> i ahve question related to generation like in 2d we generate or in 3d all visual what is better ? for all 3 channel
+
+**Claude:**
+
+**2D is better for all 3 channels.** Give each channel a different 2D look, so they do not look like copies of each other.
+
+| Channel | Best look | Why |
+|---|---|---|
+| **Raaz Decode** | 2D cut-open house and map, dark colours, a torch light | The viewer must see the clues clearly. A flat map is the easiest to read. |
+| **Ghar Ke Kirayedar** | 2D cartoon, warm colours, big funny faces | Comedy needs good faces and timing. The lizard must look the same in every video. |
+| **Bheed Lab** | 2D from above, hundreds of small people, bright colours | Code can move hundreds of simple people. In 3D this is very heavy. |
+
+**Why not 3D:**
+
+- **Your laptop is weak for it.** My small 3D test took about 10 minutes to draw 13 seconds, with only one simple toy. At that speed, a 10-minute video needs about 8 hours only for drawing. Blender may be faster or slower; I did not test it here.
+- **AI video tools can make a 3D look online**, but they usually cost money for each clip, and the character's face can change from clip to clip.
+- **Fixing is harder.** In 2D, I can change one hand or one face quickly.
+
+**Do people like 3D more?** Not from what I saw. Two new channels from Indonesia tell the same kind of neighbour and family stories:
+
+| Channel | Look | Subscribers | Normal views on a long video |
+|---|---|---|---|
+| [Lorong Sebelas](https://www.youtube.com/@lorongsebelas) | Simple 2D | 317K | 1.3M |
+| [Kacaurus](https://www.youtube.com/@kacaurus) | 3D blocks | 582K | 189K |
+
+Both work. So the story matters more than 2D or 3D.
+
+**When to use 3D:** only for a short special shot of 3 to 5 seconds, for example the house turning around in Raaz Decode. Do that later, not now.
+
+**One honest point:** 2D alone does not make a video good. You already said that our engine's videos look bad, so the look must be fixed before the first real video.
+
+Shall I draw one sample picture for each of the 3 channels, so you can see the look and say yes or no before we make any video?
+
+---
+
+## Question 123 (26 December 2026, 18:22)
+
+**User:**
+
+> okay all 3 channel make on differnt skill later and now i have one inquiry like did you see the channel homie? check once that channel
+
+**Claude:**
+
+**Yes, I checked it now. It was not in my earlier report.** Many channels have the name Homie. I think you mean [Homie (@Homie-Clips)](https://www.youtube.com/@Homie-Clips), because it is animated, from India and new.
+
+| | Homie |
+|---|---|
+| Started | 1 December 2026, from India |
+| Size | 3.82K subscribers, 13 videos, 2.86M views |
+| Idea | "What if you woke up in...?" The same boy, Aryan, in 5 of the 6 long videos |
+| Language | English voice, Indian topics |
+| Look | Simple 2D: white round faces, thick black lines, flat colours |
+| Made with AI? | Yes. YouTube shows "Made with AI" on 4 of the 8 videos I opened |
+| Tool and voice | It does not say. The pictures look drawn by code to me, but that is my guess. I could not hear the voice |
+
+**Its videos are not equal. Two videos have about 90% of all the views:**
+
+| Video | Views |
+|---|---|
+| Short: What if India was erased from the map? | 1.8M |
+| 9 min: Waking up in the Maratha Empire | 760K |
+| 13 min: Mahabharat, 18 days of war | 136K |
+| 7 min: India erased from the world | 104K |
+| 5 min: Avengers | 4.9K |
+| 7 min: Only 2 cm tall | 4K |
+| 10 min: Titanic (only 1 day old) | 3.2K |
+
+**What we can learn:**
+
+- **Simple 2D is enough.** A new channel got 760K views on a 9-minute video with very simple drawings.
+- **The topic decides.** India, Shivaji Maharaj and Mahabharat worked. General topics stayed at 3K to 5K.
+- **One boy in every story** makes it feel like a series.
+- **Strong thumbnail.** It is much more detailed than the video itself.
+
+**What we should not do:**
+
+- Do not copy the "woke up in..." idea. I already found many copies, and most have under 2K views.
+- Do not use Avengers or other film characters. That is a copyright risk.
+
+**For our 3 channels:** Homie is nearest to **Bheed Lab**, because both ask "what if". Ours is still different: Hindi, and many people on a map, not one boy's story.
+
+I saw only the public details and a few pictures from each video, not the full videos.
+
+I also noted your decision: each of the 3 channels gets its own skill, later.
+
+Is this the Homie you mean? If not, send me the link. There is also Horror Homies (233K subscribers, 2D horror stories in Hindi).
+
+---
+
+## Question 124 (26 December 2026, 18:26)
+
+**User:**
+
+> add that channel idea also in that pdf if not add then count it as my self idea you have add other thing info example and all unique first check on youtube for that idea not avilable and if avilable but very limited whatif then gave example in that okay and i want example idea in what if very very cool idea like iyou have to motivate me to working on this becaude i dont have hope and strnght i tired from this i cnt understand so you have to add example perfect from that i inspired and motivate to work on it for that so add that one idea in the pdf
+>
+> (While Claude worked:) add side of bheed lab but differn independent so i can compare and update pdf
+
+**Claude:**
+
+**Done. Your own idea is in the PDF now, right after भीड़ लैब, as a separate idea.** The PDF has 7 new pages, 17 to 23. I also put it in CHANNEL-IDEAS.md.
+
+**Is “what if” free on YouTube?** The plain questions are not. “No tea in India” and “nobody can lie” already have many small videos. So I gave your idea a stronger form.
+
+**Your idea: Kal Subah Se (कल सुबह से)**
+
+One Indian mohalla, the same five people. In every video, one impossible new rule starts at 5:47 in the morning. At the end the viewers vote: does the rule stay or go? If it stays, you still see it in all later videos. I found no Hindi channel that does this, and the name @KalSubahSe was free today.
+
+**Three of the eight example videos:**
+
+- **जब कोई आपको याद करेगा, आपके हाथ में गरम चाय आ जाएगी।** The groom has 11 cups, and the bride asks who these eleven are. But one Dadi's hand stays empty for three days.
+- **हर ताला सिर्फ़ सच्ची माफ़ी से खुलेगा।** Two brothers stand before their father's house. It has been locked for 12 years.
+- **ट्रेन की सीटी बजते ही सब एक मिनट के लिए 10 साल छोटे हो जाएँगे।** Dadi cannot walk, but every evening she dances for one minute.
+
+I did not find these three on YouTube in Hindi. The tea story is complete: pictures, a plan for 10 minutes, and the first and last words in Hindi (pages 20 and 21).
+
+**Next to भीड़ लैब (page 22):** भीड़ लैब has 77 points, your idea has 74. भीड़ लैब is more free in Hindi. Your idea has the stronger feeling, but it needs good writing.
+
+**You said that you are tired and have no hope.** That is okay. Today you do not have to build anything. Page 23 is made for such days. One true number from it: 9 of Homie's 13 videos got under 7,000 views, and four videos brought 98% of all its views. Nobody can promise you views, but not every video has to work.
+
+Rest now. When you want, answer only this: **आपकी याद से किसके हाथ में चाय आएगी?** That person can be the heart of your first video.
+
+---
+
+## Question 125 (26 December 2026, 18:42)
+
+**User:**
+
+> Also can you check this video link https://youtu.be/EKuYDL7GXko?si=u3QeJFA0FFuv7LCV what use and what in 2d ? And voice in ?? How generate video? Check all
+
+**Claude:**
+
+**It is a 2D video, and the channel says that its voice comes from ElevenLabs.** How the drawings move is not told, but it looks like code to me.
+
+The video: "The Entire History of JESUS in 56 minutes" by [Ethos](https://www.youtube.com/@Ethos-j7t). It got 26K views in 2 days. The channel started on 7 October 2026 and has 43.6K subscribers.
+
+| Part | What they use | How sure? |
+|---|---|---|
+| **Voice** | ElevenLabs, original in English. Hindi and the other languages are YouTube's automatic dubbing | Sure for the channel: [they wrote it themselves](https://www.youtube.com/watch?v=annCi9pNz8Y) on 19 December |
+| **Editing** | Adobe Premiere Pro | They wrote it |
+| **Thumbnail** | Canva | They wrote it |
+| **Research** | Wikipedia, Google Trends, YouTube, AI research tools | They wrote it |
+| **Maps** | Real satellite pictures (NASA and Sentinel-2) with drawings on top | Written in the credits |
+| **Music and sounds** | Own music, free sounds | Written in the credits |
+| **Drawings and movement** | Not told | My guess: made with code and AI |
+
+**What is 2D in it?** Almost everything: flat people with black outlines, rooms, landscapes, rulers as timelines, and boards with text. One small guide with a red feather comes back again and again. The maps are real photos from space, but flat. I saw no real 3D.
+
+**Why I guess code and AI:** they uploaded 7 long videos in 7 days, each 39 to 56 minutes. Drawing that much by hand is almost impossible for a small team. But YouTube shows no "Made with AI" label on this video, so I cannot prove it.
+
+**Probably made like this:** research, script, ElevenLabs voice, 2D scenes that follow the voice, Premiere Pro, Canva thumbnail.
+
+**Can we do this look?** Yes, this is the same kind of 2D as the pictures that I drew for your Kal Subah Se idea. Good things to learn:
+
+- One guide character in every video.
+- The year always stays in the corner.
+- Real maps. This is very good for **Raaz Decode**.
+- Two people talk with short, funny lines between the facts.
+
+**Do not copy the 50-minute history idea.** Its newest videos mostly get 5K to 26K views, and its best one has 264K.
+
+I saw pictures from the whole video and read the descriptions and 48 comments. I could not hear the voice.
+
+---
+
+## Question 126 (26 December 2026, 18:47)
+
+**User:**
+
+> Who do editing adobe premiere claude right?
+
+**Claude:**
+
+**No, probably a person does it.** Premiere Pro is a normal editing program, and a human editor usually works in it. Ethos does not say who edits, but the same page says that they are looking for "Video Editors". They never name Claude.
+
+Extra add-ons can let an AI control some parts of Premiere, but I found nothing that shows Ethos does this.
+
+| Job | Ethos | Us |
+|---|---|---|
+| Voice | ElevenLabs | Not chosen yet, ElevenLabs is possible |
+| 2D drawings and movement | Not told, my guess is code and AI | Claude writes the code, our engine draws it |
+| Editing (joining pictures, voice, music) | Premiere Pro, probably a person | Our engine does it automatically |
+
+**So you do not need Premiere Pro.** It costs money every month. Our engine already joins the pictures, voice, music and sounds into one video file. If you want to cut something by hand later, CapCut or DaVinci Resolve have free versions.
+
+---
+
+## Question 127 (26 December 2026, 18:48)
+
+**User:**
+
+> We need to editing for each of the vidoe of all channel we make or no need at all just in this one only need editin like channel ethos
+
+**Claude:**
+
+**Every video needs editing, on all channels, but you do not have to do it by hand.** Ethos needs it too. The difference is only who does it: Ethos uses Premiere Pro, and our engine does it by code.
+
+| Editing work | Who does it for our channels |
+|---|---|
+| Cut and join the scenes | Engine |
+| Match the pictures with the voice | Engine |
+| Music, sounds, Hindi text on screen | Engine |
+| Watch the full video once and find mistakes | **You** |
+| Fix the mistakes | You tell me "at 1:20 this is wrong", I change it, the engine makes the video again |
+
+This is the same for Raaz Decode, Ghar Ke Kirayedar, Bheed Lab and Kal Subah Se.
+
+**One honest thing:** the engine can join everything now, but you said that its videos still look bad, and that is true. Good editing also means the right speed, pauses and cuts. Each channel needs its own style for this, so we will put those rules in each channel's skill when we make it.
+
+So no Premiere Pro and no editing course for you. Your main job is to watch and say what feels wrong.
+
+---
+
+## Question 128 (26 December 2026, 19:05)
+
+**User:**
+
+> I have one more question like there are taarak mehta ka ooltah chasma make anime for that already have funny episode remake that episode as calude script wise anime so like that channel we can make or any copyright issue will arise ?
+
+**Claude:**
+
+**Please do not make that channel. Yes, there is a big copyright problem**, even if Claude writes new scripts and we draw everything new. The characters, their names, Gokuldham and the episode stories belong to the makers of the show.
+
+**This show is extra risky:**
+- **Court order:** in August 2024 the Delhi High Court stopped people from using the show without permission. YouTube channels were part of that case, and the order also covers AI images and [animated videos](https://www.barandbench.com/news/delhi-high-court-john-doe-order-protect-ipr-taarak-mehta-ka-ooltah-chashmah). It was a first order, and I did not find what happened in the case later.
+- **Registered names:** reports say that names like Jethalal, Gokuldham and Taarak Mehta are [trademarks](https://www.bananaip.com/intellepedia/taarak-mehta-ka-ooltah-chashmah-copyright-infringement-delhi-high-court/).
+- **They already have a cartoon:** [Taarak Mehta Kka Chhota Chashmah](https://en.wikipedia.org/wiki/Neela_Film_Productions), made by the same company.
+- **Your other channels too:** three copyright strikes in 90 days can close the channel [and the channels linked to it](https://support.google.com/youtube/answer/2814000?hl=en).
+
+Changing only the names or faces is not safe if people can still see that it is the same show.
+
+**What you can do:** nobody owns the simple idea of "funny neighbours in one Indian society". Your own people, own names and own stories are fine, and you already have them in Kal Subah Se: नन्ही, गिरधारी चाचा, सावित्री दादी, हवलदार भोला and रघु.
+
+**A funny episode with them:** at 5:47 in the morning, every borrowed thing starts to walk back to its real owner. A ladder goes down the stairs. A pressure cooker crosses the road. Then गिरधारी चाचा's sofa, fan and TV walk out one by one, and the whole mohalla learns that almost nothing in his house was his. At the end one old umbrella stands at सावित्री दादी's door. She lent it to somebody 40 years ago.
+
+That has the same family comedy feeling, and it is yours. I have not checked yet if YouTube already has this story.
+
+I am not a lawyer, but here the risk is very clear.
+
+---
+
+## Question 129 (26 December 2026, 19:07)
+
+**User:**
+
+> Oky let it go
+
+**Claude:**
+
+Okay, we drop the Taarak Mehta idea. Nothing in your files changes because of it.
+
+Your ideas are still the same: Raaz Decode, Ghar Ke Kirayedar, Bheed Lab, and your own Kal Subah Se. No hurry to choose. When you feel ready, just tell me one name, and I will start with one small sample for it.
+
+---
+
+## Question 130 (26 December 2026, 19:11)
+
+**User:**
+
+> Okay all channel you mention 15 or 16 all we have that same exist on youtube right so i want some idea again which is not avilable on youtube and audiance also should attract like that idea i want list and perfect idea not a just anything suggestion me professional idea i want
+
+**Claude:**
+
+**You are partly right.** The 15 ideas are not all copies, but for most of them some similar videos already exist. So I made new ideas and checked them with about 190 YouTube searches in Hindi and English. About 12 other ideas failed, mostly because somebody already makes them. These 6 are left, best first.
+
+| No. | Idea | What the viewer sees | Proof that people want it | What I found on YouTube |
+|---|---|---|---|---|
+| **1** | **दांव-पेंच** (Daav Pench) | A true fight in rounds, with a score: thief against lock, fake note against government, cheater against exam | [NEET leak: 9.2M](https://www.youtube.com/watch?v=TlppYYh-Gwc) · [fake money: 3.5M](https://www.youtube.com/watch?v=Q6rnS2CHa8Q) | No channel like this. Only a few small Shorts on single stories |
+| **2** | **सात चीज़ें** (Saat Cheezein) | A box with 7 objects of one real person. Guess who it is before the last object | [Guess-the-person quiz, English: 1.3M](https://www.youtube.com/watch?v=E7bikdjY5Ac) | Only quizzes. Nobody tells a full life through objects |
+| **3** | **भूत विभाग** (Bhoot Vibhag) | A government office for ghosts: transfers, files, leave. Comedy | [Indian ghost comedy: 17.6M in 15 days](https://www.youtube.com/watch?v=izb6NYvXu0U), from a very big channel | Only small Shorts with one joke. No series |
+| **4** | **एक कॉल, दो कमरे** (Ek Call Do Kamre) | The screen is cut in two: the scammer's room and the victim's house, on the same call | [Jamtara story: 3.2M](https://www.youtube.com/watch?v=aYdoBo09QJo) | Many scam videos, none that shows both rooms together |
+| **5** | **हज़ार बार** (Hazaar Baar) | The computer plays one famous Indian moment 1,000 times: how often does India win the 2003 final? | [Same style in English: 329K](https://www.youtube.com/watch?v=HD8OpaqnXGs) | A few tiny cricket Shorts. No Hindi channel for Indian moments |
+| **6** | **एक जगह, सौ साल** (Ek Jagah Sau Saal) | The camera never moves. One tea shop from 1926 to 2026, one family, one secret | ["100 years ago" video: 16.6M in 5 weeks](https://www.youtube.com/watch?v=t7PObl9PSg8) | City timelapses exist, but without a family story |
+
+## My choice: दांव-पेंच
+
+Everybody wants to know who wins, so people stay until the end. It is true, it never runs out of topics, and it also works in English. It mostly shows objects, not walking people, and people are the weak part of our engine today.
+
+**First video: चोर बनाम ताला (about 10 minutes)**
+
+| Time | What happens | Score |
+|---|---|---|
+| 0:00 | London. A lock sits in a shop window: "Open it and take 200 guineas." For about 60 years nobody can. | |
+| 1:00 | Go back in time. Simple old locks, and a thief with one bent wire. | चोर 1, ताला 0 |
+| 3:00 | Lock makers hide many small moving parts inside. | 1, 1 |
+| 5:00 | The famous window lock arrives. Thieves are stuck. | 1, 2 |
+| 6:30 | 1851: an American, Hobbs, works about 51 hours and [opens it](https://en.wikipedia.org/wiki/Bramah_lock). | 2, 2 |
+| 8:00 | Today: strong digital locks. So the thief stops touching the lock. He calls you and asks for the OTP. | ? |
+| 9:30 | Last line: **"सबसे कमज़ोर ताला लोहे का नहीं था। वो इंसान था।"** | |
+
+**Next four:** नकली नोट बनाम सरकार · नकलची बनाम परीक्षा · बिजली चोर बनाम मीटर · मच्छर बनाम इंसान. We show only old tricks that no longer work, so the video never teaches a crime.
+
+## A taste of number 2 and 3
+
+- **सात चीज़ें:** a bundle of newspapers that a small boy sold. Then a result list where he came 9th, but [only 8 were taken](https://www.ssbcrack.com/?p=7330). Then a drawing of a rocket. The last object tells you: Dr. Kalam.
+- **भूत विभाग:** an old ghost wants his pension. The clerk says: "पहले जीवन प्रमाण पत्र लाइए।" (First bring proof that you are alive.)
+
+**For 3 channels I would take 1, 2 and 3:** one fight, one guessing game, one comedy. They are fully different from each other.
+
+**What I cannot promise:** I can miss a small channel, somebody can start the same idea tomorrow, and nobody can promise views. The names DaavPench, SaatCheezein and BhootVibhag were free on YouTube today.
+
+Tell me one number, and I will write its first full script in Hindi.
+
+---
+
+## Question 131 (26 December 2026, 19:32)
+
+**User:**
+
+> An you make one video for daav patch 30 second just for see how what about this channel what video will generate in daav patch so generate
+
+**Claude:**
+
+**The दांव-पेंच sample is ready:** [daav-pench-30s.mp4](YouT/test-samples/daav-pench-30s/daav-pench-30s.mp4). It is 33 seconds, full HD, for normal YouTube (wide).
+
+**What happens in it**
+
+| Time | Picture |
+|---|---|
+| 0 to 6 s | London, 1790. A lock in a shop window, 200 गिन्नी reward. Hands try for 60 years, every tool breaks |
+| 6 to 8 s | Fight poster: चोर बनाम ताला |
+| 8 to 13 s | Round 1: a bent wire opens the old lock. चोर 1, ताला 0 |
+| 13 to 18 s | Round 2: small pins inside the lock catch the wire. 1 and 1 |
+| 18 to 27 s | Round 3: a very strong safe. The thief does not touch it, he only asks for the OTP. The safe opens |
+| 27 to 33 s | "सबसे कमज़ोर ताला लोहे का नहीं था। वो इंसान था।" |
+
+**It is a new look made for this channel:** an old Indian fight poster, with the lock and the thief as fighters. All drawings are our own, made by code.
+
+**What is still weak**
+- **Voice:** this is the same free computer voice (Kokoro) that you do not like. I used it only for this test. A better voice will change the video a lot.
+- **Drums and sounds:** I cannot hear. I only measured that the voice is louder than the music, so please listen and tell me.
+- **Speed:** it is fast, because 3 rounds are in 33 seconds. In a real 10-minute video every round gets about 2 minutes.
+
+Please watch it once and tell me two things: do you like this look, and which second feels wrong?
+
+---
+
+## Question 132 (26 December 2026, 19:57)
+
+**User:**
+
+> What in long video ? Means this is short in long what we will show ?
+
+**Claude:**
+
+**Yes, the 33-second video is only a small taste. The long video is about 10 minutes and tells the same fight fully.** The short one shows only **who won**. The long one shows **how**: we go inside the lock, see the thief's plan, see him fail, and see how he wins.
+
+**The full first video: चोर बनाम ताला**
+
+| Time | What we show | Score |
+|---|---|---|
+| 0:00 to 0:30 | London, 1790. The lock in the shop window, 200 गिन्नी reward, nobody can open it. "आज पाँच राउंड। जीतेगा कौन?" | 0, 0 |
+| 0:30 to 2:15 | **Round 1: the wooden lock**, very old. Small wooden pins fall and stop the door. The thief lifts them with a stick. | चोर 1, ताला 0 |
+| 2:15 to 4:00 | **Round 2: the London lock.** We go inside it and see why every tool fails for about 60 years. | 1, 1 |
+| 4:00 to 6:00 | **Round 3: Hobbs comes from America**, 1851. He works about 51 hours over 16 days, and it opens. | 2, 1 |
+| 6:00 to 8:00 | **Round 4: the thieves leave the lock and go to the cashier's house.** They force him to tell the numbers. The answer: a clock inside the safe. At night even the manager cannot open it. | 2, 2 |
+| 8:00 to 9:30 | **Round 5: today.** A very strong safe. The thief only makes one phone call: "सर, OTP बता दीजिए?" | 3, 2 |
+| 9:30 to 10:00 | "सबसे कमज़ोर ताला लोहे का नहीं था। वो इंसान था।" Then the next fight: नकली नोट बनाम सरकार | |
+
+**Example: what you see in Round 2, step by step**
+
+| Time | Picture | Voice |
+|---|---|---|
+| 2:15 | The bell rings, the new lock enters like a boxer | "राउंड दो। इस बार ताला तैयार होकर आया है।" |
+| 2:25 | The camera goes in through the keyhole. Inside, small metal guards stand in a circle | "अंदर कई पहरेदार हैं। हर एक को सही गहराई तक दबाना है।" |
+| 2:50 | The right key comes in, all guards move to the right place, it opens | "सही चाबी एक साथ सबको सही जगह ले जाती है।" |
+| 3:10 | The thief tries. One guard is right, the next one is wrong | "एक मान गया, तो दूसरा अड़ गया।" |
+| 3:30 | Years run: 1800, 1820, 1840. Broken tools make a big heap | "साल बदलते गए। ताला नहीं बदला।" |
+| 3:50 | Score board: 1 and 1. A ship comes from America | "फिर 1851 में एक आदमी आया।" |
+
+So every round has the same five steps: **new lock, look inside, thief's plan, fail or win, score.** The viewer stays because the score is 2 and 2 until the last round.
+
+**Every long video works like this, only the fighters change:** नकली नोट बनाम सरकार, नकलची बनाम परीक्षा, बिजली चोर बनाम मीटर, मच्छर बनाम इंसान.
+
+**Are the facts true?** I checked the main ones: [the London lock and Hobbs](https://en.wikipedia.org/wiki/Bramah_lock), [the cashier robbery of 1876](https://en.wikipedia.org/wiki/Northampton_Bank_robbery), [the clock lock](https://safeguardsafes.com.au/the-origins-of-the-sg-time-lock) and [the old wooden lock](https://en.wikipedia.org/wiki/Pin_tumbler_lock). Books do not agree on the exact age of the wooden lock, so we only say "very old". Round 4 is new, it was not in my first plan.
+
+If you like this, say "write it", and I will write the full 10-minute script in Hindi.
+
+---
+
+## Question 133 (26 December 2026, 19:59)
+
+**User:**
+
+> Dont want this type of video it so simple no one can watch it
+
+**Claude:**
+
+**Okay, I drop this one.** You are right that it looks too simple: one lock with eyes on a plain background looks like a small kids' cartoon.
+
+**The real problem is how I make the pictures, not only the idea.** I draw everything with code, from simple shapes. Every video I made for you had this same weak point.
+
+| Video | How the pictures are made | Views |
+|---|---|---|
+| [Karna reel](https://www.instagram.com/reel/DhSCYRrBs56/) that you sent | AI pictures and AI video (almost sure) | about 16 million |
+| [Hanuman Short](https://youtube.com/shorts/G9QbTleckSY) that you sent | AI video (almost sure) | 16.7 million in 4 days |
+| My samples | Shapes drawn by code | You did not like any of them |
+
+Good pictures alone do not bring views. But with weak pictures, people leave before the story starts.
+
+**So I want to change the method:**
+1. **AI makes the pictures:** real light, faces, rain, old houses, full detail.
+2. **Our engine does the rest:** camera movement, rain and fog, sound, voice timing and editing.
+3. **AI video only for 2 or 3 big moments,** because it costs more.
+
+**Example of the first 10 seconds in this new way**
+
+Night, heavy rain, an old village well. A close shot of an old woman's wet hands pulling the rope. Her grandson says: "दादी, छोड़ दो।" She slowly turns to him, her face full of fear: **"रस्सी मैं नहीं खींच रही। नीचे से कोई खींच रहा है।"**
+
+That is one strong scene with fear and a question, not a lesson about locks.
+
+**A cheap way to test it:** your Canva is connected here now, and it has an AI picture tool. I will not make a full video first. I make only 4 pictures of this scene. If you do not like the pictures, we stop there and lose almost nothing. It uses some of your Canva AI limit, and I do not know how much you have left.
+
+Do you want me to make these 4 test pictures of the well scene with the AI picture tool in your Canva account?
+
+---
+
+## Question 134 (26 December 2026, 20:05)
+
+**User:**
+
+> Okay make this 10 second
+
+**Claude:**
+
+**The 10 second scene is ready:** [kuan-10s.mp4](YouT/test-samples/kuan-10s/kuan-10s.mp4). It is full HD.
+
+| Time | What you see |
+|---|---|
+| 0 to 2 s | Night, storm, old well. दादी pulls the rope, the boy holds a lantern |
+| 2 to 3.5 s | Close: wet hands on the rope. The boy: "दादी, रस्सी छोड़ दो!" |
+| 3.5 to 8 s | दादी turns, very scared: "ये रस्सी, मैं नहीं खींच रही। नीचे से..." |
+| 8 to 10 s | Inside the well: "कोई खींच रहा है।" Two grey hands pull hard, the light goes out |
+
+**How it is made:** Canva's AI made 4 pictures. My code makes them move: rope, lantern, rain, fog, her blink, eyes and mouth. No AI video is used.
+
+**What is still weak**
+- **Voice:** still the free computer voice that you do not like. The boy's line is not very clear. A better voice is the next big improvement.
+- **Sound:** I cannot hear it, I only measured it. Please listen with earphones.
+- **Movement:** people can move only a little. Walking or running needs AI video.
+- **Small mistakes:** the rope goes a different way in the close shot, and दादी's hair is covered only in her face shot.
+
+**Important for long videos:** this scene used 4 pictures for 10 seconds. A 10 minute video needs about 120 pictures, if each one stays for 5 seconds. I do not know if your Canva plan allows that many, so we must check it before we choose this method.
+
+In your Canva you will find these 4 pictures and one helper file, "Rainy Night Well". You can keep or delete them.
+
+Please watch it once and tell me: do you like this look, yes or no?
+
+---
+
+## Question 135 (26 December 2026, 20:44)
+
+**User:**
+
+> Now twll me this 10 second picture of 4 pocture what usage it take canva in percentage and what if i want to make 1 min video then how mich time it will take?
+
+**Claude:**
+
+**1. Canva usage: I cannot see the percentage from here, but you can see it in one minute.** Canva also says there is no fixed amount for one picture.
+
+1. Open Canva and click your **profile icon**.
+2. Click **Settings**, then **[Billing](https://www.canva.com/settings/billing-and-teams)**.
+3. Look at **AI usage**. It shows the percentage used and what is left.
+
+These steps are for Canva Pro. On another plan the page can look different.
+
+The test used 4 AI pictures and 1 AI helper page. If you used no other Canva AI this month, the number you see is the cost of this test. Example: if it shows 2%, a 1 minute video needs about 6% to 12%.
+
+**2. A 1 minute video: about 30 to 45 minutes of my work.** This is my estimate, not a promise.
+
+| Work | 10 second test (real) | 1 minute video (estimate) |
+|---|---|---|
+| AI pictures | 4 | 12 to 24 |
+| Pictures and checking them | about 5 minutes | 5 to 10 minutes |
+| Movement, voice, sound, fixes | about 14 minutes | 20 to 30 minutes |
+| Final video making on your PC | 50 seconds | about 5 minutes |
+| **Total** | **about 20 minutes** | **about 30 to 45 minutes** |
+
+It is not 6 times longer, because the rain, fog, light, camera and sound code is ready now. If many pictures come out wrong, it takes longer.
+
+Tell me the percentage that you see. Then I can tell you how many minutes of video your Canva plan can make in one month.
+
+---
+
+## Question 136 (26 December 2026, 20:47)
+
+**User:**
+
+> How much used?
+
+**Claude:**
+
+**100% is used. Your Canva AI is finished until 23 January.**
+
+- Your normal monthly amount is finished.
+- Canva then gave you a bonus amount. That is also 100% used.
+- So Canva will not make new AI pictures before 23 January, unless you pay more. Normal Canva (designs, templates, thumbnails) still works.
+
+**How much did our test use? I cannot say exactly.** It used 4 pictures and 1 helper page, and probably the last part of your bonus. I should have asked you to check the limit before I used it. Sorry for that.
+
+**What this means:** Canva is not good for long videos. Do not buy more there now.
+
+**Better way: Gemini, free.** Google's page says the free plan gives [up to 20 pictures a day](https://support.google.com/gemini/answer/16275805). This number can change.
+
+| Video | Pictures needed | Days with free Gemini |
+|---|---|---|
+| 1 minute | 12 to 24 | 1 to 2 |
+| 10 minutes | about 120 | about 6 |
+
+**How we would work:**
+1. I write the text for each picture.
+2. You paste it in Gemini and save the picture in one folder.
+3. I do the movement, rain, voice, sound and the final video.
+
+Free Gemini pictures can have a small mark in the corner. I have not tested if they look as good as the Canva pictures, so we test one first.
+
+Did you use Canva AI for other things after 23 December? And do you want to try one picture in Gemini? Then I will give you the text to paste.
+
+---
+
+## Question 137 (26 December 2026, 20:50)
+
+**User:**
+
+> Check again canava image 1 image generate what error canva throw so check
+
+**Claude:**
+
+**No error. Canva made the picture.** It took less than 1 minute, the same quality as before. It shows the same well in the morning: the rope is torn, the lantern is off, and nobody is there.
+
+**So my last answer was wrong.** I said that you cannot make new pictures until 23 January. That is what Canva's help says for 100% used, but the real test shows that it still works.
+
+**Why does it work at 100%? I do not know.** Maybe the page is slow to update, or pictures made through Claude are counted in another way. Canva can also stop it at any time, and I cannot see how many pictures are left.
+
+**What I suggest now:**
+1. Use Canva first, because it works and the look is good.
+2. If Canva gives an error, use free Gemini for the other pictures.
+
+**Next step: the full well story in 1 minute.** The 10 seconds that we have is the start, and this new picture can be the end: the next morning, nobody is at the well. I need about 12 to 20 more pictures. If Canva stops in the middle, I tell you and we continue with Gemini.
+
+Do you want me to make the 1 minute well story now, with about 12 to 20 more AI pictures in your Canva account?
+
+---
+
+## Question 138 (26 December 2026, 20:54)
+
+**User:**
+
+> Who generate this image it reached  100% even why generate image
+
+**Claude:**
+
+**Canva's AI made this picture, inside your Canva account.** I cannot draw such pictures. I only write the text that says what to draw, and send it to Canva. Canva's AI draws it.
+
+| Work | Who does it |
+|---|---|
+| Text for the picture | Claude (me) |
+| Drawing the picture | Canva's AI |
+| Movement, rain, light, sound, final video | Code that I wrote, on your PC |
+
+**Why does it work at 100%? Nobody can say for sure, not even Canva's help.** I asked it again:
+
+- Pictures made through Claude **do** use your normal Canva AI amount. So my guess that they are counted in another way was wrong.
+- At 100% Canva says that AI **may** stop. It does not say that it always stops at once.
+- You are **not** charged extra because a picture still works. More AI costs money only if you buy it yourself.
+
+So today it still works, but it can stop at any time. We cannot depend on Canva for all videos. For one 1 minute video we can try, and Gemini is the backup.
+
+---
+
+## Question 139 (26 December 2026, 20:59)
+
+**User:**
+
+> Create more 5 picture
+
+**Claude:**
+
+**All 5 new pictures are ready, and Canva gave no error.** They are in full quality on your PC, in the folder `YouT/test-samples/kuan-10s/pictures` (numbers 5 to 9).
+
+I used them to continue the well story, with a twist:
+
+| No. | Picture | What happens |
+|---|---|---|
+| 5 | The boy looks down into the well with the lantern | Behind him, दादी stands still in the rain |
+| 6 | A hand in the black water holds the rope | It wears दादी's silver bangles |
+| 7 | The real दादी is down in the well | "बेटा, वो मैं नहीं हूँ। मैं नीचे हूँ।" |
+| 8 | Somebody very tall in दादी's sari stands behind the boy | Two small lights shine in her dark face |
+| 9 | Her face: black eyes and a small smile | "नीचे मत देखो, बेटा।" |
+
+The last picture on the sheet is number 10 from before: the next morning, nobody is there.
+
+**What is not perfect:**
+- In the first video the hands in the well are grey and have no bangles. For this twist I must make that picture again.
+- The well in the morning picture looks smaller and different. That one also needs a new try.
+
+**We now have 10 pictures.** That is about 40 seconds of video. For a full minute I need about 3 to 5 more, with the 2 repairs included.
+
+Do you like this story and these pictures? If yes, I will make the missing pictures in your Canva account and then the full 1 minute video.
+
+---
+
+## Question 140 (26 December 2026, 21:05)
+
+**User:**
+
+> Okay generate more needed all whataver needed for perfect video make
+
+**Claude:**
+
+**The full film is ready: "कुआँ", 1 minute 10 seconds, full HD.** I made 7 more pictures in your Canva, and all of them worked. The film uses 15 pictures.
+
+| Time | What happens |
+|---|---|
+| 0:00 | Storm. दादी pulls the rope, and something pulls from below |
+| 0:10 | दादी is gone. The boy shouts |
+| 0:13 | He looks into the well. Lightning: somebody stands behind him |
+| 0:18 | A hand with silver bangles comes out of the water |
+| 0:20 | The real दादी is down there: "बेटा... पीछे मत देखना।" |
+| 0:25 | A hand on his shoulder: "बेटा... किससे बात कर रहे हो?" |
+| 0:30 | It stands behind him, and its eyes light up |
+| 0:35 | Black eyes, a small smile: "दादी तो यहाँ है।" |
+| 0:40 | Morning. दादी is home and makes tea |
+| 0:51 | She gives him the glass, but her bangles are missing |
+| 0:56 | The bangles lie at the well. The rope moves |
+
+**What is not perfect:**
+- **The voice is the weakest part.** It is still Kokoro, the free voice that you do not like. A better voice can replace it without making the pictures again.
+- People move only a little: eyes, mouth, head, hands. Walking or running needs AI video.
+- I cannot hear the film. I only measured the sound, and a speech program understood most words. "छोड़ दो" is still not clear.
+
+Files: `YouT/test-samples/kuan-1min/kuan-1min.mp4`, method in `README.md` there, pictures in `YouT/test-samples/kuan-10s/pictures` (numbers 11 to 17 are new).
+
+Question to the user: would you watch this on YouTube? Yes, or no and what is bad?
+
+---
+
+## Question 141 (26 December 2026, 22:02)
+
+**User:**
+
+> Drop this plan not working it look weird video not works
+
+**Claude:**
+
+**Okay, this plan is dropped.** No more videos made from still pictures that the code moves.
+
+Why it looks weird (Claude's view): the pictures are good, but the people are still pictures. Only small parts bend, so faces and bodies do not move like real people. More repair will not fix that.
+
+Two samples failed for the same reason: Claude tried to replace real AI video with code. The videos that the user sent and liked are probably made with real AI video, where the whole person moves.
+
+Next small test, only with the user's yes: one AI video clip of a few seconds from one picture, in Canva. Not checked: if it works while the Canva allowance shows 100% used, and how much it uses. If that one clip also looks bad, stop this style and choose a channel type without acting people. Nothing was deleted.
+
+---
+
+## Question 142 (26 December 2026, 22:20)
+
+**User:**
+
+> what in want look carefully what i want i want claude skill for this Raaz Ka Naksha
+> for now this just one i want to setting up hear so for this claide skill made like my friend made like that and else engine we can make common right common measn one engine but for youtube channel skill make different and all skill that make that individual use each claude skill use the engine that is general right like that we can do or not ? first gave me answer or gave me option how we can manage all thinsg hear first before generate anything
+
+**Claude:**
+
+**Yes, we can do it: one common engine, and a separate Claude skill for each channel.** The user asked for the answer and the options before anything is made. Nothing was made.
+
+- Option 1, like the friend: every skill has its own copy of the voice, sound and video tools. Easy to share, but every repair must be done in every copy.
+- **Option 2, Claude's pick: one engine, one skill for each channel.** The skill holds only what is special: story rules, look, characters, voice choice, titles.
+- Option 3: one big skill for all channels. Simple, but the channels can mix and look the same.
+
+The engine already has voice, sound, music, video making, checks and upload texts. Missing: a part that draws maps, paths, clocks and clues. That part goes into the common engine.
+
+Order for Raaz Ka Naksha: 1 one still picture of the map look, the user says yes or no. 2 the skill, with this look fixed in it. 3 a sample of 10 to 15 seconds. 4 the first full case only after a yes. Only this channel now, the others wait.
+
+The @name Raaz Ka Naksha is taken. Free on 26 December: Raaz Decode, Surag Studio, Dimaag Detective, Naksha Noir.
+
+Waiting for the user: yes to option 2 and to the first still picture?
+
+---
+
+## Question 143 (26 December 2026, 22:26)
+
+**User:**
+
+> so we choose the second one engine and multiple channel wise skill we can add right and if we need then engine can update commonly and also we can update skill also when needed then claude skill update for better video and voice generation right we can do like this but i have question like if we use the same engine then all channel video doesnt look like same or not ? what ? means same same templte format or i am wrong it depend on claude channel wise individual skill also what tell me first
+
+**Claude:**
+
+**Yes to way 2: decided by the user.** One common engine, one skill for each channel. The engine and the skills can both be updated when needed. A repair in the engine helps all channels.
+
+**Will all channels look the same?** Not if each channel has its own look pack. The engine is like a kitchen, the skill is the recipe. Same for all: how voice, sound, movement and the video file are made. Different for each channel: drawing style, colours, characters, text style, camera, cutting speed, voice, music, opening and ending, story form.
+
+The risk is real if the skill has only text rules and every channel uses the engine's default look. So each skill gets its own look files, and nothing of the look may be fixed inside the engine. Inside one channel the look should stay the same, but every case needs a new place, problem, clues and answer. YouTube does not pay for repeated, mass-made videos.
+
+A skill does not become better alone: Claude writes in what the user liked and disliked after each video. Better voice needs a better voice tool, a skill cannot do that.
+
+Waiting for a yes to the first still picture of the map look.
+
+---
+
+## Question 144 (26 December 2026, 22:28)
+
+**User:**
+
+> what need to chaneg in engine ?
+> So I must first change the engine you wriet this so what change in engine ?
+
+**Claude:**
+
+**The answer: three changes now, two later. The rest of the engine stays.** Nothing was changed yet; Claude only read the files.
+
+Now:
+1. **A style file for each channel** (small). Today `engine/film.ts` always loads one `settings/style.json` and one `settings/voices.json`. New: a film names its channel, and the engine loads that channel's file.
+2. **Room for new drawing styles** (medium). Today the engine knows only two, "soft" and "ink", fixed in the code. New: a channel can bring its own.
+3. **Moving maps** (the biggest part). New: building plan, people walking on paths, clock, doors, marked clues, time going back, two views side by side. Today every shot needs a place and people.
+
+Later: a better voice tool (today only Kokoro or recorded voices), and a test with an 8 to 12 minute film.
+
+Not changed: sound, music, word timing, video making, quality checks, upload texts. Old films must look the same as before; the tests check it.
+
+Order: the still picture of the map look first, because the engine must not be changed for a look that the user does not like. Waiting for that yes.
+
+---
+
+## Question 145 (26 December 2026, 22:30)
+
+**User:**
+
+> in easy exm=lain with example what change in engine ?
+
+**Claude:**
+
+The same three engine changes, explained with one example, the wedding case (500 guests, nobody saw the bride leave):
+
+1. **Style file for each channel.** Today there is one box of colours for all channels. After: each channel has its own box. Raaz Ka Naksha could be a dark map with a deep voice, a kids' channel bright with a happy voice.
+2. **New drawing styles.** Today the engine has two pens. After: a new channel can bring its own pen.
+3. **Moving maps.** Today the engine can show a bride standing in a room and talking. After: it can show the whole wedding hall from above, the bride as a moving dot, the clock at 9:10, a door that opens, and then the time going back.
+
+Changes 1 and 2 help all channels. Change 3 is needed for Raaz Ka Naksha. Nothing was changed yet. Still waiting for a yes to the one still picture.
+
+---
+
+## Question 146 (26 December 2026, 22:31)
+
+**User:**
+
+> measn in engine changel wise box come in general engine individual channel wise box setup ?
+
+**Claude:**
+
+**Almost.** The box of each channel is not inside the engine. It is in the skill folder of that channel. The engine gets only one new ability: it opens the box of the channel that the video names.
+
+Plan for the folders: `engine/` (common) and `.claude/skills/<channel>/` with SKILL.md (how to write a case) and the box: style (colours, text, music level), voices, drawing style, characters, sample pictures.
+
+Example: film.json says `"channel": "raaz-ka-naksha"`, so the engine takes the box from that skill. A new channel means a new folder, and the engine and the other channels stay as they are. Without a channel name the engine uses the normal box, so old films stay the same.
+
+Not built yet. Still waiting for a yes to the one still picture.
+
+---
+
+## Question 147 (26 December 2026, 22:32)
+
+**User:**
+
+> ohh okay so make engine like it take that video generation and channel skill wise engine can use box for that change
+
+**Claude:**
+
+Claude started to read the engine files for this change. The user wrote "stop" in the middle, so nothing was changed.
+
+---
+
+## Question 148 (26 December 2026, 22:38)
+
+**User:**
+
+> so start but also tell me how much time it will take all to do change engine and add claude skill for that one channel and do get referense from my friedn skill also how he doing well in that visualy and all take referense in that also and also make it perfect folder structur wise perfect all  the thing and also remove all other unnessary thinsg from engine which we dont want or we dont use that stuff or we dont will use that like unnessary file and all stuff delete which i dont want so do that also and make changes in engine make it powerful more powerful interms of the visual and voice also and also i have question about assets measn if there are one story script and for that we need to generate the assets for that measn content visual content then wo can do engine or you claude ai that i want to know and also in where it generae in skill folder or in common engine where it generate ? and also i want to know like how much time it will take to do this all changes first gave me answer last two question and other question and when i tell start workiking on it
+
+**Claude:**
+
+**Answers first, nothing changed yet.** The user starts the work with a clear yes.
+
+**Time:** about 1.5 to 2.5 hours of Claude's work, a guess from the well film (about 40 minutes for 1 minute of film). Clean up and folders 5 to 10 minutes, box and drawing styles in the engine 15 to 20, map look picture 10 to 15, moving maps with light and sound 30 to 50, the skill 10 to 15, voice 10 to 20, a 15-second sample 10 to 20. Waiting for the user's yes is not counted.
+
+**Who makes the assets:** Claude designs and draws new things as code. The engine turns them into pictures and video. The engine alone can only use things that already exist.
+
+**Where they are kept:** for all channels in the engine (fonts, sounds, basic people); for one channel in the box of its skill (detective, town, map furniture); for one video in the folder of that video; the finished film also there.
+
+**Planned folders:** `engine/` (common), `.claude/skills/raaz-ka-naksha/` (skill and box), `videos/raaz-ka-naksha/<case>/` (script, assets, finished video).
+
+**From the friend's kits (ideas only, nothing copied):** one fixed art style, light moods, the camera always moves, a new picture about every 2.6 seconds, a big kit of ready pieces, sample sheets and a full example film, look at every picture before showing it. His kits use no AI pictures.
+
+**Proposed for deletion, about 750 MB, waiting for a yes:** `engine/films/*/cache` (about 420 MB, can be made again), `engine/tmp` (32 MB), the rejected samples `daav-pench-30s`, `kuan-10s`, `kuan-1min`, and the old tests `movement-old-and-new.mp4`, `new-styles`, `sound-26-dec`, `2d-vs-3d.mp4` (about 300 MB; not on GitHub, so gone for good).
+**Kept:** `my-film` and `my-film-30s` with the family voices, `voice-test`, the friend's kits, the idea files, the voice tools. Not decided: the three old sample films and the "soft" style.
+
+**Voice:** the engine can improve pauses, speed, feeling and sound around the voice. A really better voice needs another tool, chosen by the user.
+
+---
+
+## Question 149 (26 December 2026, 22:48)
+
+**User:**
+
+> His skills use no AI pictures. Everything is drawn by code, so good light and detail are possible that way.
+> i also want to do like that and voice we will use different tool for that current kokaro use and go start working on this fully perfect each thinsg powerful perfect and engine also make like powerful for video generation and voice i want detailed things in video visualy 2d so as per that if need more code then do that for that more perfect accurate so start work on it
+
+**Claude:**
+
+**Yes to the start.** Claude worked in steps: folders and clean-up, the engine opens the box of a channel, a first look picture, then movement, light, sound, the skill and the sample. One look picture was sent on 27 December at 00:45. The work was interrupted by the usage limit and continued in Question 150.
+
+**Fixed by this message:** no AI pictures, everything drawn by code; rich, detailed 2D with good light; more code is allowed; Kokoro stays until the user chooses another voice tool.
+
+**What was built**
+
+- **Folders:** `engine/` for all channels, `.claude/skills/raaz-ka-naksha/` with its own box, `videos/raaz-ka-naksha/<case>/`. The approved old files were deleted.
+- **Pictures:** a lit model of the place on a detective's desk. Lamps give real shadows, the camera moves over the model, small people walk, point, talk and sit. There are clue cards, suspects, a time line, stamps, pins, red threads and trails.
+- **Check of the case:** the engine says if somebody cannot walk that far in the given time.
+- **Sound:** left and right, near and far come from the camera. In a power cut the electric sounds stop.
+
+---
+
+## Question 150 (27 December 2026, 00:22)
+
+**User:**
+
+> I hit my usage limit while you were working, but it has reset now. Please continue from where you left off.
+
+**Claude:**
+
+**The work was finished at 01:53. The user's yes or no to the look is still open.**
+
+**Sent:** a smaller copy (17 MB) of the sample `500-gawah-wide-final.mp4` (35 seconds, 1920×1080, 10 shots), drawn completely by code. A bride disappears from a wedding with 500 guests while the power is off for 40 seconds.
+
+**Done in this part**
+
+- People have real hands and better clothes. The story got a clue shot: one sandal in the room.
+- The skill `raaz-ka-naksha` is written, with sample sheets of all people, gestures, clothes, clues, things and cards.
+- Voice: nine settings compared. One breath with a longer gap at "…" is clearer (92 % understood instead of 88 %), so it is built in. Pictures now come exactly on the spoken word.
+- 42 automatic tests pass. The video passed 13 of 13 quality checks. A 35-second video takes about 3 to 5 minutes to render on the laptop.
+
+**Honest limits:** Claude cannot hear the sound. The voice is still Kokoro, so it is clear but not very human. The case and its answer are only a sample. Nothing was pushed to GitHub.
+
+**Question to the user:** is this look and pace right for Raaz Ka Naksha?
+
+---
+
+## Question 151 (27 December 2026, 09:45)
+
+**User:**
+
+> hi
+
+**Claude:**
+
+Claude said that the 35-second sample is ready and asked for a yes or no to look and speed.
+
+---
+
+## Question 152 (27 December 2026, 09:49)
+
+**User:**
+
+> where is the raaz ja nasha channel claude skill ? where is skill like  y friend have in example
+
+**Claude:**
+
+The skill is in `YouT/.claude/skills/raaz-ka-naksha/`. The folder name starts with a dot because Claude looks for skills only there. Compared with the friend's kit: `SKILL.md` is the same idea, `styles/` is our `box/`, the sheet pictures are in `box/samples/`, the example script is `references/every-move.json`. The friend's `scripts/` (voice, render, save) are not in our skill, because the common engine does this work for all channels. So the friend's skill can be sent alone as a zip, and ours needs the `engine` folder. The answer to the sample is still open.
+
+---
+
+## Question 153 (27 December 2026, 10:06)
+
+**User:**
+
+> yes it best video generation i see right now it look good now we can enhance in this syle video more for long video
+
+**Claude:**
+
+**The look is approved.** Claude wrote the full first case with its answer in `videos/raaz-ka-naksha/case-01-dulhan/case.md` and asked for a yes to the story before the long video is made.
+
+**The answer in short:** the bride Kavya left at 8:50, 52 minutes before the power cut. Her friend Riya sat in the chair in the wedding dress with the veil down. Kavya went to her नानी in hospital. Mama switched off the power to win time, and the rented generator started by itself after 40 seconds, so the mystery was an accident. At dawn the wedding happens in the hospital.
+
+**Checked:** walking times on the map (chair to store room 8 s, main gate 14 s, back gate about 20 s). Two web searches found no story with this answer.
+
+**Planned for the long video:** 9 to 10 minutes, hospital room at dawn, veil over the face, mehndi hands, red bangles, a map on a wedding card, a "stop and think" card, more close faces. Final render about 45 to 80 minutes, calculated from the sample.
+
+---
+
+## Question 154 (27 December 2026, 10:15)
+
+**User:**
+
+> for this video of 40 second what you generate and what the our engine do list out each just no unnessary thinsg i want
+
+**Claude:**
+
+**Claude made:** the story and script, the drawing code (place, people, things, cards), the plan of every shot, and the checks of the pictures.
+**The engine did:** the voice with Kokoro, the timing, all 843 frames with light and shadows, walking and mouth movement, sound and music, the finished MP4 and the quality check.
+The drawings stay in the box, so the next video needs only a new script and the missing things. The yes to the story of case 01 is still open.
+
+---
+
+## Question 155 (27 December 2026, 11:12)
+
+**User:**
+
+> i want you to make the script first suspense thriller and user engage script i want to make unique and the most suspensed script i want to make hear 11 or 12 minit max 15 min video we can make so make the script and before that i want to make one algorithm from you to this my engine or anywhere else and we can do enhancement in that algorithm day by day but algorthim or engine i want to make for story telling learn or srory engagenebt add or story narration and viewer engagement viewer attraction or viewer should click the video anyhow or like or subscribe like that story telling and narration attraction suspense or anything i want to make algorithm measn in short i want to work on now story telling and story suspense make and userenaggement increasion in the any video so i have question and also i want to suggestion from you like what should we do for this story telling check engament or anything like who make the story who check and if need more work on story for engagement then how we can check and add or what we can do i want suggestion 
+> 
+> and see the youtube video or short related to story engagement story telling how can story build suspens thriler and all like this type of video https://youtu.be/PvWWKx1KeNE?si=3408j8FJZov1xDOt and look this also all in hindi i hope you can understand https://youtu.be/7F0Qb4RCr6s?si=gjrG-ISaZF0hb8dW and look for some short also which can help our algorithm to learn about story telling build and enahcement in the story can we do that ? yes or no ?first tell me this thing before generating anything what we can do for this story build telling attraction suspense add thriller and all what we can do in this our master engine ? i want option or suspense thrill all in the story and also one important things hear like thsi just suspens the story in future will be not suspnes for another one youtube channel so as per that common algorthim story telling maek check and fix script engine story engine engage engine i want to make and all thinsg to add check and all i want it like human review story like that this engine should review all the story line thriller order and fixes and alll stuff hear so what we can do i want from you suggestion for that if you want to watch youtube videos or short or from google you want to learn then you can do that also so you can suggesti me better and make one short pdf documnt like we have channel idea pdf like that desinged easy to read and all make one for this sugegstion what we can how we can build common any story build enganage menrt means in short engine algorthim powerful that can make story high leverl user engange user cant able to ignore this at all the video whataver we generate should click anyhow like that so watch please analysis all and gave me the pdf before make design anything hear and what we can do mention all option in that pdf i will choose and tell you all the option that i want  in next chat so make indexing for that option so i can easily cchoose and tell you what and how we can make 
+> 
+> 
+> and also one more thing i want to ask you like we can make one website for manageme all the scipt thumbnail video description hastag all thinsg and video and all ? means in short in hear chat and in sidebar of vs code all thinsg see and manage hard so we can do like something website that manage direct in hear our pc open and see the stuff that we generate and finalize and option for generation just one sugeestion option i want we can do liek that in mern stack in react node express and mongodb and also storgae that we use our folder in this code building local server bucket we use with perfect video naming and path and folder structure means i give you one simple idea we can more add in this website for handle multiple channel and handle all generated stuff see from thete and we can do operation edit delete and add wherever possible like taht we can do ?? also all about that mention in design way in pdf also
+
+**Claude:**
+
+**Yes, we can build it.** All options are in one designed PDF: [STORY-ENGINE-OPTIONS.pdf](../../STORY-ENGINE-OPTIONS.pdf). It has 19 pages, but **pages 2 and 3 are enough to choose**. Every number in it is a link.
+
+| Your question | Answer |
+|---|---|
+| One story engine for all channels, not only suspense? | **Yes.** The engine stays the same, only the recipe changes |
+| Can it check a story like a human and fix it? | **Yes.** Four new AI readers who do not know the end, one that looks for holes, our own code, and you. Then only the weak places are rewritten |
+| Better day by day? | **Yes.** Your notes, videos you send and YouTube numbers become rules, after your yes |
+| Will everybody click, like and subscribe? | **No.** Nobody can force that. We can make a strong and true title and take out boring minutes |
+| One website for scripts, thumbnails, videos and all channels? | **Yes**, in React, Node, Express and MongoDB. MongoDB already runs on this PC, and our folders stay the storage |
+
+I read the full text of your 2 videos and of 26 more videos and Shorts, and I checked studies and YouTube's own rules. In one study people liked the same story most when they knew the danger from the start.
+
+**My pick is Pack B:** options 1 to 17, 20 and 22 now, the website after the first script. My time is about 2 hours for the engine and about 1 hour for the script. There is no extra bill, but the AI readers use some of your Claude limit.
+
+I did not build anything yet: no engine, no website, no script.
+
+**Tell me two things:**
+
+1. Your pack (A, B or C) or your numbers.
+2. Your first story: **a** the missing bride, with its three weak places repaired first (my pick, place and people are already drawn), or **b** ten new ideas, and you choose from the best 3.
+
+Should I build Pack B and then write story a, the missing bride?
+
+*(Note for the next chat: nothing of the 36 options is built. Read [STORY-ENGINE-OPTIONS.md](STORY-ENGINE-OPTIONS.md) for the build notes, the first look at case 01 and the sources.)*
+
+---
+
+## Question 156 (27 December 2026, 12:05)
+
+**User:**
+
+> okay so you tell we can make the website for manage stuff so can you please work on that and it look like admin panel right so make it and we can use it local right now so make each stuff as per you intteligance use your best to build the wesite for now till then i watch the story telling engine pdf and analysis what we can do till you make this perfect and unique and beautiful understandable wahy i want easy to navigate and state manage and all setup router and and all the things hear in frontend recat desifgn ackend in node and the databse we use mongo db i have compass use that compass local for now and amke it very very pefrect and in that also setup all video audio preview and all perfect i want in that so we can easily acces from direct there no need extra effort in short i want easily handle all thinsg from there like that i want to make platform look like admin panel and curent make any logo with name and also it make for the multiple youtube channel so as per make and should state manage hear and we can update it later if we want then we can update it later okay current make it very powerful if i wantch the n in first impresseion should feel liek i can manage all stuff from hear directly okay so work on this till i review the ppdf and after that give you how i want that algorithm engine what option i want o choose that i will tell in next promtp
+
+**Claude:**
+
+The website is ready, and it is running on this computer now: **http://localhost:4400**
+
+Next time, double-click [OPEN-WEBSITE.cmd](../../OPEN-WEBSITE.cmd). Keep the small black window open while you use it.
+
+I named it **Sutradhar** (सूत्रधार, the one who holds all threads), with its own logo. You can change the name in Settings.
+
+**What you can do there**
+
+| Page | What |
+|---|---|
+| Home | The newest video, what waits for you, and buttons for the most used work |
+| Ideas | Write, give stars, turn an idea into a video |
+| Videos | All videos by step. Drag a card to the next step |
+| One video | Play it, write a note at any second, edit the story, listen to sounds, prepare title, description, tags and thumbnail |
+| Calendar | Drag a video to a day |
+| Files | Preview video, audio, pictures, PDF and text. Add, rename, move, delete |
+| Engine | Make a preview or the final video with one click, see the progress, stop it |
+| Channels | Add as many channels as you want, each with its own colour, ideas and videos |
+
+Deleted things go to a bin, and you can bring them back. Your videos stay in the normal folders. The database is `sutradhar` in Compass.
+
+**What I tested:** I clicked through the pages on a copy and made a real preview and a real final video with the buttons. 12 of 12 automatic tests pass. I did not test it on your office PC. That PC needs Node.js, MongoDB and FFmpeg.
+
+**What I put in:** your 6 case ideas for Raaz Ka Naksha. The old test films are "resting", so they are hidden from Home. No film was changed.
+
+**Not there yet:** automatic upload to YouTube, an "Ask Claude" button, and opening it on your phone. Nothing is on GitHub yet.
+
+When you have read the PDF, send me your pack (A, B or C) or your numbers, and story **a** or **b**. The website part of the PDF is mostly done, so you only need to choose from 1 to 24.
+
+---
+
+## Question 157 (27 December 2026, 15:43)
+
+**User:**
+
+> can i open website from direct terminal also right from npm run dev why make this open webiste cmd ? ? i am a Mern stack developer from last 3 years
+
+**Claude:**
+
+Yes, you can. `npm run dev` started only the React page before, so I changed it. Now it starts both, with `concurrently`:
+
+```
+cd YouT/website
+npm run dev
+```
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Express on 4400 (restarts with `node --watch`) and Vite on **http://localhost:4401** with live reload. The browser opens by itself |
+| `npm run build`, then `npm start` | One Node process serves the API and the built page on http://localhost:4400 |
+
+**Why I made the `.cmd` file:** only for daily use without a terminal. One double-click runs `npm ci` and the build if something changed, starts the server and opens the browser. You don't need it, and you can delete it.
+
+**One thing to know:** the website runs on port 4400 right now. Close its black window before `npm run dev`. If you don't, the page still works, but the terminal says "Port 4400 is busy" and your backend changes are not used.
+
+The code: `client/` (React 19, React Router, Redux Toolkit with RTK Query), `server/` (Express 5, Mongoose 9), `shared/` (types for both). It is TypeScript, and Node runs the server files directly, so there is no build step for the backend. More in [website/README.md](../../website/README.md).
+
+I tested it: the page, saving, and the restart after a change all work, and 12 of 12 tests pass.
+
+---
+
+## Question 158 (27 December 2026, 15:47)
+
+**User:**
+
+> and also i want to two thinsg hear in website and the script story engine or algorithm pdf in pdf i want to like recommendation of your every choice option what you recommandation by you thta also mention in pdf and what better for me start wise out of 5 and also which is more accurtae that option 
+> 
+> and in wbsite i want to some info page type or onboarding type hear info page is better hear in website with the onboard info page measn all info about what platform can do and how it do all what option and feature wise what it can do and design like we design pdf easy way like that can we do like that right and add onboarding if need then only and restart onboarding in setting page we can set whataver better for better website understanding that add in website also
+
+**Claude:**
+
+Both are ready: my advice for every option is in the PDF, and the website has a guide page and a short tour.
+
+**1. The PDF** ([STORY-ENGINE-OPTIONS.pdf](../../STORY-ENGINE-OPTIONS.pdf))
+
+The new page 3 shows all 24 story options, best for you first. Each one has stars out of 5, accuracy (high, medium or low), "take it" or "later", and the reason. The website options W1 to W12 have stars too.
+
+| What | My advice |
+|---|---|
+| Best for you: 5 stars and high accuracy | **3** Question map, **4** Suspense box, **9** Story breaker, **11** Real people test |
+| 5 stars, medium accuracy | **8** Fresh viewers, **15** Title and thumbnail race |
+| Later | 18, 19, 21, 23, 24 |
+| Best pack | **Pack B** (5 stars). A and C get 3 stars |
+| First story | **a**, the missing bride (5 stars). b gets 3 stars |
+
+The stars and accuracy are my own judgement from the studies and videos I read. Nothing is measured with your videos yet.
+
+**2. The website** (http://localhost:4400, already running with the new version)
+
+- **Guide**, at the bottom left: what the website can and cannot do, the five steps of a video, all 16 features with small examples, how it works inside, keys and questions. It has the same easy design as the PDF.
+- **Tour**: 8 short stops, about one minute. It starts by itself the next time you open Home, and you can skip it.
+- **Settings, "Learn this website"**: start the tour again, or open the guide.
+
+I tested it in light and dark, and on computer and phone sizes. All 13 tests pass.
+
+Now I only need your choice for the story engine: a pack or numbers, and story a or b. My advice is "Pack B, story a".
+
+---
+
+## Question 159 (27 December 2026, 22:54)
+
+**User:**
+
+> look now i have question you generate channel idea pdf in that you aatch the channels also which is avilable for example drop the pin like that channel example you gave that i click then under not ai video human drop the pin and expore that guess like that channel idea one i have found also in other i found the 3 d vidio pure ai generated video no by script and like that and i want just ai generated script video want to make and idea for that youtube channel so i have doubt for this idea now in this idea 15 idea all i can use for my script wise ai video generation ? in short and simple explain me this
+
+**Claude:**
+
+**Yes. All 15 ideas can be made only with AI, from a script. You need no human, no camera and no travel.**
+
+**Why you saw real people:** I added those channels to show that people like the *topic*. They do not show how *your* video will look. In the pin idea (number 13), Ayush Bhandari really travels and shows his face. In your version the map, the pin and the place are drawn, and an AI voice tells the story.
+
+**The example channels are of three kinds:**
+
+| Kind | Example | For you? |
+|---|---|---|
+| Real person or real filming | Ayush Bhandari, The Lallantop | No, take only the topic |
+| 3D videos | LifeAda, Kacaurus | No, our engine does not make this look |
+| Drawn video from a script | our own 35-second sample | **Yes, this is your way** |
+
+**Your way:** idea → Claude writes the script → our engine draws the pictures, adds the AI voice and makes the video → you watch it and say yes.
+
+**But not all 15 are equally easy:**
+
+| How easy | Ideas | Why |
+|---|---|---|
+| Easy | **1, 2, 3, 4, 6, 8, 10, 11, 14** | Maps, simple drawings, or the same few characters |
+| Medium | **5, 9, 15** and your own idea Kal Subah Se | A whole city, very good sound, or many details must be made first |
+| Hard | **7, 12, 13** | 7 and 12 need many characters who act. 13 needs a lot of true research, and AI can invent wrong facts |
+
+**My advice:** stay with **number 1, Raaz Ka Naksha**. It is the only one where our engine already has the finished look, and you approved it. Every story is made up, so there is little research. Other ideas can also work, but each one needs its own new drawings first.
+
+If you like the falling pin, we can use it inside Raaz Ka Naksha: the pin falls on a town, and the case happens there.
+
+---
+
+## Question 160 (27 December 2026, 22:56)
+
+**User:**
+
+> and also i want to you to work on the story engine and first i want to understand what you gave me in that pdf all option and how you want from me choose that option i cant able to understand much things in that pdf so i want to like easily what you want how we want all ? so please explain me so i can choose the option hear
+
+**Claude:**
+
+You don't have to choose 24 things. **You choose only two: one pack and one story.** Forget the PDF for now, here it is in easy words.
+
+## What is the story engine?
+
+Think of a small team that makes one good story. One writes, some check, one repairs. **You are the boss: you only say yes or no.**
+
+| Step | What happens | Numbers in the PDF |
+|---|---|---|
+| **1. Make** | Think of ideas, plan every minute, add suspense, write the script | 1 to 6 |
+| **2. Check** | New AI readers, who don't know the ending, say "this is boring" or "I don't understand". One more looks for mistakes in the story | 7 to 12 |
+| **3. Repair** | Only the weak parts are written again. The good parts stay | 13, 14 |
+| **4. Click** | A strong and true title and thumbnail | 15 to 19 |
+| **5. Learn** | It remembers what you like and what worked on YouTube, so the next story gets better | 20 to 24 |
+
+**Example with our bride story:** the check says "minutes 2 to 6 are boring, three suspects do the same thing". The repair writes only these minutes again. Then you read it.
+
+## Choice 1: how big should the team be?
+
+| Pack | What you get | For you |
+|---|---|---|
+| **A, small** | Writes and repairs, with simple checks only. No AI readers, no title work | Fast, but weaker |
+| **B, my pick** | All five steps, with everything that helps your first long video | **Best for you now** |
+| **C, everything** | B and five more things. Most of them need videos that are already on YouTube | Too early |
+
+## Choice 2: which story first?
+
+- **a, the missing bride (my pick):** 500 guests, the light goes off for 40 seconds, and the bride is gone. The first draft and some drawings are ready, so it is faster.
+- **b, a new story:** I give you ideas and you choose one. All drawings must be made new.
+
+## What happens after you choose
+
+1. I build the story engine.
+2. It makes your first script, 11 to 12 minutes long.
+3. You get the script and one page that shows what is strong and what is weak.
+4. You say yes, or tell me what you don't like. **No video is made before your yes.**
+
+Pack B starts a few extra Claude helpers as test readers. They use some of your Claude plan limit, but there is no extra bill.
+
+**Just write "B, a"** and I start. If something is still not clear, ask me about that one thing.
+
+---
+
+## Question 161 (27 December 2026, 23:05)
+
+**User:**
+
+> okay i have one more question i have put this much thing for script so it will take time also for make script for the story right and also it take time for check the all thinsg and all the stuff right ?  and after that one more question who can generate and where can start it like if i want to make story new then where i can and who can start research about that and what about story who tell the code script 
+> 
+> and after that one more technical level question like if i want to watch on my website whataver generate after the script run then i can see in my website direct means in short we have website like this all engine friendly script and skill and all like if anythinsg in progress then i can see in taht or not what just question my answer dont work on it
+
+**Claude:**
+
+## 1. Does it take time?
+
+Yes. But the big part is only once.
+
+| Work | Time | How often |
+|---|---|---|
+| Build the story engine | about 2 hours | **only once** |
+| One story: write, check and repair | about 1 hour, checks included | every new story |
+| You read the script and say yes or no | about 15 minutes | every new story |
+
+The first two are my guess from the last big job, not tested yet. Making the video comes after your yes and needs extra time.
+
+## 2. Who makes the story, and where do you start?
+
+**You start it here, in the Claude chat.** For example, write: "new story for Raaz Ka Naksha". You can also give your own idea.
+
+| Work | Who does it |
+|---|---|
+| Research and ideas | Claude |
+| Story and dialogues | Claude |
+| Code script (`film.json`, the file that the engine reads) | Claude |
+| Choose the idea, say yes or no | **You** |
+| Voice, moving pictures and final video from the code script | The engine on your PC. It uses no Claude tokens |
+
+So the engine cannot think of a story. Claude thinks, the engine makes the video.
+
+## 3. Can you see everything on your website?
+
+**The results yes, the live progress only partly.** The website must be open (it is closed right now).
+
+| What | Today |
+|---|---|
+| Story, script, pictures and videos, when Claude or the engine saves them | **Yes**, they show up by themselves |
+| Engine work that you start **on the website** | **Yes**, live with a progress bar |
+| Engine work that Claude starts **from the chat** | Only the result, no progress bar |
+| Story steps, like "now checking" or "now repairing" | **Not yet** |
+| Start a new story with a button on the website | **Not yet**, only from the chat |
+
+**My advice:** when I build the story engine, I also add the live story steps and the check report to the website. The "new story" button can come later, when the story engine works well.
+
+I changed nothing in the engine or the website now. When you are ready, write **"B, a"** and I start, with the live steps included.
+
+---
+
+## Question 162 (27 December 2026, 23:14)
+
+**User:**
+
+> https://youtu.be/d5g8IlbGF8o?si=JO44-uyoIVE6unmj check this video and who make this analysis
+
+**Claude:**
+
+**One person made it: the owner of the channel [beyond history](https://www.youtube.com/@beyonhistory), a history student from India.** The pictures are made with AI, but the voice is their own. YouTube also shows "Made with AI" under the video.
+
+I read the owner's answers in the comments and looked at the video pictures. I did not listen to the sound.
+
+| Part | How it is made |
+|---|---|
+| Research and script | The owner writes it with help from ChatGPT and Claude, plus books and the web |
+| Pictures | Google Flow (Nano Banana Pro). The prompts come from ChatGPT |
+| Voice | **The owner's own voice**, with a Boya mic, cleaned in Lexis Audio Editor or Audacity |
+| Movement | Only a slow zoom on still pictures. No real animation |
+| Editing | VN app on the phone |
+| Thumbnail | ChatGPT |
+| Time | 3 to 4 days for one video |
+
+In the parts I checked, a new picture comes about every 3 seconds. That makes about 230 pictures in this 13-minute video (my estimate). At 0:11 you can even see the Gemini star behind the channel logo.
+
+## Important for you
+
+- **Views:** their first video, about the Maya, has 2.7 million views. The other four have 10,000 to 31,000.
+- **Money:** the owner writes that the channel **lost its YouTube income**. The reason given was "generic or repetitive content". The owner thinks it is because the video looks like a picture slideshow.
+- **The rule:** [YouTube's rules](https://support.google.com/youtube/answer/1311392?hl=en) name image slideshows with little story or teaching value, and AI videos made from a template. AI itself is allowed when the story and idea are your own.
+
+**My advice:** don't copy this style. Your Raaz Ka Naksha plan is safer, because it has its own stories and moving scenes. But every video must feel different, not like the same template. I can't promise that YouTube will approve it.
+
+---
+
+## Question 163 (27 December 2026, 23:37)
+
+**User:**
+
+> and also can you pelase analsis this chanel monetized or not and if monetized and again demonetixed then what is reason for that
+
+**Claude:**
+
+**The channel was monetized, then demonetized. The reason YouTube gave is "generic or repetitive content".** This comes from the owner's own answers in the comments. I can't see inside their YouTube Studio.
+
+| When (about) | What the owner wrote |
+|---|---|
+| Mid to late November 2026 | "Aaj hi monetize hua h" (it took "around 12 days") |
+| Early to mid December 2026 | "Abhi demonetized hai bhai" |
+| About 22 December | Still says "Ha demonetize ho gya" |
+
+So the income lasted only a few weeks. I found no comment saying it is back on.
+
+## The reason
+
+- **What YouTube wrote:** "Generic or repetitive content likha hai bhaai".
+- **What the owner thinks:** "Picture ka slideshow lag rha h islie" (it looks like a picture slideshow).
+
+[YouTube's rule](https://support.google.com/youtube/answer/1311392?hl=en) says no to image slideshows with little story or teaching value, and to AI videos that look made from one template. I think this fits because all the parts I checked are still AI pictures with a slow zoom. Only YouTube knows the exact reason.
+
+**Using their own voice did not save the channel.** The owner's voice is real, and it was still demonetized.
+
+## Can they get it back?
+
+Yes, they can try. [YouTube's help page](https://support.google.com/youtube/answer/1727191?hl=en) says they can appeal within 21 days, or apply again 90 days after the suspension. I don't know if they appealed.
+
+## What this means for your channel
+
+1. Use real movement in the scenes, not only zoom on pictures.
+2. Give every video a different story, structure and look.
+3. Add your own ideas and explanation, not only facts.
+
+Point 2 is our biggest risk, because one engine makes all the videos. We should check each new video against the older ones before upload. This lowers the risk, but I can't promise that YouTube will approve the channel.
+
+---
+
+## Question 164 (27 December 2026, 23:46)
+
+**User:**
+
+> okay whataver igonre it and i have question like with the long video i want to post shorts also for that video related so need to add that in the story engine like you said for short latet that ? just give me short answer
+
+**Claude:**
+
+**Yes, it is number 19 in the story engine list: "Shorts from the story".** I had marked it "later", but since you want Shorts, I will add it from the start.
+
+- For each long video, the engine finds 2 or 3 strong moments, each under 55 seconds.
+- Each Short works alone, but leaves one question open, so people want the long video.
+- The engine can already make the tall Shorts format.
+
+So your choice would now be **Pack B + 19**, with story **a** (the missing bride). I have not started building.
+
+Should I start building the story engine with Pack B + 19 and story a?
+
+---
+
+## Question 165 (27 December 2026, 23:48)
+
+**User:**
+
+> so after that just 4 option left we can make this also with other we can do that ?
+
+**Claude:**
+
+**Yes, we can make all 24. Exactly 4 are left:**
+
+| No. | What it does | When it is useful |
+|---|---|---|
+| 21 | **Teacher videos:** you send a link, the engine takes 3 lessons from it | Now |
+| 24 | **Exam for the engine:** 5 test stories, 2 bad on purpose, to see if the checks find them | Now |
+| 18 | **Test on YouTube:** up to 3 titles or thumbnails against each other | After your first long video is uploaded. You start the test in YouTube Studio |
+| 23 | **YouTube numbers:** shows at which line people stop watching | After a video has views |
+
+I would build 21 and 24 together with the rest. For 18 and 23 I would prepare only the place to save the results, because there is no real data yet.
+
+Should I start building the story engine with all 24 this way, and then write the script for story a (the missing bride)?
+
+---
+
+## Question 166 (27 December 2026, 23:49)
+
+**User:**
+
+> okay so we can choose pack c right ??  and also in website we can add whataver left to do right ?
+
+**Claude:**
+
+**Yes to both. Pack C is all 24 numbers, and everything left on the website can be added too.**
+
+Left for the website:
+
+1. **Live story steps:** see which step is running now.
+2. **Check report:** the tension curve, points and weak places of each script.
+3. **"New story" button and Ask Claude:** start a story from the website. It uses your Claude plan limit.
+4. **Shorts** next to their long video.
+5. **YouTube numbers page:** empty until a video has views.
+6. **Open it on your phone** on home Wi-Fi, with a password.
+
+**My order:** story engine, then website parts 1 to 4, then the script for the missing bride, then parts 5 and 6. The film starts only after you say yes to the script.
+
+**Time:** my guess for Pack B was about 2 hours, plus 1 hour for the script. Pack C with the website will take longer. It also uses more of your Claude plan limit, because new helper Claudes read each script as fresh viewers.
+
+Should I start now with Pack C, these 6 website parts and the missing bride story? Just write "start".
+
+---
+
+## Question 167 (27 December 2026, 23:51)
+
+**User:**
+
+> we need to connect youtube mcp to hear in with claude fore view count and youtube numbrt or you just check the channel direct what we can do ?
+
+**Claude:**
+
+**You don't need a YouTube MCP. I can check public numbers directly, and for the private numbers our website can connect to YouTube's official API.**
+
+| Way | What we get | What you do |
+|---|---|---|
+| **1. I check the channel directly** | Views, likes, comments, subscribers | Nothing, only send the link |
+| **2. Copy from YouTube Studio** | Also watch time, and where people stop watching | Send me a screenshot or the numbers |
+| **3. YouTube API in our website** | The same private numbers, fetched by the website | One Google setup, then sign in with the channel's account |
+
+**The most useful number is where people stop watching.** It is private, so I can't see it from outside. Only ways 2 and 3 give it.
+
+**Why not MCP:** it would give these numbers only to Claude. With the API, the website can save them and show them next to your script, and I can read them there too.
+
+**My pick:** use ways 1 and 2 for the first few videos. Add way 3 when you have about 3 to 5 videos, because there is nothing to show before that. The access would be read-only, so it can't upload, change or delete anything, and the sign-in key stays on your PC, never on GitHub.
+
+This does not stop the other work. Should I start now with Pack C, the website parts and the missing bride story? Just write "start".
+
+---
+
+## Question 168 (27 December 2026, 23:53)
+
+**User:**
+
+> okay so do you have the api youtbe ?
+
+**Claude:**
+
+**No, I don't have a YouTube API key, and I found none in our project.** You make it yourself in Google Cloud, with your own Google account. Google gives a free daily limit, which should be enough for our small use.
+
+- **Public numbers (views, likes):** no key needed now. I can read them from the channel page.
+- **Private numbers (where people stop watching):** here you need the Google setup and a sign-in with the channel's account.
+
+**You don't need to do this now.** When your first videos are uploaded, I will guide you step by step. Please don't paste the key in this chat, because I save our chats in a project file and the GitHub repo is public. It will go in a private file on your PC.
+
+For now, only one thing is needed from you: write "start", and I begin with Pack C, the website parts and the missing bride story.
+
+---
+
+## Question 169 (27 December 2026, 23:57)
+
+**User:**
+
+> measn i need to channel wise all channel wise if have 3 channel eith 3 google id then need to connect alll 3 channel google id cloude right ?
+
+**Claude:**
+
+**Yes, each of the 3 channels must be connected once, but to our website, not to Claude.**
+
+- **Google Cloud setup:** only one time, with one Google account. All 3 channels can use it.
+- **Sign-in:** 3 times, once with each channel's Google account. You click "Connect" on that channel's page and allow read-only access.
+- **After that:** the website keeps the 3 channels separate and shows each channel its own numbers. I can read the saved numbers from there.
+
+You never give me a Google password. This "Connect" button is not built yet. We add it when your first channel has videos, and the other two channels later, when you start them.
+
+For public views and likes, you don't need to connect anything.
+
+---
+
+## Question 170 (27 December 2026, 23:58)
+
+**User:**
+
+> now again i have one question before the generate the story engine you want to choose pack A,B,C right i choose C and whith that you want to a or b what is that option first tell me so i can choose that also
+
+**Claude:**
+
+**Pack C is noted. The letters a and b only decide which story becomes your first video. The story engine is the same for both.**
+
+## Story a: the missing bride (already planned)
+
+- **The mystery:** a wedding with 500 guests. The light goes off for 40 seconds. When it comes back, the bride's chair is empty, and nobody saw her go out.
+- **The answer:** she had left 52 minutes earlier to see her sick nani in hospital. Her friend was sitting in the chair with a veil over her face.
+- **Good:** the plan is ready, and the wedding place and people are already drawn. It is the same world as the sample you liked.
+- **Weak:** some viewers may guess the answer early, the middle repeats a little, and the end is too long. I repair this first.
+
+## Story b: a new story
+
+- **How it works:** the engine makes 10 new mystery ideas, shows you the best 3, and you choose 1.
+- **Example of an idea:** 4 people enter a lift. It never stops on the way, but only 3 come out.
+- **Good:** a fresh story that you choose yourself.
+- **Weak:** it takes longer, because the plan, place and people must all be made new.
+
+## My pick: a
+
+It is the faster way to your first full video, and it tests the new engine on a story we already know. You can use b for the second video, so you don't lose it.
+
+Which story do you want first, a or b? When you answer, I will start building Pack C and the website parts, and then write that script.
+
+---
+
+## Question 171 (28 December 2026, 00:01)
+
+**User:**
+
+> i have question again if 10 new mystery idea script engine make how much time it will take for 10 generate ?
+
+**Claude:**
+
+**About 5 to 10 minutes for 10 ideas.** They are only short ideas, not 10 full scripts. The engine is not built yet, so all times here are my estimates.
+
+| Work | Time |
+|---|---|
+| 10 short ideas (title, first line, last surprise), with a check that they are not already used | About 5 to 10 minutes |
+| You choose 1 from the best 3 | Your time |
+| 1 full script of 11 to 12 minutes, with all checks and repairs | About 20 to 40 minutes |
+
+Earlier I said about 1 hour for a script. I now think it is less, but the first script will show the real time.
+
+**Ten full scripts** would take about 3.5 to 7 hours and use a lot of your Claude plan limit. That is why the engine makes 10 small ideas first and writes a full script only for the one you choose. The other good ideas stay saved for later videos.
+
+So which story do you want first: a (the missing bride) or b (10 new ideas)?
+
+---
+
+## Question 172 (28 December 2026, 00:06)
+
+**User:**
+
+> okay so hear engine build first and after that working on any a or b anything if a then it direct working on full script and check all stuff like one by one pass throw all the 24 option means whataver but general speack 24 option becaus we will choose all 24 pass from all or i am wrong ?? and if choose option b then claude gave 10 idea and we need to choose from that 1 and they gave 3 best in that we need to choose 1 right so after engine make i ahve question new i need to manualy choose in option a dn b nboth ?? or what who choose me or from where i need to choose or approve from whree just question before generate anythinsg
+
+**Claude:**
+
+**You understood it almost right. One correction: a script goes through 17 of the 24, not all 24.** The other 7 are not checks for each script:
+
+- **17 for the story:** make, check, repair, title and Shorts. They run one by one, and only the weak parts are written again.
+- **7 around it:** 5 help the engine learn over time, 1 is a test after the YouTube upload, and 1 is you reading the start to 2 or 3 friends.
+
+## a or b
+
+You don't need both. **You choose a or b only once, now, for the first video.**
+
+- **a:** the idea is ready, so the engine goes directly to the full script and all checks.
+- **b:** the engine makes 10 ideas and shows the best 3. You choose 1, then the full script and the same checks start.
+
+After the first video, every new story starts like b, or you give your own idea.
+
+## Who chooses, and where
+
+**You choose, always.** Claude only does the work and tells you its pick.
+
+| Your step | What you do |
+|---|---|
+| 1. Idea | Choose 1 of 3 (not needed for a) |
+| 2. Script | Read the script and the one-page report, then say yes or tell me what to change |
+| 3. Video | Watch it, then say yes. You upload it yourself |
+
+You can do this **on the website** with buttons, when I have built that part, or **here in the chat**. Without your yes, it does not go to the next step.
+
+I have not started anything. When your questions are finished, just write "start a" or "start b".
+
+---
+
+## Question 173 (28 December 2026, 00:12)
+
+**User:**
+
+> okay now i have 2 more question hear we talk about short so it make video with 2 or 3 short also from that video ? direct ?? and second question is that can i see all the thing in website and from website i can approve all the stuff instd of the claude chat ?? like that we can do i know we dont have claude public api for this i know we can do that but anyhow it can possible to connect this chat to our website as a api like connect this chat and our website both so it work like the public api this chat and it only in local run person website so we can do or not ?
+
+**Claude:**
+
+**Yes to both.**
+
+## 1. Shorts
+
+Each long video also gets **2 or 3 Shorts**. The engine finds the best moments when the script is ready, and you approve them together with the script. Then it makes each Short as its own tall video, with its own start and an open question at the end. It is not just a cut from the long video. You upload them yourself.
+
+## 2. Everything from the website
+
+Yes, you will be able to see and approve everything there, without opening this chat. **No public API is needed.** Claude Code is already on your PC, and it has an official way for another program to run it. Our Node server can use that:
+
+> You click a button → our website starts Claude Code on your PC → Claude works in our folders → the website shows the progress and the result
+
+- **Approve buttons** (idea, script, Shorts, video) don't even need Claude. The website saves your yes and starts the next step.
+- **"New story", "Change this" and "Ask Claude"** go to Claude and use your normal Claude login.
+- **Not this same chat window:** each story gets its own Claude conversation. That is better, because this chat is very long. Claude still knows everything important from our project files.
+
+**What you should know:**
+
+- It works only when your PC and the website are on.
+- I expect it to use your normal Claude plan limit, but the pages I read don't say this clearly. I will check it with one small test first.
+- It must stay only for you. [Anthropic's rules](https://code.claude.com/docs/en/legal-and-compliance) don't allow offering your Claude login to other people through a website. They also tell people who build products to use a paid API key. A private tool on your own PC is not named clearly there.
+- Claude will get only the permissions it needs for our project, and it will never push to GitHub from the website.
+
+This is part of the website work in Pack C. I have not started it.
+
+Do you have more questions, or should I start? Just write "start a" (missing bride) or "start b" (10 new ideas).
+
+---
+
+## Question 174 (28 December 2026, 00:16)
+
+**User:**
+
+> i cant understand this part again explain easy2. Everything from the website
+
+**Claude:**
+
+**Simple answer: yes, you can do everything from the website. You will not need this chat for normal work.**
+
+Think of a restaurant:
+
+- **You** are the customer.
+- **The website** is the waiter.
+- **Claude** is the cook, in the kitchen. The kitchen is your PC.
+
+You talk only to the waiter. The waiter tells the cook, and brings the food to you.
+
+## Example: one new video
+
+1. You open the website and click **New story**.
+2. The website tells Claude: "make 10 ideas". Claude works in the background.
+3. The website shows the best 3 ideas. You click one.
+4. Claude writes the script. You see on the website which step is running.
+5. You read the script and click **Yes**, or write "make the start faster" and click **Change**.
+6. After your yes, the video and Shorts are made. You watch them on the website and click **Yes** again.
+
+## How can it work without an API?
+
+Claude Code is already installed on your PC, and you are logged in. Our website can start it by itself, the same way you start a program from the terminal. So you don't need an API key.
+
+## Only 3 things to remember
+
+1. Your PC and the website must be on.
+2. It should use your normal Claude plan. I will test this first.
+3. Only you use it. Don't give this website to other people.
+
+This is not built yet. It is part of Pack C.
+
+Is it clear now? If yes, write "start a" (missing bride) or "start b" (10 new ideas).
+
+---
+
+## Question 175 (28 December 2026, 00:18)
+
+**User:**
+
+> okay before build i have one more question hear like it use this same chat right because in this same chat all the context in this thats why right so it website use this just one chat sesstion not take new sesstion every time that right right ???? and also we can all handle from the webiste this just one chat sesssion direct?
+
+**Claude:**
+
+**No, I would not use this same chat. It is possible, but it is not good for you.** The website will use **one chat for each story**, not a new chat for every click.
+
+## Why not this same chat?
+
+- **It is very long.** Claude reads the old chat again with each message, so your plan limit would finish faster.
+- **Old details already get lost here.** When a chat is too long, Claude makes a short summary of it. That has already happened in this chat.
+- **Stories would mix.** Story 5 could take ideas from story 1.
+
+## But will Claude forget everything?
+
+**No. The important context is not only in this chat. It is saved in files on your PC:**
+
+- your rules and what you like or don't like
+- how the engine and the channel work
+- all our questions and answers
+- the script and notes of each story
+
+Every new chat starts with the rules and opens the other files when it needs them. It is like a new worker who gets the full notebook on the first day.
+
+## How it will look for you
+
+| On the website | Chat behind it |
+|---|---|
+| Story 1: idea, script, changes, Shorts, video | Chat 1, the same from start to end |
+| Story 2 | Chat 2 |
+| Story 3 | Chat 3 |
+
+You don't have to manage these chats. You only open a story and click or write, and the website picks the right chat by itself. **So yes, you can handle everything directly from the website.**
+
+You can still use this chat for big things, like changing the engine.
+
+If this is okay for you, write "start a" (missing bride) or "start b" (10 new ideas).
+
+---
+
+## Question 176 (28 December 2026, 00:22)
+
+**User:**
+
+> in simple explain me this i cant able to undertstand it what you want to tell chat chat what session or chat? clear explain me we have current work in this session YT Github repositiry set... like this name this is we called session
+
+**Claude:**
+
+**Yes, you are right. "YT Github repository set…" is the name of this session. When I said "chat", I meant "session". Both are the same thing.**
+
+## Now
+
+You have this one session. We talk about everything in it: engine, website, stories.
+
+## Later, with the website
+
+The website will make a **separate session for each story**:
+
+- **"YT Github repository set…"**: this session. Use it for big work, like building or changing the engine.
+- **"Story 1: missing bride"**: a new session, only for story 1.
+- **"Story 2"**: another new session, only for story 2.
+
+All your clicks for story 1 go to the story 1 session. So it is **not** a new session for every click, only for every new story.
+
+## Do you have to open these sessions?
+
+**No.** You only use the website. It opens the right session in the background.
+
+## Will a new session know our work?
+
+**Yes.** Our rules and decisions are saved in files in your `YouT` folder. Every new session can read those files.
+
+**Why not only this session?** It is already very long, so each new message uses more of your plan limit.
+
+Is it clear now? If yes, write "start a" (missing bride) or "start b" (10 new ideas).
+
+---
+
+## Question 177 (28 December 2026, 00:24)
+
+**User:**
+
+> okay i have one more question like whataver cahr it generated that story wise means video wise or channel wise for 1 channel i chat session like that ?
+
+**Claude:**
+
+**Video-wise. One video = one session.** Its 2 or 3 Shorts are in the same session, because they come from the same story.
+
+Example:
+
+- **Channel 1: Raaz Ka Naksha**
+  - Video 1 + its Shorts → session 1
+  - Video 2 + its Shorts → session 2
+- **Channel 2**
+  - Video 1 + its Shorts → session 3
+
+**Why not one session for a whole channel?** After a few videos it would become very long, like this one. It would use more of your plan limit and could mix the stories.
+
+**How does a channel keep its own style?** Each channel has its own skill, a file with its look, voice, people and rules. Every new session of that channel reads it first. It also checks the older stories, so a new video does not repeat them.
+
+On the website you will see it simply: **choose channel → choose video → work on it.**
+
+If this is okay, write "start a" (missing bride) or "start b" (10 new ideas).
+
+---
+
+## Question 178 (28 December 2026, 00:26)
+
+**User:**
+
+> and also i have question we work claude from website so it work on session that session we can see in hear in vs code also that session whataver create that and we can do manual chatting and gave instruction in chat also from direct claude extention and also we can see the all the privious action choose in website that we can see in chat session history also right like that ?
+
+**Claude:**
+
+**Yes, it can work like that. Website and VS Code can use the same session.**
+
+| Your question | Answer |
+|---|---|
+| Can I see the website's session in VS Code? | **I expect yes, in the session history.** I found this in the extension's code, but I have not tested it yet |
+| Can I chat there myself and give instructions? | **Yes.** You open that video's session and write like you do here |
+| Can I see the old actions from the website? | **Yes, everything that was sent to Claude:** your messages, Claude's answers and its work |
+
+**Button clicks are a little different.** When you click "Yes", the website can save it without Claude, so that click is not in the session by itself. I will build it so that the website tells Claude your choice in the next message, for example "The user chose idea 2". The website will also keep its own list of all your clicks.
+
+## If you chat in VS Code, does the website know?
+
+Yes for the work: if Claude changes the script from VS Code, the website shows the new script, because both use the same files.
+
+## One important rule
+
+**Don't use the same session in both places at the same time.** Wait until the website's work is finished, then write in VS Code. Otherwise [messages can get mixed or lost](https://code.claude.com/docs/en/sessions).
+
+I will also add an **"Open in VS Code"** button on each video page, so you don't have to search for the session. I will test all of this when I build it.
+
+If this is okay, write "start a" (missing bride) or "start b" (10 new ideas).
+
+---
+
+## Question 179 (28 December 2026, 00:27)
+
+**User:**
+
+> you tell like story can use claude limit but we make the video from the engine not by you so it actually cant use limit much more so why you tell like that ?
+
+**Claude:**
+
+**You are right about the video: when the engine makes the video, it does not use your Claude limit.** Your PC does that work. I meant the work before the video, where Claude has to think and write.
+
+| Work | Who does it | Uses Claude limit? |
+|---|---|---|
+| Ideas and script | Claude | **Yes** |
+| Fresh viewers, story breaker, repairs | Claude | **Yes, the biggest part of the story work** |
+| Counting checks (long parts, too many names) | Engine | No |
+| Scene plan, and code for new places and people | Claude | **Yes** |
+| Voice, sound, all pictures, final MP4 | Engine | **No** |
+| Making the same video again | Engine | **No** |
+| Approve buttons, watching, saving | Website | No |
+
+So the engine is like a printer. **Printing is free, but somebody must first write the book.** Claude writes the book.
+
+**It gets less with time:** when a place or person is already drawn, the next video can use it again. That is also why story a needs less Claude work than story b.
+
+I don't know yet how much of your limit one video uses. I will measure it with the first video and tell you the real number.
+
+If this is clear, write "start a" (missing bride) or "start b" (10 new ideas).
+
+---
+
+## Question 180 (28 December 2026, 00:33)
+
+**User:**
+
+> o cant able to understand this can you explain easy whay this 
+> 
+> [pasted: my answer to Question 178]
+> 
+> i have just simple question like ourwesite we do action direct like in website direct yes no and all action direct we do in website right we can do from claude chat direct but we want from website that right ?? so i ahve question in that if i want to something change and update then i can open that chat session in hear in extention and i can direct chat in thats ame story video session direct right and we can see the history hear for privious chat also ? right ? liek we do from website action yes no anything that we can see histiry in that video story chat session right
+
+**Claude:**
+
+**Yes, you understood it right. All three are yes.**
+
+1. **Do everything on the website?** Yes. You click yes, no or change there. You don't need the Claude chat for it.
+2. **Change something from the Claude extension?** Yes. You open that video's session here in VS Code and write, for example, "make the ending shorter". The website then shows the new script.
+3. **See the old history there?** Yes. In that video's session you see the old messages, Claude's answers, and your yes and no from the website.
+
+**Example, video 1:**
+
+- On the website you click **"Idea 2, yes"**.
+- On the website you write **"make the start faster"**.
+- Later you open the "Video 1" session in VS Code. You see both of these, and you can continue writing there.
+
+**Only one rule:** use one place at a time. If Claude is working from the website, wait until it is finished, then write in VS Code.
+
+This is the plan. It is not built yet, and I will test it before I give it to you.
+
+To begin, write "start a" (missing bride) or "start b" (10 new ideas).
+
+---
+
+## Question 181 (28 December 2026, 00:38)
+
+**User:**
+
+> okay i choose the C pack and a that bride video work on that and aslo before create anythingh code change i have question like i need to on the website server or its okay becaude it local need to start ?? and also and also update the website like what i say claude and all stuff hear whataver we discuss wuthotu any berror and complication make update all so first answer me
+
+**Claude:**
+
+**Answer first:** yes, the server must be on when you use the website. "Local" only means that your own PC is the server.
+
+- **To use it:** double-click `OPEN-WEBSITE.cmd`, or run `npm run dev` in the `website` folder.
+- **When it is closed:** nothing is lost, because everything is saved in files. But Claude can't work from the website during that time.
+- **Now, while I build:** you don't need to start anything. I start and stop it myself for my tests.
+
+Your choice is clear: **Pack C, story a (the missing bride), and all the website parts we discussed.** I'm starting now. I will make the story engine first, then the website, then the script. No film before your yes.
+
+*(The user then wrote "wait". Claude stopped at once. Only files had been read, nothing was changed.)*
+
+---
+
+## Question 182 (28 December 2026, 00:41)
+
+**User:**
+
+> before continue u=i have question liek we use mongodb databse rigth and local folder for bucket for store main video and thumbanil assets and we use mongo sb for data store so mongodb connect to our local databse ?
+
+**Claude:**
+
+**Yes. MongoDB is on your own PC, not in the cloud.** I just checked: it is running, and it starts by itself with Windows.
+
+- **Address:** `mongodb://127.0.0.1:27017`
+- **Our database:** `sutradhar`. You can open it in Compass.
+- **Your other databases** (e-commerce, inotebook and so on) are not touched.
+
+| Where | What is saved there |
+|---|---|
+| **Local folder `YouT/videos`** (our "bucket") | Videos, thumbnails, sounds, scripts, upload texts, and small JSON files with title, step and notes |
+| **MongoDB** | Fast lists of all that, engine and Claude jobs, history, old text versions, settings |
+
+**One difference from a normal MERN app:** the folder is the main copy, not MongoDB. If the database is deleted, the website reads the folder again and builds the lists again. Only old text versions, job history and settings would be lost.
+
+**Why like this?** Claude and the engine work with files. When they change a file, the website sees it.
+
+**For a backup,** the `videos` folder is the most important. And your office PC has its own separate MongoDB, so data does not go from one PC to the other by itself.
+
+Is this okay for you? If yes, write "continue" and I start building.
+
+---
+
+## Question 183 (28 December 2026, 00:42)
+
+**User:**
+
+> okay so i should start my website server right
+
+**Claude:**
+
+**Not needed now. It is better to keep it closed while I build,** because I will change the website's code. I just checked, and it is closed at the moment.
+
+- **While I build:** I start and stop a test copy myself.
+- **When I finish:** I will tell you. Then you start it with `npm run dev` in `YouT/website`, or double-click `OPEN-WEBSITE.cmd`.
+- **MongoDB:** you don't have to start it. It is already running.
+
+If you only want to look at the old version now, you can start it. Just close it before I begin.
+
+If you have no more questions, write "continue" and I start building.
+
+---
+
+## Question 184 (28 December 2026, 00:44)
+
+**User:**
+
+> can you do it direct without me when need then you can start directly?? or you not need this to start at all ?When I finish: I will tell you. Then you start it with npm run dev in YouT/website, or double-click OPEN-WEBSITE.cmd.
+
+**Claude:**
+
+**Yes, I can start it directly, without you.** You don't have to do anything while I build.
+
+- **During the work:** I start the server when I need it for a test, and stop it after.
+- **When everything is finished:** I start the website myself, check it, and leave it open for you. You only open http://localhost:4400 in your browser.
+
+**You start it yourself only later,** for example after you shut down or restart the PC. Then double-click `OPEN-WEBSITE.cmd`.
+
+Write "continue" and I start building now.
+
+---
+
+## Question 185 (28 December 2026, 00:45)
+
+**User:**
+
+> measn why you need this webiste to be open  why i have question ??
+
+**Claude:**
+
+**Only for testing.** It is the same as in your MERN work: after you write React or Node code, you run the app and check in the browser if it works.
+
+| Work | Website must be open? |
+|---|---|
+| Building the story engine | No |
+| Writing the bride script | No |
+| Writing the website code | No |
+| **Testing the new pages and buttons** | **Yes, for a short time.** I open it and close it myself |
+
+So the website is not needed to make the story or the video. **It is only the screen where you see things and click yes or no.**
+
+Later, you open it only when you want to use it.
+
+Write "continue" and I start building.
+
+---
+
+## Question 186 (28 December 2026, 00:46)
+
+**User:**
+
+> measn if i cant click yes or no in first step then it not going in next step phase wihtou yes or no right ?
+
+**Claude:**
+
+**Right. Without your yes, it does not go to the next step.** It waits for you, even for days, and nothing is lost.
+
+It stops for you only at these 3 places:
+
+1. **Idea:** which story?
+2. **Script:** is the script good?
+3. **Video:** is the video good?
+
+| You click | What happens |
+|---|---|
+| **Yes** | It goes to the next step |
+| **No / Change** | You write what is wrong. Claude repairs it and shows it again |
+| **Nothing** | It waits |
+
+All small steps between them run by themselves. For example, after you choose the idea, the script, all checks and repairs run without asking you. Then it stops and shows you the script.
+
+**For the bride story,** the idea is already chosen, so your first yes or no will be for the script.
+
+For the building work now, you don't have to click anything. Write "continue" and I start.
+
+---
+
+## Question 187 (28 December 2026, 00:48)
+
+**User:**
+
+> okay now contine the work and make sure it should perfect without any error and work with all possible scenaraio and whataver we chat hear whataver i want like that claude in website without claud eapi locclay and all that we caht like that build with the story engine right
+
+**Claude:**
+
+**The story engine, the website with Claude inside, and the bride script are ready.** The website is open now: http://localhost:4400
+
+**Your next step**
+
+1. Open **Stories** and click **केस 01: ग़ायब दुल्हन**.
+2. Read the script and the 3 Shorts.
+3. Click **Yes, it is good**, or **No, change it** and write what is wrong in any language.
+
+After your yes there is one more button for the film. Nothing starts before you click it.
+
+**The bride script**
+
+- It is about 12.9 minutes long. The title is "बत्ती गई नहीं थी… बुझाई गई थी".
+- It got 99 of 100 points in our own check, and nothing important is left open. This is not a promise of views.
+- Four AI viewers read it without knowing the end. All four liked the end, and only one guessed the answer early.
+- Two small weak places are left: nobody asks where Riya was during the wedding, and the groom could think of the hospital earlier. Tell me if they disturb you.
+
+**The website now has**
+
+- New stories by Claude with your own login, no API key. You see every step live.
+- One Claude session for each video, with its Shorts. "Open in VS Code" opens the same chat.
+- A report, a rule book, Shorts beside the long video, and a place for YouTube numbers. You type the numbers yourself for now.
+- Phone access with a password (Settings, "On your phone").
+
+**Tested:** all automatic tests pass (54 engine, 24 website), every page opens without an error, and one real question to Claude from the website got the right answer in 14 seconds.
+
+**Not tested yet**
+
+- a real phone on your Wi-Fi
+- the "Open in VS Code" click in a real VS Code window
+- a complete new story, or a film, made only by clicks on the website
+
+**Your Claude limit:** the week is at about 91 %. It was about 87 % when I started the bride script, so one story used about 4 %, my own work included. It starts new on Thursday, 31 December, 22:30. You can read and say yes now, but start the film after Thursday, because a film needs much more.
+
+Nothing was sent to GitHub.
+
+---
+
+## Question 188 (28 December 2026, 08:05)
+
+**User:**
+
+> okay did you make story engine where ?
+
+**Claude:**
+
+Yes, it is built. It is a part of our normal engine, not a separate program.
+
+**Where you use it:** open http://localhost:4400 and click **Stories**. There you start a new story, see every step, and say yes or no.
+
+**Where the code is**, in `E:\YouTube\Lto1\YouT\engine\`:
+
+| What | Where |
+|---|---|
+| The code | [src/tale/](../../engine/src/tale/) |
+| Story recipes and tension tools | [story-craft.json](../../engine/library/stories/story-craft.json) |
+| The rule book | [story-rules.json](../../engine/settings/story-rules.json) |
+| Settings (goal points, minutes, which Claude) | [story.json](../../engine/settings/story.json) |
+| The guide | [STORY-ENGINE.md](../../engine/docs/STORY-ENGINE.md) |
+
+**What it made:** the bride story is the first one, in [case-01-dulhan/story/](../../videos/raaz-ka-naksha/case-01-dulhan/story/). The words are in [script.md](../../videos/raaz-ka-naksha/case-01-dulhan/story/script.md) and the Shorts in [shorts.md](../../videos/raaz-ka-naksha/case-01-dulhan/story/shorts.md).
+
+**How it works:** Claude writes the story. The engine gives Claude the steps and rules, counts the points, and starts the AI viewers and the story breaker. So a new story always uses your Claude limit.
+
+From the terminal, in `YouT/engine`, this shows all its commands:
+
+```
+node src/cli.ts write help
+```
+
+---
+
+## Question 189 (28 December 2026, 08:06)
+
+**User:**
+
+> means fullu story engine all 24 option ?
+
+**Claude:**
+
+**Yes, all 24 are in the engine, but 2 of them cannot work yet.** They need a video that is already on YouTube.
+
+| | Numbers | What |
+|---|---|---|
+| **Used for the bride story** (16) | 2 to 10, 12 to 17, 19 | Story card, question map, suspense box, genre recipe, line polish, code check, 4 viewers, story breaker, "is it new?", report, repairs, new against old, titles, promise check, like moment, Shorts |
+| **Built, but no real story has used them yet** (6) | 1, 11, 20, 21, 22, 24 | Idea race, real people test, rule book, teacher videos, your notes as rules, exam |
+| **Only the place is ready** (2) | 18, 23 | Title test on YouTube, YouTube numbers |
+
+- **1, idea race:** not used, because you had already chosen the bride story. It runs when you click **Find ideas** on the Stories page.
+- **11, real people test:** only you can do this. Read the first two minutes to a friend and write the answers on the website.
+- **20, 21 and 22:** the rule book has 12 rules now. It grows when you say yes to a new rule, from a video link or from your own notes.
+- **24, exam:** five test stories, two of them bad on purpose. They check that the engine still finds the bad ones.
+- **18 and 23:** after your first upload you type the numbers from YouTube Studio into the website. Then the engine can learn from real viewers.
+
+**5, genre recipes:** all six are written (suspense, horror, divine, family, comedy, facts), but only suspense has been used for a real story.
+
+---
+
+## Question 190 (28 December 2026, 08:07)
+
+**User:**
+
+> okay so i can use this story ngine from both place like from website and chat hear manual and from website also
+
+**Claude:**
+
+**Yes, both work, and both use the same story engine and the same folders.** The bride story shows it: I wrote it here in the chat, and you see it on the website.
+
+| | Website | Chat here |
+|---|---|---|
+| **New story** | **Stories**, then **Find ideas** or **I have an idea** | Write: "make a new story about a train at night" |
+| **Change something** | **No, change it**, and write what is wrong | Write: "in the bride story, make the middle faster" |
+| **Say yes** | Click **Yes, it is good** | Write: "yes to the bride script" |
+| **Must be open** | The website | Only VS Code, the website can be closed |
+
+**Three things to know**
+
+1. **Use one place at a time for one story.** If Claude is working on it on the website, wait until it is finished before you change it here. If both write at the same time, one can overwrite the other.
+2. **The chats are separate, the story is shared.** Claude on the website does not see this chat, but it reads the story files, so it knows the newest script. The **Open in VS Code** button on the website should open the chat of that one video. I have not clicked it in a real VS Code window yet.
+3. **Both use the same Claude limit.** This chat is very long now, so each message here uses more of it. For new stories the website is better, because every video starts with its own fresh chat.
+
+**My advice:** use the website for stories, yes and changes. Use the chat here when you want to change the engine or the website itself.
+
+---
+
+## Question 191 (28 December 2026, 08:08)
+
+**User:**
+
+> and i chat about thing i want all thinsg works right no issue or no any vernablities in that feature right ? means in short all things possible hear now
+
+**Claude:**
+
+**Almost everything we talked about is built and works, but I cannot promise "no issue at all".** No developer can promise that. I checked the safety again just now.
+
+**Safety check of the website**
+
+| What I tried | Result |
+|---|---|
+| Open files outside the allowed folders | Blocked |
+| Give orders from another website | Blocked |
+| Reach the website from the internet or Wi-Fi | Closed, it answers only on this computer |
+| Known security problems in the installed packages | 0 found in website and engine |
+| Automatic tests | All pass (24 website, 54 engine) |
+
+**I found one weak place and closed it.** Claude, when the website starts it, could read any file on this computer, also login files. Now the usual login and key files are closed for it. I tested this kind of lock with a dummy file. The website is running again with this repair.
+
+**Not tested by a real person yet**
+- the website on a real phone
+- the **Open in VS Code** click
+- a complete new story, or a film, made only by clicks on the website
+
+Small problems can still come up there. Tell me what you see and I repair it.
+
+**Not possible today**
+- automatic upload to YouTube
+- YouTube numbers coming in by themselves; you type them
+- title test and learning from real viewers, until a video is uploaded
+- working without your Claude limit
+
+**Two safety rules for you**
+1. Use the phone access only in your home Wi-Fi, never in a cafe or office. The connection is not encrypted.
+2. Never write passwords or keys in a story, a note or the chat.
+
+**The best real test is the bride story.** Read it on the website and click **Yes** or **No, change it**.
+
+---
+
+## Question 192 (28 December 2026, 08:19)
+
+**User:**
+
+> Means that calude work from website that is possible and worked right?
+
+**Claude:**
+
+**Yes. Claude works from the website, and I tested it with the real Claude.** I asked a question on the bride story page, and the right answer came back in 14 seconds, with your own login and no API key.
+
+| Claude's work from the website | Tested with |
+|---|---|
+| Ask a question about a story | **The real Claude**, it worked |
+| Find ideas, write a new story, change a story, stop, go on | Only a **stand-in** (a small test program that acts like Claude). The buttons and steps worked |
+| Make the film | **Not tested yet** |
+
+So the connection works, but the real Claude has not yet written or changed a whole story from the website. I wrote the bride script here in the chat, not there. I also added the login file lock after that real question, and since then only the automatic tests ran.
+
+**You can test it yourself with one small change:**
+
+1. Open http://localhost:4400, then **Stories**, then **केस 01: ग़ायब दुल्हन**.
+2. Click **No, change it**.
+3. Write one small wish, for example: "Maa should ask Riya once where she was during the wedding."
+4. Watch the steps on the page. At the end it shows the story again and waits for your yes.
+
+This uses some of your weekly limit, because Claude also runs the viewers and the story breaker again. My guess is 1 to 2 %, and the week is already at about 91 %. If you want to save it, do this after Thursday, 31 December, 22:30.
+
+---
+
+## Question 193 (28 December 2026, 08:59)
+
+**User:**
+
+> okay now if i want to work from office so how i can transfer code and what gitignore have so as per that i need to pull this stuff and after that as per that i need to give office claude instruction before working likw ehat thing nees to be setup in that machine for that ? list out thing in simple no else nessary and write one md file for office after get pull what need to do for setup like we setup node module like that in office pc  and it safe right no issue version mismatch wil come no right check and also push the code all perfect commit and perfect make md file in same folder where project context is there there make this file
+
+**Claude:**
+
+**Everything is on GitHub now, and the office guide is ready:** [OFFICE-SETUP.md](OFFICE-SETUP.md), in the same folder as the project context.
+
+- The guide has the programs with their versions, the commands to get the code, the installation, the first message for the office Claude, and what to do every day.
+- **Versions:** `npm ci` and the new list `voice/requirements-exact.txt` install exactly what runs at home. MongoDB must be 7.0.28 by the command in the guide, because the normal command installs a newer one.
+- **Not on GitHub** (`.gitignore`): installed parts, finished videos, caches, chat numbers of Claude, voice tests, the family voices, and passwords.
+- Tested with a fresh copy on the home laptop: installation, all tests, all website pages, and a real preview video. The test found one mistake, now repaired: a virus scanner could stop the last step of a video. The real office PC was not tested.
+- The repo is public, so everybody can read the channel ideas and the bride story with its answer. It can be made private in the settings of GitHub.

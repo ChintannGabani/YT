@@ -1,38 +1,85 @@
 # Start here: what is in each folder
 
-| Folder | What it is | Do I use it? |
+**The easy way: double-click [OPEN-WEBSITE.cmd](OPEN-WEBSITE.cmd).** The website "Sutradhar" opens in your browser (http://localhost:4400). There you see, play, add, rename and delete everything of all channels, and Claude writes new stories there (page **Stories**): you only click yes, or say what to change. "Guide" at the bottom left explains every feature. From a terminal: `npm run dev` in `website/`. It works on the same folders that are listed here. More in [website/README.md](website/README.md).
+
+**One engine, one skill for each channel.** The engine makes the videos. The skill of a channel knows how this channel must look, sound and tell its stories.
+
+```
+YouT/
+├── OPEN-WEBSITE.cmd                 double-click: opens the website
+├── website/                         the website (admin panel) for all channels
+├── engine/                          the video maker, the same for all channels
+├── .claude/skills/
+│   ├── raaz-ka-naksha/              CHANNEL: map mysteries (राज़ का नक्शा)
+│   │   ├── SKILL.md                 how to make one of its videos, step by step
+│   │   ├── references/              cases, shots, drawing, voice
+│   │   └── box/                     its own look: people, places, things, clues, voices, colours
+│   └── hindi-story-video/           the older story films (soft and ink drawing)
+└── videos/
+    ├── raaz-ka-naksha/<case>/       one folder for each video of the channel
+    └── stories/<film>/              the older story films
+```
+
+| Folder or file | What it is | Do I use it? |
 |---|---|---|
-| `engine/` | **Our engine.** It makes our videos | **Yes, always this one** |
+| `OPEN-WEBSITE.cmd` | **Opens the website** for everything below | **Yes, start here** |
+| `videos/` | **Your videos**, one folder for each channel | **Yes** |
+| [raaz-ka-naksha/box/samples/](.claude/skills/raaz-ka-naksha/box/samples/) | Pictures of everything the channel can draw: people, things, clues, places | **Yes, good to look at** |
+| [CHANNEL-IDEAS.pdf](CHANNEL-IDEAS.pdf), [CHANNEL-IDEAS.md](CHANNEL-IDEAS.md) | 15 channel ideas, best to last, and your own ideas. "Raaz Ka Naksha" comes from here | To read |
+| [STORY-ENGINE-OPTIONS.pdf](STORY-ENGINE-OPTIONS.pdf) | The numbered options of the story engine and the website. You chose Pack C, it is built. How it works now: [engine/docs/STORY-ENGINE.md](engine/docs/STORY-ENGINE.md) | To read |
+| `Hindi-YouTube-15-Ideas.pdf`, `channel-ideas-full-answers/` | The same ideas ranked by ChatGPT, and the three AI answers word for word | Only to compare |
+| `engine/` | **Our engine** | No, Claude changes it |
+| `website/` | The code of the website | No, Claude changes it |
+| [engine/docs/OFFICE-SETUP.md](engine/docs/OFFICE-SETUP.md) | **Another computer (office):** what to install, how to get the code, the first message for Claude there | Yes, one time on each new computer |
 | `friend-examples/` | A friend's two kits (divine and horror) | Only to look at. Not ours, do not copy |
-| `test-samples/` | Small test clips: voice tests and the 2D and 3D example | Only to listen or watch |
+| `test-samples/` | Voice tests. Only on this computer, not on GitHub | Only to listen |
 
 `YT channels` is a list of YouTube channels to look at. `CREDITS.md` says who made what.
-`test-samples/` is only on this computer. It is not on GitHub.
-
-## Inside `engine`
-
-| Folder | What it is | Do I open it? |
-|---|---|---|
-| `films/` | **Your videos.** One folder for each film | **Yes** |
-| `settings/` | Style, voices, how names are spoken | Sometimes |
-| `docs/` | The guide, the plan, work for later, old chats | To read |
-| `library/` | Characters, places, props | No, Claude changes it |
-| `engine/` (inside `engine`) | The main code | No, Claude changes it |
-| `voice/` | Makes the Hindi voice. It has about 39,000 files of voice tools, which is normal | No |
-| `assets/` | Hindi fonts | No |
-| `tests/` | Automatic checks of the code | No |
-| `node_modules/` | Drawing tools that were installed | No |
 
 ## Where is my finished video?
 
-`engine/films/<film name>/renders/`
+`videos/<channel>/<video name>/renders/`
 
-| File or folder in a film | What it is |
+| File or folder in a video | What it is |
 |---|---|
 | `film.json` | the script |
 | `renders/` | the finished videos |
-| `voice/recorded/` | your own voice files, if you add them |
-| `reports/` | results of the quality checks |
+| `voice/recorded/` | your own voice files, or files from another voice tool |
+| `assets/` | things that only this video needs |
+| `story/` | the story from the story engine: `script.md` (the words), `shorts.md`, `titles.json`, `card.json` (the answer), `changes.md`, `old/` (versions before) |
+| `check/` | what the checks said: `report.md` is the one page for you |
+| `reports/` | results of the quality checks of the film |
+| `upload/` | title, description, tags and thumbnails, written on the website |
+| `video.json`, `notes.jsonl` | step, dates, link and your notes from the website |
 | `cache/` and `build/` | temporary files, made again when needed |
 
-The three films there now (`aadhi-chhatri`, `aakhri-diya`, `aakhri-laltain`) are **samples** that show what the engine can do.
+Deleted things are in `videos/_bin/`. Bring them back on the website under "Bin".
+
+| Video | What to open |
+|---|---|
+| [500-gawah](videos/raaz-ka-naksha/500-gawah/film.json) | the 35-second look sample of Raaz Ka Naksha: `500-gawah-wide-final.mp4` |
+| [case-01-dulhan](videos/raaz-ka-naksha/case-01-dulhan/story/script.md) | the script of the first long video and [three Shorts](videos/raaz-ka-naksha/case-01-dulhan/story/shorts.md). Waits for your yes. No video yet |
+| [my-film-30s](videos/stories/my-film-30s/film.json), [my-film](videos/stories/my-film/film.json) | कल की चिट्ठी, the older ink and soft versions |
+
+The sample films `aadhi-chhatri`, `aakhri-diya` and `aakhri-laltain` are in `videos/stories/`. Finished videos stay on the computer that made them.
+
+## Where does a new thing go?
+
+| New thing | Goes to |
+|---|---|
+| Useful for every channel (a sound, a camera move, a new voice tool) | `engine/` |
+| Only for one channel (a person, a place, a thing, a clue picture, a colour) | `box/` in the skill of this channel |
+| Only for one video (a photo, a recorded voice) | the folder of this video |
+
+## Inside `engine`
+
+| Folder | What it is |
+|---|---|
+| `src/` | the main code |
+| `library/` | drawing: `map/` (the lit model on the desk), `ink/`, characters, places, props |
+| `voice/` | makes the Hindi voice. About 39,000 files of voice tools, which is normal |
+| `settings/` | normal settings, how names are spoken, rights |
+| `assets/` | fonts, sound recordings and their source lists |
+| `docs/` | [the guide](engine/docs/ENGINE-GUIDE.md), [the story engine](engine/docs/STORY-ENGINE.md), the plan, the research, work for later, [all chats](engine/docs/PROJECT-CONTEXT.md#part-1-summary) |
+| `tests/` | automatic checks of the code |
+| `node_modules/` | drawing tools that were installed |

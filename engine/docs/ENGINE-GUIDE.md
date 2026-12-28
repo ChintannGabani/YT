@@ -2,6 +2,8 @@
 
 This engine turns a **script file** into a **finished Hindi animated video**: voice, moving characters, lip movement, captions, music, sound effects, thumbnail and subtitles. Everything runs on your own computer and is free to use.
 
+**One engine, many channels.** Each channel has its own skill with a box of its own people, places, things, voices and colours (section 14). Sections 4 to 8 are about the story films in soft and ink. For the map mysteries read section 14 and the skill `raaz-ka-naksha`.
+
 You give the idea. Claude writes the script. The engine makes the film. You watch it and say what to change.
 
 ---
@@ -28,6 +30,8 @@ Three sample films are included. All are original stories made to test the engin
 **The easy way:** just tell Claude what you want in normal words. For example: *"Make a 2 minute sad story about a rickshaw driver and his daughter, night, rain, Short format."* Claude writes the script and runs the commands.
 
 ## 2. How a film is made
+
+**First the story, then the film.** A new story is written and tested with `studio write …`, see [STORY-ENGINE.md](STORY-ENGINE.md). The film starts after the user's yes to the script.
 
 ```
  your idea
@@ -62,10 +66,12 @@ Three sample films are included. All are original stories made to test the engin
 | `studio new my-film --title "नाम" --format wide` | new film folder with a small working script |
 | `studio new my-film --title "नाम" --shape kindness` | the same, but with a full story skeleton: 12 shots with hints in `[ ]` to replace |
 | `studio story my-film` | does the story grab, keep moving and pay off? Gives points out of 100 and says what to fix |
-| `studio list` | your films and what you approved |
-| `studio show characters` | what scripts can use. Also: moods, gestures, poses, props, worn, places, sounds, music, camera, voices, looks (clothes and hair), style (picture looks), shapes, beats, cards |
+| `studio new my-case --channel raaz-ka-naksha` | a new video of a channel, with a working map script |
+| `studio samples raaz-ka-naksha` | draws pictures of everything in the box of a channel. Add a name (`people`, `things`, `clues`, `acts`, `outfits` or a place) for only that one |
+| `studio list` | the channels, your films and what you approved |
+| `studio show characters` | what scripts can use. Also: moods, gestures, poses, props, worn, places, sounds, music, camera, voices, looks (clothes and hair), style (picture looks), shapes, beats, cards. With `--channel <name>`: people, places, spots, things, clues, walls, acts, outfits, actions, camera, voices |
 | `studio character maa` | picture of a character in every mood |
-| `studio check my-film` | script mistakes, copyright names, likeness to older films |
+| `studio check my-film` | script mistakes, copyright names, likeness to older films, and mistakes in the pictures (see "The picture check") |
 | `studio stills my-film` | one picture per shot in seconds. Best way to look at a new script |
 | `studio preview my-film` | small quick video with real voice and sound |
 | `studio final my-film` | full 1080p video, then inspected |
@@ -76,11 +82,11 @@ Three sample films are included. All are original stories made to test the engin
 | `studio export my-film` | makes the upload folder. Works only after you approve the final |
 | `studio clean my-film` | deletes old cached shots to free space |
 
-Options for `stills`, `preview` and `final`: `--format short` makes a vertical version of the same film, `--shot s3,s4` makes only those shots, and `--draft` (preview only) skips the voice.
+Options for `stills`, `preview` and `final`: `--format short` makes a vertical version of the same film, `--shot s3,s4` makes only those shots, `--draft` (preview only) skips the voice, and `--drawing ink` draws the film as an ink comic (see "Drawing style").
 
 ## 4. The script file
 
-`films/<name>/film.json`. A film has **scenes** (one place and time), and a scene has **shots** (one camera view).
+`videos/<channel or stories>/<name>/film.json`. A film has **scenes** (one place and time), and a scene has **shots** (one camera view).
 
 ```json
 {
@@ -161,6 +167,8 @@ Actors keep their place, mood and props from the shot before in the same scene. 
 | `"L1"` | when line 1 starts |
 | `"L1.end"` | when line 1 ends |
 | `"L1.w3"` | when the third word of line 1 is spoken |
+| `"L1:बत्ती"` | when this word of line 1 is spoken. The start of the word is enough. The best way for cards, marks and lamps |
+| `"n4"`, `"n4.end"`, `"n4:बत्ती"` | the same for a line that has the id `n4`, also from another shot of the scene |
 | `"end-1"` | one second before the shot ends |
 | `"L2.end+0.5"` | half a second after line 2 |
 
@@ -169,7 +177,8 @@ Actors keep their place, mood and props from the shot before in the same scene. 
 | `walk`, `run` | `to` (0 to 1), `z`, `dur` |
 | `enter`, `exit` | `from` or `to`: left, right |
 | `turn`, `look` | `to`: left, right; or an actor, up, down, camera, away |
-| `sit`, `stand` | |
+| `sit`, `stand`, `kneel` | `kneel` goes down on both knees. `walk` or `stand` gets up again |
+| `hug` | `to`: the other person, `dur`. The one who hugs walks close, a much taller person kneels by itself, both hold each other with closed eyes. Without `to` it is only an arm gesture, so always write `to` |
 | `mood`, `pose` | `name` |
 | `hold`, `drop`, `give` | `prop`, `hand` (near, far), and `to` for give |
 | any gesture | `dur` |
@@ -182,6 +191,19 @@ Actors keep their place, mood and props from the shot before in the same scene. 
 ### Camera
 
 `framing`: wide, full, medium, close, extreme. `move`: static, push-in, pull-out, pan-left, pan-right, tilt-up, tilt-down, drift, follow. `focus`: one actor, a list, or `{ "x": 0.5, "y": 0.4 }`. `amount` makes the move bigger or smaller.
+
+### Drawing style
+
+There are two ways to draw the same film. Script, voice, sound, movement and camera stay the same.
+
+| Style | What it looks like |
+|---|---|
+| `soft` | the first style: rounded cartoon people, soft colours |
+| `ink` | a printed comic: black brush lines, hatching, strong light, few colours |
+
+Choose it for one run with `--drawing ink`, for one film with `"drawing": "ink"` in `film.json`, or for every film in `settings/style.json`. The files get their own names (`my-film-short-ink-preview.mp4`), so both versions can stay next to each other. A yes for one version is not a yes for the other.
+
+The ink style has 5 places today: village, room, market, ghat, courtyard. `check` says so when a film needs another one. All characters work in ink. Places, props and moods you add to the soft style must also be drawn in `library/ink/`.
 
 ### Looks
 
@@ -215,7 +237,7 @@ Run `studio show ...` for the full, current list.
 Named voices are in `settings/voices.json`.
 
 - **A word sounds wrong?** Add it to `settings/pronunciation.json`: on the left the word as written, on the right a spelling that sounds right. Captions still show the left side.
-- **Use your own voice (best for a human feeling).** Record a line and save it as `films/<film>/voice/recorded/<line id>.wav`. The line id is the shot id plus a number, for example `s3-1` is the first line of shot s3. Your recording always wins over the computer voice, and lips, captions and timing follow it. You can record some lines and leave the others.
+- **Use your own voice (best for a human feeling).** Record a line and save it in the folder of the film as `voice/recorded/<line id>.wav`. The line id is the shot id plus a number, for example `s3-1` is the first line of shot s3. Your recording always wins over the computer voice, and lips, captions and timing follow it. You can record some lines and leave the others.
 
 ## 6. Music and sound
 
@@ -223,11 +245,14 @@ The engine composes its own music for each scene and plays it with its own instr
 
 - `"music": false` in a scene means no music. A word such as `"music": "sad"` uses another mood.
 - Louder or softer music in all films: `musicVolume` in `settings/style.json`.
-- Your own licensed song: put the file in `films/<film>/assets/`, add `"file": "assets/song.mp3"` to `music`, and fill in `rights`.
+- **Real sounds.** Since 26 December 2026 most effects and backgrounds are real recordings or are made from real recordings (`assets/sounds/`, all public domain). Footsteps, cloth and other repeated sounds have several takes, so they never sound copied. See all names with `studio show sounds`.
+- **Far sounds of the place** come by themselves in quiet gaps outdoors: evening temple bells, a rooster in the morning, a dog or an owl at night. There are none in rain, and no farm animals in sad or tense scenes. Turn them off for all films with `"life": false` in `settings/style.json`, or for one scene with `"ambience": false` (this also removes its background).
+- **The older sounds made from maths** are still there: `"sounds": "made"` in `film.json` or in `settings/style.json`.
+- Your own licensed song: put the file in the folder `assets/` of the film, add `"file": "assets/song.mp3"` to `music`, and fill in `rights`.
 
 ## 7. Copyright safety
 
-- Pictures, characters, music and sound effects are all made by this engine's code. Nothing is downloaded, so there is nothing to claim.
+- Pictures, characters and music are made by this engine's code. The sound effects are either made by the code too or come from public domain (CC0) recordings. `assets/sounds/sounds.json` names the source of every one.
 - Fonts have an open licence. The voice model (Kokoro) has the Apache 2.0 licence. Both allow business use. The list is `settings/rights.json`.
 - A file you add yourself is **blocked at export** until `rights` says where it came from and that commercial use is allowed.
 - Names of known cartoon characters, films and brands are stopped (`settings/blocked-names.json`). Add more names when you think of them.
@@ -249,6 +274,25 @@ But the human feeling comes mostly from the **story and direction**:
 6. End with a picture, not a lesson.
 7. Record at least the main character with a real voice when you can.
 
+### Feelings and movement
+
+Every `mood` moves the whole body, not only the face. You write only the mood, the engine does the rest:
+
+- **How they stand:** shoulders, back, arms, hands, feet. Fear: fists at the chest. Anger: wide feet, fists, leaning in. Sadness: hanging arms, low head.
+- **Small movements that never stop:** trembling, sobbing, laughing, breathing hard, shifting weight. The feet stay in place.
+- **A new feeling is acted:** a small sink, then the reaction, then it settles. Use `{ "at": "L1.w5", "who": "hari", "do": "mood", "name": "shocked" }` on the word that changes everything.
+- **How they walk:** sad is slow and bent, angry is fast and strong, scared is short steps, old people are careful, children lift their feet.
+- **Talking:** the hands move on some of the words, the listener nods now and then. An action or `gesture` in the script always wins.
+- **Looking:** eyes go first, the head follows.
+- **Giving:** `give` makes both people stretch out a hand.
+- Hair, clothes, bag and loose arms come to rest later than the body.
+
+The numbers are in `library/characters/feeling.ts`. This works in both drawing styles.
+
+### The picture check
+
+`studio check` and `studio stills` look at every shot and warn about: a face cut by the edge, a speaker who cannot be seen or is very small, words or a title on a face, two faces that cover each other, feet that are not on the floor, an arm that jumps, a gesture outside the picture, and two shots in a row that look the same. It says the shot and the second. It is advice and stops nothing. It cannot say if a picture is beautiful or if the acting fits the story.
+
 ### Story and hook
 
 A viewer decides in the first seconds. This order works for a Short, and `studio story` checks it:
@@ -267,9 +311,9 @@ A shape (`--shape`) is only a skeleton. Change the people, the place, the confli
 
 ## 9. Learning from you
 
-- Notes are saved in `films/<film>/notes.jsonl` with the shot and the second.
+- Notes are saved in `notes.jsonl` in the folder of the film with the shot and the second.
 - "Remember for every film" also writes the note to `lessons.md`. Claude reads that file before writing any script.
-- `films/<film>/reports/history.jsonl` keeps every render: time, loudness, checks.
+- `reports/history.jsonl` in the folder of the film keeps every render: time, loudness, checks.
 - YouTube numbers are not connected yet (see `ENGINE-PLAN.md`).
 
 ## 10. Where to change things
@@ -284,9 +328,14 @@ A shape (`--shape`) is only a skeleton. Change the people, the place, the confli
 | New prop | `library/props/index.ts` |
 | New place | `library/places/outdoor.ts` or `indoor.ts` (parts to build with are in `kit.ts`), then add its name in `index.ts` |
 | Light and colour of the picture | `library/looks.ts` |
+| Ink style: pen and hatching, people, places, colours, words | `library/ink/`: `pen.ts`, `people.ts`, `places.ts`, `palette.ts`, `words.ts`. `stage.ts` puts them together |
 | Story skeletons | `library/stories/shapes.ts` |
-| New sound | `engine/audio/sfx.ts` |
-| Music style | `engine/audio/music.ts` |
+| New sound | a real one: `assets/sounds/sources.json`, then run `make.py` there (public domain only). From maths: `src/audio/sfx.ts` |
+| Music style | `src/audio/music.ts` |
+| The sound of the microphone | `src/audio/mic.ts` |
+| Another voice tool | one function in `voice/tts.py`, added to `TOOLS`, then `"tool"` in the voice |
+| The map drawing: camera, light, walls, people, marks, cards | `library/map/` |
+| Look, people, places, things, voices of one channel | the `box/` in the skill of the channel |
 
 After code changes run `npm run typecheck` and `npm test`.
 
@@ -297,28 +346,32 @@ After code changes run `npm run typecheck` and `npm test`.
 TypeScript does everything that must be fast or exact for every frame. Python does the voice and listening. They only exchange files.
 
 ```
-engine/
+src/
   cli.ts        the studio command
   film.ts       loads a script, its characters and settings
+  channel.ts    opens the box of a channel
+  drawing.ts    chooses the drawing style: soft, ink or map
   timeline.ts   voice lengths → exact frames; decides which shots changed
   motion.ts     acting: walking, looking, blinking, gestures, lips
+  pictures.ts   the picture check: cut faces, words on faces, jumping arms
   camera.ts     framing and camera moves for wide and vertical
   frame.ts      draws one frame: place, light, people, weather, colour, words
   text.ts       fonts, captions, title, cards, end card
   render.ts     draws shots in parallel, keeps them, joins the film
   worker.ts     one drawing process
   voice.ts      asks Python for voices, reads mouth movement
-  audio/        synth.ts, sfx.ts, music.ts, mix.ts
+  audio/        synth.ts, sfx.ts (sounds by name), samples.ts (plays the real recordings), music.ts, mic.ts (warm near voice), staging.ts (which sound when), mix.ts
   checks.ts     script mistakes and copyright guard
   originality.ts  compares films
   story.ts      points for the shape of the story
   qc.ts         inspects the finished video
   publish.ts    approvals, notes, subtitles, thumbnail, export
   review.ts     the review page (only on this computer)
-library/        characters, props, places, looks, story shapes
+library/        characters, props, places, looks, story shapes, ink (the comic style), map (the lit model on the desk)
 voice/          tts.py makes lines, listen.py checks them
 settings/       things you can edit
-films/<name>/   film.json, notes, recordings, renders, reports, export
+../videos/<channel>/<name>/   film.json, notes, recordings, renders, reports, export
+../.claude/skills/<channel>/box/   everything that belongs to one channel
 tests/          automatic checks
 docs/           this guide, the plan, work for later, history
 ```
@@ -332,7 +385,7 @@ docs/           this guide, the plan, work for later, history
 | The computer stopped in the middle | Run the same command again. Finished shots are kept |
 | The first voice line takes minutes | Normal. The voice model is loading |
 | Out of memory | Close the browser and other programs, then run it again |
-| New computer | Install Node.js 22.18 or newer, FFmpeg and Python 3.12, run `npm install`, then the two setup lines in `voice/requirements.txt`, then `studio doctor` |
+| New computer | Follow [OFFICE-SETUP.md](OFFICE-SETUP.md): the programs, then `npm ci`, the voice tools from `voice/requirements-exact.txt`, then `studio doctor` |
 
 ## 13. Limits today
 
@@ -341,3 +394,41 @@ docs/           this guide, the plan, work for later, history
 - The free Hindi voices are clear but not very emotional, and breathy sounds (ध, ठ, भ) can come out soft. Your own voice is better.
 - Cows, dogs, people walking by, a train and an auto rickshaw are part of the background only. They cannot act. Fights are not built.
 - One film has not been tested above about one minute. Longer films should work, because sound is mixed scene by scene and shots are drawn one by one, but watch the first long one carefully.
+
+## 14. Channels and the map drawing
+
+### The box of a channel
+
+`../.claude/skills/<channel>/box/`
+
+| Part | What is in it |
+|---|---|
+| `channel.json` | name, drawing style, picture settings, story-teller, voices, how words are spoken, blocked words, music, background |
+| `people/*.json` | people of the channel: clothes, colours, hair, height, voice, job |
+| `places/*.json` | one file for a place: rooms, doors, things, lamps, spots with names, crowds, background sounds |
+| `pieces/*.ts` | things and clue pictures, drawn by code |
+| `samples/*.png` | pictures of all this. Made again with `studio samples <channel>` |
+
+A script opens it with `"channel": "raaz-ka-naksha"`. Two channels never share a box, so they do not look the same. A new channel gets a new skill folder with a new box, and the engine finds it by itself (`studio list`).
+
+### The map drawing
+
+The place of the case is a small model on a wooden desk, seen from above at an angle. It has real light: lamps throw shadows, walls stop light, a power cut makes it dark. People walk by themselves around furniture and through doors, sit, talk with moving lips, and act.
+
+- **A scene goes on.** People stay where they walked to, lamps stay off, marks stay on the map until `clear`.
+- **`studio check`** also walks through the story: names that do not exist, people or marks outside of the picture, a way that does not exist, a walk that is longer than its shot, empty shots, three equal cameras. With a `case` block it checks if every person can be at the places in time and if every clue comes before the answer.
+- **How to write it:** `../.claude/skills/raaz-ka-naksha/references/map-and-shots.md`. All actions with help: `studio show actions --channel raaz-ka-naksha`. All of them in one script: `references/every-move.json` there.
+
+```
+library/map/
+  iso.ts        from metres to the picture
+  textures.ts   wood, marble, grass, cloth ...      walls.ts   wall paint, windows, doors
+  kit.ts        building blocks for things          world.ts   loads a place, sorts it, finds ways
+  light.ts      lamps, shadows, moods of the day    plan.ts    the paper plan
+  dolls.ts      people: clothes, faces, acts        scene.ts   who does what and when
+  stage.ts      paints a frame                      marks.ts   ring, trail, flag, thread ...
+  hud.ts        cards, title, captions              sound.ts   sounds that come from the scene
+  check.ts      looks for mistakes                  samples.ts the sample pictures
+```
+
+**Speed on the home laptop** (4 cores, 8 GB): light and crowds are calculated once for each shot and kept in `cache/light`, then a frame takes about 0.05 to 0.2 seconds. Memory is about 0.5 GB for each of the 3 drawing processes.

@@ -2,6 +2,8 @@
 
 Things we decided to build later. Nothing in this file is built yet.
 
+**27 December 2026:** the user asked for a common story engine and a website. The numbered options are in [STORY-ENGINE-OPTIONS.md](STORY-ENGINE-OPTIONS.md) and wait for the choice of the user. They use parts of both points below: options 15 to 18 and W6 belong to point 1, options 20 to 24 to point 2.
+
 ---
 
 ## 1. Check page before upload

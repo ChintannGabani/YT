@@ -60,7 +60,7 @@ JS and Python share only files (JSON and WAV), never one call per frame. Each pa
 
 ## 5. Folder layout
 
-See section 11 of `ENGINE-GUIDE.md` for every file. In short: `engine/` (code), `library/` (characters, props, places), `settings/`, `voice/` (Python), `films/<name>/` (one folder per film), `tests/`, `docs/` (this file, the guide, pending work, history), `lessons.md`. Rain, fog and lamps live in `engine/frame.ts`, and sound effects in `engine/audio/sfx.ts`.
+See section 11 of `ENGINE-GUIDE.md` for every file. In short: `engine/` (code), `library/` (characters, props, places), `settings/`, `voice/` (Python), `../videos/<channel>/<name>/` (one folder per film), `tests/`, `docs/` (this file, the guide, pending work, history), `lessons.md`. `src/` is the code. Rain, fog and lamps of the story films live in `src/frame.ts`, and sound effects in `src/audio/sfx.ts`. Since 27 December 2026 the layout is the one in 13f.
 
 On 24 December 2026 the user asked for clearer folders. The engine folder was renamed from `YT/` to `engine/` (for a few hours it was called `our-engine/`), so the main code is now in `engine/engine/`, the friend's two kits moved into `friend-examples/`, and the notes moved into `engine/docs/`. The map of everything is `START-HERE.md` in the repo root. On the other PC, move `YT/voice/.venv`, `YT/node_modules` and any `YT/films/<name>/renders` into `engine/` after pulling, or install again with the README steps.
 
@@ -157,7 +157,80 @@ Not done: separate style packs or channels per kind of story, animals and vehicl
 - 3D rendering and big AI models will be slow or impossible here. 2D and 2.5D are fine.
 - Use 24 fps for wide films (about 20% less to render) and 30 fps for Shorts.
 
+## 13b. Research (25 December 2026)
+
+The user said the engine makes very bad videos, then asked for research on everything. Results and the 7-step plan are in `RND.md`. Our way of working is now a skill in `../../.claude/skills/hindi-story-video/`.
+
+- The base stays. A new drawing kit is added next to the old one and chosen with `drawing` (see 13c).
+- Arms and legs are built from bones, not bent from a finished drawing (tested).
+- Captions move into Google's safe box together with the new look.
+- No Blender, no AI video, no new framework, and no characters from free packs.
+
+## 13c. The ink style is built (26 December 2026)
+
+The user said "do this version also" for the ink comic, with "कल की चिट्ठी" (`videos/stories/my-film`) as the first film. So:
+
+- Both styles stay. `"drawing": "soft"` or `"ink"`, or `--drawing ink`. Same script, voice, sound, movement and camera.
+- The code is in `library/ink/`. People use the same bones, poses and moods as before, with their own body shape: smaller head, longer arms and legs, real hands.
+- Line widths are measured in picture pixels, so a face and a far view look drawn with the same pen. Lines change a little 7 times a second. Shadow lines keep their place, so nothing flickers.
+- Places are painted once for each shot, at the size of that shot. This keeps close shots sharp and the render fast.
+- In vertical videos captions, cards and the end card stay inside Google's safe box, and in wide shots people stand above the captions.
+- Drawn in ink so far: village, room, market, ghat, courtyard. The other 11 places are drawn when a story needs them. `check` stops a film that needs a missing one.
+
+## 13d. Better movement and a picture check (26 December 2026)
+
+The user said yes to better movement and allowed clones for learning. Three open projects (all MIT) are in `E:\YouTube\learn-from` on this computer, outside this repo: ClaudeAnimationBase, stick-figure-film-skill, cinecode. We read their guides. No code, character or drawing was copied, and nothing of them was installed or run.
+
+- **Body language** is in `library/characters/feeling.ts`: one entry for each mood with arms, feet, small endless movement, reaction, hands while talking, and walk. A new mood needs an entry there and in `acting.ts` (a test checks this).
+- **Both styles use it.** The movement code is shared.
+- **Feet stay:** when the hips move, both legs are solved again (`plant`), so a standing person never slides.
+- **Nothing jumps:** looks, held things, gestures and sitting down are all blended. Limits are in the tests.
+- **Every frame is still computed from its time only,** also hair and clothes that swing (`drag` looks at the last 0.8 seconds), so drawing in parallel stays safe.
+- **`src/pictures.ts`** checks the pictures without painting them, about 2 seconds for a 2 minute film. It asks the real renderer (`peek`), so it cannot disagree with the video. It gives warnings only.
+
+## 13e. Real sounds (26 December 2026)
+
+The user sent a reel with three sound repos and said to use what is good and safe, with more focus on sound.
+
+- **earshot** (MIT) is used as a workshop, not as a part of the engine. It is installed only in `E:\YouTube\learn-from\earshot-venv` on the home laptop, with its listening models in `earshot-models` (about 2 GB). The engine plays finished files, so the office PC needs only the files in `assets/sounds/`.
+- **Openverse** is a search site for free sounds. Four CC0 recordings came from it. It has a daily limit without an account.
+- **Clipwing Real SFX** is not used. The repo has no licence, and our mixer already places sounds on the exact frame.
+- **Safety check:** earshot's code was read for hidden programs, downloads and code run from text. The basic part has none and never goes online. Its Gemini part is not installed. Its source recordings are listed as CC0.
+- **Test:** earshot's listening model compared 39 old sounds with the new ones, and the new one matched its name better in 35. Wind, breeze, birds, road and sigh were not better, so they stay in maths. A model is not an ear: the user still has to listen.
+- **Loudness:** each real sound is set close to the level of the old one, so the voice stays clear.
+- None of the three can make or improve a voice.
+
+## 13f. One engine, one skill for each channel, and the map drawing (26 and 27 December 2026)
+
+The user chose: one common engine, and a separate Claude skill for every channel. First and only for now: **Raaz Ka Naksha**, one made-up mystery case per video on a map. They saw that a friend's kits use no AI pictures and want the same: everything drawn by code, but detailed and with good light. More code is fine.
+
+- **Folders.** `engine/films/` became `videos/stories/`. `engine/engine/` became `engine/src/`. Videos of a channel are in `videos/<channel>/`. The user approved the clean-up list; the family recordings stayed.
+- **The box.** `src/channel.ts` opens `.claude/skills/<channel>/box/`. Style, voices, people, places and drawing code of a channel live there, not in the engine. So a change for one channel cannot break another one.
+- **Three drawings behind one door.** `src/drawing.ts` gives the renderer: soft, ink, map. Voice, timing, mix, checks and export are common.
+- **Why a model on a desk.** The user rejected flat code shapes and also AI stills moved by code. A model with real lamps, shadows and small true things looks rich, and code is good at exactly that: it stays the same in every shot, the camera can go everywhere, and a mystery needs a map anyway.
+- **Light is calculated, not painted.** Lamps, walls and things give the shadows, so a power cut is one word in the script.
+- **The model proves the case.** Ways and times come from the same plan as the picture. `check` says if somebody cannot walk so far in that time.
+- **Sound from the scene.** `library/map/sound.ts`: left, right, near and far from the camera, and things that need power go silent when the lamps go out.
+- **Voice.** Kokoro stays for now. Voices can be mixed, "…" is a real silence, and a near microphone sound is in the mix. A voice tool that the user chooses later is one function in `voice/tts.py`, or simply files in `voice/recorded/`.
+- **The friend's kits** gave ideas only: one fixed style, a picture change about every 2 to 3 seconds, hook, question and title in the first 13 seconds, name tags, sample sheets. No code and no drawing was copied.
+- **Voice, 27 December.** Nine settings were compared on eight lines with speech recognition. One breath with a longer gap at "…" was understood better (92 %) than separate parts (88 %), so `speak_kokoro` works like this now and says separate parts only when it finds no clear gap. The voice mix and the pitch made almost no difference, so `raaz-narrator` stays `hm_omega*0.65+hm_psi*0.35`, speed 0.95, pitch -1.2. Word times no longer start inside a pause, so a picture "on the word" is exact. These numbers say how clear the voice is, not how beautiful: a more human voice needs another tool.
+
+## 13g. The website Sutradhar (27 December 2026)
+
+The user asked for it before the story engine: one local admin panel for all channels, React in front, Node behind, MongoDB with Compass. Built in `../../website/`, guide in its `README.md`.
+
+- **Folders are the truth, MongoDB is the index.** Claude, the engine and Windows can change files at any time; the website watches the folders. Only old text versions, engine work, history and settings live only in the database.
+- **Small files next to the videos** (`channel.json`, `ideas.json`, `video.json`, `upload/kit.json`) instead of database rows, so they go to the other computer with GitHub.
+- **Delete is always a move** to `videos/_bin/`.
+- **Only fixed engine commands** can be started from the page, one at a time.
+- **Only this computer.** No login, therefore no access from other devices. A phone (W12) would need a password first.
+- **Not built:** upload to YouTube (needs the user's Google account), "Ask Claude" (W8), phone (W12).
+- **Six connections:** a browser allows six to one website. The live connection is open only while a page is visible, or pages stay empty with many tabs.
+- **Windows locks open files.** `server/util.ts` lets go of a playing video before a folder is moved or deleted.
+
 ## 14. Still open
+
+0. **Is the look of the map right?** The user got one picture and a sample of about 32 seconds. No full case before a yes. Also open: the public name of the channel ("Raaz Ka Naksha" is taken as a handle), the detective pair, the next voice tool.
 
 1. What kind of stories does the user want first, and how long?
 2. Acted film or illustrated narration for the first real film?
