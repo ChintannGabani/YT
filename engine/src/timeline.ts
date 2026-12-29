@@ -1,17 +1,21 @@
 // Builds the film's timeline from the voice: every shot lasts as long as its spoken lines need,
 // so picture, captions, mouths and sound effects always line up with the audio.
 import path from 'node:path';
-import type { ActionSpec, TimedAction, TimedLine, TimedShot, Timeline, Word } from './types.ts';
+import fs from 'node:fs';
+import type { ActionSpec, Drawing, TimedAction, TimedLine, TimedShot, Timeline, Word } from './types.ts';
+import { usesBox } from './channel.ts';
 import type { Film } from './film.ts';
 import { spokenText } from './film.ts';
 import { ROOT, StudioError, hashSources, sha, writeJson } from './util.ts';
 
 export interface VoiceResult { key: string; duration: number; words: Word[]; wav: string; mouth: string; recorded: boolean }
 
-let codeHash = '';
+const codeHash: Record<string, string> = {};
 /** Only the code that can change a picture: editing sound, checks or commands never forces a redraw. */
 export const PICTURE_CODE = ['util', 'types', 'film', 'channel', 'timeline', 'motion', 'camera', 'frame', 'drawing', 'text', 'draw', 'letter'].map(f => path.join(ROOT, 'src', `${f}.ts`));
-export const engineHash = () => (codeHash ||= hashSources([...PICTURE_CODE, path.join(ROOT, 'library')], ['.ts']));
+/** The clay drawing has its own code: a change there does not touch the films in the other drawings, and the other way round. */
+const LIB = path.join(ROOT, 'library'), CLAY = [path.join(LIB, 'clay'), path.join(LIB, 'map', 'world.ts')];
+export const engineHash = (drawing: Drawing = 'soft') => (codeHash[drawing === 'clay' ? 'clay' : 'all'] ??= hashSources([...PICTURE_CODE, ...(drawing === 'clay' ? CLAY : fs.readdirSync(LIB).filter(n => n !== 'clay').sort().map(n => path.join(LIB, n)))], ['.ts']));
 
 /** Rough speaking time for a line, used before the real voice exists ("draft" mode). */
 export function estimateLine(text: string, speed = 1): { duration: number; words: Word[] } {
@@ -55,7 +59,7 @@ export function buildTimeline(film: Film, voices: Map<string, VoiceResult> | nul
   const tc = typeof spec.titleCard === 'object' ? spec.titleCard : {}, titleLen = spec.titleCard === false ? 0 : tc.seconds ?? (tc.shot ? 2.4 : 3.2), endSec = spec.endCard ? spec.endCard.seconds ?? 3.4 : 0;
   const shots: TimedShot[] = [], lines: TimedLine[] = [], sceneStarts: number[] = [];
   let draft = false, cursor = 0, frameCursor = 0, index = 0;
-  const code = engineHash();
+  const code = engineHash(film.drawing), boxed = usesBox(film.drawing);
   const allShots = spec.scenes.flatMap((sc, si) => sc.shots.map(sh => ({ sc, si, sh })));
 
   allShots.forEach(({ sc, si, sh }, k) => {
@@ -98,16 +102,17 @@ export function buildTimeline(film: Film, voices: Map<string, VoiceResult> | nul
       if (l.spec.mood) actions.push({ at: ls, who: l.who, do: 'mood', name: l.spec.mood, t: ls });
       if (l.spec.gesture) actions.push({ at: ls, who: l.who, do: l.spec.gesture, t: ls + 0.05 });
     }
-    if (titled && (cold || film.drawing === 'map')) actions.push({ at: 0.1, do: 'sfx', name: 'title', gain: -2, t: 0.1 });
+    const own = film.drawing === 'clay';   // it brings its own sounds for the title and the end
+    if (titled && !own && (cold || film.drawing === 'map')) actions.push({ at: 0.1, do: 'sfx', name: 'title', gain: -2, t: 0.1 });
     for (const a of [...actions]) if (a.do === 'card' && a.style !== 'place' && a.style !== 'letter') actions.push({ at: a.t, do: 'sfx', name: 'pop', gain: -6, t: a.t });
-    if (ends) actions.push({ at: dur - ends, do: 'sfx', name: 'chime', gain: -4, t: dur - ends + 0.2 });
+    if (ends && !own) actions.push({ at: dur - ends, do: 'sfx', name: 'chime', gain: -4, t: dur - ends + 0.2 });
     actions.sort((a, b) => a.t - b.t);
 
     const fadeIn = sh.transition === 'cut' ? 0 : sh.transition === 'fade' || sh.transition === 'dissolve' ? 0.45 : first && cold ? 0 : sceneFirst ? (first ? 0.8 : 0.45) : 0;
     const nextT = allShots[k + 1]?.sh.transition;
     const fadeOut = k === allShots.length - 1 ? 1.1 : nextT === 'fade' || nextT === 'dissolve' || (sceneLast && nextT !== 'cut') ? 0.4 : 0;
     const hash = sha(JSON.stringify({
-      code, sh, prior: shots.filter(s => s.scene === si).map(s => [s.spec.actors, s.actions]), place: sc.place, mood: sc.mood, ...(film.drawing === 'map' ? { box: [film.channel!.hash, film.channel!.box.places[sc.place.type], film.people, sc.actors, sc.crowd, sc.lights, sc.doors, sc.locked, spec.episode], sceneShots: sc.shots.slice(0, sc.shots.indexOf(sh)).map(q => [q.actors, q.actions, q.seconds]) } : {}), look: sc.look ?? spec.look ?? settings.look, cast: film.cast, drawing: film.drawing, frames, fps, format: film.format, fadeIn, fadeOut, first,
+      code, sh, prior: shots.filter(s => s.scene === si).map(s => [s.spec.actors, s.actions]), place: sc.place, mood: sc.mood, ...(boxed ? { box: [film.channel!.hash, film.channel!.box.places[sc.place.type], film.people, sc.actors, sc.crowd, sc.lights, sc.doors, sc.locked, spec.episode], sceneShots: sc.shots.slice(0, sc.shots.indexOf(sh)).map(q => [q.actors, q.actions, q.seconds]) } : {}), look: sc.look ?? spec.look ?? settings.look, cast: film.cast, drawing: film.drawing, frames, fps, format: film.format, fadeIn, fadeOut, first,
       title: titled ? [spec.title, spec.subtitle, titleSec, tc.y] : 0, end: ends ? spec.endCard : 0, caps: [spec.captions, settings.captions], two: settings.animateOnTwos, handheld: settings.handheld,
       lines: shotLines.map(l => [l.id, l.text, l.start - start, l.end - start, l.words, l.mouth ? path.basename(l.mouth) : 'draft']),
       actions, inkLook: film.drawing === 'ink' ? sc.look : undefined,

@@ -25,6 +25,12 @@ Everything in this folder goes to GitHub, and the repo is public. A single file 
 
 The results are in [engine/docs/RND.md](../engine/docs/RND.md), section 4b.
 
+## Look of the horror channel, 29 December 2026
+
+| What | How to use it |
+|---|---|
+| `horror-look/kori-mitti.mp4` | 30 seconds of the clay look for the second channel (`mitti-ke-putle`), in small preview size and **without voice**. Pictures, light and music are made by our own code, some sounds are public domain recordings (`engine/assets/sounds/`). It waits for the user's yes. To make it again: `studio preview kori-mitti --draft` |
+
 ## Older clips
 
 The older tests (sounds, drawing styles, stories, first voices) are still only on the home laptop. They come with the next push from there.

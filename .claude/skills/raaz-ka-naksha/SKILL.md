@@ -1,6 +1,6 @@
 ---
 name: raaz-ka-naksha
-description: Makes videos for the user's Hindi mystery channel "Raaz Ka Naksha" (राज़ का नक्शा) from idea to finished MP4 - one made-up case per video, told on a lit miniature model of the crime place on a detective's desk, with walking people, clue cards, a trail on the map and a fair answer. Use it whenever the user talks about this channel, a case, a mystery, a map video, Master ji, Pihu, suspects, clues, "केस", "नक्शा", "राज़", wants a new episode or Short, a new place, person, thing or clue picture for it, or says one of its videos looks or sounds wrong, even if they do not name the skill. For the older story films (soft and ink drawing) use hindi-story-video instead.
+description: Makes videos for the user's Hindi mystery channel "Raaz Ka Naksha" (राज़ का नक्शा) from idea to finished MP4 - one made-up case per video, told on a lit miniature model of the crime place on a detective's desk, with walking people, clue cards, a trail on the map and a fair answer. Use it whenever the user talks about this channel, a case, a mystery, a map video, Master ji, Pihu, suspects, clues, "केस", "नक्शा", "राज़", wants a new episode or Short, a new place, person, thing or clue picture for it, or says one of its videos looks or sounds wrong, even if they do not name the skill. For ghosts and horror in the town of clay use mitti-ke-putle, for the older story films (soft and ink drawing) use hindi-story-video instead.
 ---
 
 # Raaz Ka Naksha

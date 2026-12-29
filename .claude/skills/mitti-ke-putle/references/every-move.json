@@ -1,0 +1,64 @@
+{
+  "schema": 1, "title": "हर चाल का नमूना", "channel": "mitti-ke-putle", "language": "hi", "format": "wide", "titleCard": false,
+  "logline": "Every action of the clay town once, spelled right, in all eight places. Not a film.",
+  "cast": { "kumhar": { "person": "kumhar" }, "chowkidar": { "person": "chowkidar" }, "meera": { "person": "meera" }, "suresh": { "person": "suresh" }, "dadi": { "person": "dadi" }, "golu": { "person": "golu" }, "kiran": { "person": "kiran" }, "vikas": { "person": "vikas" }, "lala": { "person": "lala" }, "babu": { "person": "babu" }, "raghu": { "person": "raghu" }, "koi": { "person": "koi" } },
+  "endCard": { "text": "आपके घर में रात को कौन जागता है?", "sub": "नीचे लिखिए", "seconds": 3.6 },
+  "scenes": [
+    { "id": "a", "title": "गली", "place": { "type": "gali", "time": "night" }, "mood": "scary",
+      "actors": [{ "who": "chowkidar", "at": [0.2, -6.4], "face": "s", "hold": "lathi", "left": "lalten" }],
+      "shots": [
+        { "id": "time", "seconds": 4, "camera": { "look": "beech", "size": 5, "from": "s", "height": "low", "move": "creep" }, "actions": [{ "at": 0, "who": "chowkidar", "do": "walk", "to": "beech", "style": "tired", "speed": 1.1 }, { "at": 0.3, "do": "time", "text": "रात 2:13", "sub": "पुरानी गली", "dur": 3.4 }] },
+        { "id": "act", "seconds": 3, "camera": { "look": "chowkidar", "size": "half", "from": "front-left" }, "actions": [{ "at": 0.2, "who": "chowkidar", "do": "act", "value": "lift" }, { "at": 0.9, "who": "chowkidar", "do": "mood", "value": "worried" }, { "at": 0.9, "who": "chowkidar", "do": "look", "to": "band-ghar.chain" }] }
+      ] },
+    { "id": "b", "title": "मीरा का घर", "place": { "type": "ghar", "time": "night" }, "mood": "scary", "lights": { "bulb": "off" },
+      "actors": [{ "who": "meera", "at": "andar", "face": "s" }, { "who": "golu", "at": "bistar", "act": "sleep" }, { "who": "suresh", "at": [-1.3, 0.9], "face": "e", "hidden": true }],
+      "shots": [
+        { "id": "letter", "seconds": 4.4, "camera": { "look": "meera", "size": "half", "from": "front-left", "side": "left" }, "actions": [{ "at": 0, "who": "meera", "do": "act", "value": "read", "name": "chitthi" }, { "at": 0.4, "do": "letter", "text": "रात को कोई नाम ले…\nतो पहली बार में मत जाना।", "sub": "दादी", "side": "right", "dur": 3.9 }] },
+        { "id": "door", "seconds": 4, "camera": { "look": "darwaza", "size": 2.7, "from": "s", "move": "push-in" }, "actors": [{ "who": "meera", "at": [1.2, 1.3], "hidden": true }], "actions": [{ "at": 0.8, "do": "door", "to": "darwaza", "value": "ajar", "dur": 2.6 }, { "at": 0.3, "do": "word", "text": "मत खोलना", "dur": 3.4 }] },
+        { "id": "wake", "seconds": 3, "camera": { "look": "golu", "size": 1.6, "from": "left", "height": 1.3 }, "actions": [{ "at": 1.1, "who": "golu", "do": "act", "value": "wake" }, { "at": 1.1, "who": "golu", "do": "mood", "value": "scared" }] },
+        { "id": "bare", "seconds": 3, "camera": { "look": "meera", "size": "hand", "from": "front" }, "actors": [{ "who": "meera", "at": "beech", "face": "s", "hidden": false, "hold": "none", "act": "carry" }], "actions": [{ "at": 1, "who": "meera", "do": "bare", "items": ["handR", "handL"] }] },
+        { "id": "become", "seconds": 3.4, "camera": { "look": "suresh", "size": "half", "from": "front-right" }, "actors": [{ "who": "meera", "hidden": true }], "actions": [{ "at": 0, "who": "suresh", "do": "show" }, { "at": 0, "do": "lights", "to": "bulb", "value": "on" }, { "at": 0.9, "do": "lights", "to": "bulb", "value": "flicker", "name": "low", "dur": 0.9 }, { "at": 1.4, "who": "suresh", "do": "become", "value": "dead" }] },
+        { "id": "window", "seconds": 3, "camera": { "look": "golu", "size": 1.7, "from": "window:khidki", "move": "creep" }, "actors": [{ "who": "suresh", "at": "bahar", "hidden": true }] }
+      ] },
+    { "id": "c", "title": "पुराना कुआँ", "place": { "type": "kuan", "time": "night", "things": [{ "do": "pair-nishan", "id": "nishan", "at": [0.9, 0.9], "face": "s", "n": 7 }], "without": ["baad"] }, "mood": "scary",
+      "actors": [{ "who": "vikas", "at": "raasta", "face": "n", "hold": "torch" }],
+      "shots": [
+        { "id": "swing", "seconds": 4, "camera": { "look": "jhoola", "size": 3.4, "from": "s", "height": "eye", "move": "creep" }, "actions": [{ "at": 0, "do": "hide", "to": "nishan" }, { "at": 0.4, "do": "swing", "to": "jhoola", "value": 1.6, "dur": 3.4 }, { "at": 0.2, "do": "music", "value": "off" }] },
+        { "id": "move", "seconds": 3.4, "camera": { "look": "balti", "size": 1.3, "from": "s", "height": "low" }, "actions": [{ "at": 0.8, "do": "move", "name": "balti", "to": [1.6, 0.45], "turn": 70, "dur": 1.8 }, { "at": 0.8, "do": "sfx", "name": "creak", "to": "kuan" }] },
+        { "id": "show", "seconds": 3.4, "camera": { "look": [0.9, 0.1, 1.4], "size": 2.4, "from": "s", "height": "high" }, "actions": [{ "at": 0.6, "do": "show", "to": "nishan" }] },
+        { "id": "shoulder", "seconds": 3, "camera": { "look": "kuan", "size": 3, "from": "over:vikas" }, "actions": [{ "at": 0.4, "who": "vikas", "do": "act", "value": "freeze" }] }
+      ] },
+    { "id": "d", "title": "बंद हवेली", "place": { "type": "haveli", "time": "night", "weather": "storm" }, "mood": "scary",
+      "actors": [{ "who": "kiran", "at": "beech", "face": "n", "hold": "torch" }, { "who": "koi", "at": [2.95, -2.2], "y": 2.35, "face": "s", "hidden": true }],
+      "shots": [
+        { "id": "camera", "seconds": 4.4, "camera": { "look": "ghadi.dial", "size": 0.9, "from": "s" }, "actions": [{ "at": 1.2, "do": "camera", "look": "kiran", "size": "full", "from": "front-left", "dur": 2 }] },
+        { "id": "lightning", "seconds": 3.6, "camera": { "look": [1.4, 1.6, -0.6], "size": 4.4, "from": "s", "height": "low", "lens": "wide" }, "actions": [{ "at": 1.4, "do": "lightning" }, { "at": 1.35, "who": "koi", "do": "show" }] },
+        { "id": "black", "seconds": 3.4, "camera": { "look": "koi", "size": "full", "from": "front" }, "actors": [{ "who": "koi", "at": "seedhi-ke-neeche", "face": "s", "hidden": false, "act": "hang" }], "actions": [{ "at": 1, "do": "black", "dur": 0.25 }, { "at": 1.1, "who": "koi", "do": "jump", "to": [1.2, 1.9], "face": "s" }, { "at": 1.2, "who": "koi", "do": "act", "value": "tilt" }] },
+        { "id": "run", "seconds": 2.6, "camera": { "look": "kiran", "size": "full", "from": "front", "move": "follow" }, "actions": [{ "at": 0, "who": "kiran", "do": "turn", "to": "s", "dur": 0.2 }, { "at": 0.2, "who": "kiran", "do": "run", "to": "darwaza-andar" }, { "at": 0.4, "do": "shake", "value": 0.8 }, { "at": 0.4, "do": "dim", "value": 0.5, "dur": 1.6 }, { "at": 0.3, "do": "flash" }] }
+      ] },
+    { "id": "e", "title": "मिट्टीपुर स्टेशन", "place": { "type": "station", "time": "night", "weather": "fog" }, "mood": "mystery",
+      "actors": [{ "who": "babu", "at": "bench", "sit": true }, { "who": "raghu", "at": "kinare", "face": "s", "hold": "jholi" }, { "who": "koi", "at": "door", "face": "w" }],
+      "shots": [
+        { "id": "far", "seconds": 3.6, "camera": { "look": "raghu", "size": 5.4, "from": 160, "height": "eye" }, "actions": [{ "at": 1, "who": "raghu", "do": "turn", "to": "koi" }] },
+        { "id": "stand", "seconds": 3, "camera": { "look": "babu", "size": "full", "from": "front-left" }, "actions": [{ "at": 0.8, "who": "babu", "do": "stand" }, { "at": 1.4, "who": "babu", "do": "act", "value": "stop" }] }
+      ] },
+    { "id": "f", "title": "लाला की दुकान", "place": { "type": "dukaan", "time": "night" }, "mood": "mystery",
+      "actors": [{ "who": "lala", "at": "counter-ke-peeche", "face": "s" }, { "who": "vikas", "at": "grahak", "face": "n" }],
+      "shots": [
+        { "id": "over", "seconds": 3, "camera": { "look": "lala", "size": "half", "from": "over:vikas" }, "actions": [{ "at": 0.4, "who": "lala", "do": "hold", "value": "register" }, { "at": 0.4, "who": "lala", "do": "mood", "value": "sly" }] },
+        { "id": "all", "seconds": 3, "camera": { "look": "all", "size": "half", "from": "e" }, "actions": [{ "at": 0.5, "who": "vikas", "do": "act", "value": "point" }] }
+      ] },
+    { "id": "h", "title": "माधो काका का चाक", "place": { "type": "chaak", "time": "night", "without": ["chaak"], "things": [{ "do": "chaak", "id": "pahiya", "at": [0, 0.35], "face": "n", "pot": "chehra" }] }, "mood": "scary",
+      "actors": [{ "who": "kumhar", "at": "chaak-par", "face": "s", "act": "shape" }],
+      "shots": [
+        { "id": "wheel", "seconds": 5, "camera": { "look": [0.03, 0.56, 0.35], "size": 1.06, "from": "s", "height": 0.72, "move": "creep" }, "actions": [{ "at": 0, "who": "kumhar", "do": "act", "value": "press" }, { "at": 1.6, "who": "kumhar", "do": "act", "value": "shape" }, { "at": 1.7, "do": "move", "name": "pahiya", "turn": 540, "dur": 3.1 }] },
+        { "id": "shelf", "seconds": 3.6, "camera": { "look": "ek-putla", "size": 0.7, "from": "s", "height": 0.9, "move": "creep" }, "actions": [{ "at": 0.9, "do": "sfx", "name": "clay", "to": "ek-putla" }, { "at": 1.2, "do": "move", "name": "ek-putla", "turn": 160, "dur": 1.4 }] }
+      ] },
+    { "id": "g", "title": "चौकी", "place": { "type": "chowki", "time": "night" }, "mood": "calm",
+      "actors": [{ "who": "chowkidar", "at": "aag", "face": "s", "left": "none" }, { "who": "golu", "at": "aag-ke-paas", "face": "w" }],
+      "shots": [
+        { "id": "fire", "seconds": 4, "camera": { "look": ["chowkidar", "golu"], "from": "s", "height": 0.9 }, "actions": [{ "at": 0, "who": "chowkidar", "do": "sit" }, { "at": 0, "who": "golu", "do": "sit" }, { "at": 1, "who": "chowkidar", "do": "act", "value": "tell" }] },
+        { "id": "end", "seconds": 4.6, "camera": { "look": "aag", "size": 2.6, "from": "s", "height": "low", "move": "pull-out" } }
+      ] }
+  ]
+}

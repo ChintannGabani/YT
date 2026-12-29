@@ -1,0 +1,68 @@
+// Checks a film in the "clay" drawing before anything is made: names, ways, what the camera can see, how the fright is built.
+import type { Film } from '../../src/film.ts';
+import type { ActionSpec, Timeline } from '../../src/types.ts';
+import { didYouMean } from '../../src/util.ts';
+import { ACTS, STYLES } from './acts.ts';
+import { HOURS } from './light.ts';
+import { AMBIENCE, SFX } from '../../src/audio/sfx.ts';
+import { BEARDS, HAIR, MOODS, OUTFITS, WEARS, type Look } from './people.ts';
+import { HEIGHTS, MOVES, SIZES, Scenes, type Act, type ClayBox, type ClayCamera, type ShotPlan } from './scene.ts';
+import { dot, len, sub, type V3 } from './shape.ts';
+
+type Say = (where: string, text: string) => void;
+/** Every action of the clay drawing with one line of help. The first list needs "who". */
+export const PERSON_ACTIONS: Record<string, string> = {
+  walk: 'goes to a spot, door, thing, person or [x, z]: "to", "via": [..], "speed" (metres in a second), "style": normal, creep, limp, tired, march, "face". Doors on the way open and close by themselves ("value": "open" leaves them open)', run: 'the same, fast', jump: 'is at another place at once: only behind a cut or in the dark', turn: 'turns to a spot, a person or n e s w', look: 'eyes and head go to a spot, thing, person, [x, z], "viewer" or "none", "dur"', act: '"value": one of the acts, "dur" seconds, "name": thing in the hand', mood: '"value": one of the moods', hold: '"value": thing in the right hand or "none", "left": thing in the left hand', sit: 'on the nearest seat', stand: 'stands up',
+  become: '"value": "dead" or "alive": the paint is gone, or it comes back. Change it behind a cut or in a flicker', bare: '"items": parts that lose their paint: handL, handR, arms, feet, chest, face, neck',
+};
+export const CLAY_ACTIONS: Record<string, string> = {
+  show: 'a person ("who") or a thing ("to") is there', hide: 'a person ("who") or a thing ("to") is gone', door: '"to": door or window, "value": open, closed, ajar, half or 0 to 1, "dur": 2.5 = slowly with a creak', lights: '"to": lamp, group, thing in a hand or "all", "value": on, off, low, flicker or 0 to 1.5, "dur"', move: 'a thing moves by itself: "to": [x, z] with "name": thing, "turn": degrees, "y": height, "dur"', swing: 'a thing swings or shakes: "to": thing, "value": strength, "dur"',
+  time: 'card with the clock time: "text": "रात 2:13", "sub": place', word: 'big chalk words: "text", "sub", "y"', letter: 'old paper with writing: "text" (new line = \\n), "sub", "side": left, right, center',
+  camera: 'moves the camera inside the shot: "look", "size", "from", "height", "dur"', shake: 'the picture shakes: "value": strength', lightning: 'lightning, thunder follows', flash: 'only the light of it', dim: 'all lamps get weak: "value": 0 to 1, "dur"', black: 'black picture for "dur" seconds', sfx: '"name": a sound, "to": spot it comes from', music: '"value": on or off',
+};
+const NEEDS_TO = new Set(['walk', 'run', 'jump', 'door', 'turn']), KEYS = {
+  scene: ['id', 'title', 'place', 'mood', 'look', 'ambience', 'music', 'shots', 'actors', 'lights', 'doors', 'locked'], shot: ['id', 'seconds', 'lead', 'hold', 'camera', 'actors', 'lines', 'actions', 'transition', 'captions', 'note', 'beat'], camera: ['look', 'size', 'from', 'height', 'side', 'move', 'amount', 'lens', 'tilt', 'light', 'blur', 'at', 'hand', 'follow'], actor: ['who', 'at', 'face', 'sit', 'act', 'mood', 'hold', 'left', 'hidden', 'style', 'dead', 'y'],
+  action: ['at', 'who', 'do', 'to', 'from', 'via', 'dur', 'speed', 'face', 'value', 'name', 'text', 'sub', 'side', 'style', 'items', 'mood', 'size', 'height', 'look', 'lens', 'turn', 'left', 'gain', 'y', 'prop'], place: ['type', 'time', 'weather', 'things', 'without'],
+}, BARE = ['handL', 'handR', 'arms', 'feet', 'chest', 'face', 'neck'], WEATHER = ['clear', 'cloudy', 'fog', 'rain', 'storm'];
+
+export function checkClay(film: Film, tl: Timeline | null, err: Say, warn: Say) {
+  const { spec } = film, ch = film.channel; if (!ch) { err('film', 'The "clay" drawing needs a channel: write "channel" in film.json.'); return; } const box = ch.box as unknown as ClayBox, things = Object.keys(box.pieces);
+  const known = (w: string, what: string, v: unknown, list: string[]) => { if (v !== undefined && v !== null && !list.includes(String(v))) err(w, `${what} "${v}" does not exist.${didYouMean(String(v), list)} Choices: ${list.join(', ')}`); }, keys = (w: string, o: object, kind: keyof typeof KEYS) => { for (const k of Object.keys(o)) if (!KEYS[kind].includes(k) && !k.startsWith('_')) err(w, `"${k}" is not a known setting here.${didYouMean(k, KEYS[kind])}`); };
+  const cast = Object.keys(film.people), all = [...Object.keys(PERSON_ACTIONS), ...Object.keys(CLAY_ACTIONS)], hand = (w: string, v: unknown) => { if (v === undefined || v === 'none' || v === null) return; known(w, 'Thing', v, things); if (box.pieces[String(v)] && !box.pieces[String(v)].grip) err(w, `"${v}" is not made for a hand. Things for a hand: ${things.filter(k => box.pieces[k].grip).join(', ')}`); };
+  const actor = (w: string, a: Record<string, unknown>) => { keys(w, a, 'actor'); known(w, 'Person', a.who, cast); known(w, 'Act', a.act, Object.keys(ACTS)); known(w, 'Mood', a.mood, MOODS); known(w, 'Way of walking', a.style, STYLES); hand(w, a.hold); hand(w, a.left); };
+  for (const [id, p] of Object.entries(film.people)) { const l = p.look as unknown as Look, w = `cast "${id}"`; known(w, 'Outfit', l.outfit, OUTFITS); known(w, 'Hair', l.hair, HAIR); known(w, 'Beard', l.beard, BEARDS); for (const x of l.wears ?? []) known(w, 'Worn thing', x, WEARS); for (const x of l.bare ?? []) known(w, 'Part without paint', x, BARE); for (const c of [l.skin, l.hairColor, l.eyes, l.lips, ...(l.colors ?? [])]) if (c !== undefined && !/^#[0-9a-f]{6}$/i.test(c)) err(w, `Colour "${c}" must look like #c0504d.`); }
+  for (const sc of spec.scenes) {
+    const sw = `scene "${sc.id}"`; keys(sw, sc, 'scene'); keys(`${sw} › place`, sc.place, 'place'); known(sw, 'Place', sc.place.type, Object.keys(box.places)); known(sw, 'Time', sc.place.time, [...Object.keys(HOURS).filter(h => !['fog', 'storm'].includes(h)), 'dusk', 'morning']); known(sw, 'Weather', sc.place.weather, WEATHER); for (const q of box.places[sc.place.type]?.sounds ?? []) known(`place "${sc.place.type}" › sounds`, 'Background sound', typeof q === 'string' ? q : q.name, Object.keys(AMBIENCE)); for (const q of box.places[sc.place.type]?.life ?? []) known(`place "${sc.place.type}" › life`, 'Sound', q, Object.keys(SFX)); for (const a of (sc.actors ?? []) as unknown as Record<string, unknown>[]) actor(`${sw} › actor "${a.who}"`, a);
+    for (const sh of sc.shots) {
+      const w = `${sw} › shot "${sh.id}"`, cam = (sh.camera ?? {}) as unknown as ClayCamera; keys(w, sh, 'shot'); keys(`${w} › camera`, cam, 'camera'); known(w, 'Camera move', cam.move, MOVES); if (typeof cam.size === 'string') known(w, 'Camera size', cam.size, Object.keys(SIZES)); if (typeof cam.height === 'string') known(w, 'Camera height', cam.height, HEIGHTS); known(w, 'Camera side', cam.side, ['left', 'right', 'center']);
+      for (const a of (sh.actors ?? []) as unknown as Record<string, unknown>[]) actor(`${w} › actor "${a.who}"`, a); for (const l of sh.lines ?? []) { known(`${w} › line "${l.id}"`, 'Mood', l.mood, MOODS); known(`${w} › line "${l.id}"`, 'Gesture', l.gesture, Object.keys(ACTS)); }
+      (sh.actions ?? []).forEach((q: ActionSpec, i) => {
+        const a = q as unknown as Act, aw = `${w} › action ${i + 1} (${a.do})`; keys(aw, a, 'action'); if (!all.includes(a.do)) { err(aw, `Unknown action.${didYouMean(a.do, all)} See: studio show actions --channel ${ch.id}`); return; } if (q.at === undefined) err(aw, 'The action needs "at" (when it happens).'); if (PERSON_ACTIONS[a.do] && !a.who) err(aw, 'Say who does it: "who".'); if (a.who) known(aw, 'Person', a.who, cast); if (NEEDS_TO.has(a.do) && a.to === undefined && !(a.do === 'turn' && a.face !== undefined)) err(aw, 'The action needs "to".');
+        if (a.do === 'act') known(aw, 'Act', a.value, Object.keys(ACTS)); if (a.do === 'mood') known(aw, 'Mood', a.value ?? a.name ?? a.mood, MOODS); if (a.do === 'hold') { hand(aw, a.value ?? a.name ?? a.prop); hand(aw, a.left); if (a.value === undefined && a.left === undefined && a.name === undefined && a.prop === undefined) err(aw, 'Say what: "value": thing for the right hand, or "left".'); } if (a.do === 'bare') for (const b of Array.isArray(a.items) ? a.items : String(a.value ?? 'handR').split(',')) known(aw, 'Part', b.trim(), BARE); if (a.style && (a.do === 'walk' || a.do === 'run')) known(aw, 'Way of walking', a.style, STYLES); if (a.do === 'camera') { if (typeof a.size === 'string') known(aw, 'Camera size', a.size, Object.keys(SIZES)); if (a.value !== undefined) known(aw, 'Camera move', a.value, MOVES); }
+        if (['time', 'word', 'letter'].includes(a.do)) { if (!a.text) err(aw, 'This needs a "text".'); const most = a.do === 'letter' ? 190 : a.do === 'word' ? 34 : 24; if (typeof a.text === 'string' && a.text.length > most) err(aw, `The text is too long to read (${a.text.length} letters). Use at most ${most}.`); }
+      });
+    }
+  }
+  if (!tl) return; const bad = new Set<string>(); try { const s = new Scenes(box, spec.scenes, tl, film.people as never, (shot, text) => { if (!bad.has(text)) { bad.add(text); err(`shot "${shot}"`, text.replace(/^Shot "[^"]*": /, '')); } }); if (!bad.size) { seen(tl, s, warn); fright(film, tl, s, warn); } } catch (e) { err('clay', (e as Error).message); }
+}
+
+/** Where a point is in the picture: -1 .. 1 from left to right and from below to the top, and how far away. */
+const spot = (s: Scenes, p: ShotPlan, q: V3, t: number) => { const e = s.eye(p, t), v = sub(q, e.lens.at), d = dot(v, e.dir), k = Math.tan(e.lens.fov * Math.PI / 360) * Math.max(0.05, d), a = s.format === 'short' ? 9 / 16 : 16 / 9; return { x: dot(v, e.right) / k / a, y: dot(v, e.up) / k, d, high: 2 * k }; };
+/** Does the viewer see what the shot is about? */
+function seen(tl: Timeline, s: Scenes, warn: Say) {
+  let same = 0, last = ''; for (const p of s.plans) {
+    const w = `shot "${p.shot.id}"`, D = p.shot.dur, head = (id: string, t: number) => { const q = p.people.find(z => z.id === id)!, n = s.person(p, q, t, null, false); return { q, n, at: [n.j.head[3], n.j.head[7], n.j.head[11]] as V3 }; };
+    for (const l of p.shot.lines) { const q = p.people.find(z => z.id === l.who), t = (l.start + l.end) / 2 - p.shot.start; if (!q || !s.visible(q, t) || p.cams.some(c => c.spec.from === `pov:${l.who}`)) continue; const h = head(l.who, t), v = spot(s, p, h.at, t); if (v.d < 0 || Math.abs(v.x) > 0.95 || Math.abs(v.y) > 0.95) warn(w, `${q.name} speaks but the face is outside of the picture. Look at "${l.who}", or let the voice come from outside on purpose with "hidden".`); }
+    for (const q of p.people) for (const m of q.moves) if (m.len > 0.5 && m.t0 >= 0 && m.t0 < D && m.t1 > D + 0.5 && !p.shot.spec.note?.includes('cut')) warn(w, `${q.name} still walks when the shot ends (${(m.t1 - D).toFixed(1)} s too long). Good for a cut into the walk; if not, make the shot longer or the way shorter.`);
+    const alive = p.people.filter(q => s.visible(q, Math.min(D * 0.5, 1))); for (let i = 0; i < alive.length; i++) for (let j = 0; j < i; j++) { const a = s.where(alive[i], D * 0.5), b = s.where(alive[j], D * 0.5); if (Math.hypot(a.x - b.x, a.z - b.z) < 0.28 && a.y === b.y) warn(w, `${alive[i].name} and ${alive[j].name} stand inside each other.`); }
+    for (const c of p.cards) if (c.t1 > D + 0.15) warn(w, `The ${c.kind} card is cut off: it needs ${(c.t1 - c.t0).toFixed(1)} s, the shot ends ${(c.t1 - D).toFixed(1)} s too early.`); if (D > 12 && !p.people.some(q => q.moves.length) && p.cards.length + p.cams.length + p.sounds.length < 3) warn(w, `${D.toFixed(0)} seconds with little to see. Cut to a hand, a door, a face, or let something move.`);
+    const c = p.cams[0].spec, sig = JSON.stringify([c.look, c.size, c.from, c.height]); same = sig === last ? same + 1 : 0; last = sig; if (same === 1) warn(w, 'The same camera as in the shot before: the cut jumps. Change the size or the side.');
+  } void tl; void len;
+}
+/** Rules of the fright that can be counted. */
+function fright(film: Film, tl: Timeline, s: Scenes, warn: Say) {
+  if (s.plans.length < 12) return; const sizes = s.plans.map(p => p.cams[0].spec.size ?? 'half'), wide = sizes.filter(z => z === 'far' || z === 'wide' || (typeof z === 'number' && z > 3)).length / sizes.length, near = sizes.filter(z => ['face', 'eyes', 'hand', 'feet', 'thing'].includes(String(z))).length / sizes.length;
+  if (wide < 0.12) warn('film', 'Almost no wide shots. Fear needs empty space around a small person: about one shot in five.'); if (near < 0.2) warn('film', 'Few near shots. Show faces, hands, feet, a chain, a clock: about one shot in three.');
+  const loud = s.plans.flatMap(p => (p.shot.actions as unknown as Act[]).filter(a => a.do === 'sfx' && ['boom', 'door-slam', 'glass-break'].includes(String(a.name))).map(a => p.shot.start + a.t)), min = tl.duration / 60; if (min > 2 && loud.length / min > 1.2) warn('film', `${loud.length} loud hits in ${min.toFixed(1)} minutes. A loud sound works once or twice in a film; silence works every time.`);
+  const first = s.plans.findIndex(p => p.people.some(q => (q.start.dead || q.look.ghost) && (q.start.vis || q.vis.length))); if (first >= 0 && first < s.plans.length * 0.25 && s.plans.length > 24 && s.plans[first].shot.index > 6) warn(`shot "${s.plans[first].shot.id}"`, 'The dead person is seen very early. Show a sign first: grey mud on the floor, a hand, a back.'); void film;
+}

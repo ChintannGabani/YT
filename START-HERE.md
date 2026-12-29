@@ -14,9 +14,14 @@ YouT/
 │   │   ├── SKILL.md                 how to make one of its videos, step by step
 │   │   ├── references/              cases, shots, drawing, voice
 │   │   └── box/                     its own look: people, places, things, clues, voices, colours
+│   ├── mitti-ke-putle/              CHANNEL: horror in a town of clay (मिट्टी के पुतले, working name)
+│   │   ├── SKILL.md                 the same parts as above, for this channel
+│   │   ├── references/              stories, shots and light, drawing, voice, research of other channels
+│   │   └── box/                     its own people, places, things, voices, colours
 │   └── hindi-story-video/           the older story films (soft and ink drawing)
 └── videos/
     ├── raaz-ka-naksha/<case>/       one folder for each video of the channel
+    ├── mitti-ke-putle/<story>/      the horror channel
     └── stories/<film>/              the older story films
 ```
 
@@ -25,6 +30,7 @@ YouT/
 | `OPEN-WEBSITE.cmd` | **Opens the website** for everything below | **Yes, start here** |
 | `videos/` | **Your videos**, one folder for each channel | **Yes** |
 | [raaz-ka-naksha/box/samples/](.claude/skills/raaz-ka-naksha/box/samples/) | Pictures of everything the channel can draw: people, things, clues, places | **Yes, good to look at** |
+| [mitti-ke-putle/box/samples/](.claude/skills/mitti-ke-putle/box/samples/) | The same for the horror channel: people, feelings, things, eight places | **Yes, good to look at** |
 | [CHANNEL-IDEAS.pdf](CHANNEL-IDEAS.pdf), [CHANNEL-IDEAS.md](CHANNEL-IDEAS.md) | 15 channel ideas, best to last, and your own ideas. "Raaz Ka Naksha" comes from here | To read |
 | [STORY-ENGINE-OPTIONS.pdf](STORY-ENGINE-OPTIONS.pdf) | The numbered options of the story engine and the website. You chose Pack C, it is built. How it works now: [engine/docs/STORY-ENGINE.md](engine/docs/STORY-ENGINE.md) | To read |
 | `Hindi-YouTube-15-Ideas.pdf`, `channel-ideas-full-answers/` | The same ideas ranked by ChatGPT, and the three AI answers word for word | Only to compare |
@@ -59,6 +65,7 @@ Deleted things are in `videos/_bin/`. Bring them back on the website under "Bin"
 |---|---|
 | [500-gawah](videos/raaz-ka-naksha/500-gawah/film.json) | the 35-second look sample of Raaz Ka Naksha: `500-gawah-wide-final.mp4` |
 | [case-01-dulhan](videos/raaz-ka-naksha/case-01-dulhan/story/script.md) | the script of the first long video and [three Shorts](videos/raaz-ka-naksha/case-01-dulhan/story/shorts.md). Waits for your yes. No video yet |
+| [kori-mitti](videos/mitti-ke-putle/kori-mitti/film.json) | the 30-second look sample of the horror channel, without voice: `kori-mitti-wide-preview.mp4`, or on any PC [test-samples/horror-look/kori-mitti.mp4](test-samples/horror-look/kori-mitti.mp4). Waits for your yes |
 | [my-film-30s](videos/stories/my-film-30s/film.json), [my-film](videos/stories/my-film/film.json) | कल की चिट्ठी, the older ink and soft versions |
 
 The sample films `aadhi-chhatri`, `aakhri-diya` and `aakhri-laltain` are in `videos/stories/`. Finished videos stay on the computer that made them.
@@ -76,7 +83,7 @@ The sample films `aadhi-chhatri`, `aakhri-diya` and `aakhri-laltain` are in `vid
 | Folder | What it is |
 |---|---|
 | `src/` | the main code |
-| `library/` | drawing: `map/` (the lit model on the desk), `ink/`, characters, places, props |
+| `library/` | drawing: `map/` (the lit model on the desk), `clay/` (the town of clay), `ink/`, characters, places, props |
 | `voice/` | speaks with the two free voice tools, finds the time of every word and moves the lips. About 3,700 files of tools, which is normal. `voice/models/` is for Libra and Maya 2 (not on GitHub) |
 | `settings/` | normal settings, how names are spoken, rights |
 | `assets/` | fonts, sound recordings and their source lists |

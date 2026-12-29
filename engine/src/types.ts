@@ -3,7 +3,7 @@
 
 export type Format = 'wide' | 'short';
 export type Quality = 'preview' | 'final';
-export type Drawing = 'soft' | 'ink' | 'map';
+export type Drawing = 'soft' | 'ink' | 'map' | 'clay';
 export type TimeOfDay = 'dawn' | 'morning' | 'day' | 'evening' | 'dusk' | 'night';
 export type Weather = 'clear' | 'cloudy' | 'rain' | 'storm' | 'fog';
 
@@ -35,8 +35,8 @@ export interface CharacterDNA {
 
 export interface CastEntry {
   character?: string; dna?: Partial<CharacterDNA>; voice?: string | VoiceProfile;
-  person?: string;            // map drawing: a person from the box of the channel (box/people)
-  look?: Record<string, unknown>;   // map drawing: a new person, or changes to "person" (see library/map/dolls.ts, Look)
+  person?: string;            // map and clay drawing: a person from the box of the channel (box/people)
+  look?: Record<string, unknown>;   // map and clay drawing: a new person, or changes to "person" (see Look in library/map/dolls.ts or library/clay/people.ts)
   name?: string;              // name on tags and cards
 }
 

@@ -1,0 +1,354 @@
+{
+ "schema": 1,
+ "title": "कोरी मिट्टी",
+ "subtitle": "मिट्टी के पुतले",
+ "channel": "mitti-ke-putle",
+ "language": "hi",
+ "format": "wide",
+ "logline": "Look sample, about 28 seconds. The old potter paints the living and leaves the dead grey. In the lane the watchman walks past a house where nobody has lived for twenty years, and somebody looks after him.",
+ "cast": {
+  "kumhar": {
+   "person": "kumhar"
+  },
+  "chowkidar": {
+   "person": "chowkidar"
+  },
+  "koi": {
+   "person": "koi"
+  }
+ },
+ "titleCard": {
+  "shot": "k7",
+  "seconds": 3
+ },
+ "scenes": [
+  {
+   "id": "a",
+   "title": "माधो काका का चाक",
+   "mood": "scary",
+   "place": {
+    "type": "chaak",
+    "time": "night",
+    "without": [
+     "chaak"
+    ],
+    "things": [
+     {
+      "do": "chaak",
+      "id": "pahiya",
+      "at": [
+       0,
+       0.35
+      ],
+      "face": "n",
+      "pot": "chehra"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "who": "kumhar",
+     "at": "chaak-par",
+     "face": "s",
+     "act": "shape"
+    }
+   ],
+   "shots": [
+    {
+     "id": "k1",
+     "beat": "hook",
+     "seconds": 6.6,
+     "lead": 2.1,
+     "camera": {
+      "look": [
+       0.03,
+       0.56,
+       0.35
+      ],
+      "size": 1.06,
+      "from": "s",
+      "height": 0.72,
+      "move": "creep"
+     },
+     "lines": [
+      {
+       "who": "kumhar",
+       "text": "जो ज़िंदा है, उस पर मैं रंग करता हूँ।"
+      }
+     ],
+     "actions": [
+      {
+       "at": 0,
+       "who": "kumhar",
+       "do": "act",
+       "value": "press"
+      },
+      {
+       "at": 1.6,
+       "who": "kumhar",
+       "do": "act",
+       "value": "shape"
+      },
+      {
+       "at": 1.75,
+       "do": "move",
+       "name": "pahiya",
+       "turn": 540,
+       "dur": 4.3
+      }
+     ]
+    },
+    {
+     "id": "k2",
+     "seconds": 3.6,
+     "lead": 0.7,
+     "camera": {
+      "look": [
+       -0.95,
+       1.33,
+       -1.86
+      ],
+      "size": 0.56,
+      "from": "s",
+      "height": 1.4,
+      "move": "right",
+      "amount": 2.2
+     },
+     "lines": [
+      {
+       "who": "narrator",
+       "text": "और जो नहीं है…"
+      }
+     ],
+     "hold": 1.2
+    },
+    {
+     "id": "k3",
+     "seconds": 3.6,
+     "lead": 0.8,
+     "camera": {
+      "look": "kumhar",
+      "size": "half",
+      "from": "front-left",
+      "height": 0.95,
+      "move": "creep"
+     },
+     "lines": [
+      {
+       "who": "kumhar",
+       "text": "वो… कोरी मिट्टी है।"
+      }
+     ],
+     "actions": [
+      {
+       "at": 0.5,
+       "who": "kumhar",
+       "do": "look",
+       "to": "viewer"
+      }
+     ],
+     "hold": 0.8
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "title": "गली, रात दो बजे",
+   "mood": "scary",
+   "place": {
+    "type": "gali",
+    "time": "night",
+    "weather": "fog"
+   },
+   "actors": [
+    {
+     "who": "chowkidar",
+     "at": [
+      0.2,
+      -7.2
+     ],
+     "face": "s",
+     "hold": "lathi",
+     "left": "lalten"
+    }
+   ],
+   "shots": [
+    {
+     "id": "k4",
+     "seconds": 4,
+     "camera": {
+      "look": [
+       0.1,
+       -3.0
+      ],
+      "size": 5.6,
+      "from": "front",
+      "height": "low",
+      "move": "creep",
+      "light": 1.3
+     },
+     "actions": [
+      {
+       "at": 0,
+       "who": "chowkidar",
+       "do": "walk",
+       "to": [
+        0,
+        -4.2
+       ],
+       "speed": 0.8,
+       "style": "tired"
+      },
+      {
+       "at": 0.3,
+       "do": "time",
+       "text": "रात 2:13",
+       "sub": "मिट्टीपुर, पुरानी गली",
+       "dur": 3.5
+      }
+     ]
+    },
+    {
+     "id": "k5",
+     "seconds": 5.8,
+     "camera": {
+      "look": [
+       -2.9,
+       1.44,
+       -4.29
+      ],
+      "size": 1.16,
+      "from": "e",
+      "height": 1.44,
+      "move": "creep",
+      "light": 0.7
+     },
+     "lines": [
+      {
+       "who": "narrator",
+       "text": "इस घर में… बीस साल से कोई नहीं रहता।"
+      }
+     ],
+     "actors": [
+      {
+       "who": "chowkidar",
+       "at": [
+        -1.45,
+        -3.05
+       ],
+       "face": "n",
+       "hold": "lathi",
+       "left": "lalten"
+      },
+      {
+       "who": "koi",
+       "at": "khidki-ke-andar",
+       "hidden": true
+      }
+     ],
+     "actions": [
+      {
+       "at": 0,
+       "do": "lights",
+       "to": "lalten",
+       "value": 1.5,
+       "dur": 0.1
+      },
+      {
+       "at": 0,
+       "who": "chowkidar",
+       "do": "walk",
+       "to": [
+        -1.0,
+        -8.4
+       ],
+       "speed": 0.85,
+       "style": "tired"
+      },
+      {
+       "at": 1.5,
+       "who": "koi",
+       "do": "show"
+      },
+      {
+       "at": 3.1,
+       "who": "koi",
+       "do": "look",
+       "to": [
+        -1.0,
+        -8.4
+       ]
+      }
+     ],
+     "note": "cut into the walk: he covers the window, and when he is gone somebody stands there"
+    },
+    {
+     "id": "k6",
+     "seconds": 2.8,
+     "camera": {
+      "look": "chowkidar",
+      "size": "face",
+      "from": "w",
+      "move": "creep"
+     },
+     "actors": [
+      {
+       "who": "chowkidar",
+       "at": [
+        -0.9,
+        -6.1
+       ],
+       "face": "n",
+       "hold": "lathi",
+       "left": "lalten"
+      },
+      {
+       "who": "koi",
+       "hidden": true
+      }
+     ],
+     "actions": [
+      {
+       "at": 0,
+       "who": "chowkidar",
+       "do": "mood",
+       "value": "calm"
+      },
+      {
+       "at": 0.7,
+       "who": "chowkidar",
+       "do": "mood",
+       "value": "shock"
+      },
+      {
+       "at": 0.9,
+       "who": "chowkidar",
+       "do": "look",
+       "to": "band-ghar.window"
+      },
+      {
+       "at": 1.1,
+       "do": "lights",
+       "to": "lalten",
+       "value": "low",
+       "dur": 1
+      }
+     ]
+    },
+    {
+     "id": "k7",
+     "seconds": 3
+    }
+   ]
+  }
+ ],
+ "thumbnail": {
+  "shot": "k1",
+  "text": "कोई है?"
+ },
+ "youtube": {
+  "title": "कोरी मिट्टी",
+  "description": "",
+  "tags": []
+ }
+}

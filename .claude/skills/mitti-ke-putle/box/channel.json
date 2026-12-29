@@ -1,0 +1,36 @@
+{
+  "name": "Mitti Ke Putle",
+  "about": "Horror stories from a small handmade town of clay, told by the old potter who makes the people. The living are painted. The dead are bare grey clay.",
+  "drawing": "clay",
+  "language": "hi",
+  "format": "wide",
+  "story": "horror",
+  "host": "kumhar",
+  "style": {
+    "animateOnTwos": true,
+    "mic": "close",
+    "handheld": 1,
+    "captions": { "burn": true, "size": 58, "style": "plain", "color": "#f6ead2", "highlight": "#ffae4d" }
+  },
+  "narrator": "kumhar",
+  "voices": {
+    "kumhar": { "speed": 0.86, "pitch": -2.2 },
+    "chowkidar": { "speed": 0.9, "pitch": -1.6 },
+    "meera": { "speed": 0.97, "pitch": 0.6 },
+    "dadi": { "speed": 0.86, "pitch": -1.8 },
+    "golu": { "speed": 1.0, "pitch": 3 },
+    "chutki": { "speed": 1.0, "pitch": 3.6 },
+    "suresh": { "speed": 0.97, "pitch": -0.4 },
+    "young-man": { "speed": 1.02, "pitch": 1.2 },
+    "young-woman": { "speed": 1.0, "pitch": 1.4 },
+    "madam": { "speed": 0.93, "pitch": -0.4 },
+    "lala": { "speed": 0.92, "pitch": -2.2 },
+    "man": { "speed": 0.96 },
+    "dead-woman": { "speed": 0.8, "pitch": -0.6 },
+    "dead-man": { "speed": 0.78, "pitch": -2.6 }
+  },
+  "pronunciation": {},
+  "skin": { "text": "#f6ead2", "lamp": "#ffae4d", "dead": "#a9b4b6" },
+  "words": { "host": "माधो काका", "town": "मिट्टीपुर" },
+  "music": { "mood": "scary", "volume": 0.5 }
+}

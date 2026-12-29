@@ -22,10 +22,13 @@ export interface ChannelFile {
   voices?: Record<string, VoiceProfile>; narrator?: string;             // voices of this channel; narrator = the voice that tells the story
   pronunciation?: Record<string, Fix>; skin?: Record<string, string>; words?: Record<string, string>; music?: { mood?: string; tempo?: number; instruments?: string[]; volume?: number };
   air?: Record<string, number>;
+  host?: string;                        // clay drawing: the person who shows the acts and moods on the sample sheets
 }
 export interface Box { pieces: Record<string, Piece>; walls: Record<string, WallPaint>; clues: Record<string, Clue>; places: Record<string, PlaceDef>; people: Record<string, Person>; version: string }
 export interface Channel extends ChannelFile { id: string; dir: string; hash: string; readonly box: Box }
 
+/** These drawings take their people, places and things from the box of a channel. The others use the common library. */
+export const usesBox = (d: Drawing) => d === 'map' || d === 'clay';
 export const listChannels = (): string[] => (fs.existsSync(SKILLS) ? fs.readdirSync(SKILLS).filter(n => fs.existsSync(path.join(SKILLS, n, 'box', 'channel.json'))).sort() : []);
 const files = (dir: string, end: string) => (fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith(end)).sort() : []);
 const open = new Map<string, Channel>(), need = createRequire(import.meta.url);

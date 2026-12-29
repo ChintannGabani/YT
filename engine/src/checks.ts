@@ -6,6 +6,8 @@ import type { Film } from './film.ts';
 import { recordingFor } from './voice.ts';
 import { buildTimeline, estimateLine } from './timeline.ts';
 import { checkMap } from '../library/map/check.ts';
+import { checkClay } from '../library/clay/check.ts';
+import { usesBox } from './channel.ts';
 import type { ActionSpec, SceneSpec, ShotSpec } from './types.ts';
 import { GESTURES, MOODS, POSE_NAMES } from '../library/characters/acting.ts';
 import { FACES, FACIAL_HAIR, HAIR_STYLES, OUTFIT_STYLES, PATTERNS } from '../library/characters/draw.ts';
@@ -39,7 +41,7 @@ export function checkFilm(film: Film): Issue[] {
   }
   known('film', 'Sounds', spec.sounds, ['real', 'made']); known('film', 'Look', spec.look, Object.keys(LOOKS)); known('settings/style.json', 'Look', film.settings.look, Object.keys(LOOKS));
   for (const [id, dna] of Object.entries(film.cast)) { for (const x of dna.extras ?? []) known(`cast "${id}"`, 'Worn thing', x, WORN); known(`cast "${id}"`, 'Facial hair', dna.facialHair, FACIAL_HAIR); known(`cast "${id}"`, 'Pattern', dna.outfit.pattern, PATTERNS); known(`cast "${id}"`, 'Face', dna.face, FACES); if (dna.accent !== undefined && !/^#[0-9a-f]{6}$/i.test(dna.accent)) err(`cast "${id}"`, `Colour "accent": "${dna.accent}" must look like #c0504d.`); }
-  const map = film.drawing === 'map', ids = new Set<string>(), lineIds = new Set<string>(), cast = Object.keys(map ? film.people : film.cast); let narr = 0, talk = 0, sameFraming = 0, lastFraming = '';
+  const map = usesBox(film.drawing), ids = new Set<string>(), lineIds = new Set<string>(), cast = Object.keys(map ? film.people : film.cast); let narr = 0, talk = 0, sameFraming = 0, lastFraming = '';
   spec.scenes.forEach((sc: SceneSpec, si) => {
     const sw = `scene "${sc.id ?? si + 1}"`; if (!sc.id) err(sw, 'Every scene needs an "id".'); if (!map) keys(sw, sc, 'scene');
     if (!sc.place?.type) { err(sw, 'The scene needs a "place" with a "type".'); return; }
@@ -74,7 +76,7 @@ export function checkFilm(film: Film): Issue[] {
       if (cam.framing === lastFraming) sameFraming++; else sameFraming = 0; lastFraming = cam.framing ?? 'wide'; if (sameFraming === 3) warn(w, `Four "${lastFraming}" shots in a row. Change the camera to keep it alive.`);
     });
   });
-  if (map) { let tl = null; try { if (!out.some(i => i.level === 'error')) tl = buildTimeline(film, null, false); } catch (e) { if (e instanceof StudioError) err('timing', e.message); else throw e; } checkMap(film, tl, err, warn); }
+  if (map) { let tl = null; try { if (!out.some(i => i.level === 'error')) tl = buildTimeline(film, null, false); } catch (e) { if (e instanceof StudioError) err('timing', e.message); else throw e; } (film.drawing === 'clay' ? checkClay : checkMap)(film, tl, err, warn); }
   if (out.some(i => i.level === 'error')) return out;
   // ---- timing (needs a valid script)
   try {

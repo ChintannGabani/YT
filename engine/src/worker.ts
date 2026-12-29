@@ -1,6 +1,7 @@
 // One drawing process. The main program starts a few of these; each draws whole shots and pipes them to FFmpeg.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import type { Drawing, Format, Quality, Timeline } from './types.ts';
 import { loadFilm } from './film.ts';
 import { makeRenderer, type Painter } from './drawing.ts';
@@ -27,7 +28,7 @@ async function drawShot(index: number, out: string) {
 
 process.on('message', async (m: { type: string; init?: Init; index?: number; out?: string }) => {
   try {
-    if (m.type === 'init') { init = m.init!; tl = readJson<Timeline>(init.timeline); r = makeRenderer(loadFilm(init.film, { format: init.format, drawing: init.drawing }), tl, init.quality, mouthSource()); process.send!({ type: 'ready' }); }
+    if (m.type === 'init') { init = m.init!; if (init.drawing === 'clay') try { os.setPriority(os.constants.priority.PRIORITY_BELOW_NORMAL); } catch { /* not allowed here: then it runs like the others */ } tl = readJson<Timeline>(init.timeline); r = makeRenderer(loadFilm(init.film, { format: init.format, drawing: init.drawing }), tl, init.quality, mouthSource()); process.send!({ type: 'ready' }); }
     if (m.type === 'shot') { await drawShot(m.index!, m.out!); process.send!({ type: 'done', index: m.index }); }
     if (m.type === 'end') process.exit(0);
   } catch (e) { process.send!({ type: 'error', error: (e as Error).message, stack: (e as Error).stack }); }

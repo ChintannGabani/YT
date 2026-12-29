@@ -267,9 +267,23 @@ The user's order at 16:31: an own idea beside the ten ideas ("dont need to like 
 - **What the real helpers found:** in my own "good" test stories they found real mistakes (a wrong number from a verse, a sentence about the moon that is not true, an answer that proves nothing in Hindi). In the bride story: 99 points became 77 with one stop sign, because nobody calls the phone of the missing bride, and ten lines have wrong or stiff Hindi.
 - **Limits.** The sources helper reads only the pages on the card. A gods story still needs the eyes of the user or somebody who knows the book. All readers are Claude, so they can miss the same thing. Real people and the YouTube curve stay the better test. No complete new story was written with it yet.
 
+## 13j. The second channel: horror, and the clay drawing (29 December 2026)
+
+The user: "i want to make accurate there are common engine and channel wise skill also so i have one channel hear for now so i want to add another one for the horror channel". Asked for: research of the visuals channel by channel, a complete new skill, and the channel in the website like the first one.
+
+- **Research first.** 25 Hindi horror videos and their channels, looked at by preview pictures: [research.md](../../.claude/skills/mitti-ke-putle/references/research.md). Most are flat 2D, a wave of new ones is 3D or drawn by code, many share the same white head and the same "7 rules".
+- **The look: a handmade town of clay.** Eye level, one lamp, real shadows, fog. Chosen because hardly anybody in Hindi horror has it, because clay is a thing that code draws well (light, dents, finger marks), and because it is far away from the map of the first channel.
+- **The law of the town** is the sign of the channel: the living are painted clay, the dead are bare grey clay with two thumb holes for eyes. No blood is needed, which also fits to the rules for ads.
+- **The story-teller is a potter.** The first plan was a night watchman with a lantern. On the same day we found two much watched new videos with exactly that, so he became a normal person of the town. A potter as host was not found anywhere.
+- **Own 3D code instead of Blender.** `library/clay/` calculates everything on the processor, in TypeScript, with no new package. This is more than the "no 3D renderer" of section 2: it was needed for light and shadow at eye level. The user decides with the look sample if it stays.
+- **Common for all channels** are only: the fourth drawing style, new sounds (wheel, clay, howl, stick, blow, flame, scratch), and lower priority of the drawing processes, so that the computer stays usable.
+- **State:** skill, box (15 people, more than 85 things, 8 places), check, sample pictures, tests and website entry are ready. The look sample `kori-mitti` (about 30 seconds, without voice) waits for the user's yes. No long film before that.
+
 ## 14. Still open
 
 0. **Is the look of the map right?** The user got one picture and a sample of about 32 seconds. No full case before a yes. Also open: the public name of the channel ("Raaz Ka Naksha" is taken as a handle), the detective pair.
+
+0b. **Is the clay look right?** Sample `videos/mitti-ke-putle/kori-mitti`. Also open: the public name (`Mitti Ke Putle` is a working name), the potter as story-teller of every video, the voices.
 
 1. What kind of stories does the user want first, and how long?
 2. Acted film or illustrated narration for the first real film?

@@ -3,6 +3,7 @@
 // people and words as the real video, but it paints nothing, so a two-minute film takes seconds.
 import type { Film } from './film.ts';
 import type { Timeline } from './types.ts';
+import { usesBox } from './channel.ts';
 
 import { newCanvas } from './draw.ts';
 import { Renderer } from './frame.ts';
@@ -28,7 +29,7 @@ const NOTE: Record<FlawKind, (who: string) => string> = {
 };
 
 export function checkPictures(film: Film, tl: Timeline, only?: string[]): Flaw[] {
-  if (film.drawing === 'map') return [];   // the map drawing has its own look at every shot: library/map/check.ts, part of "studio check"
+  if (usesBox(film.drawing)) return [];   // the map and the clay drawing have their own look at every shot: check.ts in library/map and library/clay, part of "studio check"
   const R = new Renderer(film, tl, 'preview', () => ({ open: 0, wide: 0, round: 0 })), out: Flaw[] = [], short = tl.format === 'short', asp = short ? 9 / 16 : 16 / 9, PW = short ? 180 : 320, PH = Math.round(PW / asp), cv = newCanvas(PW, PH), c = cv.getContext('2d', { willReadFrequently: true } as never) as ReturnType<typeof cv.getContext>;
   const name = (id: string) => film.cast[id]?.name ?? id; let before: { id: string; scene: number; cx: number; cy: number; vh: number; who: string } | null = null;
   tl.shots.forEach((shot, i) => {

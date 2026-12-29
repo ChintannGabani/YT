@@ -2,7 +2,7 @@
 
 This engine turns a **script file** into a **finished Hindi animated video**: voice, moving characters, lip movement, captions, music, sound effects, thumbnail and subtitles. Everything runs on your own computer and is free to use.
 
-**One engine, many channels.** Each channel has its own skill with a box of its own people, places, things, voices and colours (section 14). Sections 4 to 8 are about the story films in soft and ink. For the map mysteries read section 14 and the skill `raaz-ka-naksha`.
+**One engine, many channels.** Each channel has its own skill with a box of its own people, places, things, voices and colours (section 14). Sections 4 to 8 are about the story films in soft and ink. For the map mysteries read section 14 and the skill `raaz-ka-naksha`, for the clay horror stories section 14 and the skill `mitti-ke-putle`.
 
 You give the idea. Claude writes the script. The engine makes the film. You watch it and say what to change.
 
@@ -67,7 +67,7 @@ Three sample films are included. All are original stories made to test the engin
 | `studio new my-film --title "नाम" --shape kindness` | the same, but with a full story skeleton: 12 shots with hints in `[ ]` to replace |
 | `studio story my-film` | does the story grab, keep moving and pay off? Gives points out of 100 and says what to fix |
 | `studio new my-case --channel raaz-ka-naksha` | a new video of a channel, with a working map script |
-| `studio samples raaz-ka-naksha` | draws pictures of everything in the box of a channel. Add a name (`people`, `things`, `clues`, `acts`, `outfits` or a place) for only that one |
+| `studio samples raaz-ka-naksha` | draws pictures of everything in the box of a channel. Add a name (`people`, `things`, `clues`, `acts`, `outfits`, for a clay channel also `moods` and `cards`, or a place) for only that one |
 | `studio list` | the channels, your films and what you approved |
 | `studio show characters` | what scripts can use. Also: moods, gestures, poses, props, worn, places, sounds, music, camera, voices, looks (clothes and hair), style (picture looks), shapes, beats, cards. With `--channel <name>`: people, places, spots, things, clues, walls, acts, outfits, actions, camera, voices |
 | `studio character maa` | picture of a character in every mood |
@@ -383,7 +383,7 @@ src/
   cli.ts        the studio command
   film.ts       loads a script, its characters and settings
   channel.ts    opens the box of a channel
-  drawing.ts    chooses the drawing style: soft, ink or map
+  drawing.ts    chooses the drawing style: soft, ink, map or clay
   timeline.ts   voice lengths → exact frames; decides which shots changed
   motion.ts     acting: walking, looking, blinking, gestures, lips
   pictures.ts   the picture check: cut faces, words on faces, jumping arms
@@ -403,7 +403,7 @@ src/
   qc.ts         inspects the finished video
   publish.ts    approvals, notes, subtitles, thumbnail, export
   review.ts     the review page (only on this computer)
-library/        characters, props, places, looks, story shapes, ink (the comic style), map (the lit model on the desk)
+library/        characters, props, places, looks, story shapes, ink (the comic style), map (the lit model on the desk), clay (the handmade town at eye level)
 voice/          speak.py speaks with Libra and Maya 2 and checks the lines, tts.py finds the word times, listen.py checks a film
 settings/       things you can edit
 ../videos/<channel>/<name>/   film.json, notes, recordings, renders, reports, export
@@ -432,7 +432,7 @@ docs/           this guide, the plan, work for later, history
 - Cows, dogs, people walking by, a train and an auto rickshaw are part of the background only. They cannot act. Fights are not built.
 - One film has not been tested above about one minute. Longer films should work, because sound is mixed scene by scene and shots are drawn one by one, but watch the first long one carefully.
 
-## 14. Channels and the map drawing
+## 14. Channels, the map drawing and the clay drawing
 
 ### The box of a channel
 
@@ -469,3 +469,28 @@ library/map/
 ```
 
 **Speed on the home laptop** (4 cores, 8 GB): light and crowds are calculated once for each shot and kept in `cache/light`, then a frame takes about 0.05 to 0.2 seconds. Memory is about 0.5 GB for each of the 3 drawing processes.
+
+### The clay drawing
+
+A small town made by hand, seen from inside at the height of our own eyes, by the light of one lamp. It is real 3D, calculated by our own code: no Blender, no graphics card, no AI picture. The horror channel `mitti-ke-putle` uses it.
+
+- **Light.** Lamps throw real shadows, corners are darker, fog hangs in the air, near and far are soft as through a lens. A lantern in a hand is a real lamp. The camera finds the right brightness by itself, so that a face is never lost.
+- **People** are one piece of clay with bones inside. They move twelve times a second, as in a stop-motion film, and the camera moves smoothly. They walk around things, open doors, sit, talk with moving lips and show their feeling in the face.
+- **Paint.** A hand or a whole person can lose the paint (`bare`, `become`). The dead are bare grey clay.
+- **A scene goes on** from shot to shot, as on the map. `studio check` finds names that do not exist, a way that is blocked, a speaker whose face is outside of the picture, walks and cards that need more time than the shot has.
+- **A draft without voice is 6 dB lower** than a film with voice, or the quiet parts would come out much too loud.
+- **How to write it:** `../.claude/skills/mitti-ke-putle/references/shots-and-light.md`. All actions with help: `studio show actions --channel mitti-ke-putle`. All of them in one script: `references/every-move.json` there.
+
+```
+library/clay/
+  shape.ts      points, blocks, pots, tubes         sculpt.ts  clay that melts together
+  surface.ts    plaster, boards, brick, cloth ...   film.ts    the renderer: light, shadow, fog, lens
+  light.ts      hours of the day, kinds of lamps    kit.ts     building blocks for things
+  place.ts      rooms, doors, windows, ways         people.ts  faces, clothes, bones, moods
+  acts.ts       standing, walking, sitting ...      scene.ts   who does what and when, the camera
+  stage.ts      paints a frame, the light meter     words.ts   captions, cards, title in clay
+  sound.ts      sounds that come from the scene     store.ts   keeps finished people and surfaces
+  check.ts      looks for mistakes                  samples.ts the sample pictures
+```
+
+**Speed on the office PC** (i5-6500, 4 cores, 24 GB, no graphics card), measured on 29 December 2026: a preview needs about 5 to 8 minutes for one minute of film, with 3 drawing processes of about 0.4 GB each. In full quality one new picture needs about 2.6 seconds and 0.7 GB, so about 15 to 20 minutes for one minute of film (calculated from single pictures, no full film was made yet). Shots that did not change are kept. `engine/tmp/clay` holds finished people and surfaces and may be deleted at any time.

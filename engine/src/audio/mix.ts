@@ -11,6 +11,7 @@ import { ambienceLoop, playSfx } from './sfx.ts';
 import { microphone } from './mic.ts';
 import { softStaging } from './staging.ts';
 import { mapStaging } from '../../library/map/sound.ts';
+import { clayStaging } from '../../library/clay/sound.ts';
 import { SOUNDS_DIR, useSounds } from './samples.ts';
 import { SR, WavWriter, db, filter, makeBus, readWav, reverb, type Bus, type Out } from './synth.ts';
 
@@ -26,17 +27,19 @@ function speechCurve(n: number, spans: [number, number][], before: number, after
 const at = (env: Float32Array, i: number) => { const x = i / 480, k = Math.floor(x), f = x - k; return env[k] * (1 - f) + (env[k + 1] ?? env[k]) * f; };
 const rms = (b: Bus, n: number) => { let s = 0; for (let i = 0; i < n; i++) s += b.L[i] * b.L[i] + b.R[i] * b.R[i]; return Math.sqrt(s / (2 * Math.max(1, n))); };
 
+/** A clay draft without a voice stays lower: in the finished film the voice carries the loudness, and a quiet scene must sound as quiet as it will be. */
+export const loudnessOf = (film: Film, tl: Timeline) => film.settings.loudness - (tl.draft && film.drawing === 'clay' ? 6 : 0);
 export async function buildAudio(film: Film, tl: Timeline): Promise<AudioReport> {
   const { spec, settings } = film, code = hashSources([path.join(ROOT, 'src', 'audio'), path.join(ROOT, 'library'), ...PICTURE_CODE], ['.ts']);
   const kind = spec.sounds ?? settings.sounds ?? 'real', life = kind === 'real' && settings.life !== false, soundFiles = kind === 'real' ? hashSources([SOUNDS_DIR], ['.json', '.flac', '.ogg']) : ''; useSounds(kind);
   const musicFile = spec.music && spec.music.file ? path.join(film.dir, spec.music.file) : '';
-  const key = sha(JSON.stringify([code, spec.title, spec.music, settings.musicVolume, settings.duckDb, settings.loudness, settings.breaths, kind, life, soundFiles, settings.mic, film.channel ? tl.shots.map(s => s.hash) : 0, tl.format, musicFile && fs.existsSync(musicFile) ? fs.statSync(musicFile).mtimeMs : 0, spec.scenes.map(s => [s.mood, s.music, s.ambience, s.place]), tl.shots.map(s => [s.id, s.start, s.dur, s.actions, s.spec.camera, s.spec.actors, s.lines.map(l => [l.start, l.end, l.wav])])]));
+  const key = sha(JSON.stringify([code, spec.title, spec.music, settings.musicVolume, settings.duckDb, loudnessOf(film, tl), settings.breaths, kind, life, soundFiles, settings.mic, film.channel ? tl.shots.map(s => s.hash) : 0, tl.format, musicFile && fs.existsSync(musicFile) ? fs.statSync(musicFile).mtimeMs : 0, spec.scenes.map(s => [s.mood, s.music, s.ambience, s.place]), tl.shots.map(s => [s.id, s.start, s.dur, s.actions, s.spec.camera, s.spec.actors, s.lines.map(l => [l.start, l.end, l.wav])])]));
   const dir = ensureDir(path.join(film.paths.cache, 'audio')), raw = path.join(dir, `${key}.raw.wav`), out = path.join(dir, `${key}.wav`), info = path.join(dir, `${key}.json`);
   if (fs.existsSync(info) && fs.existsSync(out)) { log.ok('Sound: reused (nothing changed)'); return readJson<AudioReport>(info); }
   log.step('Sound: composing music and mixing');
   let licensed: Float32Array[] | null = null;
   if (musicFile) { const w = path.join(dir, 'music-file.wav'); await ffmpeg(['-i', musicFile, '-ar', String(SR), '-ac', '1', '-c:a', 'pcm_s16le', w]); licensed = [readWav(w)]; }
-  const staging = film.drawing === 'map' ? mapStaging(film, tl) : softStaging(film, tl), writer = new WavWriter(raw); let carry: Bus | null = null, voiceE = 0, otherE = 0, voiceN = 0; const E = { voice: 0, music: 0, effects: 0, background: 0, n: 0 }, sp = { music: 0, effects: 0, background: 0 };
+  const staging = film.drawing === 'map' ? mapStaging(film, tl) : film.drawing === 'clay' ? clayStaging(film, tl) : softStaging(film, tl), writer = new WavWriter(raw); let carry: Bus | null = null, voiceE = 0, otherE = 0, voiceN = 0; const E = { voice: 0, music: 0, effects: 0, background: 0, n: 0 }, sp = { music: 0, effects: 0, background: 0 };
 
   for (let si = 0; si < spec.scenes.length; si++) {
     const sc = spec.scenes[si], shots = tl.shots.filter(s => s.scene === si); if (!shots.length) continue;
@@ -94,11 +97,11 @@ export async function buildAudio(film: Film, tl: Timeline): Promise<AudioReport>
   writer.close();
   // ---- loudness for YouTube: measure, set the level, then a limiter so nothing distorts
   const loud = async (f: string) => { const t = await ffmpeg(['-i', f, '-af', 'ebur128=peak=true', '-f', 'null', '-'], { quiet: false }), s = t.slice(t.lastIndexOf('Summary:')); return { I: parseFloat(/I:\s+(-?[\d.]+|-inf)/.exec(s)?.[1] ?? '-70'), tp: parseFloat(/Peak:\s+(-?[\d.]+|-inf)/.exec(s)?.[1] ?? '-70') }; };
-  let gain = settings.loudness - (await loud(raw)).I, res = { I: -70, tp: 0 };
-  for (let pass = 0; pass < 3; pass++) { await ffmpeg(['-i', raw, '-af', `volume=${gain.toFixed(2)}dB,aresample=192000,alimiter=limit=0.8:attack=4:release=90:level=false,aresample=${SR}`, '-c:a', 'pcm_s16le', out]); res = await loud(out); if (Math.abs(res.I - settings.loudness) < 0.4) break; gain += clamp(settings.loudness - res.I, -4, 4); }
+  const goal = loudnessOf(film, tl); let gain = goal - (await loud(raw)).I, res = { I: -70, tp: 0 };
+  for (let pass = 0; pass < 3; pass++) { await ffmpeg(['-i', raw, '-af', `volume=${gain.toFixed(2)}dB,aresample=192000,alimiter=limit=0.8:attack=4:release=90:level=false,aresample=${SR}`, '-c:a', 'pcm_s16le', out]); res = await loud(out); if (Math.abs(res.I - goal) < 0.4) break; gain += clamp(goal - res.I, -4, 4); }
   fs.rmSync(raw, { force: true });
   const lv = (e: number, n: number) => +(10 * Math.log10(e / Math.max(1, n) + 1e-12)).toFixed(1);
   const report: AudioReport = { file: out, loudness: res.I, truePeak: res.tp, clarity: voiceN ? +(10 * Math.log10((voiceE + 1e-12) / (otherE + 1e-12))).toFixed(1) : null, key, layers: { voiceWhileSpeaking: lv(voiceE, voiceN), musicWhileSpeaking: lv(sp.music, voiceN), effectsWhileSpeaking: lv(sp.effects, voiceN), backgroundWhileSpeaking: lv(sp.background, voiceN), music: lv(E.music, E.n), effects: lv(E.effects, E.n), background: lv(E.background, E.n) } }; writeJson(info, report);
-  log.ok(`Sound ready: ${report.loudness.toFixed(1)} LUFS, peak ${report.truePeak.toFixed(1)} dB${report.clarity === null ? '' : `, voice is ${report.clarity} dB above everything else`}`);
+  log.ok(`Sound ready: ${report.loudness.toFixed(1)} LUFS, peak ${report.truePeak.toFixed(1)} dB${report.clarity === null || tl.draft ? '' : `, voice is ${report.clarity} dB above everything else`}`);
   return report;
 }

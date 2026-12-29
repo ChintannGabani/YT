@@ -1,6 +1,6 @@
 # YouTube animation project: summary and full chats
 
-Last updated on 29 December 2026, 01:52 (Indian time). Start with [the current films](#films-on-this-pc), [the workflow](#how-one-script-becomes-a-video) or [open decisions](#3-what-is-waiting). The dated chats follow Part 1.
+Last updated on 29 December 2026, 19:52 (Indian time). Start with [the current films](#films-on-this-pc), [the workflow](#how-one-script-becomes-a-video) or [open decisions](#3-what-is-waiting). The dated chats follow Part 1.
 
 | Part | When | Where | What |
 |---|---|---|---|
@@ -15,16 +15,18 @@ Last updated on 29 December 2026, 01:52 (Indian time). Start with [the current f
 | 9 | 26 December 10:23 to 28 December 09:58, 2026 | home laptop | Canva check, 15 channel ideas ranked, rejected samples, then Raaz Ka Naksha: one engine with one skill for each channel, the lit map drawn by code, the look sample, the options for a story engine, and the website Sutradhar |
 | 10 | 25 December 10:32 to 28 December 2026 | office PC (Ubuntu) | Pull, new clone, reading the context; then the clone of the 28 December version, tested on Linux, website with MongoDB Atlas, full check, Claude chat on the website, research for a human voice, voice test with six voices |
 | 11 | 28 December 10:00 to 29 December 01:52, 2026 | home laptop | Pull of the office work, scores of the voices, ElevenLabs connected, its plans, the Starter plan and the half price until 31 December, plan for three scripts |
+| 12 | 28 December 17:46 to 29 December 2026 | office PC (Ubuntu) | Help for the pull at home, check of the ElevenLabs work, Kokoro removed completely, the voice system with three tools (page "Voices"), ElevenLabs through Claude Code without a key, then feelings, word check and hard words for every script of every channel; the story engine with your own idea and six kinds; "Explain this page" on every page of the website. A second chat built the horror channel from 17:10 to 19:49 |
 
 **How this file is kept up to date:** the user wants every new chat added here each time, by date and time. The rule is number 10 in `../CLAUDE.md`. New chats go at the end, and Part 1 is corrected at the same time.
 
 **For a new session**
 
 1. Read Part 1 first. If a later part says something different, follow Part 1.
-2. Read `STORY-ENGINE-OPTIONS.md` when the user names a pack or numbers. Read `../../START-HERE.md` (folders), `../CLAUDE.md` (workflow), `../lessons.md` (feedback), `ENGINE-GUIDE.md` (script and commands), `ENGINE-PLAN.md` (decisions), `RND.md` (research) and `PENDING.md` (later work). For a video of the channel, use `../../.claude/skills/raaz-ka-naksha/`; for the older story films `../../.claude/skills/hindi-story-video/`. Check the current code, film and reports for changes since those documents were written.
+2. Read `STORY-ENGINE-OPTIONS.md` when the user names a pack or numbers. Read `../../START-HERE.md` (folders), `../CLAUDE.md` (workflow), `../lessons.md` (feedback), `ENGINE-GUIDE.md` (script and commands), `ENGINE-PLAN.md` (decisions), `RND.md` (research) and `PENDING.md` (later work). For a mystery video use `../../.claude/skills/raaz-ka-naksha/`; for a horror video `../../.claude/skills/mitti-ke-putle/`; for the older story films `../../.claude/skills/hindi-story-video/`. Check the current code, film and reports for changes since those documents were written.
 3. If you only have this file, you do **not** have the engine code. Ask the user for the `engine` folder (called `YT` in the old chats below, and `our-engine` for a few hours) before you change anything.
 4. Do not start new work until the user says yes. Section 3 lists what is waiting.
-5. **On the office PC (Ubuntu):** the new clone is there since 28 December 2026, in `Lto1/YouT`, with fresh tools in the exact versions. All 54 engine tests and 24 website tests pass on Linux, all 22 website pages open without an error, and the preview of `500-gawah` was made by a click on the website (3 min 12 s, 13 of 13 checks). Claude on the website was tested there with the real Claude: question, new story with ten ideas, choose an idea, stop, go on, a small change of the script, yes and take back; the same chat remembers all of it. Not tested: a whole new script, the film, the click on "Open in VS Code". The chats of the stories (`claude.json`, `talk.jsonl`) stay on the computer where they were written.
+5. **On the home laptop, after the next pull:** read [this part](#for-the-home-laptop-after-the-next-pull) first. It says what is new since 29 December, 01:52, and what to do once.
+6. **On the office PC (Ubuntu):** the new clone is there since 28 December 2026, in `Lto1/YouT`, with fresh tools in the exact versions. All 54 engine tests and 24 website tests pass on Linux, all 22 website pages open without an error, and the preview of `500-gawah` was made by a click on the website (3 min 12 s, 13 of 13 checks). Claude on the website was tested there with the real Claude: question, new story with ten ideas, choose an idea, stop, go on, a small change of the script, yes and take back; the same chat remembers all of it. Not tested: a whole new script, the film, the click on "Open in VS Code". The chats of the stories (`claude.json`, `talk.jsonl`) stay on the computer where they were written.
 
 ---
 
@@ -34,7 +36,7 @@ Last updated on 29 December 2026, 01:52 (Indian time). Start with [the current f
 
 **Goal:** faceless YouTube channels with videos made by AI, Hindi first, English later. Every video has a new story. It must look rich and carefully made, follow YouTube's rules, and get better from the user's feedback.
 
-**The plan (decided on 26 December): one common engine and one separate Claude skill for each channel.** The first channel, and the only one for now, is **Raaz Ka Naksha** (राज़ का नक्शा): mystery cases that are told on a lit model of the place, with small people, clues and red routes. Each channel has its own "box" in its skill: colours, voices, drawing things, people, places and sample pictures. The engine opens the box that the film script names, so two channels do not look the same.
+**The plan (decided on 26 December): one common engine and one separate Claude skill for each channel.** The first channel is **Raaz Ka Naksha** (राज़ का नक्शा): mystery cases that are told on a lit model of the place, with small people, clues and red routes. Each channel has its own "box" in its skill: colours, voices, drawing things, people, places and sample pictures. The engine opens the box that the film script names, so two channels do not look the same. **The second channel, horror, is built since 29 December** (working name मिट्टी के पुतले, skill `mitti-ke-putle`): a small town of clay in real light. **Its look waits for the user's yes: see [The second channel](#the-second-channel-horror).**
 
 **Everything is drawn by code. No AI pictures** (decided by the user on 26 December, at night). The user rejected flat code shapes (`daav-pench`) and also AI pictures that were moved by code (the well film). So the new drawing has light, shadow, many small things and people with hands and faces.
 
@@ -42,26 +44,30 @@ Last updated on 29 December 2026, 01:52 (Indian time). Start with [the current f
 YouT/
 ├── OPEN-WEBSITE.cmd, website/               the website "Sutradhar" for all channels
 ├── engine/                                  the same for all channels
-├── .claude/skills/raaz-ka-naksha/           the channel: SKILL.md, references/, box/
+├── .claude/skills/raaz-ka-naksha/           first channel, mysteries: SKILL.md, references/, box/
+├── .claude/skills/mitti-ke-putle/           second channel, horror: the same parts
 ├── .claude/skills/hindi-story-video/        the older story films (soft and ink)
-└── videos/raaz-ka-naksha/500-gawah/         one folder for each video
+├── videos/raaz-ka-naksha/500-gawah/         one folder for each video
+└── videos/mitti-ke-putle/kori-mitti/        the look sample of the horror channel
 ```
 
-**Current work: the first long video, "केस 01: ग़ायब दुल्हन".** Before it came the look sample `500-gawah` (35 seconds, wide); the user said yes to this look on 27 December and wants long videos in this style. On 28 December the script was written through the new story engine: about 12.9 minutes and three Shorts in [case-01-dulhan/story](../../videos/raaz-ka-naksha/case-01-dulhan/story/script.md), 99 points, no stop sign. **It waits for the user's yes** (chat or website). No film before that yes.
+**Current work: the first long video, "केस 01: ग़ायब दुल्हन".** Before it came the look sample `500-gawah` (35 seconds, wide); the user said yes to this look on 27 December and wants long videos in this style. On 28 December the script was written through the new story engine: about 12.9 minutes and three Shorts in [case-01-dulhan/story](../../videos/raaz-ka-naksha/case-01-dulhan/story/script.md), 99 points, no stop sign. **It waits for the user's yes** (chat or website). No film before that yes. **On 29 December the stricter check gave a copy of it 77 points and one stop sign** (nobody calls the phone of the missing bride; no relative in the hospital; ten lines with wrong or stiff Hindi; 14 speaking people). The real files are not changed. The repair waits for the user's yes.
 
 **Plan until 31 December 2026 (agreed on 29 December): first scripts, then their voices.** The user bought the ElevenLabs Starter plan. Until 31 December, voices, music and sound effects made through the ElevenLabs MCP in Claude cost **half the credits**. Tested on 29 December: 30 characters used 15 credits on Eleven v4.
 
 - Credits on 29 December, 01:30: about 39,480. The month ends on 29 January 2027, about 01:15. The user must cancel before that (by 27 January) to avoid the full price of ₹528.
-- Order: 1. the user's yes to the bride script (two proposed fixes: a clearer reason for Aarav about Nani's hospital, and no "like" joke), 2. two more ideas and scripts, 3. one short test line for each person, 4. all voices, two tries for each line, before the evening of 31 December. No voice before the final yes. Pictures and video come after.
+- Order: 1. the user's yes to the bride script (two proposed fixes: a clearer reason for Aarav about Nani's hospital, and no "like" joke), 2. one click on "Let Claude set the feelings" (page "Voices"), then listen to the whole script free with Libra and Maya 2 (they must be installed first), 3. one tool and one voice for each person, 4. the ElevenLabs lines before the evening of 31 December. Two more scripts when the user wants them. No voice that costs credits before the final yes. Pictures and video come after.
 - Only voices made while the plan is paid may be used in videos that earn. The five first test lines were made on the Free plan: only for testing.
+- The bride story in ElevenLabs: about 9,600 credits with feelings, 7,922 without, half of it until 31 December.
 - Speech costs 1 credit for each character (spaces, matras and mood tags count too). The website and the API of ElevenLabs have no discount.
-- **On the office PC the MCP is not connected yet.** Tell Claude there: "Set up ElevenLabs using the guide at https://github.com/elevenlabs/plugin/blob/main/INSTALL.md", then sign in with the same ElevenLabs account in the browser. No key is needed.
+- **The page "Voices" makes ElevenLabs lines through Claude Code** (built on 29 December, the user's yes at 13:10): no API key, half the credits until 31 December. Each PC needs one click on "Connect ElevenLabs" and one sign-in in the browser. The website checks every line and its price before Claude may start it. An API key on the page is only an extra (full price). **It never met the real ElevenLabs yet:** tested with the real Claude Code and a practice server, so make one short line first.
+- **No ElevenLabs connection on the office PC, by the user's wish** (29 December: "dont add mcp for elevan lab right now in office pc"). Claude must not add it there. The user clicks the button when they want it.
 - Scores by measurement (Claude can't hear; five lines, without the sad one): ElevenLabs v4 8.0, Libra 7.6, Maya 2 6.8, Indic-Mio 6.5, Higgs 6.1, Chatterbox 5.8, VoxCPM2 5.6. Voices used in the test: Viraj (narrator), Meher (whisper), Danish Khan (angry), Munni (child), Grandpa Danish (old man), Vidya (planned for the mother).
 - The page `test-samples/voice-test.html` now has seven voices (ElevenLabs without the sad line). It is on GitHub since 29 December, with the ElevenLabs files and, by the user's decision, the older family voice tests in `test-samples/voice-test/`.
 
-**The story engine is built (28 December, Pack C, options 1 to 24).** `studio write …`, guide: [STORY-ENGINE.md](STORY-ENGINE.md). Card, ten titles, question map, script, four fresh viewers, story breaker, repairs, two or three Shorts, one-page report, rule book, exam. 18 and 23 only have a place for numbers until videos are uploaded.
+**The story engine is built (28 December, Pack C, options 1 to 24).** `studio write …`, guide: [STORY-ENGINE.md](STORY-ENGINE.md). Card, ten titles, question map, script, four fresh viewers, story breaker, repairs, two or three Shorts, one-page report, rule book, exam. 18 and 23 only have a place for numbers until videos are uploaded. **Since 29 December, 17:30:** it begins with ten ideas **or with the user's own idea** (nobody searches if that is new), it knows six kinds with an own guide (mystery, horror, gods, family, comedy, facts), gods and facts are compared with their opened source pages, the points are stricter (the writer's notes count half, a reader without notes must find it in the lines), every kind has its own fan among the test viewers, and 10 points and three rules are for the voice. Decisions: `ENGINE-PLAN.md` 13i. No complete new story was written with it yet.
 
-**The website is built (27 December): Sutradhar.** `OPEN-WEBSITE.cmd` opens http://localhost:4400: a local admin panel for all channels, made with React, Node and MongoDB. Ideas, videos by step, player with notes at a second, story editor, upload texts, calendar, files with preview of video and sound, engine buttons with progress, channels, rules, bin and search. The folders are the truth, the database `sutradhar` is only an index. Guide: [website/README.md](../../website/README.md), decisions: `ENGINE-PLAN.md` 13g. **Since 28 December Claude works inside it:** page "Stories", live steps, report, yes / change / ask, one Claude session for each video through the local `claude` program with the user's own login (no API key), "Open in VS Code", Shorts beside the long video, a place for YouTube numbers, and a phone door with a password (port 4410). Tested on the home laptop: 24 automatic tests, all pages, one real question to Claude. Not tested: a real phone, the VS Code link by hand, a whole story or film made only by the website.
+**The website is built (27 December): Sutradhar.** `OPEN-WEBSITE.cmd` opens http://localhost:4400: a local admin panel for all channels, made with React, Node and MongoDB. Ideas, videos by step, player with notes at a second, story editor, upload texts, calendar, files with preview of video and sound, engine buttons with progress, channels, rules, bin and search. The folders are the truth, the database `sutradhar` is only an index. Guide: [website/README.md](../../website/README.md), decisions: `ENGINE-PLAN.md` 13g. **Since 28 December Claude works inside it:** page "Stories", live steps, report, yes / change / ask, one Claude session for each video through the local `claude` program with the user's own login (no API key), "Open in VS Code" (**the user, 29 December: remember this, and plan new features of the website through Claude Code first, an API key only as an extra; rule 11 in `../CLAUDE.md`**), Shorts beside the long video, a place for YouTube numbers, and a phone door with a password (port 4410). **Since 29 December, 18:13, every page explains itself:** the button "Explain this page" on top (key H) opens a big window with a small map of the page, steps with pictures of the real buttons, all features, tips and keys; "Show me on the page" puts a light on the real places. When a page changes, change its words in `website/client/src/help/words.ts`. Tested on the home laptop: 24 automatic tests, all pages, one real question to Claude. Not tested: a real phone, the VS Code link by hand, a whole story or film made only by the website.
 
 **How a video is made**
 
@@ -72,19 +78,26 @@ idea → story engine: script, Shorts, report (user says yes) → film.json → 
 
 - Claude writes the case and the script, and draws a missing thing as code. The engine alone can only use things that already exist.
 - Node.js runs the TypeScript files directly. The engine draws with Canvas, composes music and mixes real recorded sounds. Python makes the voice. FFmpeg writes the film.
-- The engine still speaks with Kokoro. On 28 December the user chose Libra for most lines and Maya 2 for some, and no more Kokoro. They are not connected yet. A file in `voice/recorded/` of a film is always used first.
+- **The voice system is built (29 December): three equal tools, ElevenLabs, Libra and Maya 2. One person = one tool = one voice.** The page "Voices" of a video: test the whole script free, listen in order, good or not good, change the feeling, take another tool, use the chosen sounds in the film. In the terminal: `studio voice`. Decisions: `ENGINE-PLAN.md` 13h, use: [website/README.md](../../website/README.md). ElevenLabs works through Claude Code (`website/server/eleven-claude.ts`). **Tested only with stand-in sounds** (the user wanted the system first, without downloads and voices). No tool is ready on any PC yet: Libra and Maya 2 are not installed, ElevenLabs is not connected.
+- **The same care for every script of every channel (built on 29 December, the user: "for all general change not for only bride story").** It is in the engine, so the website, the terminal and every new channel have it:
+  - **Feelings:** Claude reads the whole script and gives every line one of 17 feelings. New stories get them before the report (step 11, `studio write feelings`), older videos with the button "Let Claude set the feelings". The user's own choice always stays. Tried with the real Claude on a copy of the bride story: all 195 lines, sensible choices.
+  - **Word check:** every new sound is compared word by word (96 of 100 wrong words found in real clips, before 1 of 100). Libra and Maya 2 make a bad line again by themselves, at most two more times. A line of ElevenLabs is only marked, never bought again by itself.
+  - **Hard words:** repaired once on the page (or `studio voice <video> word …`), right in every video. List: `engine/settings/pronunciation.json`.
+  - **Not proven yet with a real voice,** because no tool is installed or connected.
+- **Kokoro is removed completely (29 December).** Every line needs a sound from one of the three tools or a recording. Without it `preview` and `final` stop and name the lines; `--draft` shows the pictures without a voice. So the old films and `500-gawah` cannot be made again with a voice before their lines are made.
 
 **What the map drawing has** (`engine/library/map/` and the box): a camera that moves over the model, lamps with real shadows, power cuts, 75 things, 16 outfits, people who walk, point, talk and sit, clue cards, suspects, a time line, lists, stamps, pins, red threads, trails, footprints and ghosts of people. Every card and mark is shown once in `references/every-move.json` and `box/samples/cards.png`. Times in a script can follow a spoken word, so a picture appears on the word.
 
-**Automatic tests:** 54 in the engine and 24 in the website, all passing on 28 December.
+**Automatic tests:** 84 in the engine (one only for Windows; ten are new for the clay drawing) and 70 in the website, all passing in the office on 29 December (19:32 to 19:46). The exam has ten test stories. The engine tests needed more than 9 GB of memory because of one old test; since 29 December about 1.2 GB.
 
 ### Films on this PC
 
-The finished videos are on the home laptop. The office PC only has the preview of `500-gawah`.
+The finished videos are on the home laptop. The office PC only has the previews of `500-gawah` and `kori-mitti`.
 
 | Script | What | Video in `renders/` |
 |---|---|---|
 | [500-gawah](../../videos/raaz-ka-naksha/500-gawah/film.json) | Raaz Ka Naksha, look sample | wide, final |
+| [kori-mitti](../../videos/mitti-ke-putle/kori-mitti/film.json) | Mitti Ke Putle (horror), look sample, 29.5 s, no voice yet | wide, preview. A copy is in `test-samples/horror-look/` |
 | [my-film-30s](../../videos/stories/my-film-30s/film.json) | कल की चिट्ठी, 32 s Short, ink, recorded by the family | preview |
 | [my-film](../../videos/stories/my-film/film.json) | कल की चिट्ठी, 1 min 54 s, soft and ink | previews |
 | [aakhri-laltain](../../videos/stories/aakhri-laltain/film.json), [aakhri-diya](../../videos/stories/aakhri-diya/film.json), [aadhi-chhatri](../../videos/stories/aadhi-chhatri/film.json) | old samples, soft drawing | open question: keep or delete |
@@ -93,7 +106,57 @@ The finished videos are on the home laptop. The office PC only has the preview o
 
 **Export is blocked for the two versions of कल की चिट्ठी.** `src/originality.ts` sees them as two almost equal stories (72%, the limit is 50%).
 
-**Working on another computer.** Follow [OFFICE-SETUP.md](OFFICE-SETUP.md): programs, exact versions, first message for Claude, daily steps. All work up to 28 December 2026, 17:45 is on GitHub (`main`). The folders were moved on 26 December (`engine/films/` is now `videos/stories/`, `engine/engine/` is now `engine/src/`), see `ENGINE-PLAN.md`.
+**Working on another computer.** Follow [OFFICE-SETUP.md](OFFICE-SETUP.md): programs, exact versions, first message for Claude, daily steps. All work up to 29 December 2026, 19:52 is on GitHub (`main`), the horror channel too, see [The second channel](#the-second-channel-horror). The office PC was switched off after this push, so nothing more came from there that evening. The folders were moved on 26 December (`engine/films/` is now `videos/stories/`, `engine/engine/` is now `engine/src/`), see `ENGINE-PLAN.md`.
+
+### The second channel: horror
+
+**Built on 29 December, 17:10 to 19:49, in a second Claude chat on the office PC (Question 293). It waits for the user's yes to the look. No long film before that.**
+
+- **Watch first:** [test-samples/horror-look/kori-mitti.mp4](../../test-samples/horror-look/kori-mitti.mp4), 29.5 seconds, small preview size, no voice yet (words on the screen). Script: [kori-mitti](../../videos/mitti-ke-putle/kori-mitti/film.json).
+- **The look:** a small town of clay, मिट्टीपुर, seen at eye level by the light of one lamp. The living are painted clay, the dead are bare grey clay with two thumb holes for eyes, no blood. The story-teller is the old potter माधो काका, whose own hands are grey. The drawing style is called `clay`: **real 3D with light and shadow, calculated by our own code** in `engine/library/clay/`, without Blender, without a graphics card and without new packages.
+- **Why:** 25 Hindi horror videos were compared, see [research.md](../../.claude/skills/mitti-ke-putle/references/research.md). Many new channels look the same, two used a watchman with a lantern as host in the same week (so ours is a potter), and clay is nearly free. The friend's horror look is cut paper, ours must stay different.
+- **What there is:** the skill [mitti-ke-putle](../../.claude/skills/mitti-ke-putle/SKILL.md) with five guides and its box (15 people, 90 things, 8 places, 50 actions, 14 voices without a chosen tool), sample pictures, an example with every move, six ideas and the channel on the website. The website code did not change.
+- **Checked:** engine 84 tests (83 pass, one is only for Windows), website 70 of 70 in a private copy with its own database, the pages of the new channel looked at, quality check of the sample passed, a clean copy with only the files of Git works.
+- **Not checked:** Windows, a real voice, a film longer than 30 seconds, a real viewer. Full quality was only measured on single pictures.
+- **Speed on the office PC:** a preview needs about 5 to 8 minutes for one minute of film, the final about 15 to 20 (calculated).
+- **Open, the user decides:** the look (this is an exception from "mostly 2D"), the name (`Mitti Ke Putle` is a working name, `@mittikeputle` was free on 29 December, a tiny channel has the same name), the Google account, the voices.
+- **Next after the yes:** one of the six ideas goes through the story engine, then the yes to the script, then voices. At upload choose "not made for kids": clay can look like a film for children.
+- **One push for everything:** done on 29 December, about 19:52, by the first office chat, in two commits (first the other work of the day, then the horror channel, so that the channel can be undone alone). Then the office PC was switched off. **It was pushed without a second review** (the user, 29 December, 19:14: "just push the code and shut down after that no need to I check it, fix mistakes and run all tests"). The review by the first chat that the user ordered at 18:29 is still open: look at everything that the second chat made, repair mistakes, run all tests. Ask the user when to do it.
+
+### For the home laptop, after the next pull
+
+The last push before this one came **from home, on 29 December, 01:52**. Everything below was made in the office after that. If you read this at home, it has arrived.
+
+**New since then**
+
+| What | Read |
+|---|---|
+| Kokoro is removed completely | `ENGINE-PLAN.md` 13h |
+| Voices: ElevenLabs, Libra and Maya 2 are three equal tools. Page "Voices" of a video, `studio voice` in the terminal | `ENGINE-PLAN.md` 13h, [website/README.md](../../website/README.md), `ENGINE-GUIDE.md` section 5 |
+| ElevenLabs through Claude Code, without a key | the same, and [OFFICE-SETUP.md](OFFICE-SETUP.md) "ElevenLabs" |
+| Feelings for every line, word check with new free tries, list of hard words, for every script of every channel | the same |
+| Story engine: the user's own idea, six kinds with their own guides, gods and facts compared with their sources, stricter points, exam with ten test stories | [STORY-ENGINE.md](STORY-ENGINE.md), `ENGINE-PLAN.md` 13i |
+| Website: button "Explain this page" on every page (key H) | [website/README.md](../../website/README.md) "Learn it", `ENGINE-PLAN.md` 13g |
+| **The horror channel:** skill `mitti-ke-putle`, drawing style `clay`, sample `kori-mitti`, new channel on the website | [The second channel](#the-second-channel-horror), `ENGINE-GUIDE.md` section 14, `ENGINE-PLAN.md` 13j |
+| Rules for Claude that are new or changed: 1 (story engine), 5 (own idea), 10 (save the chat after every answer), 11 (website and Claude Code), 12 (voices) | `../CLAUDE.md` |
+
+**Do this once at home, in this order**
+
+1. `git pull` in `YouT`. If Git stops because of files that exist only at home: ask Claude, never "force" or "reset". **Then watch `test-samples/horror-look/kori-mitti.mp4`** and tell Claude yes, or what to change.
+2. The package lists did not change, so no `npm ci`. `OPEN-WEBSITE.cmd` builds the new page by itself.
+3. **Take Kokoro away there too:** in `engine`, delete the folder `voice\.venv`, make it new with the two Python lines at the end of [OFFICE-SETUP.md](OFFICE-SETUP.md), then `voice\.venv\Scripts\hf.exe cache rm model/hexgrad/Kokoro-82M`.
+4. **Test on Windows:** `npm.cmd test` and `npm.cmd run typecheck` in `engine` and in `website`. All new parts were built and tested only on Ubuntu. Never tried on Windows: the page "Voices", the sign-in window of ElevenLabs, "Explain this page", the clay drawing (its first picture after a pull takes longer, because all figures are built once).
+5. **ElevenLabs, when the user wants it:** `claude update` (2.1.295 or newer), then "Connect ElevenLabs" on the page "Voices" and one short line first. The wish "not now" was only for the office PC. Half the credits until 31 December.
+6. Libra (1.8 GB) only after the user's yes. Maya 2 needs too much memory for the laptop.
+
+**First message for a new Claude chat at home** (a chat that is opened in the outer folder does not read our rules by itself):
+
+```
+Read YouT/engine/CLAUDE.md and Part 1 of YouT/engine/docs/PROJECT-CONTEXT.md.
+I pulled the work from the office PC. Do the list "For the home laptop, after the
+next pull" with me, step by step. Ask me before you delete or install something.
+Then tell me in simple English what works and what waits for me.
+```
 
 ### Are both PCs the same?
 
@@ -105,32 +168,34 @@ What is still different:
 
 | What | Where | What to do |
 |---|---|---|
-| Older clips in `test-samples/` | only at home | they come with the next push from home. `voice-test/` has the real voices of the family: tell the user first |
-| Family voices of `my-film-30s` (`.gitignore`) | only at home | do not make this film in the office: without the recordings the engine takes the computer voice. Copy `voice/` by hand, or push it when the user says yes |
+| Family voices of `my-film-30s` (`.gitignore`) | only at home | do not make this film in the office: without the recordings the engine stops. Copy `voice/` by hand, or push it when the user says yes |
 | Finished videos, caches | each PC has its own | `final <name>` makes them again, or copy the MP4 |
 | Database, history and Claude chats of the website | each PC has its own | nothing. Stories, notes and reports are in the folders |
-| `website/.env` (login for Atlas) | only in the office | stays there, never in Git |
-| Voice files of Libra and Maya 2 | only in the office, in a temporary folder | [PENDING.md](PENDING.md), point 3. When they are connected to the engine, the home laptop needs them too |
+| `website/.env` (login for Atlas, and the ElevenLabs key when the user sets one) | only in the office | stays there, never in Git. Each PC needs its own |
+| Libra and Maya 2 | on no PC | install them when the user says so: part 3 of [OFFICE-SETUP.md](OFFICE-SETUP.md). Maya 2 only in the office, the home laptop has too little memory |
+| Every try of a voice (`voice/takes/`) | on the PC that made it | the chosen sounds and the user's choices (`voice/recorded/`, `voice/voices.json`) come with GitHub |
+| Kokoro | deleted in the office. **At home the packages and the model are still there** | after the pull: make `voice/.venv` new with `requirements-exact.txt`, and delete the model with `hf cache rm model/hexgrad/Kokoro-82M` |
+| ElevenLabs in Claude | the chat at home has it (plugin). The website has its own connection, not made on any PC yet | press "Connect ElevenLabs" on the page "Voices", once on each PC. Not on the office PC for now (the user's wish) |
 | FFmpeg | 9.1 at home, 4.4.2 in the office | nothing, all tests and checks pass with both |
 
 ## 2. Decisions and opinions so far
 
 | Topic | Decided or said |
 |---|---|
-| One engine or many | **One engine, and one skill with its own box for each channel.** First only Raaz Ka Naksha |
+| One engine or many | **One engine, and one skill with its own box for each channel.** First Raaz Ka Naksha; since 29 December a second one for horror, `mitti-ke-putle` |
 | Pictures | **All drawn by code, no AI pictures**, detailed 2D with good light |
 | How our video looks | The user called the older films very bad, `daav-pench` too simple and the well film weird. **Do not call the engine "ready"** before the user says yes to a look. Show a still picture or a few seconds first, never a full video |
-| 2D or 3D | **Mostly 2D.** A good idea for later: 1 to 3 short 3D shots (3 to 5 seconds) in a video. The first video should be 2D only and about 1 minute long |
+| 2D or 3D | **Mostly 2D.** A good idea for later: 1 to 3 short 3D shots (3 to 5 seconds) in a video. The first video should be 2D only and about 1 minute long. **The horror channel is an exception that needs the user's yes:** a small 3D world, calculated by our own code (29 December) |
 | Blender | Free, also for videos that earn money. Not installed. **Not needed for 2D only.** If used: Claude writes a script and runs Blender without a window. The home laptop is weak for 3D (7.8 GB of memory, no graphics card) |
 | Friend's setup | The friend has two folders in `friend-examples/`: `faceless-divine-tale-shorts` and `faceless-horror-shorts`. Both are Claude skills that need new drawing code for every story. We learned from what they do well, but **copied nothing**. Do not copy their style, drawings or stories |
 | Taxi story "मीटर चालू है" | Not the user's. Never use it |
-| Voice | **Chosen on 28 December: Libra for most lines, Maya 2 for some, no more Kokoro** ("very bad"). Both are free, without a limit, on our own PC. Open: which person gets which voice. Not connected to the engine yet. Numbers: `RND.md` 4b, older options: section 6 |
+| Voice | **Decided on 29 December: ElevenLabs, Libra and Maya 2 are three equal tools, and one person has one tool.** First listen to the script free; what is not good enough goes to ElevenLabs. No Kokoro ("very bad"). The user chooses on the website. **29 December, 15:48: the user finds ElevenLabs good, tests the page without help, and wants no more building for voice now.** Fix only what the test shows. Open: which person gets which tool and voice. Numbers: `RND.md` 4b |
 | Check page before upload | Wanted, but only **after the engine is fully fixed**. Full plan in `PENDING.md` |
 | Self-learning engine | Wanted, but **pending**. The engine may change its lessons and small settings by itself. Its code changes only after the tests pass and the user says yes. Full plan in `PENDING.md` |
 | Learning from other projects | On 26 December the user allowed clones for learning. Three are in `E:\YouTube\learn-from` on the home laptop, outside this repo: ClaudeAnimationBase, stick-figure-film-skill, cinecode (all MIT). Read only: do not run them, do not copy code, characters or drawings |
 | Free character packs | Do not use them, for example CharAI. Everybody can have the same people. Learn only the method |
 | Folders | Must stay easy to understand. Keep `START-HERE.md` correct when something moves |
-| Website | One local admin panel for all channels, first impression "I can manage all stuff from here". React, Node, MongoDB with Compass, our folders as storage |
+| Website | One local admin panel for all channels, first impression "I can manage all stuff from here". Every page explains itself with a button on top (29 December: a big window, step by step, short, with icons, "not boring"). React, Node, MongoDB with Compass, our folders as storage |
 | Views and money | Never promise them |
 
 **Rating, Claude's own opinion.** The office chat gave our engine 8.5 for look. After looking at real YouTube videos on 24 December, Claude said that was too high. The friend's finished videos look better than ours today. Ours is stronger in timing, lip movement, sound mixing, checks and easy changes.
@@ -142,14 +207,15 @@ What is still different:
 **Waiting for the user**
 
 1. **The yes to the bride script** and its three Shorts (website, page "Stories", or here in the chat). Then the film. The weekly Claude limit was at 91 % on 28 December, 02:00, and starts new on 31 December, 22:30: make the film after that. On the office PC the website showed another state on 28 December, 11:14: 63 %, new on 30 December, 01:30.
-2. **A human voice with feeling** (asked for on 28 December, 13:08). Six voices spoke the same six lines on the office PC: open `test-samples/voice-test.html` in a browser. The user likes Libra most, Maya 2 for some lines, Kokoro not at all. Waiting for: which person gets which voice, what the user thinks of Chatterbox, Indic-Mio, VoxCPM2 and Higgs, the yes to connect the voices to the engine, and if wanted a free Google key for Gemini. The voice files are still in the temporary folder of the office PC, a restart can delete them. Steps in [PENDING.md](PENDING.md), point 3.
+2. **Voices.** The system is built, no real voice is made yet. The user tests it now (29 December, 15:48) and wants no more building for voice. Waiting for: the user's click on "Connect ElevenLabs" (not on the office PC for now) and one short real line, the word to install Libra and Maya 2 (5.6 GB, only when the user wants them), and then the user's choice for each person. Feelings, word check and hard words are built (section 1); the first real lines show how good they are, see [PENDING.md](PENDING.md), point 3.
+   **Next focus (the user, 29 December, 15:53):** train the engine for scripts that fit the voice, and for better pictures and animation. Claude's advice: first the script, then the visual. The script part is built since 29 December (order of 16:31: own idea, points 1 to 4). Left: 3 to 5 links of Hindi story videos from the user, a first complete story of another kind, the repair of the bride story. The visual part ([PENDING.md](PENDING.md), point 4) began with the look of the horror channel, see [The second channel](#the-second-channel-horror).
 3. **Channel name.** The handle "Raaz Ka Naksha" is taken on YouTube. The names of the people are also only drafts.
-4. **Other channels.** The user wants 2 or 3 channels on separate Google accounts. Nothing is chosen beyond the first. All ideas are in [CHANNEL-IDEAS.md](../../CHANNEL-IDEAS.md).
+4. **Other channels.** The user wants 2 or 3 channels on separate Google accounts. The second one is horror (built on 29 December). **Open: the yes to its look,** its name, its Google account, and the review of its code (it was pushed without one, as the user wanted). All ideas are in [CHANNEL-IDEAS.md](../../CHANNEL-IDEAS.md).
 5. **Old films.** Do the three old samples and the "soft" drawing stay?
-6. **GitHub.** Push only when the user asks. The repo is public: the channel ideas (also `ideas.json` from the website) and the bride story with its answer are visible since 28 December, and ask before the family voice recordings of `my-film-30s` go up (Git ignores them now). On 28 December, 17:38, the user decided that the whole folder `test-samples/` goes to GitHub, so it is no longer in `.gitignore`. The older clips come with the next push from the home laptop. `test-samples/voice-test/` there has the real voices of the family (for example `3-all-your-voices.mp4`): say this to the user in one line before that push. The user can make the repo private in the GitHub settings.
+6. **GitHub.** Push only when the user asks. The repo is public: the channel ideas (also `ideas.json` from the website) and the bride story with its answer are visible since 28 December, and ask before the family voice recordings of `my-film-30s` go up (Git ignores them now). On 28 December, 17:38, the user decided that the whole folder `test-samples/` goes to GitHub, so it is no longer in `.gitignore`. The family voice tests in `test-samples/voice-test/` are public since 29 December, by the user's decision. The user can make the repo private in the GitHub settings.
 7. **Website, what the user thinks.** Name, logo and look are Claude's choice and can change. Not there: automatic upload to YouTube.
 8. **Later work:** a check page before upload and an engine that learns, in [PENDING.md](PENDING.md).
-9. **Database on the office PC: solved on 28 December.** The website there uses the user's own MongoDB Atlas (cloud). The address with the password is only in `website/.env` on that PC, never in Git. The home laptop keeps its local MongoDB. Do not use the same address on both computers: each has its own files, and the lists would mix. Videos stay in the folders; lists, script texts, notes and old versions are in Atlas.
+9. **Database on the office PC.** The website there uses the user's own MongoDB Atlas (cloud). **On 29 December, 12:20, Atlas refused the connection. At 12:31 it worked again,** after the user added one address. The office uses two internet lines, so this PC goes out with two different addresses, and both must be on the list in Atlas. The second one was still refused at 12:35, so the connection can fail sometimes. Only the user can add them: "Database & Network Access", "IP Access List", "Add IP Address", "Confirm". Not in this file: the two addresses (Claude finds them again when it asks an address service about ten times). The address with the password is only in `website/.env` on that PC, never in Git. The home laptop keeps its local MongoDB. Do not use the same address on both computers: each has its own files, and the lists would mix. Videos stay in the folders; lists, script texts, notes and old versions are in Atlas.
 
 **Feedback on the older films, in order of priority**
 
@@ -166,14 +232,18 @@ What is still different:
 
 **Ideas offered earlier, no answer yet**
 
-- Horror parts (ghost from the back, backward feet, close shots of a hand or feet, whisper voice), then one horror Short to compare with the friend's. Divine after that.
+- Horror is built as an own channel (29 December). Divine after that.
 - Learning from 2 or 3 good YouTube videos that the user puts in `engine/references` as screen recordings or screenshots.
 - A simple page to build `film.json` by choosing characters and places, with no AI.
 - Blender 5.3.1 and one test picture of the storm train.
 
 **Known weak points**
 
-- The voice has little feeling, and ध, ठ, भ can sound soft. In `aakhri-laltain`, the line "ये आवाज़... ट्रेन?" is hard to understand.
+- **Voices (29 December, 15:50):** no real voice came out of the new system yet. Libra and Maya 2 show a feeling only sometimes. The bride story has 15 speakers, two of them grandmothers: Libra has 8 voices and no old woman, Maya 2 has 19 and one old woman. The computer finds 96 of 100 wrong words, but only 6 of 100 wrong letters and no wrong feeling.
+- **The bride story was tested only by Claude** (four viewers, on 29 December also the new reader, the ear and the breaker on a copy), by no real person yet.
+- **The bride film is the biggest work:** 12.9 minutes, and the longest video in the map style is 35 seconds. The box can draw one place, the wedding house (`shaadi`). The hospital, its yard and the city map from above are missing.
+- **No hurry because of the half price:** about 39,480 credits are there until 29 January 2027, and the bride story needs about 9,600 at full price.
+- The old films still speak with Kokoro: little feeling, and ध, ठ, भ can sound soft. In `aakhri-laltain`, the line "ये आवाज़... ट्रेन?" is hard to understand.
 - No back view and no lying down. Animals and vehicles are only in the background.
 - The new look takes about 2 times longer to draw than the old one.
 - The longest verified preview is 114.07 seconds. Render times for longer films are estimates.
@@ -229,7 +299,9 @@ Do not copy their stories or characters. Keep everything original.
 
 ## 6. Voice: what we checked
 
-**Friend's kits and our engine use the same voice tool, Kokoro.** All 3 example videos in the friend's kits say `hm_omega`, speed 0.95, in their `lines.json`. ElevenLabs is only an extra choice in the horror kit. Why it sounds different:
+**This section is older. Now the engine has three tools, ElevenLabs, Libra and Maya 2, see section 1.**
+
+**Friend's kits and our old engine used the same voice tool, Kokoro.** All 3 example videos in the friend's kits say `hm_omega`, speed 0.95, in their `lines.json`. ElevenLabs is only an extra choice in the horror kit. Why it sounds different:
 
 | | Friend's kits | Our engine |
 |---|---|---|
@@ -238,13 +310,13 @@ Do not copy their stories or characters. Keep everything original.
 | Speaking | A whole sentence in one go | Each line alone |
 | Sound | Left as it is | Brighter, with a little room echo |
 
-**Why our `voice` folder has about 39,000 files:** they are the installed tools in `voice/.venv` (Kokoro with `torch`, and Whisper). This is normal, and they are not in git. The friend's kits use a light version, `kokoro-onnx`, that installs into a hidden folder in the user's home folder. Measured: 5,506 files plus a 340 MB voice model.
+**Why our `voice` folder had about 39,000 files** (about 3,700 since Kokoro is gone): they were the installed tools in `voice/.venv` (Kokoro with `torch`, and Whisper). This is normal, and they are not in git. The friend's kits use a light version, `kokoro-onnx`, that installs into a hidden folder in the user's home folder. Measured: 5,506 files plus a 340 MB voice model.
 
 **Options, checked on 24 December 2026.** Check prices and rules again before using them. **Newer and better: [RND.md](RND.md), section 4b (28 December)** with Maya 2, Libra, Gemini 3.8 and Higgs.
 
 | Option | Cost | For videos that earn | Note |
 |---|---|---|---|
-| Kokoro (now) | Free, no limit | Yes, Apache 2.0 | Least feeling. Best with one deep narrator, `hm_omega`, and no pitch change |
+| Kokoro (removed on 29 December) | Free, no limit | Yes, Apache 2.0 | Least feeling. Best with one deep narrator, `hm_omega`, and no pitch change |
 | User's own voice | Free | Yes | Most human. Not tested yet |
 | ElevenLabs | About $5 or $6 a month for Starter, about 30 minutes of voice | Yes on paid plans. **The free plan has no commercial licence** | Usually more natural. Pick a voice made for Hindi |
 | Google AI Studio (Gemini voice) | Free, users report about 10 tries a day | Their terms allow business use, and Google does not claim the audio (read on 28 December). No clear sentence about YouTube | Reads our exact text, and can be told how to speak. Good for a test |
@@ -268,7 +340,7 @@ The [Windows setup guide](../README.md) covers Node.js 22.18 or newer, FFmpeg, P
 | Write | `videos/<channel>/<name>/film.json`, `src/types.ts` | A scene owns a place, time, weather and mood. Each shot defines the camera, actors, lines, actions, pauses and story beat. Keep shot IDs stable because notes, timing and recordings use them. |
 | Load | `studio.cmd` → `src/cli.ts` → `src/film.ts` | Command options override the film. Drawing then falls back to `settings/style.json`, then `soft`. The short cut selects `ink` itself. Use `--drawing ink` for the long ink cut. The `look` setting controls colour and light. |
 | Check | `src/checks.ts`, `story.ts`, `originality.ts`, `pictures.ts` | Validate script fields, assets, names, timing and available drawings. Score the hook, cuts and payoff. Compare scripts. Sample poses and text positions through the renderer. View stills and motion to judge the acting. |
-| Speak | `src/voice.ts` → `voice/tts.py` | The first line in shot `s12` defaults to ID `s12-1`. The engine looks for WAV, FLAC, MP3 or OGG recordings, then uses Kokoro. `say` overrides pronunciation while `text` stays on screen. Whisper estimates word times. The audio also drives mouth shapes. Cache each line as WAV and JSON. |
+| Speak | `src/voice.ts` → `voice/tts.py` | The first line in shot `s12` defaults to ID `s12-1`. The engine takes the file with this ID in `voice/recorded/`, else the sound that was chosen on the page "Voices". Without a sound it stops. `say` overrides pronunciation while `text` stays on screen. Whisper estimates word times. The audio also drives mouth shapes. Cache each line as WAV and JSON. |
 | Time | `src/timeline.ts` | Voice lengths, lead, pauses, holds and cards determine whole frames. `L1.w3` follows word three of line one. In `s12` Hari kneels at that cue and Meena starts the hug at `L1.end-0.75`. Drafts estimate missing speech. |
 | Act and draw | `src/motion.ts`, `camera.ts`, `frame.ts`, `text.ts` | Actors carry their state across shots in a scene. Shared poses, gaze, planted feet and expressions drive the character drawings. `library/characters/` holds the cast and movement rules. `library/ink/` supplies the comic drawing, scenery and lettering. |
 | Mix | `src/audio/` | `mix.ts` places voices, steps, effects, ambience and music on the timeline at 48 kHz. It lowers music and loud effects under speech, then adjusts the mix toward −14 LUFS. `studio listen` runs a separate speech recognition check on the mix. |
@@ -296,6 +368,7 @@ On Windows type `.\studio <command>`. On Linux type `node src/cli.ts <command>`.
 | `check my-film` | finds script mistakes and copyright names |
 | `story my-film` | points for the shape of the story |
 | `stills my-film` | one picture per shot, in seconds |
+| `voice case-01-dulhan` | every spoken line, who speaks, the feeling, and if a sound is chosen. `feelings`, `word`, `words`, `add` and `use`: `ENGINE-GUIDE.md`, section 5 |
 | `preview my-film-30s` | makes the short ink preview with voice |
 | `review my-film-30s` | watch the saved cut locally and leave notes |
 | `preview my-film --drawing ink` | makes the long ink preview |
@@ -7622,7 +7695,27 @@ Still open: which voice should the narrator get, and which one each character?
 
 **Claude:**
 
-No, `.gitignore` needs nothing more. What is left in it must stay: tools that each PC installs itself, finished videos and temporary files, private chats, the database login and the family recordings of `my-film-30s`. Both PCs make the same video: `500-gawah` has 843 frames and 35.13 seconds at home and here. What is still different is in the new table in Part 1, "Are both PCs the same?". (Short note. The exact answer comes with the next update.)
+**No, `.gitignore` needs nothing more.** The rest has to stay: it covers tools each PC installs itself, finished videos, private chats, your family's recordings and your database login.
+
+**Both PCs give the same result.** `500-gawah` comes out with 843 frames and 35.13 seconds on both, and all file names work on Windows too.
+
+These things are still different:
+
+| What | Where it is | What to do |
+|---|---|---|
+| Older test clips | Home only | Push once from home |
+| Family voices for `my-film-30s` | Home only | Don't make this film here, it would get the computer voice. Or copy its `voice` folder over by USB |
+| Finished videos | Each PC has its own | Make them again, or copy the MP4 |
+| Website chats, history and lists | Each PC has its own | Nothing, the stories and notes are shared through GitHub |
+| Libra and Maya 2 | This PC only, in a temporary folder | See my question below |
+
+**To keep both the same:** run `git pull` before you start. When you stop, tell Claude "save the chat, commit and push". Work on one PC at a time.
+
+[PROJECT-CONTEXT.md](PROJECT-CONTEXT.md) now has this list and our latest chats. I pushed it, so your home PC gets it with the next `git pull`.
+
+A restart of this PC can delete Libra and Maya 2. They are about 5.6 GB, too big for GitHub, so your home PC would have to download them once.
+
+Want me to move Libra and Maya 2 to a permanent folder on this PC, and put the small programs that run them on GitHub?
 
 ---
 
@@ -8932,3 +9025,1089 @@ Do you want me to add the family voices folder `test-samples/voice-test` to `.gi
 **Claude:**
 
 All 17 files are pushed, as the user decided after the warning: the ElevenLabs sounds, the page with seven voices and the family voices in `test-samples/voice-test/`. The repo is public. (Short note. The exact answer comes with the next update.)
+
+---
+
+# Part 12: 28 December 2026, 17:46 to 29 December 2026 (office PC, Ubuntu)
+
+## Question 258 (28 December 2026, 17:46)
+
+**User:**
+
+> did you push all ?
+
+**Claude:**
+
+**Yes, everything from this PC is pushed.** I just compared it with GitHub: both have the same version, and nothing is waiting. All 52 files in `test-samples` are there too.
+
+These are not on GitHub:
+- **Skipped on purpose:** installed tools, temporary files, the `500-gawah` preview video, the website chat and your database login.
+- **Older test clips:** they are only on your home laptop, so push them from there.
+- **Libra and Maya 2:** too big for GitHub, and still in a temporary folder on this PC.
+
+In `PROJECT-CONTEXT.md`, my last answer is only a short note for now. The full text and this question go in with the next update.
+
+Want me to move Libra and Maya 2 to a permanent folder on this PC, so a restart can't delete them?
+
+---
+
+## Question 259 (28 December 2026, 18:31)
+
+**User:**
+
+> did you update project context file
+
+**Claude:**
+
+**Yes, I updated [PROJECT-CONTEXT.md](PROJECT-CONTEXT.md) at 17:45 today, and it's pushed to GitHub.**
+
+It now has:
+- **Today's chats** up to your `.gitignore` question at 17:42.
+- **Your voice choice:** Libra for most lines, Maya 2 for some, no more Kokoro.
+- **A new table, "Are both PCs the same?"**, which shows what is still different between home and here.
+- **What is waiting for you**, such as your yes to the bride script and which voice each character gets.
+
+Not in it yet: the full text of my 17:42 answer (only a short version is there) and your last two questions, "did you push all?" and this one. I'll add them at the next update, before the next push. Nothing important is missing for your home PC.
+
+---
+
+## Question 260 (28 December 2026, 18:42)
+
+**User:**
+
+> now i want to pulll in home pc so anything that important after and befor pull ?
+
+**Claude:**
+
+Yes, the most important thing is your family's voices, in step 5.
+
+**Before the pull**
+1. Close the website on the home PC.
+2. Run `git status` in the `YouT` folder. If it says "nothing to commit", go on. If it lists changed files, ask Claude there to commit them first, but not push yet.
+
+**Pull**
+
+3. Run `git pull`. If you see "conflict" or an error, stop and ask Claude. Don't use `reset` or `force`.
+
+**After the pull**
+
+4. Start the website again with `OPEN-WEBSITE.cmd`, because its code changed. You don't need `npm ci`, as today's changes add no new packages.
+5. **Before any commit or push:** Git now sees all your old clips in `test-samples`. The folder `test-samples/voice-test` has your family's real voices, and your repo is public. If you don't want them public, move that folder out of `YouT` first. Don't mix it up with `voice-test-files`, which has only AI voices.
+6. Open a new Claude chat and write: "Read Part 1 of `engine/docs/PROJECT-CONTEXT.md` and tell me what is waiting."
+7. When you're happy with what's in `test-samples`, tell Claude: "save the chat, commit and push". That puts the old clips on GitHub too.
+
+**Don't copy `website/.env` from this PC to home.** Your home PC uses its own MongoDB, and sharing one database would mix the lists of both PCs.
+
+To hear the new voices at home, open `test-samples/voice-test.html` in your browser.
+
+---
+
+## Question 261 (29 December 2026, 09:45)
+
+**User:**
+
+> i have pull check all new stuff and project context file again
+
+**Claude:**
+
+**The pull worked: this PC and GitHub are the same, and I read the new parts of the context file.** No engine or website code changed. I found no passwords or keys in the new files.
+
+**What came from home**
+- **ElevenLabs is the new voice for your first scripts.** You bought the Starter plan and have about 39,480 credits. Voices made through Claude cost half until 31 December.
+- **Voice test page:** it now has seven voices and 41 sounds. ElevenLabs is first with 8.0, then Libra 7.6 and Maya 2 6.8. These scores are measured, not heard, and its sad line is still missing.
+- **Family voice tests:** these 5 files are now public on GitHub, as you decided.
+- **Chats:** questions 218 to 257 from home are saved.
+
+**The plan until 31 December**
+1. You say yes to the bride script. It has not changed yet, so the two small fixes are still open.
+2. We write two more scripts.
+3. We make all the voices before the evening of 31 December.
+
+**What needs attention on this PC**
+- **Libra and Maya 2 are gone.** The PC restarted at 09:30 and deleted them. You don't need them for this plan, and we can download them again later. The test sounds are safe.
+- **ElevenLabs is not connected here yet.** You will need to sign in once in the browser, with the same account.
+- **The website is not running.** Start it with `npm run dev` in `YouT/website`.
+- **The context file has a few old lines.** It still says the family voice tests are only at home, and yesterday's last office chats are missing. I'll fix both at the next save.
+
+**Don't forget:** cancel ElevenLabs by 27 January if you don't want to pay ₹528 for the next month.
+
+Do you approve the bride script with these two fixes: Aarav gets a clearer reason for telling nobody about Nani's hospital, and the "like" joke is removed?
+
+---
+
+## Question 262 (29 December 2026, 09:49)
+
+**User:**
+
+> now in voice elevan lab means our voice is now confirm like high quailty of voice we can set in our video right
+
+**Claude:**
+
+**Yes, ElevenLabs v4 can be the voice in our videos.** It scored highest in our test (8.0 out of 10), and with your Starter plan you may use it in videos that earn money. I can't hear, so your ears decide: play it in `test-samples/voice-test.html`.
+
+**It works without changing the engine.** We save each line as a sound file in the video's `voice/recorded/` folder, and the engine uses that file instead of Kokoro. Your family's recordings already worked this way. We haven't tried it with ElevenLabs in a real video yet, so I'd test a short scene first.
+
+**Still to do**
+1. **Connect ElevenLabs on this PC:** you sign in once in the browser.
+2. **Choose one fixed voice for each person:** Viraj was the narrator in the test. The others need a short test line each, including a sad one.
+3. **Finish the script first:** if a line changes later, we pay for it again.
+
+**Keep in mind**
+- **Credits are limited:** you have about 39,480. At half price, that covers about three 10-minute scripts with two tries per line. From 1 January, the same voices cost double.
+- **Only use voices made on the paid plan:** the first five test lines came from the Free plan, so they can't go into a video that earns.
+- **When the credits are used up:** you can pay for another month, or use Libra and Maya 2 for free. Switching in the middle of a channel would change how your narrator sounds.
+
+Do you want me to start connecting ElevenLabs on this PC now, so you can sign in?
+
+---
+
+## Question 263 (29 December 2026, 09:51)
+
+**User:**
+
+> delete the kokaro i dont want that delete it complete all file for kokaro and count how much file delete from this
+
+**Claude:**
+
+**Kokoro is fully deleted from this PC: 35,172 files, more than 1 GB.**
+
+| What | Files deleted |
+|---|---|
+| Kokoro and 74 helper packages only it needed | 35,140 |
+| The voice model | 7 |
+| Saved Kokoro lines of `500-gawah` | 18 |
+| Kokoro sound samples in `test-samples` | 7 |
+
+I also removed it from the engine code, the settings and the guides. All the engine tests that can run on this PC pass. I also put one of your ElevenLabs test lines through the voice step, and it found the time of every word correctly.
+
+**What changes for you**
+- **Every spoken line now needs a sound file**, for example from ElevenLabs. If files are missing, `preview` and `final` stop and tell you which lines.
+- **You can still check the pictures without a voice:** use `preview <name> --draft`.
+- **`500-gawah` and the old films can't be made again with a voice** until they have sound files.
+
+**Where Kokoro still is**
+- **Your home PC:** the installed packages and the model are still there. The steps to delete them are in the project notes for Claude at home.
+- **Finished clips:** the `500-gawah` preview and some old clips in `test-samples/voice-test` still have the Kokoro voice. I kept them because they are your videos and family tests.
+- **Text only:** the old chats and test results still mention it, and your friend's kits use it. I didn't touch the kits.
+
+The context file is updated with this and our latest chats. Nothing is pushed yet, so GitHub still has the Kokoro samples and code.
+
+Do you want me to commit and push this to GitHub now?
+
+---
+
+## Question 264 (29 December 2026, 10:16)
+
+**User:**
+
+> now i want to setup 3 tool for voice 1 paid and two free elevanlab libra and maya
+> and how i want to use all of the three like whataver better i know elevanlab is better but paid so we use in some of the sentense where needed else libra and maya we will be use or whataver better if libra and maya not best then we can only use the elevan lab only means i should review and set the voice myselft from my website so foe that i want to build something into my website for the select tool and it generate the voice for that sentense like that script wise perfect all thinsg i want hear measn perfect system page i want to build in website so we can make it with perfettion and i can use it very easy way and select the sentense voice before making full voice like that  can we do like that i know fiest listen for three all sentense wise voice from all tool and choose it take some time and also one problme like elavan lab is pais so for just test and confirmation like it take credit right first listen voice and choose can take credit then we can direct choose elevan lab for voice measn what my goal is like elevan credit i want to save some credit by useing libra ana maya but elevan lab take token so wecan generate that just for test before listen voice libra and maya if we generate 3 that what we want to save credit in elevanlab that purpose gone so what i want like first i want to listen in libra and the maya first listend that voice if bad then on click i want to generate in elevan lab and then i can chhose what for that sentense i want to use like that we can do right
+>
+> and also i have some question hear like the if i change tool then in consistan person vocie also can be change if i custome sentense voice select differnt tool wise right yes or no ? if yes then we can manage that what option we have like audio dont look different means in shoert one person in audio if the line for the one line for that persion we generate in elevan lab and for savinfg credit we generate second sentense same persop in libra in libra it look good also voice for that sentense feeling wise but the main general voice for that person can be change in one same video like that will happend or not for that what option we have to fix that ? if yes and this issue will arise then ?
+>
+>
+> and first gave me question answer an when itell tyhen start working on this till we make plan okay hear so alalysis all and tell me hear
+
+**Claude:**
+
+**Yes, we can build this.** Your flow is right: listen to Libra and Maya 2 for free first, and use ElevenLabs only when you click. I haven't built anything yet.
+
+## Your questions
+
+**Will a person's voice change if one line uses another tool?** Yes. Each tool has its own voices, so माँ would sound like another woman in that line. This also happens between Libra and Maya 2.
+
+**How can we fix that?**
+
+| Option | Same voice? | My view |
+|---|---|---|
+| **One person = one tool** | Always | **Best.** If a line is bad, move the whole person: all 16 lines of माँ cost 573 credits |
+| **Copy a Maya 2 voice into ElevenLabs** from [1 to 2 minutes of sound](https://elevenlabs.io/docs/eleven-creative/voices/voice-cloning/instant-voice-cloning) | Close, not exact | Your plan allows it, but we must test it and check that we may copy that voice |
+| **Mix only whispers, screams or phone calls** | No, but less noticeable | Fine for a few lines |
+
+Copying an ElevenLabs voice into the free tools won't work. Libra has only 8 fixed voices, and [ElevenLabs forbids](https://elevenlabs.io/use-policy) copying a real person's voice without consent.
+
+**How much does it save?** The bride script has 168 lines. With one try per line and no Shorts:
+
+| Way | Credits per video | Videos a month (30,000 credits) |
+|---|---|---|
+| All ElevenLabs | about 6,900 | 4 |
+| Only the narrator in ElevenLabs | about 2,700 | 11 |
+| All Libra and Maya 2 | 0 | No limit |
+
+**For the bride video, I'd use ElevenLabs for everyone.** You have about 39,480 credits, and it costs only about 3,450 if I make the lines here by 31 December. If you cancel in January, [unused credits are lost](https://elevenlabs.io/docs/overview/administration/billing), so saving them now doesn't help.
+
+## The plan: a "Voices" page for each video
+
+1. **Choose voices:** listen to a few for each person and pick one.
+2. **Make lines:** the free tools work in the background. ElevenLabs waits for your click and shows the price first.
+3. **Listen:** for each line, choose OK, make again, change the feeling or try another tool.
+4. **Get a warning:** if you change the tool for one line, the page asks "only this line, or the whole person?"
+5. **Check:** lines with wrong words or strange silence are marked, and you can play a whole scene in order.
+6. **Finish:** your chosen sounds go into the video. Every try is saved.
+
+```
+माँ   "काव्या?… मेरी काव्या कहाँ है?"
+[▶ Libra]  [▶ Maya 2 ✓]  [Make in ElevenLabs: 29 credits]
+[OK]  [Make again]  [Change feeling]
+```
+
+**Good to know**
+- **Half price** works only through Claude. The website button needs an ElevenLabs API key and costs full price, but we can set a credit limit on the key.
+- **Speed on this PC:** the whole bride script takes about 40 minutes in Libra, or 50 to 90 in Maya 2.
+- **Which PC:** make the free voices here. Maya 2 needs over 4 GB of memory, which is too much for your home laptop.
+- **My work:** about an hour, mostly downloads and test voices.
+
+After that, you approve the bride script and choose the voices. Then I make the lines before the evening of 31 December.
+
+Do you agree with "one person = one tool", and should I start building the Voices page and install Libra and Maya 2 on this PC?
+
+---
+
+## Question 265 (29 December 2026, 10:57)
+
+**User:**
+
+> OKAY WE CAN DO LIKE THIS One person = one tool	 ot just elevan lab we can do anythig but i want same like all three elevanlab and the libra and the maya first if i want to test the voice script then i can check in free right after that if we dont like then elevan lab or we can person wise differne tool use both we can do hear so do like what i want all three option and just make system no ned to generate anyhtn=ing voices right now and download the anuthing no need for now just generated system first right we can do like that right ?
+
+**Claude:**
+
+**Yes, the voice system is built.** Every video on your website now has a "Voices" tab with ElevenLabs, Libra and Maya 2 as three equal choices. I made no voices and downloaded no voice tools.
+
+**First, your website can't open on this PC right now.** Your MongoDB Atlas database refuses the connection, most likely because the office internet address changed. Open [the address list in Atlas](https://cloud.mongodb.com/go?l=https%3A%2F%2Fcloud.mongodb.com%2Fv2%2F%3Cproject%3E%23%2Fsecurity%2Fnetwork%2FaccessList), click "Add IP Address", then "Add Current IP Address" and "Confirm". After that, run `npm run dev` in `YouT/website`, open a video and click "Voices".
+
+**How you use it**
+1. **Test for free:** click "The whole script" under Libra or Maya 2. Everyone gets a fitting voice, and you can change it.
+2. **Listen:** "Listen in order" plays line after line. Press G for good or B for bad.
+3. **If a line is bad:** make it again, change the feeling, or try another tool. ElevenLabs shows the price first and never starts without your click.
+4. **One person = one tool:** if you pick another tool for one line, the page asks "only this line, or the whole person?"
+5. **Finish:** "Use in the film" puts your chosen sounds into the video.
+
+**What each tool still needs**
+
+| Tool | What to do |
+|---|---|
+| Libra and Maya 2 (free) | Tell me "install Libra and Maya 2" (5.6 GB, on this PC) |
+| ElevenLabs on the website | Paste your API key on the page. Full price: about 7,900 credits for the bride video and its 3 Shorts |
+| ElevenLabs through me | Tell me "connect ElevenLabs" and sign in once. Half price, only until 31 December |
+
+**What is tested:** I clicked through the page in a real browser with practice sounds, and all automatic tests pass. The three real tools haven't spoken through it yet, so we should check one real line from each first.
+
+**Half price ends in two days.** The bride script still needs your yes before we make its voices, because every changed line has to be paid for again.
+
+I also fixed an old engine test that used more than 9 GB of memory. It now needs about 1 GB.
+
+Nothing is on GitHub yet.
+
+Do you want me to commit and push the voice system and the Kokoro removal to GitHub now?
+
+---
+
+## Question 266 (29 December 2026, 12:27)
+
+**User:**
+
+> check databse conencted ?
+
+**Claude:**
+
+(The two addresses of the office are left out here.)
+
+**No, it's not connected yet.** I tested it just now, and Atlas still refuses this PC. Until that's fixed, the website can't show your videos.
+
+**Why:** your office uses two internet lines, so this PC goes out with two different addresses. Both must be on the list in Atlas. My earlier tip, "Add Current IP Address", adds only one of them, so please follow these steps instead:
+
+1. Open [the address list in Atlas](https://cloud.mongodb.com/go?l=https%3A%2F%2Fcloud.mongodb.com%2Fv2%2F%3Cproject%3E%23%2Fsecurity%2Fnetwork%2FaccessList).
+2. Click "Add IP Address", type `<first address>`, and click "Confirm".
+3. Do the same with `<second address>`.
+4. Wait about a minute, then tell me "check again".
+
+Your videos, scripts and notes are safe. They are normal files in `YouT/videos`.
+
+**Another way:** I can set up a small local database on this PC, so you don't need Atlas or these addresses. The website would build its list again from your folders, but the history and old text versions would stay in Atlas.
+
+The commit and push are still waiting for your yes.
+
+---
+
+## Question 267 (29 December 2026, 12:30)
+
+**User:**
+
+> check now
+
+**Claude:**
+
+(The two addresses of the office are left out here.)
+
+**Yes, the database is connected now.** The website opens on this PC and shows your videos again.
+
+**One step is left:** Atlas accepts `<first address>`, but still refuses your second office address. That means the connection can still fail sometimes. In [the address list in Atlas](https://cloud.mongodb.com/go?l=https%3A%2F%2Fcloud.mongodb.com%2Fv2%2F%3Cproject%3E%23%2Fsecurity%2Fnetwork%2FaccessList), add `<second address>` too. If it's already there, check it for a typing mistake.
+
+**To open the website:** run `npm run dev` in `YouT/website`. The browser opens by itself. Then open a video and click "Voices".
+
+I also fixed a small trap: with `npm run dev`, port 4400 still showed yesterday's page without the "Voices" tab. Now it takes you to the newest page.
+
+Nothing is on GitHub yet.
+
+Do you want me to commit and push the voice system and the Kokoro removal to GitHub now?
+
+---
+
+## Question 268 (29 December 2026, 12:36)
+
+**User:**
+
+> now what left what to i have to attention from what things tell me
+
+**Claude:**
+
+(The address of the office is left out here.)
+
+**The most important thing is your yes to the bride script.** The voices and the film both wait for it.
+
+**Do these now, in this order**
+
+| # | What | What to tell me |
+|---|---|---|
+| 1 | **Save the work on GitHub.** 73 changed files are only on this PC | "push" |
+| 2 | **Bride script.** Read it and approve it | "script yes" |
+| 3 | **Free voice test.** Then you listen and choose a voice for each of the 15 people | "install Libra and Maya 2" |
+| 4 | **ElevenLabs.** You sign in once in the browser | "connect ElevenLabs" |
+
+After that, I make the voices, the pictures and a preview. You watch it, and then I make the final video.
+
+**Dates**
+- **31 December, evening:** ElevenLabs half price ends. It saves about 4,000 credits on this video. If we miss it, your 39,480 credits still cover about 4 videos like this until 29 January.
+- **27 January:** cancel ElevenLabs by then, or you pay ₹528 for the next month.
+
+**Be careful with**
+- **Script changes:** don't change lines after the ElevenLabs voices are made, because you pay for each changed line again.
+- **Database:** Atlas still refuses your second office address. Until you add it, the website can sometimes fail to connect.
+- **Atlas password:** you pasted it in this chat, so change it when you have time. Then put the new address in `YouT/website/.env`.
+- **Public repo:** anyone can read your script and its ending, and your chosen voice files will be public too. You can make the repo private in the GitHub settings.
+
+**Later, no hurry:** choose a channel name, because the handle "Raaz Ka Naksha" is taken on YouTube. On your home PC, pull the new version and delete Kokoro there.
+
+Should I commit and push today's work to GitHub, and do you approve the bride script with two fixes: Aarav gets a clearer reason for hiding Nani's hospital visit, and the "like" joke is removed?
+
+---
+
+## Question 269 (29 December 2026, 12:44)
+
+**User:**
+
+> i have question like i have setup the website like the claude code chat handle by website directoly also like if in website we have any action do then direct it can automatically works hear in claude chat wmeasn in short the project is just local use and it connect with claude chat story wise it use new chat like that claude code chat use direct hear like that right we have setup so for even for the vocie need api key for elevan lab ? or in claude code mcp connection can enougha nd we can connect claude chat and manage from website this claude chat option like that we can do right we did that setup hear for script and all other for that we can do like that for voice also right where needed ?
+
+**Claude:**
+
+**Yes, you're right: no API key is needed.** The website can start Claude for voices the same way it does for stories. Claude then makes the ElevenLabs lines through MCP, and you only sign in once on this PC.
+
+**It isn't built yet.** Right now the website's Claude can't use any MCP connection, and the "Voices" page asks for a key instead. I would change that.
+
+**How it would work**
+1. On the page, you click ElevenLabs for one line, one person or the whole script. You see the price first.
+2. The website starts a Claude chat in the background, only for voices.
+3. Claude makes exactly those lines, one try each.
+4. The sounds appear on the page next to Libra and Maya 2. You listen and choose.
+
+| | Through Claude (MCP) | With an API key |
+|---|---|---|
+| **Setup** | Sign in once | Create a key and paste it |
+| **Price** | Half until 31 December, then full price | Always full price |
+| **Speed** | Slower | Faster |
+| **Your Claude limit** | Uses some of it | Not used |
+
+**I'd make Claude (MCP) the main way** and keep the key as an optional extra. Libra and Maya 2 need neither, because they run on this PC.
+
+**What is proven:** Claude already made your ElevenLabs test lines through MCP in the chat at home, and the official Claude Code guide says it also works when a program starts Claude. Starting it from our website button is new, so I'd test one short line first, for about 15 to 30 credits.
+
+Should I build this now and add the ElevenLabs connection on this PC, so you can sign in?
+
+---
+
+## Question 270 (29 December 2026, 12:56)
+
+**User:**
+
+> remember this we can access claude code chat from website also you always forgot and we can do in just for local like this is that true?
+
+**Claude:**
+
+**Yes, both are true, and I saved it so new chats won't forget it.**
+
+- **Claude Code from the website:** a click or a message on the page starts Claude Code on this PC with your own login. It needs no API key, and each video has its own chat.
+- **Only local:** the website opens only on this PC, and phone access is switched off. Claude itself still needs the internet, same as this chat, and your video list is in your Atlas cloud database.
+- **Keep it only for you:** Anthropic's rules don't allow running a website for other people on your own Claude plan. That would need an API key.
+
+**My mistake:** I told you the ElevenLabs button needs an API key, although your website already has Claude. The rule is now: Claude Code first, a key only as an extra. Every new chat in this folder on this PC sees it. Your home laptop gets it after we push and you pull there.
+
+**Voices don't work this way yet.** Stories do, but the "Voices" page still asks for a key until I build the Claude way.
+
+Should I build it now, so the ElevenLabs button on the "Voices" page works through Claude Code, and add the ElevenLabs connection on this PC for you to sign in?
+
+---
+
+## Question 271 (29 December 2026, 13:08)
+
+**User:**
+
+> save the chat in project context each time right ?
+
+**Claude:**
+
+**Yes. Every chat goes into [PROJECT-CONTEXT.md](PROJECT-CONTEXT.md), with your exact words and my final answer.** I just compared the file with all our chats on this PC: nothing was forgotten, and this question is in it too.
+
+- **Left out on purpose:** private things, such as your database address and the questions about your GitHub login, because the repo is public.
+- **New rule:** I now save after every answer. Before, I saved only when a piece of work was finished, so short questions had to wait.
+- **Not on your home laptop yet:** the last 14 questions are only on this PC until we push.
+
+ElevenLabs through Claude Code also still waits for your yes. Just say "build it".
+
+Should I commit and push everything to your GitHub repo now, so your home laptop can pull it?
+
+---
+
+## Question 272 (29 December 2026, 13:10)
+
+**User:**
+
+> do this Should I build it now, so the ElevenLabs button on the "Voices" page works through Claude Code,  setup update but dont add mcp for elevan lab right now in office pc i dont want  just do change it design and system as you said  and before i have question it use claude chat or claude code chat our webiste action ?
+
+**Claude:**
+
+**Yes, it is built: the ElevenLabs button on the "Voices" page now works through Claude Code, without an API key.** The website uses Claude Code on this PC with your own login, not the claude.ai chat.
+
+**How it works**
+
+1. You press "Connect ElevenLabs" once on a PC and sign in in the browser.
+2. You click one line, one person or the whole script. The price is on the button.
+3. Claude Code makes exactly these lines, and the sounds appear next to Libra and Maya 2.
+
+**Your credits are protected.** The website checks every line before Claude may start it. A wrong text, a second start of the same line, or a price more than 10% above the shown one is refused, and nothing is paid for it.
+
+**On this office PC I added no ElevenLabs MCP.** The button is there, but nothing is connected until you press it. The setup guide is updated: [OFFICE-SETUP.md](OFFICE-SETUP.md).
+
+**Not tested yet:** the real ElevenLabs, and the sign-in window on Windows. I tested with the real Claude Code and a practice server, so no credits were used. Make one short line first. All tests that can run on this PC pass.
+
+I also fixed a small bug: "Stop" did nothing if you pressed it in the first moment of a Claude task.
+
+The half price ends on 31 December. To use it at home, your laptop needs this new code first, and nothing is pushed yet.
+
+Should I commit and push everything to your GitHub repo now, so your home laptop can pull it?
+
+---
+
+## Question 273 (29 December 2026, 14:18)
+
+**User:**
+
+> measn i need to connect mcp right ? for connect elevanlab to the claude code and for voice
+
+**Claude:**
+
+**Yes, but you don't set it up by hand: the button does it.** "Connect ElevenLabs" on the "Voices" page adds the MCP to Claude Code and opens your browser. You only sign in with your ElevenLabs account.
+
+- **Once on each PC.** Your home laptop needs the click too. ElevenLabs already works in your Claude chat there, but the website uses its own connection.
+- **Only for ElevenLabs.** Libra and Maya 2 need no MCP. They only have to be installed once (5.6 GB).
+- **Not on this office PC,** as you said. Nothing is connected here.
+
+**At home:** pull the new code, open the website, press the button, sign in, then make one short line first. The half price ends on 31 December.
+
+Nothing is pushed yet, so your laptop can't get the new button.
+
+Should I commit and push everything to your GitHub repo now?
+
+---
+
+## Question 274 (29 December 2026, 14:20)
+
+**User:**
+
+> okay so voice part done right whataver we want to setup hear for genral voice all type of content and for all right ?
+
+**Claude:**
+
+**Yes, the voice system is built, and it is general: it works for every channel and every kind of Hindi story.** But no real voice was made with it yet, so it is ready, not proven.
+
+**Works for all**
+
+- **Every channel, long videos and Shorts.** I just checked four of your videos, from the mystery channel and the older story films. It reads all their lines, for example 195 lines and 15 people in the bride story.
+- **Every style:** mystery, horror, divine, emotional, or only a narrator. It has 17 feelings, such as whisper, crying, angry and storyteller.
+- **Three tools or your own recording,** chosen for each person.
+
+**Not included**
+
+- **English videos.** Everything is set to Hindi. English can come later.
+- **Children's voices in the free tools.** Libra and Maya 2 have none, only ElevenLabs.
+- **Songs and bhajans.** These tools speak, they don't sing.
+
+**Still to do, once**
+
+1. Install Libra and Maya 2 (5.6 GB).
+2. Press "Connect ElevenLabs" on your home laptop. It needs the new code from GitHub first, and the half price ends on 31 December.
+3. Make one real test line with each tool and listen.
+
+Should I push everything to your GitHub repo now, then install Libra and Maya 2 on this PC and make one free test line with each?
+
+---
+
+## Question 275 (29 December 2026, 14:36)
+
+**User:**
+
+> now what next things we need to do working on that more ? for more accuracy ?
+
+**Claude:**
+
+**Three things will make the voices more accurate.** I checked the code and 17 of our real test clips. These are the biggest gaps:
+
+1. **Feelings.** In the bride story, all 195 lines are still "Normal", so nobody would whisper, cry or shout. I can add a button: Claude reads the script and gives each line its feeling. You change what you don't like.
+2. **Wrong words.** Today's check is too weak. I tested it with one wrong word in a line, and it noticed only 1 of 100. A word-by-word check noticed 96 of 100, with no new download. Libra and Maya 2 can then make a bad line again by themselves.
+3. **Hard words.** Today you can only correct a wrongly spoken word line by line. I can add "always say it like this", so you correct it once and it is right in every video.
+
+**No check can hear** a small slip inside a word, or whether a feeling sounds real. For that we need your ears.
+
+**After that**
+
+- **Real test:** install Libra and Maya 2, then make one line with each. Only this shows how good the voices really are.
+- **ElevenLabs at home, by 31 December** for the half price. It needs a push to GitHub and your yes to the bride script. The feelings add up to about 2,000 credits to the 7,922 for that story, before the half price.
+
+Should I build these three things now, then install Libra and Maya 2 on this PC (5.6 GB) and make one free test line with each?
+
+---
+
+## Question 276 (29 December 2026, 14:53)
+
+**User:**
+
+> in short tell me what need to change ? you check from that what need to change ?
+
+Sent while Claude was working:
+
+> simple easy tell me
+
+**Claude:**
+
+**Yes, I checked our three voices from that page, and also the code. Three things need to change:**
+
+1. **Feeling:** every line needs one, like whisper or sad. Now all lines in the bride story are "Normal".
+2. **Checking:** the computer must notice one wrong word in a line. Now it almost never does.
+3. **Hard words:** you fix a word once, and it stays right in every video. Now you fix it line by line.
+
+**In the clips:** ElevenLabs was clear in all 5 lines. Libra's sad line is unclear at "लौट आऊँगा". Maya 2's sad line has a gap of almost 2 seconds.
+
+Should I build these three changes now?
+
+---
+
+## Question 277 (29 December 2026, 14:57)
+
+**User:**
+
+> okay so this 3 changes  will make for all the video we will gnerate and for all multiple channel like all the we will make for all general change not for only bride story while make script it from now after this change will be moru feeling checking and hard word all check means changes do in general voice engine code not for only one bride script right it will be carefull after that next all script we make in all right ?? so we need to change in website also anythings ?
+
+**Claude:**
+
+**Yes. It counts for every channel and every new script, not only the bride story. And yes, the website needed changes too. Both are built now.**
+
+**For every script from now on**
+
+1. **Feelings:** Claude reads the whole script and gives each line its feeling. New stories get this by themselves. If you choose a feeling yourself, yours stays.
+2. **Checking:** the computer checks every new voice line word by word. Libra and Maya 2 make a bad line again by themselves, at most two more times. ElevenLabs lines are only marked, because a new try costs credits.
+3. **Hard words:** you fix a word once, and it stays right in every video.
+
+**New on the page "Voices"**
+
+- A button "Let Claude set the feelings". Press it once for older scripts, like the bride story.
+- A box "Hard words", where you fix a word or say it sounds fine.
+- A wavy line under every word the computer did not hear clearly.
+
+**Good to know**
+
+- All tests pass, but no real voice was made with it yet. Libra and Maya 2 are not installed, and ElevenLabs is not connected.
+- Feelings make ElevenLabs lines longer. The bride story needs about 9,600 credits instead of 7,900, and half of that until 31 December.
+
+Should I push all this to your public GitHub repo ChintannGabani/YT, and then install Libra and Maya 2 on this PC (5.6 GB) to make one free test line with each?
+
+---
+
+## Question 278 (29 December 2026, 15:43)
+
+**User:**
+
+> okay what now next we can do ? what is weak in this ?
+
+**Claude:**
+
+**The weakest point: no real voice has come out of this system yet.** So the next step is one real voice test.
+
+| What is weak | What fixes it |
+|---|---|
+| **No real voice yet.** All tests used practice sounds | Install Libra and Maya 2, make one line with each, and you listen |
+| **Free voices show feelings only sometimes.** Libra also has just 8 voices, and the bride story has 15 people | Use both free tools, and ElevenLabs for the important people |
+| **The computer misses small slips.** It found 96 of 100 wrong words, but only 6 of 100 wrong letters | You listen to every line once |
+| **Only Claude has tested the story** | Read the first two minutes to a friend |
+| **Pictures are the biggest work.** The bride film is 13 minutes, our longest video in this style is 35 seconds, and the hospital is not drawn yet | First make 10 to 20 seconds of one real scene |
+| **Today's work is only on this PC** | Push it to GitHub |
+
+**Next, in this order**
+
+1. I push today's work and install the free voices.
+2. You listen to the test lines, read the bride script, and say yes or what to change.
+3. At home, you pull, press "Connect ElevenLabs" and make one short test line. The half price ends on 31 December, but your credits are enough for this story after that too.
+4. Then all the voices, then one short scene, then the whole film.
+
+Should I do step 1 now: push everything to your public GitHub repo ChintannGabani/YT, and install Libra and Maya 2 on this PC (5.6 GB) to make one free test line with each?
+
+---
+
+## Question 279 (29 December 2026, 15:48)
+
+**User:**
+
+> i will twat irt and from now with video generation with it voice will enhance and elevan lab is good so no need to do not furture for voice right
+
+**Claude:**
+
+**Yes, right. The voice part is built, so we stop there.** You test it, and I only fix what you find.
+
+**With every new video**
+
+- New scripts get their feelings by themselves, and every hard word you fix stays right in all later videos.
+- The voices themselves do not learn from our videos.
+
+**For your test**
+
+- Make one short ElevenLabs line first, then the whole script. The page has not been tried with the real ElevenLabs yet.
+- Your credits are enough for 3 to 4 videos as long as the bride story. On 29 January the plan renews for ₹528. If you don't want that, cancel by 27 January.
+- To test at home, you first need today's work on GitHub. Now it is only on this PC.
+
+**Next is the video itself:** you read the bride script and say yes or what to change. Then I make 10 to 20 seconds of one scene before the whole film.
+
+Should I commit everything and push it to your public GitHub repo ChintannGabani/YT now?
+
+---
+
+## Question 280 (29 December 2026, 15:53)
+
+**User:**
+
+> now what i want to check for the visual and the animation and also i want to script generation with more accuration and with voice tool comfortable like that script generation in this part i want to train engine more for this so can we focus on this so first in which think we focus on script generation or visual ?
+
+**Claude:**
+
+**First the script, then the visual.** The voice and the pictures are both made from the script. If a line changes later, you pay for the voice again and I draw again. The script is also the smaller job.
+
+I checked both today:
+
+| | Script | Visual and animation |
+|---|---|---|
+| **Good** | The story, and short lines | The places, the light, the small details |
+| **Weak** | The story engine has only 12 rules, and none is about the voice. In the bride script, 10 lines have three or more small sentences in one line, but a voice can speak only one feeling per line | The people look like simple dolls. The guard hardly moves, and his face stays the same while he talks. Only 1 of 10 shots shows a face from near |
+| **What I would build** | A voice check for every line, and new rules from good videos | Faces with feelings, more movement while talking, nearer shots, and the hospital |
+| **Size** | Small | Big |
+
+**How the script part works**
+
+1. Claude checks every line for the voice: one feeling, easy words, a place to breathe. It repairs bad lines before you see the script.
+2. You send me 3 to 5 links of Hindi story videos you like. I learn how they keep people watching and add that as new rules. I copy nothing.
+
+The same links also show me which look you like, so they help with the visual part too.
+
+Today's work is still only on this PC, not on GitHub.
+
+Should I start with the script part now and build the voice check into the story engine for all channels?
+
+---
+
+## Question 281 (29 December 2026, 15:58)
+
+**User:**
+
+> i want to now whow the script generation works hear who generate and how generate what use for story engagement and attraction suspention and after that it depend on story like horror story gods story and what if story measn different different story script for that what calude do for the story and script writing hear? i want to knoe in short and simple so we can further work on it and fix the vurnablities in script generation
+
+**Claude:**
+
+**Claude writes the story. The code counts, other fresh Claudes test it, and you decide.**
+
+**How a script is made**
+
+1. Claude finds 10 ideas, and **you choose one**.
+2. Claude writes a story card (the secret, what somebody can lose, the human reason), 10 titles and a list of questions that open and close.
+3. Claude searches the web to see if the story is new, then writes the script.
+4. The code counts 22 points. Four "viewers" read the script piece by piece, and a "story breaker" looks for holes.
+5. Claude repairs the weak places, at most 3 rounds, and writes the Shorts, the feelings and a report. **You say yes, or what to change.**
+
+**What keeps people watching**
+
+- **Attraction:** something strange in the first line, a question in the first 15 seconds, and titles tested for clicks.
+- **Engagement:** one question is always open, and something new comes every minute.
+- **Suspense:** 12 tools. Each story takes 4 to 7 of them, and two stories of one channel should not use the same mix.
+
+**Every kind of story has its own recipe**
+
+| Kind | The viewer asks | Main tools |
+|---|---|---|
+| Mystery | What really happened? | A clock, the wrong person, a hidden clue |
+| Horror | What will happen to them? | Danger shown early, silence, no way out |
+| Gods | Will faith win, and how? | No way out, a human reason, calm moments |
+| Family | Will they find each other again? | A hidden clue, a human reason, a turn |
+| Comedy | How much worse can it get? | "Yes, but…", the wrong person, calm moments |
+| Facts | Why is it like this? | A promise, always a new question, a turn |
+
+**Weak points I found in the code**
+
+1. **Only mystery has a full writing guide.** The other kinds have one small recipe. For a gods story, nothing checks if it is right by the holy books.
+2. **The points are too friendly.** The bride script got 100 of 100, but 64 of them are counted from Claude's own notes, not from the script.
+3. **The test viewers are the same four for every kind.** No horror fan tests a horror story.
+4. **No rule about the voice.**
+5. **Little training.** There are only 12 rules, none from a real Hindi story video, and no real person has tested a story yet.
+
+For point 5, I need 3 to 5 links of Hindi story videos you like.
+
+Should I fix points 1 to 4 in the story engine now, for all channels?
+
+---
+
+## Question 282 (29 December 2026, 16:31)
+
+**User:**
+
+> okay claude find 10 idea and choose one also i want to gave one mroe option for manual idea add and claude writestory card and complete new story from that idea like that and title and thumbnail all and dont need to like search story new or not its okay if somethingis same in story we can present it in different and screenplay and check after taht in that option 22 or 24 whataver fix week point and all and write shorts from it. i want to fix the story scripting and i want to make it more accurate so for that any tool are there for that story screenplay storyline for all that ?
+
+Sent while Claude was working:
+
+> and also fix alll the point an all 1to 4
+
+**Claude:**
+
+**Done. You can now type your own idea, and points 1 to 4 are fixed for all channels.** All tests pass. No complete new story was written with it yet.
+
+**Your own idea**
+
+Page **Stories** → **My own idea** → write 2 or 3 sentences → choose the kind, or let Claude decide. When ten ideas are already there, the same box is below them.
+
+Claude then makes the story card, 10 titles, 3 thumbnail ideas, the full script, all checks, the repairs and 2 or 3 Shorts. It does not search if the idea is new. It tells it in its own way and copies nothing.
+
+**Points 1 to 4**
+
+1. **Guides:** mystery, horror, gods, family, comedy and facts each have a full guide. For gods and facts, the engine opens the source pages and compares every sentence.
+2. **Honest points:** Claude's own notes count only half. A new Claude must find the question, the danger and the turns in the spoken lines.
+3. **Test viewers:** each kind has its own fan, for example a horror fan or somebody who prays every day.
+4. **Voice:** 10 of the 100 points are for lines that are easy to speak, and three new voice rules are on.
+
+**It already found real problems.** I tested a copy of your bride story, and your files are not changed. It went from **99 to 77 points, with 1 stop sign**:
+
+- The bride is missing, and nobody calls her phone.
+- No family member is at the hospital for Nani's operation.
+- Ten lines have wrong or stiff Hindi, for example "नानी का दिल का ऑपरेशन".
+
+**Is there a tool for this?** I found no ready tool that checks Hindi YouTube stories better. Most writing programs only format the page. I built in one idea from research: [several critics, each with one job](https://arxiv.org/abs/2410.02428). The best extra test is still a real person who hears the first two minutes.
+
+**Good to know**
+
+- All test readers are Claude, so they can miss the same thing. Read a gods story yourself before you say yes.
+- Today's work is only on this PC, not on GitHub.
+- 85 % of your weekly Claude limit is used. It starts new tonight at 01:30, so start a full story after that.
+
+Should I repair these three problems in the real bride script?
+
+---
+
+## Question 283 (29 December 2026, 16:50, a second Claude chat on the office PC)
+
+(Question 282 is from 16:31 in the first chat, which is still working on the story engine. That chat adds it.)
+
+**User:**
+
+> hi
+
+**Claude:**
+
+Hello, and the question which task comes today.
+
+---
+
+## Question 284 (29 December 2026, 16:52, second chat)
+
+**User:**
+
+> i want to check all the project concept i have work for you
+
+**Claude:**
+
+**Checked. I know the project now, ready for work.**
+
+Read: rules, current state, plan, pending list, story engine, website guide, bride story report. Not read in full: old chats. No tests run.
+
+**Concept**
+
+- Goal: faceless Hindi YouTube channels. Every video = new original story.
+- One engine for all channels. Each channel has own skill with own look, voices, people, places. First channel: Raaz Ka Naksha, mystery cases on a lit model map.
+- All pictures drawn by code. No AI pictures.
+- Website Sutradhar controls everything. It starts Claude Code with your login, no API key.
+- Flow: idea → script → your yes → voices and pictures → preview → your yes → final → you upload.
+
+**State now**
+
+| Part | State |
+|---|---|
+| Story engine | Works. Being improved right now in your other chat |
+| Voices | System built (ElevenLabs, Libra, Maya 2). No real voice made with it yet |
+| Map look | You approved it on 27 December (35-second sample). Weak part: people look like simple dolls |
+| Bride story | Script ready: 12.9 minutes, 3 Shorts. Waits for your yes. No film yet |
+| GitHub | Today's work is only on this PC, not pushed |
+
+**Careful:** your other chat, "Project capabilities and rating", is changing the story engine at this moment. Two chats must not change the same files.
+
+- Script or story work: give it to that chat, or wait until it is done.
+- Visual and animation work: I can do it here now.
+
+What is the work?
+
+---
+
+## Question 285 (29 December 2026, 17:41)
+
+**User:**
+
+> now what i want to like page wise in website all thinsg i want explination on heade top of something button or action i want to put and after on click it explain all feature of that perticular page wise all page wise what we can do and step by step easy explain in that page just show popup bih on lcik and show all step and all info in short easy with design icon and look like it should readble like from lookin should not look land it look boring to read like that i want design it is like one type of info about the app in page wise right can we do like that ?
+
+**Claude:**
+
+Yes, it is done. Every page now has a yellow button at the top: **Explain this page** (or press **H**).
+
+A click opens a big window only about that page:
+
+- **Left:** a small map of your real page. The numbers show where each step is.
+- **Step by step:** 2 to 6 short steps, each with a picture of the real button.
+- **All you can do here:** each feature with an icon and one short line. The colour tells you if it is to look, make, change or keep safe.
+- **Good to know:** tips and keys.
+
+Two buttons at the bottom:
+
+- **Show me on the page:** a light goes to the real buttons, one after the other.
+- **Next page:** opens the next page and explains it. So you can go through the whole website like this.
+
+It is there for all pages and all 8 tabs of a video, in light and dark. If a number is missing on the map, that button is not on the page right now, for example when the bin is empty.
+
+All 70 website tests pass. I tested it in phone size too, but not on a real phone.
+
+**To see it:** run `npm run dev` in `YouT/website` and click the yellow button. If you want other words somewhere, tell me the page, or change them in [words.ts](../../website/client/src/help/words.ts).
+
+It is only on this PC, not pushed yet.
+
+---
+
+## Question 286 (29 December 2026, 18:18)
+
+**User:**
+
+> now add project context file all the char context so home pc can also know that
+
+**Claude:**
+
+**Done. All chats from this PC are now in [PROJECT-CONTEXT.md](PROJECT-CONTEXT.md).** I compared every message with the file, and all finished answers are there.
+
+New in Part 1, for your home PC:
+
+- **What is new** since the last push (29 December, 01:52): voices, story engine, "Explain this page" and more.
+- **What to do once at home,** step by step, with a message that you can copy into Claude there.
+- **Horror channel:** your other chat is still working on it. Your order and the current state are in the file. The result comes in when that chat is finished.
+
+Left out on purpose, because the repo is public: the talk about your GitHub login and the office, and the database address.
+
+**Your home PC cannot see it yet.** The file and all work of today are only on this PC until I push. I checked the 126 changed files: no passwords, keys or emails in them. The horror channel is not in this push, because it is not finished.
+
+Should I commit all work of today and push it to your public GitHub repo ChintannGabani/YT?
+
+---
+
+## Question 287 (29 December 2026, 18:29)
+
+**User:**
+
+> okay now in the other chat i have gave to make one more horror chaneel in this skill and add other thinsg like we have the firsdt channel like that you have to review that all whataver that do if you found any issue in from that then you can fix because thats the new session maybe make mistacke the prompt current running in new session so can you check how much more time it will take before check anything just answer me first how much more time
+
+**Claude:**
+
+**About 1 hour more, maybe 1½ hours. So it should be ready between about 19:30 and 20:00.** I estimate this from its speed until now, so it is not exact.
+
+It has worked since 17:10:
+
+- **Done:** research, the new look (clay puppets like a stop-motion film), and the connection to the engine.
+- **Working on now:** the people, places and settings of the channel.
+- **Still to do:** the skill texts, the channel in the website, a test video, and all tests.
+
+It can take longer if your Claude limit gets full. The week was at about 85 % this afternoon.
+
+I do not touch its files while it works. Keep this chat open: when the other chat is finished, I start the review by myself, fix the mistakes and tell you what I found. The push to GitHub should also wait until then, because half of the horror work is already in the same folders.
+
+---
+
+## Question 288 (29 December 2026, 18:56)
+
+**User:**
+
+> i have question i want to go home so you can do push direct without me so i can set pc on and auto shutdown ?so without me it can push by you after that char end in 1 hour ?
+
+**Claude:**
+
+**Yes. You can go home, I do the rest alone.** I just checked: the push works without a password, the PC does not go to sleep, and I am allowed to switch it off.
+
+**What I do without you**
+
+1. **In about 15 minutes, first push:** today's finished work (voices, story engine, "Explain this page", all chats). So you have this at home tonight in any case.
+2. **When the other chat is finished:** I review the horror channel, fix the mistakes and run all tests.
+3. **Second push:** the horror channel. I guess between 20:15 and 21:00.
+4. **Then I switch off the PC.** If something goes wrong, it switches off by itself at **23:30**. This timer is already on.
+
+**Before you go**
+
+- Save your open work, also in Chrome and Teams. The shutdown closes everything.
+- Leave VS Code and both Claude chats open.
+- Lock the screen with **Super + L** (Windows key + L). Do not log out.
+- Do not set your own shutdown timer. It could come too early.
+
+**At home:** `git pull` in `YouT`. The file `PROJECT-CONTEXT.md` says how far I came.
+
+Two things can stop me: your Claude week limit (88 % used now, it should be enough), or a mistake in the horror channel that I cannot repair. Then I do not push the broken part, and I write down what is missing.
+
+If you do not want the first push or the shutdown, write it here before you go.
+
+---
+
+## Question 289 (29 December 2026, 19:10)
+
+**User:**
+
+> come back measn when that chat work done after that you can automatic push code ?
+
+**Claude:**
+
+**Yes, fully automatic. You do not need to do anything.**
+
+1. **At 19:14:** I push today's finished work, without the horror channel. It is tested and ready.
+2. **When the other chat is done:** I notice it by myself. I check its work, fix mistakes, run the tests and push that too.
+3. **Then** I switch off the PC.
+
+Just leave VS Code and both chats open, and lock the screen with **Super + L**. You can go home now.
+
+---
+
+## Question 290 (29 December 2026, 19:12)
+
+**User:**
+
+> are you sure dont pus 19:14 at just push all thinsg done after that second session complete
+
+**Claude:**
+
+**Yes, sure. No push at 19:14, I cancelled it.** Nothing was pushed.
+
+Now there is only **one push, with everything together**:
+
+1. The second chat finishes its work.
+2. I check it, fix mistakes and run all tests.
+3. I push everything.
+4. I switch off the PC.
+
+If the second chat cannot finish tonight (for example, your Claude limit is full), I push nothing. The PC still switches off at 23:30, and all work stays safe on this PC.
+
+You can go home now. Leave VS Code and both chats open.
+
+---
+
+## Question 291 (29 December 2026, 19:14)
+
+**User:**
+
+> just push the code and shut down after that no need to I check it, fix mistakes and run all tests.
+
+**Claude:**
+
+**OK. No check, no fixing, no tests.**
+
+1. The second chat finishes its work.
+2. I push everything.
+3. I switch off the PC.
+
+I only do one quick search for passwords and private data before the push, because your repo is public. It takes a few seconds.
+
+You can go home now. Leave VS Code and both chats open.
+
+---
+
+## Question 292 (29 December 2026, 19:16)
+
+**User:**
+
+> password is [left out] if need then
+
+**Claude:**
+
+**Thanks, but I do not need it.** The push and the shutdown both work without a password. I checked both.
+
+I leave the password out of the project files, because the repo is public.
+
+You can go home now.
+
+---
+
+## Question 293 (29 December 2026, 17:10, second chat, answered at 19:49)
+
+(This order was given before Question 285. The second chat needed until 19:49 for it.)
+
+**User:**
+
+> i want to you to research about visual as per the youtube channel wise visual i want to to make accurate there are common engine and channel wise skill also so i have one channel hear for now so i want to add another one for the horror channel for that i want to make 2nd channel youtube so can we make that like that first channel in website ??? check all thinsg first and after that add no issue error i want hear skill add for the horroe hear complete new skill channel and in wbsite also
+
+**Claude:**
+
+**Horror channel is built: own skill, own look, and in website like first one. It waits for your yes to the look.** No full video made before that.
+
+**Watch first:** [30-second sample](../../test-samples/horror-look/kori-mitti.mp4). No voice yet, words are on screen. Same file comes to home PC with the push.
+
+**The look:** small town of clay, camera at eye level, one lantern in the dark. Living people are painted clay. Dead people are bare grey clay with two thumb holes for eyes. Story-teller is old potter माधो काका. He makes the people on his wheel, and his own hands are grey.
+
+**Why this look:** I checked 25 Hindi horror videos ([list with links](../../.claude/skills/mitti-ke-putle/references/research.md)).
+
+- Strong ones share: cold blue night, one warm lamp, camera at eye level, one everyday thing with one rule in the title.
+- Many new channels look the same: drawn by code, same white head, "7 rules".
+- Watchman with lantern as story-teller: two others did it this week. So I took a potter.
+- Clay is nearly free. I found only one Hindi clay village with many views (971K).
+
+| Part | What is there |
+|---|---|
+| [Skill](../../.claude/skills/mitti-ke-putle/SKILL.md) | 15 people, 90 things, 8 places, 50 actions, guides for story, camera, light and sound |
+| Engine | new drawing style `clay`, same commands as before |
+| Website | new channel with people, places, look pictures, the sample and 6 story ideas |
+
+**Checked:** 83 of 84 engine tests pass (the last one is only for Windows), website 70 of 70. I opened the new channel's pages in a test copy, no errors. A clean copy with only the Git files works too.
+
+**You should know**
+
+- This is real 3D, made by our own code. Before, we said "mostly 2D". So your yes is important.
+- It draws slowly. Preview needs about 5 to 8 minutes for each film minute, final maybe 15 to 20 (calculated, no full film made yet).
+- Not tested on Windows. Home laptop has less memory, so it will probably be slower there.
+- Clay can look like a kids' video. At upload choose "not made for kids".
+- Horror is crowded right now. I can't promise views or money.
+- **Name is open.** "मिट्टी के पुतले" is only a working name. `@mittikeputle` was free today, but one tiny channel already has the same name.
+
+After your yes: pick one of the 6 ideas, I write the first script, then voices. Push and shutdown: your other chat does that, as you told it.
+
+**Is this clay look a yes for the horror channel, or what should I change?**
+
+## After Question 293 (29 December 2026, 19:52, first office chat)
+
+No new question. The user was at home. The second chat reported that it is finished, then the first chat pushed and switched the PC off.
+
+**Claude:**
+
+**Done while you were away:**
+
+1. **Everything is on GitHub:** all work of today and the new horror channel, together in one push.
+2. As you said, I did no second check and no tests. I only searched for passwords and private data. Nothing was found.
+3. **This PC switches off now.**
+
+**At home:** `git pull` in `YouT`. Then watch `test-samples/horror-look/kori-mitti.mp4` (30 seconds) and tell Claude if the clay look is a yes.

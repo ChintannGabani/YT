@@ -1,0 +1,14 @@
+{ "name": "पुरानी गली", "note": "a narrow lane with old houses on both sides, one street lamp, a big tree at the end", "size": [-9, -17, 9, 9], "ground": { "surface": "mud", "color": "#a8a8a6", "bumps": 0.05 },
+  "things": [
+    { "do": "ghar", "id": "band-ghar", "at": [-3, -3.2], "face": "e", "wall": "plaster-white", "paint": "#84878a", "low": false, "wood": "boards", "windowOpen": 0.7, "deep": 1.3, "chain": true },
+    { "do": "ghar", "at": [-3.1, 1.3], "face": "e", "wall": "plaster-white", "door": "single", "roof": "flat" },
+    { "do": "ghar", "at": [-3.2, 5.8], "face": "e", "wall": "plaster-mud", "wood": "boards" },
+    { "do": "ghar", "at": [-3.2, -7.8], "face": "e", "wall": "plaster-mud", "wood": "boards-blue", "floors": 2 },
+    { "do": "ghar", "at": [3, -1.6], "face": "w", "wall": "plaster-pink", "wood": "boards-green", "lit": true },
+    { "do": "ghar", "at": [3.1, 2.9], "face": "w", "wall": "plaster-green", "wood": "boards-blue", "floors": 2, "roof": "flat" },
+    { "do": "ghar", "at": [3.2, -6.1], "face": "w", "wall": "plaster-white", "wood": "boards", "door": "single" },
+    { "do": "khamba", "at": [1.95, -4.1], "face": "w", "id": "khamba" },
+    { "do": "peepal", "at": [-0.4, -13.5], "seedNo": 4, "thread": true },
+    { "do": "jhadi", "at": [-2.4, -5.4] }, { "do": "jhadi", "at": [2.5, -8.6] }, { "do": "patthar", "at": [1.6, 0.8] }, { "do": "cycle", "at": [2.05, 1.6], "face": "s" }, { "do": "taar", "at": [1.95, -4.1], "to": [0.4, 12] }
+  ],
+  "spots": { "band-darwaza": { "at": [-1.55, -2.36], "face": "w" }, "khidki-ke-paas": { "at": [-1.6, -4.3], "face": "w" }, "khidki-ke-andar": { "at": [-3.42, -4.29], "face": "e" }, "beech": [0, -2], "aage": [0, 2.5], "batti-ke-neeche": [0.9, -4.1], "mod": [0, -9], "ped": [-0.4, -11.6] }, "sounds": ["wind-soft", "crickets-far"] }

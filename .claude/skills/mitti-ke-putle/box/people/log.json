@@ -1,0 +1,358 @@
+{
+ "kumhar": {
+  "name": "माधो काका",
+  "note": "the old potter of the town, about 72. He makes all of them, paints the living, and tells every story. Slow, kind, dry. His hands are always grey: from the work, he says",
+  "voice": "kumhar",
+  "look": {
+   "sex": "m",
+   "age": "old",
+   "build": "thin",
+   "skin": "#8f5f3e",
+   "hair": "bald",
+   "hairColor": "#d8d2c4",
+   "beard": "white-beard",
+   "outfit": "vest",
+   "colors": [
+    "#cdc3ac",
+    "#b8ab90",
+    "#6e2b28",
+    "#cdc3ac",
+    "#7d2f27",
+    "#5a4030"
+   ],
+   "wears": [
+    "muffler"
+   ],
+   "bare": [
+    "handL",
+    "handR",
+    "arms"
+   ],
+   "nose": 1.3,
+   "jaw": 0.98
+  }
+ },
+ "chowkidar": {
+  "name": "बद्री काका",
+  "note": "the night watchman of the town, about 65. Knows every door and every step. Dry, tired; he has seen much and is still afraid",
+  "voice": "chowkidar",
+  "look": {
+   "sex": "m",
+   "age": "old",
+   "build": "normal",
+   "skin": "#9a6a46",
+   "hair": "short",
+   "hairColor": "#a8a296",
+   "beard": "mustache",
+   "outfit": "coat",
+   "colors": [
+    "#6b5f45",
+    "#3b3a34",
+    "#54503f",
+    "#5a3a2c",
+    "#8a3a2c",
+    "#2a1e19"
+   ],
+   "wears": [
+    "monkeycap",
+    "muffler"
+   ],
+   "nose": 1.25,
+   "jaw": 1.05
+  }
+ },
+ "meera": {
+  "name": "मीरा",
+  "note": "young wife who has just come to the town; careful, notices things first",
+  "voice": "meera",
+  "look": {
+   "sex": "f",
+   "age": "young",
+   "skin": "#b07a52",
+   "hair": "bun",
+   "outfit": "saree",
+   "colors": [
+    "#8a2f2f",
+    "#c08a3a",
+    "#5a2430"
+   ],
+   "wears": [
+    "bindi",
+    "nosepin",
+    "bangles",
+    "earrings"
+   ],
+   "nose": 0.95,
+   "jaw": 0.95
+  }
+ },
+ "suresh": {
+  "name": "सुरेश",
+  "note": "her husband, 35, works in the mill; believes nothing that he does not see",
+  "voice": "suresh",
+  "look": {
+   "sex": "m",
+   "age": "adult",
+   "skin": "#96643f",
+   "hair": "short",
+   "beard": "mustache",
+   "outfit": "sweater",
+   "colors": [
+    "#5d6b52",
+    "#4a4238",
+    "#3a3a34",
+    "#7d8a68"
+   ],
+   "nose": 1.2,
+   "jaw": 1.16
+  }
+ },
+ "dadi": {
+  "name": "दादी",
+  "note": "old woman of the house; knows the old rules and says them only once",
+  "voice": "dadi",
+  "look": {
+   "sex": "f",
+   "age": "old",
+   "skin": "#9c6c48",
+   "hair": "bun",
+   "outfit": "saree",
+   "colors": [
+    "#c9c2b2",
+    "#5a5548",
+    "#8b8474",
+    "#8b8474",
+    "#6a5648"
+   ],
+   "wears": [
+    "glasses",
+    "shawl"
+   ],
+   "nose": 1.15,
+   "jaw": 0.9
+  }
+ },
+ "golu": {
+  "name": "गोलू",
+  "note": "boy of 8; asks the question that nobody wants to hear",
+  "voice": "golu",
+  "look": {
+   "sex": "m",
+   "age": "child",
+   "skin": "#a8744c",
+   "hair": "boy",
+   "outfit": "sweater",
+   "colors": [
+    "#3f5d6b",
+    "#4a4238",
+    "#8a6a3a",
+    "#c08a3a"
+   ],
+   "nose": 0.9,
+   "jaw": 1.0
+  }
+ },
+ "chutki": {
+  "name": "चुटकी",
+  "note": "girl of 9 with two braids; braver than all others",
+  "voice": "chutki",
+  "look": {
+   "sex": "f",
+   "age": "child",
+   "skin": "#b27d55",
+   "hair": "braids",
+   "outfit": "frock",
+   "colors": [
+    "#b0793a",
+    "#e0d2b0",
+    "#7a3a2c",
+    "#e0d2b0"
+   ],
+   "wears": [
+    "ribbons"
+   ],
+   "print": "flowers",
+   "nose": 0.85,
+   "jaw": 0.95
+  }
+ },
+ "vikas": {
+  "name": "विकास",
+  "note": "student of 21, comes home with the last bus; laughs about old stories",
+  "voice": "young-man",
+  "look": {
+   "sex": "m",
+   "age": "young",
+   "build": "thin",
+   "skin": "#a06c46",
+   "hair": "messy",
+   "beard": "stubble",
+   "outfit": "shirt",
+   "colors": [
+    "#7a8a8c",
+    "#33383f",
+    "#54503f",
+    "#7a8a8c",
+    "#a5522e"
+   ],
+   "wears": [
+    "muffler"
+   ],
+   "print": "checks",
+   "nose": 1.2,
+   "jaw": 0.86
+  }
+ },
+ "kiran": {
+  "name": "किरन",
+  "note": "young woman of 20, sews clothes for the whole town",
+  "voice": "young-woman",
+  "look": {
+   "sex": "f",
+   "age": "young",
+   "skin": "#a9744d",
+   "hair": "braid",
+   "outfit": "kameez",
+   "colors": [
+    "#3e6f6a",
+    "#d2b98a",
+    "#c9a15a",
+    "#c9a15a"
+   ],
+   "wears": [
+    "earrings",
+    "bindi"
+   ],
+   "print": "flowers",
+   "nose": 1.05,
+   "jaw": 0.86
+  }
+ },
+ "madam": {
+  "name": "शांति मैडम",
+  "note": "teacher of 50, strict and exact; when she is afraid, it is serious",
+  "voice": "madam",
+  "look": {
+   "sex": "f",
+   "age": "adult",
+   "skin": "#a57250",
+   "hair": "bun",
+   "hairColor": "#3a332f",
+   "outfit": "saree",
+   "colors": [
+    "#6f7f8a",
+    "#3f4a55",
+    "#c9bfa4"
+   ],
+   "wears": [
+    "glasses",
+    "earrings"
+   ],
+   "print": "stripes",
+   "nose": 1.25,
+   "jaw": 1.0
+  }
+ },
+ "lala": {
+  "name": "लाला जी",
+  "note": "shopkeeper, big, counts everything, also the steps behind him",
+  "voice": "lala",
+  "look": {
+   "sex": "m",
+   "age": "adult",
+   "build": "big",
+   "skin": "#a87850",
+   "hair": "bald",
+   "beard": "mustache",
+   "outfit": "kurta",
+   "colors": [
+    "#c9b48a",
+    "#ddd2ba",
+    "#6e2b28",
+    "#c9b48a"
+   ],
+   "nose": 1.15,
+   "jaw": 1.3
+  }
+ },
+ "raghu": {
+  "name": "रघु डाकिया",
+  "note": "postman of 40; carries letters that nobody has sent",
+  "voice": "man",
+  "look": {
+   "sex": "m",
+   "age": "adult",
+   "build": "thin",
+   "skin": "#8f5f3d",
+   "hair": "short",
+   "beard": "beard",
+   "outfit": "shirt",
+   "colors": [
+    "#8a6f44",
+    "#5a4a34",
+    "#54503f",
+    "#8a6f44",
+    "#54503f",
+    "#3a2a1e"
+   ],
+   "nose": 1.4,
+   "jaw": 0.9
+  }
+ },
+ "babu": {
+  "name": "स्टेशन बाबू",
+  "note": "man of the small railway station, night duty, 55",
+  "voice": "man",
+  "look": {
+   "sex": "m",
+   "age": "adult",
+   "skin": "#9d6d49",
+   "hair": "short",
+   "hairColor": "#5f5a54",
+   "beard": "mustache",
+   "outfit": "coat",
+   "colors": [
+    "#2f3a44",
+    "#c9bfa4",
+    "#2f3a44",
+    "#2f3a44",
+    "#54503f"
+   ],
+   "wears": [
+    "glasses"
+   ],
+   "nose": 1.35,
+   "jaw": 1.08
+  }
+ },
+ "koi": {
+  "name": "कोई",
+  "note": "the dead woman: grey clay, long hair, two thumb holes for eyes. She never runs, she is only nearer",
+  "voice": "dead-woman",
+  "look": {
+   "sex": "f",
+   "age": "young",
+   "skin": "#8d8578",
+   "hair": "loose",
+   "outfit": "saree",
+   "ghost": true
+  }
+ },
+ "purana": {
+  "name": "पुराना चौकीदार",
+  "note": "the watchman before Badri Kaka, dead for thirty years; still walks his round",
+  "voice": "dead-man",
+  "look": {
+   "sex": "m",
+   "age": "old",
+   "skin": "#8d8578",
+   "hair": "short",
+   "beard": "beard",
+   "outfit": "coat",
+   "wears": [
+    "monkeycap"
+   ],
+   "ghost": true
+  }
+ }
+}

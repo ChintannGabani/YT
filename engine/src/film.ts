@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { CharacterDNA, Drawing, FilmSpec, Format, VoiceProfile } from './types.ts';
 import type { Person } from '../library/map/scene.ts';
-import { SKILLS, loadChannel, type Channel } from './channel.ts';
+import { SKILLS, loadChannel, usesBox, type Channel } from './channel.ts';
 import { fixesOf, sayWords, type Fixes } from './takes.ts';
 import { ROOT, StudioError, didYouMean, readJson } from './util.ts';
 
@@ -78,19 +78,19 @@ export function loadFilm(name: string, opts: { format?: Format; drawing?: Drawin
   const channel = spec.channel ? loadChannel(spec.channel) : undefined, common = loadSettings(), settings: Settings = channel?.style ? { ...common, ...channel.style, captions: { ...common.captions, ...channel.style.captions }, fps: { ...common.fps, ...channel.style.fps } } : common;
   const format: Format = opts.format ?? spec.format ?? channel?.format ?? 'wide';
   const own = spec.drawing ?? channel?.drawing ?? settings.drawing ?? 'soft', drawing = opts.drawing ?? own, tag = format + (drawing === 'ink' ? '-ink' : '');
-  if (!['soft', 'ink', 'map'].includes(drawing)) throw new StudioError(`"drawing" must be "soft", "ink" or "map", not "${drawing}".`);
-  if ((drawing === 'map') !== (own === 'map')) throw new StudioError(`"${name}" is written for the "${own}" drawing. Its people and places do not exist in "${drawing}".`);
+  if (!['soft', 'ink', 'map', 'clay'].includes(drawing)) throw new StudioError(`"drawing" must be "soft", "ink", "map" or "clay", not "${drawing}".`);
+  if (drawing !== own && (usesBox(drawing) || usesBox(own))) throw new StudioError(`"${name}" is written for the "${own}" drawing. Its people and places do not exist in "${drawing}".`);
   const fps = spec.fps ?? settings.fps[format];
 
   const cast: Record<string, CharacterDNA> = {};
   for (const [id, entry] of Object.entries(spec.cast ?? {})) {
     const base = entry.character ? loadCharacter(entry.character) : { ...DEFAULT_DNA };
-    if (drawing === 'map') continue;
+    if (usesBox(drawing)) continue;
     cast[id] = { ...base, ...(entry.dna ?? {}), hair: { ...base.hair, ...(entry.dna?.hair ?? {}) }, outfit: { ...base.outfit, ...(entry.dna?.outfit ?? {}) } } as CharacterDNA;
   }
 
   const people: Record<string, Person> = {};
-  if (drawing === 'map') for (const [id, entry] of Object.entries(spec.cast ?? {})) {
+  if (usesBox(drawing)) for (const [id, entry] of Object.entries(spec.cast ?? {})) {
     const box = channel?.box.people ?? {}, base = entry.person ? box[entry.person] : undefined;
     if (entry.person && !base) throw new StudioError(`Person "${entry.person}" is not in the box of channel "${spec.channel}".${didYouMean(entry.person, Object.keys(box))} People: ${Object.keys(box).join(', ')}`);
     if (!base && !entry.look) throw new StudioError(`Cast "${id}": give "person" (from the box of the channel) or "look".`);

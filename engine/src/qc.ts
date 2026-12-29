@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { Film } from './film.ts';
 import type { Quality, Timeline } from './types.ts';
-import type { AudioReport } from './audio/mix.ts';
+import { loudnessOf, type AudioReport } from './audio/mix.ts';
 import { SIZE } from './camera.ts';
 import { ffmpeg, probe, pythonPath } from './tools.ts';
 import { ROOT, StudioError, fmtTime, log, readJson, writeJson } from './util.ts';
@@ -21,7 +21,7 @@ export async function inspect(film: Film, tl: Timeline, file: string, quality: Q
   add('black picture', !black.length, black.length ? `black at ${black.map(([a]) => fmtTime(a)).join(', ')}` : 'none'); const frozen = [...txt.matchAll(/freeze_start: ([\d.]+)/g)].map(m => +m[1]); add('frozen picture', !frozen.length, frozen.length ? `nothing moves from ${frozen.map(fmtTime).join(', ')}` : 'none', 'warn');
   if (p.hasAudio) {
     const s = txt.slice(txt.lastIndexOf('Summary:')), I = parseFloat(/I:\s+(-?[\d.]+)/.exec(s)?.[1] ?? '-70'), tp = parseFloat(/Peak:\s+(-?[\d.]+)/.exec(s)?.[1] ?? '0'), quiet = [...txt.matchAll(/silence_start: (-?[\d.]+)/g)].map(m => Math.max(0, +m[1]));
-    add('loudness', Math.abs(I - film.settings.loudness) < 1.2, `${I} LUFS, target ${film.settings.loudness}`); add('peak', tp < -0.8, `${tp} dB`); add('silence', !quiet.length, quiet.length ? `no sound at ${quiet.map(fmtTime).join(', ')}` : 'no long gaps', 'warn');
+    const goal = loudnessOf(film, tl); add('loudness', Math.abs(I - goal) < 1.2, `${I} LUFS, target ${goal}`); add('peak', tp < -0.8, `${tp} dB`); add('silence', !quiet.length, quiet.length ? `no sound at ${quiet.map(fmtTime).join(', ')}` : 'no long gaps', 'warn');
     if (!tl.draft && audio?.clarity !== null && audio) add('voice is clear', audio.clarity! >= 8, `voice is ${audio.clarity} dB above music and effects${audio.clarity! < 8 ? ' (want 8 or more: lower musicVolume or the sound effects)' : ''}`, 'warn');
   }
   add('real voice', !tl.draft, tl.draft ? 'draft without voice' : `${tl.lines.length} lines`, quality === 'final' ? 'error' : 'warn');

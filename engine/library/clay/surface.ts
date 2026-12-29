@@ -1,0 +1,77 @@
+// Painted surfaces of the clay world: old lime plaster with damp, wood, brick, mud, cloth. Drawn by code once, then kept.
+// Every surface repeats without a seam. It has a colour, and a height that catches the light.
+import { newCanvas, type Ctx } from '../../src/draw.ts';
+import { clamp, lerp, rng, smooth } from '../../src/util.ts';
+import { lin } from './shape.ts';
+
+export interface Level { S: number; d: Uint8Array }            // 5 numbers for every dot: red, green, blue, slope right, slope up
+export interface Surface { levels: Level[]; per: number; dots: number }   // per = how often it repeats in one metre
+type Paint = { size: number; metres: number; depth: number; draw: (S: number) => { c: Uint8ClampedArray | Float32Array; h: Float32Array } };
+
+/** A whole picture of soft noise that repeats after "f" waves. */
+function octave(S: number, fx: number, fy: number, seed: number, add: Float32Array, a: number) {
+  const r = rng(`${seed}|${fx}|${fy}`), g = Float32Array.from({ length: fx * fy }, () => (r() * 2 - 1) * 1.25), X = new Int32Array(S * 2), T = new Float32Array(S); for (let x = 0; x < S; x++) { const u = x / S * fx, i = Math.floor(u), t = u - i; X[x * 2] = i % fx; X[x * 2 + 1] = (i + 1) % fx; T[x] = t * t * (3 - 2 * t); }
+  for (let y = 0, k = 0; y < S; y++) { const v = y / S * fy, j = Math.floor(v), t = v - j, w = t * t * (3 - 2 * t), r0 = (j % fy) * fx, r1 = ((j + 1) % fy) * fx; for (let x = 0; x < S; x++, k++) { const i0 = X[x * 2], i1 = X[x * 2 + 1], q = T[x], p = g[r0 + i0], n = g[r1 + i0], m = p + (g[r0 + i1] - p) * q; add[k] += a * (m + (n + (g[r1 + i1] - n) * q - m) * w); } }
+}
+export function field(S: number, f: number, seed: number, n = 4, fy = f): Float32Array { const o = new Float32Array(S * S); let a = 1, t = 0; for (let i = 0; i < n; i++) t += Math.pow(0.5, i); for (let i = 0; i < n && f << i <= S; i++, a *= 0.5) octave(S, f << i, Math.max(1, fy << i), seed + i * 11, o, a / t); return o; }
+const pick = (F: Float32Array, S: number, u: number, v: number) => F[((Math.floor(v * S) % S + S) % S) * S + ((Math.floor(u * S) % S) + S) % S];
+const SRGB = (v: number) => Math.round(255 * (v <= 0.0031308 ? v * 12.92 : 1.055 * Math.pow(Math.min(1, v), 1 / 2.4) - 0.055));
+
+function finish(p: Paint): Surface {
+  const S = p.size, { c, h } = p.draw(S), d = new Uint8Array(S * S * 5), byte = c instanceof Uint8ClampedArray, k = p.depth * S / p.metres / 2, sl = (v: number) => 128 + Math.round(clamp(v, -1.55, 1.55) / 0.0125), T = Uint8Array.from({ length: 4096 }, (_, i) => SRGB(i / 4095)), put = (v: number) => T[Math.min(4095, Math.max(0, Math.round(v * 4095)))];
+  for (let y = 0, i = 0; y < S; y++) for (let x = 0; x < S; x++, i++) { const o = i * 5; for (let q = 0; q < 3; q++) d[o + q] = byte ? c[i * 4 + q] : put(c[i * 3 + q]); const l = h[y * S + ((x + S - 1) & (S - 1))], r = h[y * S + ((x + 1) & (S - 1))], a = h[((y + S - 1) & (S - 1)) * S + x], b = h[((y + 1) & (S - 1)) * S + x]; d[o + 3] = sl((r - l) * k); d[o + 4] = sl((b - a) * k); }
+  const levels: Level[] = [{ S, d }]; for (let s = S >> 1; s >= 4; s >>= 1) { const up = levels[levels.length - 1], e = new Uint8Array(s * s * 5), U = up.S; for (let y = 0; y < s; y++) for (let x = 0; x < s; x++) { const a = (y * 2 * U + x * 2) * 5, b = a + U * 5, o = (y * s + x) * 5; for (let q = 0; q < 5; q++) e[o + q] = (up.d[a + q] + up.d[a + 5 + q] + up.d[b + q] + up.d[b + 5 + q] + 2) >> 2; } levels.push({ S: s, d: e }); }
+  return { levels, per: 1 / p.metres, dots: S / p.metres };
+}
+/** A surface from an own picture: colours (linear light, 3 numbers for every dot) and heights. */
+export const ownSurface = (size: number, metres: number, depth: number, c: Float32Array, h: Float32Array): Surface => finish({ size, metres, depth, draw: () => ({ c, h }) });
+const canvas = (S: number, f: (c: Ctx) => void) => { const cv = newCanvas(S, S), c = cv.getContext('2d'); f(c); return c.getImageData(0, 0, S, S).data as unknown as Uint8ClampedArray; };
+/** Runs a picture function for all nine places around, so that nothing is cut at the edge. */
+const round = (c: Ctx, S: number, f: () => void) => { for (const x of [-S, 0, S]) for (const y of [-S, 0, S]) { c.save(); c.translate(x, y); f(); c.restore(); } };
+const each = (S: number, f: (u: number, v: number, i: number) => void) => { for (let y = 0, i = 0; y < S; y++) for (let x = 0; x < S; x++, i++) f(x / S, y / S, i); };
+
+/** Old lime plaster: strokes of the brush, damp clouds, flakes that fell off, fine cracks. */
+function plaster(o: { base: [number, number, number]; under: [number, number, number]; damp: number; flakes: number; cracks: number; seed: number }): Paint {
+  return { size: 1024, metres: 3, depth: 0.011, draw: S => {
+    const r = rng(o.seed), lines = canvas(S, c => { c.fillStyle = '#000'; c.fillRect(0, 0, S, S); c.lineCap = 'round'; const list = Array.from({ length: o.cracks }, () => { const pts: [number, number][] = [[r() * S, r() * S]]; let a = r() * 6.28; const n = 8 + Math.floor(r() * 18); for (let i = 0; i < n; i++) { a += (r() - 0.5) * 1.1; const [x, y] = pts[i]; pts.push([x + Math.cos(a) * (9 + r() * 16), y + Math.sin(a) * (9 + r() * 16)]); } return { pts, w: 0.8 + r() * 1.8, k: 0.5 + r() * 0.5 }; }); round(c, S, () => { for (const l of list) { c.strokeStyle = `rgba(255,255,255,${l.k})`; c.lineWidth = l.w; c.beginPath(); l.pts.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.stroke(); } }); });
+    const c = new Float32Array(S * S * 3), h = new Float32Array(S * S), L = (a: number[]) => a.map(lin), A = L(o.base), B = L(o.under), BIG = field(S, 3, o.seed, 5), MID = field(S, 10, o.seed + 3, 4), FINE = field(S, 60, o.seed + 5, 3), BRUSH = field(S, 90, o.seed + 9, 2, 14), FL = field(S, 5, o.seed + 21, 5);
+    each(S, (_u, _v, i) => {
+      const big = BIG[i], mid = MID[i], fine = FINE[i], brush = BRUSH[i], fl = FL[i] + 0.12 * fine, gone = smooth((fl - (1 - o.flakes)) / 0.028), rim = smooth((fl - (1 - o.flakes) + 0.03) / 0.03) * (1 - gone), wet = smooth((big * 0.8 + mid * 0.35 - 0.05) / 0.5) * o.damp, crack = lines[i * 4] / 255; let k = 0.86 + 0.2 * mid + 0.1 * fine + 0.05 * brush; k *= 1 - wet * 0.55; k *= 1 - crack * 0.55;
+      const t = gone, dk = lerp(1, 0.8 + 0.4 * fine, t); for (let q = 0; q < 3; q++) c[i * 3 + q] = Math.max(0.002, lerp(A[q] * (q === 0 ? 1 - wet * 0.12 : q === 2 ? 1 - wet * 0.05 : 1 + wet * 0.02), B[q] * dk, t) * k * (1 + rim * 0.28));
+      h[i] = mid * 0.32 + fine * 0.16 + brush * 0.12 - gone * 0.9 - crack * 0.8 + rim * 0.25;
+    }); return { c, h };
+  } };
+}
+/** Boards or beams: grain runs along v. */
+function wood(o: { base: [number, number, number]; dark: [number, number, number]; boards: number; seed: number; worn?: number }): Paint {
+  return { size: 512, metres: 1, depth: 0.007, draw: S => { const c = new Float32Array(S * S * 3), h = new Float32Array(S * S), A = o.base.map(lin), B = o.dark.map(lin), WARP = field(S, 4, o.seed, 3), GRAINS = field(S, 64, o.seed + 7, 3, 8), WORN = field(S, 5, o.seed + 31, 4); each(S, (u, v, i) => { const b = Math.floor(u * o.boards), f = u * o.boards - b, off = b * 3.7, warp = pick(WARP, S, u + b * 0.37, v + b * 0.21) * 0.035, ring = Math.sin(((u + warp) * 46 + Math.sin(v * 6.283 + off) * 0.8 + off) * 3.1), grain = pick(GRAINS, S, u + warp * 0.3, v), g = clamp(0.5 + 0.27 * ring + 0.5 * grain), gap = o.boards > 1 ? smooth((0.035 - Math.min(f, 1 - f)) / 0.03) : 0, tone = 0.8 + 0.34 * ((Math.sin(b * 91.7 + o.seed) * 0.5) + 0.5), worn = smooth((WORN[i] - 0.25) / 0.3) * (o.worn ?? 0); for (let q = 0; q < 3; q++) c[i * 3 + q] = lerp(lerp(A[q], B[q], g) * tone, 0.32 * (q === 0 ? 1 : q === 1 ? 0.88 : 0.72), worn * 0.35) * (1 - gap * 0.85); h[i] = -g * 0.35 - gap * 1.6 + grain * 0.2; }); return { c, h }; } };
+}
+/** Bricks or stones in rows, with mortar between. */
+function bricks(o: { colors: [number, number, number][]; mortar: [number, number, number]; rows: number; cols: number; metres: number; seed: number; depth?: number; round?: number; chess?: boolean }): Paint {
+  return { size: 1024, metres: o.metres, depth: o.depth ?? 0.022, draw: S => { const c = new Float32Array(S * S * 3), h = new Float32Array(S * S), M = o.mortar.map(lin), P = o.colors.map(q => q.map(lin)), r = rng(o.seed), pick = Array.from({ length: o.rows * o.cols }, (_, i) => ({ p: P[o.chess ? (Math.floor(i / o.cols) + i % o.cols) % 2 : Math.floor(r() * P.length)], k: 0.68 + r() * 0.55, z: r() * 0.5, dx: (r() - 0.5) * 0.12, dy: (r() - 0.5) * 0.1 })), WOB = field(S, 14, o.seed, 3), FINE = field(S, 48, o.seed + 2, 3), BIG = field(S, 4, o.seed + 4, 4); each(S, (u, v, i) => { const wob = WOB[i] * 0.045, y = v * o.rows + wob * 1.6, R = ((Math.floor(y) % o.rows) + o.rows) % o.rows, x = u * o.cols + (o.chess ? 0 : (R % 2) * 0.5) + wob, C = ((Math.floor(x) % o.cols) + o.cols) % o.cols, q = pick[R * o.cols + C], fx = x - Math.floor(x) + q.dx * 0.2, fy = y - Math.floor(y) + q.dy * 0.2, ex = Math.min(fx, 1 - fx) * (o.rows / o.cols) * (o.cols / o.rows) * (1 / o.cols) * o.metres, ey = Math.min(fy, 1 - fy) / o.rows * o.metres, edge = Math.min(ex, ey), rr = o.round ?? 0.018, t = smooth((edge - 0.006) / rr), fine = FINE[i], big = BIG[i], k = q.k * (0.86 + 0.28 * fine) * (1 - 0.35 * smooth((big - 0.1) / 0.5)); for (let z = 0; z < 3; z++) c[i * 3 + z] = lerp(M[z] * (0.8 + 0.4 * fine), q.p[z] * k, t); h[i] = t * (0.75 + q.z) + fine * 0.18; }); return { c, h }; } };
+}
+/** Bare earth: lumps, small stones, foot marks filled with dust. */
+function mud(o: { base: [number, number, number]; dark: [number, number, number]; seed: number; stones: number; metres?: number }): Paint {
+  return { size: 1024, metres: o.metres ?? 3, depth: 0.03, draw: S => { const r = rng(o.seed), dots = canvas(S, c => { c.fillStyle = '#000'; c.fillRect(0, 0, S, S); const list = Array.from({ length: o.stones }, () => [r() * S, r() * S, 1.5 + Math.pow(r(), 3) * 9, 0.6 + r() * 0.4, r() * 3] as const); round(c, S, () => { for (const [x, y, q, e, a] of list) { const g = c.createRadialGradient(x, y, 0, x, y, q); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.7, 'rgba(255,255,255,0.8)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.beginPath(); c.ellipse(x, y, q, q * e, a, 0, 7); c.fill(); } }); }); const c = new Float32Array(S * S * 3), h = new Float32Array(S * S), A = o.base.map(lin), B = o.dark.map(lin), BIG = field(S, 4, o.seed, 5), MID = field(S, 16, o.seed + 2, 4), FINE = field(S, 80, o.seed + 6, 2); each(S, (_u, _v, i) => { const big = BIG[i], mid = MID[i], fine = FINE[i], st = dots[i * 4] / 255, t = clamp(0.5 + big * 0.7 + mid * 0.3), k = 0.82 + 0.3 * fine + 0.1 * mid; for (let q = 0; q < 3; q++) c[i * 3 + q] = lerp(A[q], B[q], t) * k * lerp(1, 1.5, st); h[i] = big * 0.7 + mid * 0.5 + fine * 0.14 + st * 0.7; }); return { c, h }; } };
+}
+/** Woven cloth with a printed pattern. Pattern colours are mixed with the colour of the thing. */
+function cloth(o: { metres: number; depth: number; print?: (c: Ctx, S: number) => void; seed: number; weave?: number }): Paint {
+  return { size: 512, metres: o.metres, depth: o.depth, draw: S => { const p = o.print ? canvas(S, c => { c.fillStyle = '#fff'; c.fillRect(0, 0, S, S); o.print!(c, S); }) : null, c = new Float32Array(S * S * 3), h = new Float32Array(S * S), BIG = field(S, 6, o.seed, 4); each(S, (u, v, i) => { const a = Math.sin(u * S / 4 * Math.PI) * Math.sign(Math.sin(v * S / 8 * Math.PI)), w = BIG[i], f = 0.95 + 0.1 * w + 0.025 * a; for (let q = 0; q < 3; q++) c[i * 3 + q] = (p ? lin(p[i * 4 + q]) : 1) * f; h[i] = a * (o.weave ?? 0.1) + w * 0.6; }); return { c, h }; } };
+}
+export const SURFACES: Record<string, Paint> = {
+  'plaster-blue': plaster({ base: [92, 138, 142], under: [150, 128, 104], damp: 0.8, flakes: 0.36, cracks: 26, seed: 11 }),
+  'plaster-green': plaster({ base: [112, 140, 108], under: [148, 130, 106], damp: 0.75, flakes: 0.32, cracks: 24, seed: 12 }),
+  'plaster-white': plaster({ base: [196, 186, 166], under: [148, 122, 96], damp: 0.6, flakes: 0.26, cracks: 22, seed: 13 }),
+  'plaster-title': plaster({ base: [196, 186, 166], under: [148, 122, 96], damp: 0.6, flakes: 0, cracks: 16, seed: 13 }),
+  'plaster-pink': plaster({ base: [170, 118, 102], under: [146, 128, 108], damp: 0.7, flakes: 0.3, cracks: 24, seed: 14 }),
+  'plaster-mud': plaster({ base: [138, 104, 74], under: [104, 78, 56], damp: 0.45, flakes: 0.18, cracks: 34, seed: 15 }),
+  wood: wood({ base: [128, 82, 48], dark: [62, 36, 22], boards: 1, seed: 21 }), boards: wood({ base: [112, 74, 46], dark: [54, 32, 21], boards: 4, seed: 22, worn: 0.6 }), 'boards-blue': wood({ base: [66, 104, 116], dark: [34, 58, 70], boards: 5, seed: 23, worn: 1 }), 'boards-green': wood({ base: [70, 100, 78], dark: [36, 56, 44], boards: 5, seed: 24, worn: 1 }),
+  chess: bricks({ chess: true, colors: [[196, 188, 172], [44, 46, 48]], mortar: [70, 66, 60], rows: 4, cols: 4, metres: 2.2, seed: 35, depth: 0.008, round: 0.006 }), brick: bricks({ colors: [[150, 74, 50], [132, 62, 44], [166, 90, 60], [112, 56, 42]], mortar: [122, 110, 94], rows: 16, cols: 5, metres: 1.28, seed: 31 }), 'brick-floor': bricks({ colors: [[128, 74, 56], [112, 64, 50], [138, 86, 66], [98, 62, 52]], mortar: [70, 60, 50], rows: 12, cols: 6, metres: 1.5, seed: 32, depth: 0.026 }), cobble: bricks({ colors: [[104, 100, 96], [88, 86, 86], [120, 112, 102], [76, 74, 76]], mortar: [54, 48, 42], rows: 10, cols: 8, metres: 1.9, seed: 33, depth: 0.05, round: 0.05 }), tiles: bricks({ colors: [[150, 92, 66], [138, 80, 58], [160, 102, 74]], mortar: [84, 66, 52], rows: 6, cols: 6, metres: 1.8, seed: 34, depth: 0.012, round: 0.01 }),
+  mud: mud({ base: [122, 92, 66], dark: [82, 60, 44], seed: 41, stones: 260 }), 'mud-floor': mud({ base: [132, 98, 70], dark: [104, 76, 54], seed: 42, stones: 40 }), grass: mud({ base: [70, 84, 44], dark: [44, 54, 30], seed: 43, stones: 60 }),
+  wool: cloth({ metres: 0.24, depth: 0.004, seed: 51 }), cotton: cloth({ metres: 0.3, depth: 0.0022, seed: 52 }),
+  checks: cloth({ metres: 0.3, depth: 0.0022, seed: 53, print: (c, S) => { const n = 6, q = S / n; for (let i = 0; i < n; i++) { c.fillStyle = 'rgba(40,30,40,0.4)'; c.fillRect(i * q, 0, q * 0.32, S); c.fillRect(0, i * q, S, q * 0.32); c.fillStyle = 'rgba(190,60,50,0.55)'; c.fillRect(i * q + q * 0.62, 0, q * 0.08, S); c.fillRect(0, i * q + q * 0.62, S, q * 0.08); } } }),
+  flowers: cloth({ metres: 0.34, depth: 0.0022, seed: 54, print: (c, S) => { const r = rng(9), list = Array.from({ length: 16 }, (_, i) => [((i % 4) + 0.25 + (Math.floor(i / 4) % 2) * 0.5) * S / 4, (Math.floor(i / 4) + 0.5) * S / 4, r() * 6] as const); round(c, S, () => { for (const [x, y, a] of list) { c.save(); c.translate(x, y); c.rotate(a); for (let i = 0; i < 5; i++) { c.rotate(1.2566); c.fillStyle = '#6b4638'; c.beginPath(); c.ellipse(S * 0.03, 0, S * 0.026, S * 0.016, 0, 0, 7); c.fill(); } c.fillStyle = '#ffffff'; c.beginPath(); c.arc(0, 0, S * 0.013, 0, 7); c.fill(); c.restore(); } }); } }),
+  stripes: cloth({ metres: 0.24, depth: 0.0022, seed: 55, print: (c, S) => { for (let i = 0; i < 6; i++) { c.fillStyle = i % 2 ? 'rgba(60,40,50,0.55)' : 'rgba(180,120,60,0.4)'; c.fillRect(i * S / 6, 0, S / 14, S); } } }),
+};
+const kept = new Map<string, Surface>();
+export function surface(name: string): Surface { let s = kept.get(name); if (!s) { const p = SURFACES[name]; if (!p) throw new Error(`Surface "${name}" does not exist. Surfaces: ${Object.keys(SURFACES).join(', ')}`); s = finish(p); kept.set(name, s); } return s; }
