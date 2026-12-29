@@ -8,8 +8,8 @@ export type TimeOfDay = 'dawn' | 'morning' | 'day' | 'evening' | 'dusk' | 'night
 export type Weather = 'clear' | 'cloudy' | 'rain' | 'storm' | 'fog';
 
 export interface VoiceProfile {
-  tool?: string;              // the voice tool in voice/tts.py; kokoro when it is not given (a recorded file always wins when it exists)
-  voice: string;              // kokoro voice id: hf_alpha, hf_beta, hm_omega, hm_psi, or our own mix: hm_omega*0.65+hm_psi*0.35
+  tool?: string;              // a voice tool in voice/tts.py, if there is one. Without it every line needs a file in voice/recorded/ (a file always wins)
+  voice?: string;             // the name of the voice in that tool
   speed?: number;             // 1 = normal
   pitch?: number;             // semitones (+3 sounds younger, -2 older)
   gain?: number;              // dB
@@ -213,7 +213,7 @@ export interface TimedLine {
   wav?: string;               // 48 kHz voice file (absent in draft mode)
   mouth?: string;             // mouth envelope file
   pause: number;
-  recorded: boolean;          // true when the user's own recording is used
+  recorded: boolean;          // true when the sound is a file: chosen on the page "Voices", or recorded by the user
   spec: LineSpec;
 }
 

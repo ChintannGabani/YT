@@ -126,20 +126,55 @@ It cannot know by itself if a story is boring or a face looks strange. That need
 
 ## 3. A human voice with feeling
 
-**Status:** started. Asked for on 28 December 2026. The research and all numbers are in [RND.md](RND.md), section 4b.
-**Chosen by the user on 28 December:** Libra for most lines, Maya 2 for some, no more Kokoro ("very bad"). The engine still speaks with Kokoro.
-**29 December:** the user has the ElevenLabs Starter plan, with half price through the MCP until 31 December. The first scripts get ElevenLabs voices, saved as files in `voice/recorded/` of the film. Libra and Maya 2 stay the free way for later. Details: Part 1 of [PROJECT-CONTEXT.md](PROJECT-CONTEXT.md).
+**Status:** the system is built (29 December 2026): page "Voices" on the website, `studio voice` in the terminal. Decisions: [ENGINE-PLAN.md](ENGINE-PLAN.md), section 13h. Research and numbers: [RND.md](RND.md), section 4b.
 
-### The steps
+**No more building for voice now** (the user, 29 December 2026, 15:48: ElevenLabs is good, the user tests the page). Fix only what the test shows.
 
-1. Done: Libra, Maya 2, Chatterbox, Indic-Mio, VoxCPM2 and Higgs spoke the same six lines on the office PC. Listen: `test-samples/voice-test.html` in a browser, or `test-samples/voice-test-files/`.
-2. The user says which voice the narrator and each person gets (which lines were better with Maya 2, and if one of the four newer voices is good).
-3. If the user makes a free Google key: the same lines with Gemini 3.8 Flash TTS. The key goes into `website/.env`, never into Git.
-4. With a yes: move the voice files from the temporary folder of the office PC to a permanent place. A restart can delete them, then they are downloaded again (Libra 1.8 GB, Maya 2 3.8 GB).
-5. Connect them: `mood` and `whisper` of a line go to the voice, one fixed voice for each person, a check of every take for silence and length.
-6. Make 10 to 20 seconds of a real scene. Only after a yes: the whole video.
+### Still to do
 
-### Still to decide
+1. **Install Libra and Maya 2** when the user says so (5.6 GB, part 3 of [OFFICE-SETUP.md](OFFICE-SETUP.md)). Then make one real line with each tool and check it before the whole script: until now only stand-in sounds were used.
+2. **Connect ElevenLabs and make the first real line.** The way through Claude Code is built (29 December 2026) but never met the real ElevenLabs. When the user wants it: "Connect ElevenLabs" on the page "Voices" (not on the office PC for now), one short line, then compare: did the sound come, was the price right (half until 31 December 2026), did ElevenLabs send two sounds? If something is missing, the answers are in `website/.cache/claude/run-….jsonl`. On Windows also look if the sign-in window opens.
+3. The user listens and gives every person a tool and a voice.
+4. 10 to 20 seconds of a real scene. Only after a yes: the whole video.
 
-- One voice tool for everything, or Gemini for the big scenes and an offline voice for the rest.
-- Whether a line in the video description that names the voice tool is fine (Higgs needs it).
+### More accuracy: built on 29 December 2026, a real voice is still missing
+
+The three changes are built for every channel and every script (yes of the user at 14:50): feelings from Claude, a word check with new free tries, a list of hard words. How it works: [ENGINE-GUIDE.md](ENGINE-GUIDE.md), section 5. Why: [ENGINE-PLAN.md](ENGINE-PLAN.md), 13h.
+
+Still to prove with real voices, when Libra and Maya 2 are installed or ElevenLabs is connected:
+
+1. One line with a wrong word on purpose: does the tool make it again, and is the best try really the best?
+2. How many good lines are marked by mistake in a whole script? In 84 lines of finished films it was 5 of 371 words, all of them in one noisy home recording.
+3. Do the feelings of Claude sound right? The user listens to the bride story.
+
+No check hears a small slip inside a word (one other letter: 6 % noticed) or if a feeling sounds real. That needs the user.
+
+### Ideas for later
+
+- Gemini 3.8 Flash TTS as a fourth tool. It needs a free Google key from the user. The key goes into `website/.env`, never into Git.
+- The four other free voices from the test (Chatterbox, Indic-Mio, VoxCPM2, Higgs), if one of them is better for a person. Higgs needs a visible line in every video.
+
+---
+
+## 4. Better scripts for the voice, then better pictures
+
+**Status:** part A is built (29 December 2026, order of the user at 16:31: own idea, and points 1 to 4 of the story engine). Decisions: [ENGINE-PLAN.md](ENGINE-PLAN.md), section 13i. Part B waits for the user's yes.
+
+**Why the script first:** voice and pictures are made from it, so a line that changes later costs credits and drawing again.
+
+### A. Script, what is left
+
+1. **Training:** the user sends 3 to 5 links of Hindi story videos they like, for each kind of story if possible. `write captions <link>`, find how they hold the viewer, new rules with source, yes of the user, then `write exam`. Never copy a story.
+2. **A first complete story of another kind** (horror, gods, family) from an own idea of the user. The engine was tested with small stories and with the finished bride story only.
+3. **The bride story again:** 77 points and one stop sign in the stricter check (a copy was tested, the real files are not changed). To repair: somebody calls the phone of the bride, why no relative is in the hospital, ten lines with wrong or stiff Hindi, 14 speaking people. Plus the two older points (Aarav's reason, the joke about the like). Waits for the user's yes.
+4. **A real person** hears the first two minutes. Until now only Claude tested the stories.
+
+### B. Visual and animation
+
+Looked at `500-gawah` frame by frame on 29 December: the place, the light and the cards are rich. The people are the weak part: they look like simple dolls, the guard hardly moves and his face stays the same while he talks. Only 1 of 10 shots shows a face from near, but in the bride script people speak 6 of 10 lines. The camera looks from above in every shot.
+
+1. Faces with real feelings, taken from the feeling of the line in `voice/voices.json`.
+2. The whole body moves while a person talks or listens.
+3. Nearer shots and a second camera height for talks.
+4. The places of the bride film that are missing: hospital, its yard, the city from above.
+5. First 10 to 20 seconds of one real scene, then wait for the yes.

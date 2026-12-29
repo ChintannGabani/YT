@@ -7,6 +7,7 @@ import { Activities, Files, Ideas, Notes, Versions, Videos, diary } from '../db.
 import { throwAway, keepData } from '../bin.ts';
 import * as claude from '../claude.ts';
 import * as jobs from '../jobs.ts';
+import * as speaking from '../voices.ts';
 import { frame } from '../media.ts';
 import { scanChannel, scanIdeas, scanVideo, storiesOf, storyHash, type FilmFile } from '../scan.ts';
 import { changeIdeas, changeNotes, patchMeta, readKit, videoDir, writeKit, type VideoMeta } from '../store.ts';
@@ -52,9 +53,10 @@ videos.patch('/:channel/:slug', async (q, r) => {
   if ('numbers' in p) await diary('numbers', 'Numbers from YouTube saved', id); r.json(now);
 });
 
+const noVoices = (id: string) => { if (speaking.reads(id)) throw new Problem('Claude is reading the script of this video for the voices. Wait a moment.', 409); if (speaking.working(id)) throw new Problem('Voices are being made for this video. Wait or stop it on the page "Voices" first.', 409); };
 /** Gives a video a new folder (other name, other channel) and takes everything that belongs to it along. */
 export async function moveVideo(id: string, to: string) {
-  const [, oldSlug] = id.split('/'), [channel, slug] = to.split('/'), v = await need(id), from = videoDir(id), dest = videoDir(to); if (jobs.working()?.video === id) throw new Problem('The engine is working on this video. Wait or stop it first.', 409); if (claude.working()?.video === id) throw new Problem('Claude is working on this video. Wait or stop it first.', 409);
+  const [, oldSlug] = id.split('/'), [channel, slug] = to.split('/'), v = await need(id), from = videoDir(id), dest = videoDir(to); if (jobs.working()?.video === id) throw new Problem('The engine is working on this video. Wait or stop it first.', 409); if (claude.working()?.video === id) throw new Problem('Claude is working on this video. Wait or stop it first.', 409); noVoices(id);
   if (await exists(dest)) throw new Problem('There is already a folder with this name.', 409); await move(from, dest);
   if (slug !== oldSlug) for (const f of v.renders) if (f.name.startsWith(`${oldSlug}-`)) await move(path.join(dest, 'renders', f.name), path.join(dest, 'renders', slug + f.name.slice(oldSlug.length))).catch(() => {});     // the engine looks for <folder name>-wide-final.mp4
   const cover = v.cover?.path; await patchMeta(to, m => ({ ...m, ...(m.cover && cover ? { cover: { ...m.cover, path: m.cover.path.replace(`${id}/`, `${to}/`).replace(`/renders/${oldSlug}-`, `/renders/${slug}-`) } } : {}) }));
@@ -68,11 +70,11 @@ videos.post('/:channel/:slug/move', async (q, r) => {
 });
 videos.post('/:channel/:slug/copy', async (q, r) => {
   const id = idOf(q.params), v = await need(id), title = text(q.body.title, 200, 'The title').trim() || `${v.title} (copy)`, slug = await freeSlug(slugify(title)), to = `${v.channel}/${slug}`, dir = videoDir(id);
-  for (const f of await walk(dir, rel => /^(cache|build|renders|export|approvals|reports)(\/|$)|\.tmp$|^video\.json$|^notes\.jsonl$/.test(rel))) { const dest = path.join(videoDir(to), f.rel); await fs.mkdir(path.dirname(dest), { recursive: true }); await fs.copyFile(path.join(dir, f.rel), dest); }
+  for (const f of await walk(dir, rel => /^(cache|build|renders|export|approvals|reports|voice\/takes)(\/|$)|\.tmp$|^video\.json$|^notes\.jsonl$/.test(rel))) { const dest = path.join(videoDir(to), f.rel); await fs.mkdir(path.dirname(dest), { recursive: true }); await fs.copyFile(path.join(dir, f.rel), dest); }
   await fs.mkdir(videoDir(to), { recursive: true }); await patchMeta(to, () => ({ title, made: new Date().toISOString() })); const n = await scanVideo(to); await diary('new', `Copy of "${v.title}"`, to); r.status(201).json(n);
 });
 videos.delete('/:channel/:slug', async (q, r) => {
-  const id = idOf(q.params), v = await need(id); if (jobs.working()?.video === id) throw new Problem('The engine is working on this video. Stop it first.', 409);
+  const id = idOf(q.params), v = await need(id); if (jobs.working()?.video === id) throw new Problem('The engine is working on this video. Stop it first.', 409); noVoices(id);
   const item = await throwAway('video', id, v.title); await scanVideo(id); await diary('bin', `Moved to the bin: ${v.title}`, id); r.json(item);
 });
 

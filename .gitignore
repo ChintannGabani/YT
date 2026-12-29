@@ -7,6 +7,9 @@ videos/**/*.mp4
 videos/**/*.wav
 !videos/*/*/voice/recorded/*
 
+# tries of voices: only on this computer. The chosen ones go into voice/recorded/ and into Git
+videos/*/*/voice/takes/
+
 # the family's own voices: this repo is public, so they stay here until the user says yes
 videos/stories/my-film-30s/voice/
 

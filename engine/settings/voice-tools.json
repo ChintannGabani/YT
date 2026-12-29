@@ -1,0 +1,75 @@
+{
+  "_help": "The three voice tools of the page 'Voices'. All three are equal: every person speaks with one of them. 'needs' are the files of a free tool, inside voice/models/<tool>/. 'work' is how many seconds this kind of computer needs for one letter. A feeling says what each tool gets: a style or a <sound> for Libra, a [tag] in front of the words for Maya 2 and ElevenLabs. 'when' tells Claude when a feeling fits (src/feelings.ts). 'weak' names the tools that can only do something similar. 'claude' is how the website reaches ElevenLabs without a key: the address of the connection (MCP) that Claude Code uses, the small model that makes the lines, the model that looks for voices, and which part of the price counts there up to and including which day.",
+  "tools": {
+    "libra": {
+      "name": "Libra", "paid": false, "about": "Works on this computer. 4 women and 4 men, clear Hindi.", "source": "https://huggingface.co/Ekam/Libra-TTS", "license": "Apache 2.0",
+      "needs": ["libra_tts/__init__.py", "model/config.json", "model/tokenizer.json", "model/onnx/talker.onnx", "model/onnx/predictor.onnx", "model/onnx/decoder.onnx"], "memory": 2.5, "work": 0.37,
+      "voices": [
+        { "id": "nina", "name": "Nina", "sex": "f", "age": "adult", "about": "Woman. The sad line in our test" },
+        { "id": "sofia", "name": "Sofia", "sex": "f", "age": "adult", "about": "Woman" },
+        { "id": "aliya", "name": "Aliya", "sex": "f", "age": "adult", "about": "Woman. The whisper in our test" },
+        { "id": "maya", "name": "Maya", "sex": "f", "age": "young", "about": "Woman. The happy line in our test" },
+        { "id": "omar", "name": "Omar", "sex": "m", "age": "adult", "about": "Man. The narrator in our test" },
+        { "id": "jon", "name": "Jon", "sex": "m", "age": "adult", "about": "Man. The angry line in our test" },
+        { "id": "bob", "name": "Bob", "sex": "m", "age": "old", "about": "Man. The old man in our test" },
+        { "id": "sam", "name": "Sam", "sex": "m", "age": "young", "about": "Man" }
+      ]
+    },
+    "maya": {
+      "name": "Maya 2", "paid": false, "about": "Works on this computer. 19 Hindi voices. Feelings work only sometimes.", "source": "https://huggingface.co/mrwine/maya2-native-fast", "license": "Apache 2.0",
+      "needs": ["src/maya_fast/engine.py", "assets/v1/manifest.json", "assets/v1/voices.json", "assets/v1/tokenizer.json"], "memory": 4.7, "work": 0.65,
+      "voices": [
+        { "id": "Ahana", "name": "Ahana", "sex": "f", "age": "young", "about": "Young woman, bright" },
+        { "id": "Charvi", "name": "Charvi", "sex": "f", "age": "young", "about": "Young woman, full of energy" },
+        { "id": "Vrinda", "name": "Vrinda", "sex": "f", "age": "young", "about": "Young woman, natural" },
+        { "id": "Vaidehi", "name": "Vaidehi", "sex": "f", "age": "adult", "about": "Woman, calm and gentle" },
+        { "id": "Jahnavi", "name": "Jahnavi", "sex": "f", "age": "adult", "about": "Woman, warm and friendly" },
+        { "id": "Nivedita", "name": "Nivedita", "sex": "f", "age": "adult", "about": "Woman, natural" },
+        { "id": "Ishwari", "name": "Ishwari", "sex": "f", "age": "adult", "about": "Woman, natural" },
+        { "id": "Tanushree", "name": "Tanushree", "sex": "f", "age": "adult", "about": "Woman, natural" },
+        { "id": "Malini", "name": "Malini", "sex": "f", "age": "old", "about": "Mature woman, steady narrator" },
+        { "id": "Nakul", "name": "Nakul", "sex": "m", "age": "young", "about": "Young man, bright" },
+        { "id": "Satvik", "name": "Satvik", "sex": "m", "age": "young", "about": "Young man, warm and friendly" },
+        { "id": "Shaunak", "name": "Shaunak", "sex": "m", "age": "young", "about": "Young man, natural" },
+        { "id": "Anirban", "name": "Anirban", "sex": "m", "age": "adult", "about": "Man, steady narrator" },
+        { "id": "Siddhant", "name": "Siddhant", "sex": "m", "age": "adult", "about": "Man, clear and professional" },
+        { "id": "Abhay", "name": "Abhay", "sex": "m", "age": "adult", "about": "Man, natural" },
+        { "id": "Ritvik", "name": "Ritvik", "sex": "m", "age": "adult", "about": "Man, natural" },
+        { "id": "Sreekar", "name": "Sreekar", "sex": "m", "age": "adult", "about": "Man, natural" },
+        { "id": "Akshat", "name": "Akshat", "sex": "m", "age": "adult", "about": "Man, natural" },
+        { "id": "Vasant", "name": "Vasant", "sex": "m", "age": "old", "about": "Mature man, steady narrator" }
+      ]
+    },
+    "elevenlabs": {
+      "name": "ElevenLabs", "paid": true, "about": "The best feelings. Works in the internet. Every line costs credits, also every new try.", "source": "https://elevenlabs.io", "license": "yours on a paid plan (elevenlabs.io/terms-of-use)",
+      "model": "eleven_v4", "format": "mp3_44100_128", "stability": 0.5, "needs": [], "memory": 0, "work": 0.1, "voices": [],
+      "claude": { "mcp": "https://api.elevenlabs.io/v1/mcp-creative", "model": "haiku", "finder": "sonnet", "part": 0.5, "until": "2026-12-31" }
+    }
+  },
+  "feelings": {
+    "normal": { "name": "Normal", "when": "everyday talk, plain facts, a short answer without weight", "libra": "", "maya": "", "elevenlabs": "" },
+    "story": { "name": "Storyteller", "when": "the narrator tells what happened, clear and interested", "libra": "documentary", "maya": "", "elevenlabs": "" },
+    "suspense": { "name": "Suspense", "when": "something is wrong or about to happen, a clue, a question that nobody can answer", "libra": "dramatic", "maya": "", "elevenlabs": "[suspenseful]", "weak": ["maya"] },
+    "whisper": { "name": "Whisper", "when": "a secret, or danger is near and nobody may hear it", "libra": "whispering", "maya": "[whispers]", "elevenlabs": "[whispers]" },
+    "sad": { "name": "Sad", "when": "loss, regret, a memory that hurts, quiet", "libra": "sad", "maya": "[sad]", "elevenlabs": "[sad]" },
+    "crying": { "name": "Crying", "when": "the person really cries while speaking", "libra": "sad <sob>", "maya": "[sad]", "elevenlabs": "[crying]", "weak": ["maya"] },
+    "scared": { "name": "Scared", "when": "fear, worry, a voice that shakes", "libra": "frightened", "maya": "", "elevenlabs": "[nervously]", "weak": ["maya"] },
+    "shock": { "name": "Shocked", "when": "something unbelievable was just seen or heard", "libra": "frightened <gasp>", "maya": "[excited]", "elevenlabs": "[panicking]", "weak": ["maya"] },
+    "angry": { "name": "Angry", "when": "anger, blame, a hard order", "libra": "dramatic", "maya": "[angry]", "elevenlabs": "[angry]", "weak": ["libra"] },
+    "shouting": { "name": "Shouting", "when": "calls loudly over a distance, or loses control", "libra": "excited <shout>", "maya": "[angry]", "elevenlabs": "[shouting]", "weak": ["maya"] },
+    "happy": { "name": "Happy", "when": "joy, relief, a friendly laugh in the voice", "libra": "cheerful", "maya": "[excited]", "elevenlabs": "[happy]" },
+    "excited": { "name": "Excited", "when": "cannot wait, a sudden idea, a child with news", "libra": "excited", "maya": "[excited]", "elevenlabs": "[excited]" },
+    "laughing": { "name": "Laughing", "when": "the person really laughs while speaking", "libra": "cheerful <laugh>", "maya": "[laughs]", "elevenlabs": "[laughs]" },
+    "sigh": { "name": "With a sigh", "when": "tired, gives up, a deep breath before the words", "libra": "<sigh>", "maya": "[sighs]", "elevenlabs": "[sighs]" },
+    "warm": { "name": "Warm", "when": "love, comfort, care, a kind word", "libra": "warm", "maya": "", "elevenlabs": "[warmly]", "weak": ["maya"] },
+    "calm": { "name": "Calm", "when": "steady and safe, slows everything down", "libra": "calm", "maya": "", "elevenlabs": "[reassuring]", "weak": ["maya"] },
+    "serious": { "name": "Serious", "when": "important truth, a warning, the police, a decision", "libra": "serious", "maya": "", "elevenlabs": "[serious]", "weak": ["maya"] }
+  },
+  "moods": { "happy": "happy", "laugh": "laughing", "sad": "sad", "worried": "scared", "scared": "scared", "angry": "angry", "shock": "shock", "surprised": "shock", "cry": "crying", "crying": "crying", "tender": "warm", "calm": "calm", "proud": "warm" },
+  "words": {
+    "f": "माँ मां अम्मा मम्मी दादी नानी बहन बहनें दीदी भाभी चाची मामी मौसी बुआ काकी ताई बेटी बहू सास दुल्हन पत्नी बीवी सहेली औरत महिला लड़की बच्ची बूढ़ी नर्स रानी राजकुमारी मुन्नी आंटी मैडम टीचर",
+    "m": "कथावाचक पिता पापा बाबूजी बापू दादा नाना भाई भैया चाचा मामा मौसा फूफा काका ताऊ बेटा दूल्हा पति ससुर आदमी लड़का बच्चा बूढ़ा बाबा साधु पंडित पुजारी राजा राजकुमार सेठ मालिक नौकर ड्राइवर गार्ड चौकीदार वेटर डॉक्टर इंस्पेक्टर हवलदार वकील जज मास्टर साहब अंकल समधी फ़ोटोग्राफ़र फोटोग्राफर दुकानदार किसान",
+    "old": "दादी नानी दादा नाना बूढ़ा बूढ़ी बाबा काका काकी ताऊ मास्टर साधु ससुर सास समधी",
+    "child": "बच्चा बच्ची मुन्नी मुन्ना चिंटू छोटू गुड़िया"
+  }
+}

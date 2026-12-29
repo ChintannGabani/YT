@@ -11,30 +11,59 @@ From a terminal, in `YouT/website`:
 | Command | What it starts |
 |---|---|
 | `npm install` | once on a new computer |
-| `npm run dev` | server (4400, restarts after a change) and page (http://localhost:4401, live reload) together. For changing the code |
+| `npm run dev` | server (4400, restarts after a change) and page (http://localhost:4401, live reload) together. The browser opens the page by itself, and 4400 leads there too. For changing the code |
 | `npm run build`, then `npm start` | the finished page and the server in one process on http://localhost:4400 |
 
 The first start on a computer installs the parts and builds the page (about half a minute here). It needs **Node.js 22.22 or newer**, **MongoDB Community Server** (running as a service) and **FFmpeg**. On Linux start it with `node website/open.mjs`, see [OFFICE-SETUP.md](../engine/docs/OFFICE-SETUP.md).
 
 ## Learn it
 
-"Guide" at the bottom left (http://localhost:4400/guide) explains all features, the way of a story and of a video, where things are saved, the keys and common questions. A tour with 8 stops starts by itself on the first visit of Home. Start it again in Settings or in the guide.
+**"Explain this page"** on top of every page (key H) opens a big window about exactly this page: step by step with pictures of the real buttons, everything you can do, tips and keys. The small map on the left is measured from the real page, and "Show me on the page" puts a light on the real places, one after the other. "Next page" goes on to the next explanation.
+
+"Guide" at the bottom left (http://localhost:4400/guide) explains all features, the way of a story and of a video, where things are saved, the keys and common questions. A tour with 9 stops starts by itself on the first visit of Home. Start it again in Settings or in the guide.
 
 ## Stories with Claude
 
 The page **Stories** and the tab "Story" of a video. The server starts the program `claude` of this computer with your own login. There is no API key, and it uses the limit of your Claude plan.
 
-1. "New story": your own idea, a saved idea, or Claude looks for ideas.
-2. The steps are live on the page: card, titles, map, script, viewers, breaker, repairs, Shorts, report.
+1. "New story": Claude finds ten ideas and you choose one, or you type **your own idea**. You can also type your own when the ten are already there, or take one from the page "Ideas". Choose the kind of story, or let Claude decide: mystery, horror, gods, family, comedy, facts.
+2. From the idea Claude makes everything: story card, ten titles, three thumbnail ideas, question map, script, all checks, repairs, two or three Shorts, feelings for the voices, report. The steps are live on the page. For your own idea nobody searches if it is new.
 3. It stops and waits for you: idea, script, video. "Yes" goes on. "Change" sends your words to Claude, and it shows the story again.
 
+- **The report** shows the weakest places first. Below that: what a stranger understood from the spoken lines alone, the strict questions for this kind of story, the sentences that are not right by the sources (gods and facts), and the lines that do not sound spoken.
+- **The points are stricter since 29 December 2026.** An older report says so and has a button "Check again".
 - **One session for each video**, its Shorts included. "Open in VS Code" shows the same chat, with everything you clicked here. Write at one place at a time: when Claude works here, wait before you write there.
 - One work at a time. "Stop" ends it, "Go on" continues in the same session. If the limit is used up, the page says until when.
 - Claude never sends anything to GitHub from here.
 
+## Voices
+
+The tab "Voices" of a video. Three tools, side by side: **Libra** and **Maya 2** (free, on this computer) and **ElevenLabs** (credits). The rule: one person, one tool, one voice.
+
+1. "Let Claude set the feelings": Claude Code reads the whole script and gives every line its feeling. It costs no credits. You can change each one under the name, and your own choice always stays. New stories have their feelings already.
+2. "The whole script" in a free tool: everybody gets a voice that fits, and all lines are made in the background. Do it with both free tools, and every line has both to compare. If feelings are missing, the page asks first.
+3. "Listen in order": Space, ← →, G for good, B for not good. The computer listens too: a wave stands under a word that it did not hear, and "Listen closely" shows all these lines.
+4. Choose. ✓ on another tool asks: only this line, or the whole person? "Who speaks" changes the voice of a person, with a test line before you take it.
+5. Better lines with ElevenLabs: the price is on the button. A list of lines asks first. A person without a voice is left out, or press "Use for everybody": Claude looks for voices that fit.
+6. "Use in the film" copies the chosen sounds to `voice/recorded/`. The preview uses them.
+
+- **A wrong word:** Libra and Maya 2 make the line again by themselves, at most two more times, and the best try counts. The others stay under the three dots. ElevenLabs never does this by itself, because it costs credits.
+- **Hard words:** a word that a tool does not say clearly comes into the box "Hard words". Listen first. "Sounds fine": nobody asks again. "Repair": write it the way it should sound, for one tool or all three, for every video or only this one. The film still shows the right word. The page then offers to make the lines with this word again.
+- **After new feelings or a repaired word** the sounds that are there stay. A yellow bar says how many lines are older, with one button to make them again. Lines that you marked as good are left out.
+
+- **Free tools** must be on this computer once: tell Claude "install Libra and Maya 2" ([OFFICE-SETUP.md](../engine/docs/OFFICE-SETUP.md)). Only one of them is in the memory at a time, and it waits while the engine makes pictures.
+- **ElevenLabs works through Claude Code, without an API key.** Press "Connect ElevenLabs" and sign in once in the browser tab that opens. Every computer needs this once. After that a click starts the local `claude` program, only for voices, and Claude makes exactly the lines that you ordered: one order for each line, the first line alone, then eight at a time. The sounds appear next to Libra and Maya 2. Sometimes ElevenLabs sends two sounds for one line: both are kept, the price counts once.
+- **The website watches every step of Claude.** Before a line is started, `server/eleven-claude.ts` checks the words, the voice, the model, the number of tries, and that the line was not started before. Everything else is refused. For a new voice Claude asks ElevenLabs for the price first, which is free. If a line costs more than the page showed, nothing is made and the page shows the new price. If the price cannot be read, only one line is made and the list stops, so you can look on elevenlabs.io what it cost.
+- **Voices:** write a wish ("warm grandmother") and Claude finds Hindi voices in ElevenLabs. Finding and hearing the examples is free. A voice ID from elevenlabs.io can be pasted too.
+- **Stop** ends the list. Only the lines that are paid already are finished. If the whole list stops for one reason (no credits, limit of the Claude plan, new sign-in), the reason stands in the bar at the bottom.
+- **An API key is only an extra,** for example when the Claude limit is used up: "Use an API key instead" on the page (rights: Text to Speech, Voices, User; full price). It is saved in `website/.env`, which Git ignores, and is never shown again. Give the key a credit limit on elevenlabs.io.
+- Nothing that costs credits starts by itself: not after a restart, not twice after a double click, and not when the price changed.
+- A voice belongs to the words of its line. New words need a new voice, a comma does not. A Short uses the same sound for the same line.
+- Lines that Claude makes in the chat come in with `studio voice <video> add <line> <file> --tool elevenlabs --id <voice> --name "Viraj"`.
+
 ## On the phone
 
-Settings, "On your phone": choose a password, switch it on, open the shown address in the same Wi-Fi. The phone can look, play, say yes and ask for changes. It cannot delete, open settings or start engine work. Windows may ask once if Node.js is allowed in the private network: allow it. Use it only in your own Wi-Fi, because the address has no https.
+Settings, "On your phone": choose a password, switch it on, open the shown address in the same Wi-Fi. The phone can look, play, say yes, judge voices and ask for changes. It cannot make voices, delete, open settings or start engine work. Windows may ask once if Node.js is allowed in the private network: allow it. Use it only in your own Wi-Fi, because the address has no https.
 
 ## Where things are saved
 
@@ -49,6 +78,10 @@ The folders are the truth. MongoDB is a fast list of them, so everything can als
 | Upload texts and thumbnails | `videos/<channel>/<video>/upload/` |
 | The story: script, Shorts, titles, card, old versions | `videos/<channel>/<video>/story/` |
 | What the checks said | `videos/<channel>/<video>/check/` |
+| Who speaks with which voice, your choices | `voice/voices.json` in the video |
+| Every try of a voice (not on GitHub), the chosen ones | `voice/takes/`, `voice/recorded/` |
+| The voice tools, their voices and feelings | `engine/settings/voice-tools.json` |
+| Hard words for every video | `engine/settings/pronunciation.json` |
 | Session number and chat of the website with Claude (not on GitHub) | `story/claude.json`, `story/talk.jsonl` |
 | Rules for good stories | `engine/settings/story-rules.json` |
 | Rules for all videos | `engine/lessons.md` |
@@ -74,14 +107,16 @@ If the database is deleted, the page reads the folders again. Only the last row 
 | `client/` | the page: React 19, React Router, Redux Toolkit with RTK Query, Vite |
 | `server/` | Node, Express 5, Mongoose 9, in TypeScript that Node runs directly |
 | `shared/` | types and the rule "what is the next step of a video" |
-| `tests/` | starts the real server with a made-up folder, its own database and a stand-in for Claude |
+| `tests/` | `help.test.ts` compares the explanations with the pages; the others start the real server with a made-up folder, its own database and stand-ins for Claude and the voice tools |
 
-Claude: `server/claude.ts` (sessions, queue, limit), `server/tale.ts` (reads the story files), `server/routes/stories.ts`. Phone: `server/phone.ts` (own port 4410, short list of allowed addresses).
+Claude: `server/claude.ts` (sessions, queue, limit), `server/tale.ts` (reads the story files), `server/routes/stories.ts`. Phone: `server/phone.ts` (own port 4410, short list of allowed addresses). Voices: `server/voices.ts` (lists, one helper program, choices), `server/eleven-claude.ts` (ElevenLabs through Claude Code: sign-in, guard, prices, sounds), `server/eleven.ts` (ElevenLabs with a key), `engine/src/takes.ts` (all rules about lines, tries, choices and hard words, also used by the engine), `engine/src/feelings.ts` (Claude reads the script), `engine/voice/speak.py` (the free tools and the check).
 
-When a feature changes, change its words in `client/src/pages/Guide.tsx` too. The stops of the tour are in `client/src/shell/Tour.tsx`.
+When a feature changes, change its words too: `client/src/help/words.ts` ("Explain this page", one block for each page and each tab) and `client/src/pages/Guide.tsx`. The stops of the tour are in `client/src/shell/Tour.tsx`. A button that the explanations name stands in “these quotes”, and `tests/help.test.ts` fails when no button has this name any more, when a new page has no explanation, or when a text is too long. The window: `client/src/help/Help.tsx`, its pictures `pictures.tsx` (made of the real buttons and fields), the finder for the places `places.ts`, the look `client/src/styles/help.css`.
 
 `npm run dev` while you edit, then `npm run typecheck` and `npm test`. After a change, `OPEN-WEBSITE.cmd` builds the page again by itself.
 
-For tests with other folders: `SUTRADHAR_HOME`, `SUTRADHAR_ENGINE`, `SUTRADHAR_CACHE`, `SUTRADHAR_PORT`, `SUTRADHAR_DB`, `SUTRADHAR_CLAUDE` (a stand-in), `SUTRADHAR_CLAUDE_HOME`, `SUTRADHAR_PHONE_PORT`.
+For tests with other folders: `SUTRADHAR_HOME`, `SUTRADHAR_ENGINE`, `SUTRADHAR_CACHE`, `SUTRADHAR_PORT`, `SUTRADHAR_DB`, `SUTRADHAR_CLAUDE` (a stand-in), `SUTRADHAR_CLAUDE_HOME`, `SUTRADHAR_PHONE_PORT`, `SUTRADHAR_ENV` (another `.env`), `SUTRADHAR_SPEAKER`, `SUTRADHAR_ELEVENLABS` and `SUTRADHAR_ELEVEN_MCP` (stand-ins for the voice tools), `SUTRADHAR_PAUSE` (time between two looks for a sound).
+
+When a line of ElevenLabs goes wrong, look into `website/.cache/claude/run-….jsonl`: every question of Claude and every answer of ElevenLabs of the last lists. The address, the models and the half price are in `engine/settings/voice-tools.json`.
 
 A browser allows six connections to one website. The live connection (`client/src/app/store.ts`) is therefore open only while a page is visible. Keep it like this, or pages stay empty when many tabs are open.

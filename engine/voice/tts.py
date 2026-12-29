@@ -25,10 +25,7 @@ import numpy as np  # noqa: E402
 import soundfile as sf  # noqa: E402
 
 SR = 48000
-_pipe = None
 _whisper = None
-_mixed = {}
-PAUSE = 0.42  # seconds of silence for "…"
 
 
 def say(**kw):
@@ -47,91 +44,15 @@ def resample(x: np.ndarray, a: int, b: int) -> np.ndarray:
     return (np.fft.irfft(out, n=n) * (n / len(x))).astype(np.float32)
 
 
-def voice_pack(voice: str):
-    """One Kokoro voice, or our own voice mixed from several: "hm_omega*0.65+hm_psi*0.35"."""
-    if "+" not in voice and "*" not in voice:
-        return voice
-    if voice not in _mixed:
-        total, sum_w = None, 0.0
-        for part in voice.split("+"):
-            name, _, w = part.strip().partition("*")
-            w = float(w or 1)
-            pack = _pipe.load_voice(name.strip()) * w
-            total, sum_w = pack if total is None else total + pack, sum_w + w
-        _mixed[voice] = total / sum_w
-    return _mixed[voice]
-
-
-def one_breath(phrases: list[str], pack, speed: float) -> np.ndarray | None:
-    """The whole line in one breath, then the small gaps at "…" are made longer. Clearer than separate parts
-    (92 % against 88 % understood in our test of 27 December 2026), because the tune of the sentence stays whole."""
-    text = ", ".join(p.rstrip(" ,;:-") for p in phrases)
-    x = np.concatenate([np.asarray(a, dtype=np.float32) for _, _, a in _pipe(text, voice=pack, speed=speed)] or [np.zeros(0, dtype=np.float32)])
-    loud = np.where(np.abs(x) > 0.012)[0]
-    if not len(loud):
-        return None
-    x = x[max(0, loud[0] - 480):loud[-1] + 1400]
-    hz = 100
-    r = rms_track(x, 24000, hz)
-    quiet, gaps, i = r < r.max() * 0.06, [], 0
-    while i < len(r):
-        j = i
-        while j < len(r) and quiet[j]:
-            j += 1
-        if j - i >= 5 and i > 8 and j < len(r) - 8:
-            gaps.append((i, j))
-        i = max(j, i + 1)
-    sizes, cuts = [len(letters(p)) for p in phrases], []
-    for k in range(1, len(phrases)):
-        want = sum(sizes[:k]) / sum(sizes) * len(r)
-        near = [g for g in gaps if abs((g[0] + g[1]) / 2 - want) < 0.16 * len(r) and (not cuts or g[0] > cuts[-1][1])]
-        if not near:
-            return None
-        cuts.append(max(near, key=lambda g: (g[1] - g[0]) / (1 + abs((g[0] + g[1]) / 2 - want) / (0.06 * len(r)))))
-    out, at = [], 0
-    for a, b in cuts:
-        m = int((a + b) / 2 / hz * 24000)
-        out += [x[at:m], np.zeros(int(24000 * max(0.0, PAUSE - (b - a) / hz)), dtype=np.float32)]
-        at = m
-    return np.concatenate(out + [x[at:]])
-
-
-def speak_kokoro(text: str, voice: str, speed: float) -> tuple[np.ndarray, int]:
-    global _pipe
-    if _pipe is None:
-        from kokoro import KPipeline
-        _pipe = KPipeline(lang_code="h", repo_id="hexgrad/Kokoro-82M")
-    pack, out = voice_pack(voice), []
-    # "…" is a real silence before the important words
-    phrases = [p.strip() for p in re.split(r"…|\.\.\.", text) if re.search(r"\w", p)] or [text]
-    if len(phrases) > 1:
-        x = one_breath(phrases, pack, speed)
-        if x is not None:
-            return x, 24000
-    # no clear gap found: say the parts one by one, the later ones a little slower
-    for i, phrase in enumerate(phrases):
-        parts = [np.asarray(a, dtype=np.float32) for _, _, a in _pipe(phrase, voice=pack, speed=speed * (0.95 if i else 1))]
-        if not parts:
-            raise RuntimeError("the voice model returned no sound for this text")
-        x = np.concatenate(parts)
-        if len(phrases) > 1:  # cut the model's own silence, so the pause is always the same length
-            loud = np.where(np.abs(x) > 0.012)[0]
-            if len(loud):
-                x = x[max(0, loud[0] - 480):loud[-1] + 1400]
-        if i:
-            out.append(np.zeros(int(24000 * PAUSE), dtype=np.float32))
-        out.append(x)
-    return np.concatenate(out), 24000
-
-
 # Every voice tool is one function here: (text, voice, speed) -> (sound, samples per second).
 # A new tool gets its own function and a name in this list; a voice picks it with "tool" in settings/voices.json or in the box of a channel.
-TOOLS = {"kokoro": speak_kokoro}
+# There is none now: Kokoro was removed on 29 December 2026 (the user's decision). Voices come as files in voice/recorded/ of a film.
+TOOLS: dict = {}
 
 
-def speak(text: str, voice: str, speed: float, tool: str = "kokoro") -> tuple[np.ndarray, int]:
+def speak(text: str, voice: str, speed: float, tool: str) -> tuple[np.ndarray, int]:
     if tool not in TOOLS:
-        raise RuntimeError(f'voice tool "{tool}" does not exist. Tools: {", ".join(TOOLS)}')
+        raise RuntimeError(f'voice tool "{tool}" does not exist. Tools: {", ".join(TOOLS) or "none"}')
     return TOOLS[tool](text, voice, speed)
 
 
@@ -311,7 +232,7 @@ def run(job: dict, ffmpeg: str) -> None:
         if x.ndim > 1:
             x = x.mean(axis=1)
     else:
-        x, sr = speak(job["text"], job["voice"], float(job.get("speed") or 1), job.get("tool") or "kokoro")
+        x, sr = speak(job["text"], job.get("voice") or "", float(job.get("speed") or 1), job.get("tool") or "")
         x = shift_pitch(x, sr, float(job.get("pitch") or 0), ffmpeg)
     x = level(trim(resample(x, sr, SR), SR), SR, float(job.get("gain") or 0))
     words, match = align(job["text"], x, SR)

@@ -227,6 +227,45 @@ The user asked for it before the story engine: one local admin panel for all cha
 - **Not built:** upload to YouTube (needs the user's Google account), "Ask Claude" (W8), phone (W12).
 - **Six connections:** a browser allows six to one website. The live connection is open only while a page is visible, or pages stay empty with many tabs.
 - **Windows locks open files.** `server/util.ts` lets go of a playing video before a folder is moved or deleted.
+- **Every page explains itself** (the user, 29 December 2026: a button on top, a big window for exactly this page, step by step, short, with icons, not boring). "Explain this page" or the key H. 24 explanations: 14 pages, 8 tabs of a video, two of them in two versions. The words are plain data (`client/src/help/words.ts`), the pictures are the real buttons, the small map is measured from the page that is open, and "Show me on the page" uses the light of the tour. `tests/help.test.ts` fails when a named button is gone, a page has no explanation or a text is too long.
+
+## 13h. Voices: three tools, one tool for each person (29 December 2026)
+
+The user's decision: ElevenLabs, Libra and Maya 2 are three equal choices. First listen to the whole script free, then decide. It is built: the page "Voices" on the website and `studio voice`. Kokoro is removed completely.
+
+- **One person = one tool = one voice** in the whole video and its Shorts. Another tool is another voice, so a person who changes in the middle sounds like somebody else. The page asks "only this line, or the whole person?" when a choice would break this. The user can still allow one line.
+- **Every try is kept** (`voice/takes/`). Compare, go back, nothing that cost credits is lost.
+- **The words are the name of a sound** (person + words, without commas and signs). So the voices can be made from the script before the film exists, a Short uses the same sound as the long video, and a changed word never gets an old voice by mistake.
+- **Credits are safe:** a click for every order, a question with the total for a list, never twice after a double click, never by itself after a restart, only voices that the user chose. The key lies in `website/.env`.
+- **The free tools run one at a time** in their own program (`voice/speak.py`) and leave the memory after four minutes. Maya 2 needs 4.7 GB of memory, so use it on the office PC.
+- **The computer warns and tries again, the user decides.** It finds wrong words, long silence and strange speed. If the feeling is right, only the user can hear. A choice of the user is never changed by the computer.
+- **Before:** on 28 December seven free voices spoke the same six lines ([RND.md](RND.md) 4b, `../test-samples/voice-test.html`). The user liked Libra most, Maya 2 for some lines, and Kokoro not at all.
+- **The website works through Claude Code first** (the user, 29 December, 12:56: "remember this"). A click on the page starts the local `claude` program with the user's own login. A feature that needs AI or a connected tool is planned this way first, and an API key is only an extra. Only for the user on their own PC: a Claude plan login may not serve other people.
+- **ElevenLabs works like this since 29 December** (the user's yes, 13:10; `website/server/eleven-claude.ts`). The page starts a small Claude session only for voices, and Claude makes the lines through the ElevenLabs connection (MCP): one sign-in on each PC, no key, half the credits until 31 December. Haiku makes the lines, Sonnet looks for voices, so it uses very little of the Claude plan.
+- **Claude is not trusted with money.** It gets only the ElevenLabs tools, and the website checks every call before it runs (hooks of Claude Code): the ordered words, the chosen voice, Eleven v4, one try, each line once. The price of a new voice is asked first. More than 10% above the price on the page: the list stops and the page shows the new price. No price that the website can read: one line, then it stops and the user decides. A second look for a lost sound costs nothing, a second order is never made by itself. After a restart nothing goes on alone.
+- **The first line goes alone,** until an answer shows clearly which sound belongs to which line. Then eight at a time. The form of the real answers is not written down by ElevenLabs, so the website finds the sounds by what they are, not by where they stand.
+- **A stopped list says why once,** in the bar at the bottom, for all three tools. Only the line that met the problem is marked.
+- **Three checks for every script of every channel** (the user, 29 December, 14:50: "for all general change not for only bride story"). They are in the engine, not in one channel or one video:
+  - *Feelings:* a script has none, so all voices would sound the same. Claude (Sonnet) reads the whole script and gives every line one of the 17 feelings. The user's own choice always wins. A new story gets them before the report (`write feelings`), an older video with a button on the page.
+  - *Word check:* the old check compared only the whole line and noticed 1 of 100 wrong words. The new one compares word by word (`voice/listen.py`): 96 of 100 wrong words and 95 of 100 lost words in real clips. Libra and Maya 2 then make the line again by themselves, at most two more times. ElevenLabs is only marked, because every try costs credits.
+  - *Hard words:* repaired once, right in every video (`settings/pronunciation.json`, or only for a channel or a video). The spelling for the voice never comes into the captions. A finished film does not change.
+- **Feelings cost credits:** the marks make the ElevenLabs lines longer. Bride script: 9,598 credits with feelings, 7,922 without (half of both until 31 December).
+- **Limits:** Hindi only (the language is fixed in `voice/speak.py`, `voice/tts.py`, `website/server/eleven.ts` and in the search for voices). Libra and Maya 2 have no children's voices. No singing.
+- **Tested only with stand-in sounds,** ElevenLabs also with the real Claude Code and a practice server. The user wanted the system first, without downloads and without voices, and no ElevenLabs connection on the office PC. The first real line of each tool still needs a careful look.
+
+## 13i. The story engine is stricter, knows six kinds and takes your own idea (29 December 2026)
+
+The user's order at 16:31: an own idea beside the ten ideas ("dont need to like search story new or not"), and "fix alll the point an all 1to 4". Built for every channel. How to use it: [STORY-ENGINE.md](STORY-ENGINE.md).
+
+- **Own idea.** `story/idea.json` says whose idea it is. The user's own idea gets everything (card, titles, thumbnail ideas, script, checks, repairs, Shorts), but no list of ideas and no search if it is new. A similar story is fine, told in our own way. Claude may never call its own idea the user's: the command `write idea` is closed for the Claude that the website starts.
+- **Point 1, guides and sources.** Six full guides in `library/stories/guides/` instead of one. Gods and facts name their sources on the card, the engine opens the pages (13 tested sites in `sources.json`), and a new Claude compares every sentence. Not right = stop sign.
+- **Point 2, honest points.** What stands only in the writer's notes counts half. A reader who sees only the spoken lines says what the question is, what can be lost, where it turns. Only what arrives counts full. The breaker, the ear and the source check take points away too.
+- **Point 3, viewers.** The third viewer is a fan of the kind: horror, somebody who prays every day, a family viewer, a comedy fan, a facts fan. They also say what they felt, not only who did it. The breaker answers the strict questions of the kind.
+- **Point 4, the voice.** Ten of 100 points: short lines, one thought in one line, the narrator never more than six lines alone, no digits, and a helper (the ear) that marks lines nobody would say. Three rules in the rule book (r13 to r15).
+- **Why these methods:** critics with one job each find more than one judge for everything ([CritiCS](https://arxiv.org/abs/2410.02428)), a script is better when somebody without the plan reads it, and checks must not trust the writer's own notes. Ready-made story tools do not know Hindi, gods stories or YouTube, and most writing programs only format the page.
+- **The exam has ten stories now** (six good, one for each kind; four bad: slow, unfair, against the holy book, bad for the voice). The answers of the real helpers are kept in the files, so the exam costs nothing.
+- **What the real helpers found:** in my own "good" test stories they found real mistakes (a wrong number from a verse, a sentence about the moon that is not true, an answer that proves nothing in Hindi). In the bride story: 99 points became 77 with one stop sign, because nobody calls the phone of the missing bride, and ten lines have wrong or stiff Hindi.
+- **Limits.** The sources helper reads only the pages on the card. A gods story still needs the eyes of the user or somebody who knows the book. All readers are Claude, so they can miss the same thing. Real people and the YouTube curve stay the better test. No complete new story was written with it yet.
 
 ## 14. Still open
 
@@ -234,5 +273,5 @@ The user asked for it before the story engine: one local admin panel for all cha
 
 1. What kind of stories does the user want first, and how long?
 2. Acted film or illustrated narration for the first real film?
-3. **Voice, chosen on 28 December 2026** after the same six lines in three voices (`../test-samples/voice-test.html`): Libra for most lines, Maya 2 for some, Kokoro no more. Both run on our own PC, are free and have no limit (Apache 2.0). Maya 2 asks for a line in the video description that the voice is made by AI. Later that day four more were tested (Chatterbox, Indic-Mio, VoxCPM2, Higgs), numbers in `RND.md` 4b. Still open: which characters get which voice. Not connected to the engine yet, so films still speak with Kokoro.
+3. **Which voice does each person get?** The three tools are decided (section 13h). The user listens and chooses on the page "Voices".
 4. Does the user already have a YouTube channel? The file `YT channels` in the repo root lists Chhayavatar (Hindu mythology in Hindi), Day One film (the reference channel, do not copy) and Maya Effect.

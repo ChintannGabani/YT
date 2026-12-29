@@ -19,7 +19,7 @@ Then open only what the job needs:
 
 | The job | Read |
 |---|---|
-| New story, script, hook, title, "will YouTube pay" | [references/story.md](references/story.md) |
+| New story, script, hook, title, "will YouTube pay" | [references/story.md](references/story.md), and the guide of its kind in `engine/library/stories/guides/` (horror, divine, family, comedy, facts, suspense) |
 | Shots, camera, poses, movement, captions, "looks boring" | [references/shots-and-movement.md](references/shots-and-movement.md) |
 | New person, place or drawing style, "looks bad" | [references/drawing.md](references/drawing.md) |
 | Voice, music, effects | [references/voice-and-sound.md](references/voice-and-sound.md) |

@@ -30,7 +30,7 @@ export async function inspect(film: Film, tl: Timeline, file: string, quality: Q
 }
 export function printReport(r: QcReport) { for (const c of r.checks) (c.ok ? log.ok : c.level === 'error' ? log.error : log.warn)(`${c.name}: ${c.text}`); }
 
-export interface Heard { id: string; error: number; heard: string }
+export interface Heard { id: string; error: number; heard: string; /** Words of the script that were not heard at their place. */ off?: string[] }
 /** Speech recognition listens to the final mix; unclear lines are usually pronunciation problems. */
 export async function listen(film: Film, tl: Timeline, audio: AudioReport): Promise<Heard[]> {
   const f = path.join(film.paths.build, 'listen-jobs.json'); writeJson(f, { audio: audio.file, lines: tl.lines.map(l => ({ id: l.id, text: l.text, start: l.start, end: l.end })) });

@@ -158,5 +158,146 @@
   "**कथावाचक:** जी हाँ, सेठ का एक जुड़वाँ भाई भी था।",
   "<!-- clue: key -->",
   "**कथावाचक:** उसके पास दूसरी चाबी थी।"
- ]
+ ],
+ "eyes": {
+  "reader": {
+   "time": "2026-12-29T12:00:00.000Z",
+   "mark": "327a20cd4e71bf9c",
+   "big": {
+    "q": "Who stole the necklace from the locked safe?",
+    "from": 1,
+    "to": 13
+   },
+   "questions": [
+    {
+     "q": "How was the necklace taken when the safe was locked?",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "q": "Will Reena lose her job?",
+     "from": 2,
+     "to": 0
+    },
+    {
+     "q": "Who turned on the light at midnight?",
+     "from": 3,
+     "to": 0
+    }
+   ],
+   "stake": {
+    "who": "Reena",
+    "loses": "her job",
+    "until": "by morning",
+    "at": 2
+   },
+   "parts": [
+    {
+     "part": "hook",
+     "kind": "question",
+     "new": "The necklace is gone from a locked safe, Reena's job is at risk, and someone lit a light at midnight",
+     "at": 3,
+     "from": 0
+    },
+    {
+     "part": "reena",
+     "kind": "clue",
+     "new": "Reena says she was sleeping, and nothing is found in her room",
+     "at": 6,
+     "from": 11.7
+    },
+    {
+     "part": "cook",
+     "kind": "clue",
+     "new": "Nothing is found in the cook's room",
+     "at": 9,
+     "from": 20.2
+    },
+    {
+     "part": "driver",
+     "kind": "clue",
+     "new": "Nothing is found in the driver's room",
+     "at": 12,
+     "from": 28.6
+    },
+    {
+     "part": "twin",
+     "kind": "answer",
+     "new": "The owner's twin brother took the necklace and had a second key",
+     "at": 13,
+     "from": 37.9
+    }
+   ],
+   "turns": [],
+   "reason": {
+    "why": "",
+    "at": 0
+   },
+   "names": [
+    "रीना"
+   ],
+   "twice": [
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     9
+    ],
+    [
+     9,
+     12
+    ],
+    [
+     13,
+     14
+    ]
+   ],
+   "plan": {
+    "big": "yes",
+    "stake": "yes",
+    "reason": "no",
+    "title": {
+     "shown": 1,
+     "answered": 13
+    },
+    "turns": [],
+    "clues": [
+     {
+      "id": "twin",
+      "at": 13
+     },
+     {
+      "id": "key",
+      "at": 15
+     }
+    ],
+    "lost": "The human reason: he needed money and nobody helped him. No line says this, so the viewer never learns why the necklace was taken.",
+    "idea": ""
+   },
+   "times": [
+    0,
+    3.3,
+    7.7,
+    11.7,
+    13.5,
+    16.2,
+    20.2,
+    22,
+    24.6,
+    28.6,
+    30.9,
+    34,
+    37.9,
+    41.9,
+    46.3
+   ],
+   "seconds": 49
+  }
+ }
 }

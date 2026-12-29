@@ -43,6 +43,8 @@ const base = (): FilmSpec => ({
 const load = (change: (s: FilmSpec) => void = () => {}) => { const s = base(); change(s); writeJson(path.join(filmDir(NAME), 'film.json'), s); return loadFilm(NAME); };
 const clean = () => fs.rmSync(filmDir(NAME), { recursive: true, force: true });
 before(clean); after(clean);
+/** Node gives back the memory of old pictures only between two tasks. Without this pause a loop over all places needs more than 9 GB. */
+const breathe = () => new Promise<void>(ok => setImmediate(ok));
 const energy = (b: Bus) => { let s = 0, bad = 0; for (let i = 0; i < b.n; i++) { if (!Number.isFinite(b.L[i]) || !Number.isFinite(b.R[i])) bad++; s += b.L[i] ** 2 + b.R[i] ** 2; } assert.equal(bad, 0, 'broken samples'); return Math.sqrt(s / b.n / 2); };
 
 test('shots follow each other with no gap and every line fits inside its shot', () => {
@@ -141,8 +143,8 @@ test('the picture check finds a cut face, words on a face, a hidden speaker and 
   assert.ok(kinds([{ id: 'x', seconds: 4, camera: { framing: 'close', focus: 'arjun' }, actors: [{ who: 'arjun', x: 0.4 }], actions: [{ at: 0.5, do: 'card', text: 'पुराना घाट', y: 0.42, dur: 2 }] }]).includes('x:words-on-face'));
   assert.ok(kinds(['x', 'y'].map(id => ({ id, seconds: 2, camera: { framing: 'full', focus: ['arjun', 'meena'], move: 'static' }, actors: two }))).includes('y:same-picture'));
 });
-test('every place, time and weather draws a picture, and the same frame is always identical', () => {
-  for (const type of Object.keys(PLACES)) for (const [time, weather] of [...TIME_NAMES.map(t => [t, 'clear']), ...WEATHER_NAMES.map(w => ['night', w])]) { const f = load(s => { s.scenes[0].place = { type, time: time as 'day', weather: weather as 'clear' }; s.scenes[0].shots = [s.scenes[0].shots[1]]; s.scenes[0].shots[0].seconds = 1; }), tl = buildTimeline(f, null, false), d = new Renderer(f, tl, 'preview', quiet).render(8).data(); let lo = 255, hi = 0; for (let i = 0; i < d.length; i += 4004) { lo = Math.min(lo, d[i]); hi = Math.max(hi, d[i]); } assert.ok(hi - lo > 25, `${type} ${time} ${weather} looks empty`); }
+test('every place, time and weather draws a picture, and the same frame is always identical', async () => {
+  for (const type of Object.keys(PLACES)) for (const [time, weather] of [...TIME_NAMES.map(t => [t, 'clear']), ...WEATHER_NAMES.map(w => ['night', w])]) { const f = load(s => { s.scenes[0].place = { type, time: time as 'day', weather: weather as 'clear' }; s.scenes[0].shots = [s.scenes[0].shots[1]]; s.scenes[0].shots[0].seconds = 1; }), tl = buildTimeline(f, null, false), d = new Renderer(f, tl, 'preview', quiet).render(8).data(); let lo = 255, hi = 0; for (let i = 0; i < d.length; i += 4004) { lo = Math.min(lo, d[i]); hi = Math.max(hi, d[i]); } assert.ok(hi - lo > 25, `${type} ${time} ${weather} looks empty`); await breathe(); }
   const f = load(), tl = buildTimeline(f, null, false), one = () => sha(Buffer.from(new Renderer(f, tl, 'preview', quiet).render(30).data())); assert.equal(one(), one()); assert.equal(planAll(f, tl).length, tl.shots.length);
 });
 test('ink style: own file names, own approvals, and a place without an ink drawing is a clear mistake', () => {
@@ -150,8 +152,8 @@ test('ink style: own file names, own approvals, and a place without an ink drawi
   approve(ink, 'preview', b); assert.equal(approval(ink, 'preview', b), 'yes'); assert.equal(approval(soft, 'preview', a), 'no', 'a yes for one style is not a yes for the other');
   const bad = load(s => { s.drawing = 'ink'; s.scenes[0].place = { type: 'forest' }; }); assert.match(checkFilm(bad).filter(i => i.level === 'error').map(i => i.text).join(), /ink style has no "forest"/);
 });
-test('ink style: every place, time and weather draws a picture, and the same frame is always identical', () => {
-  for (const type of Object.keys(INK_PLACES)) for (const [time, weather] of [...TIME_NAMES.map(t => [t, 'clear']), ...WEATHER_NAMES.map(w => ['night', w])]) { const f = load(s => { s.drawing = 'ink'; s.scenes[0].place = { type, time: time as 'day', weather: weather as 'clear' }; s.scenes[0].shots = [s.scenes[0].shots[1]]; s.scenes[0].shots[0].seconds = 1; }), d = new Renderer(f, buildTimeline(f, null, false), 'preview', quiet).render(8).data(); let lo = 255, hi = 0; for (let i = 0; i < d.length; i += 4004) { lo = Math.min(lo, d[i]); hi = Math.max(hi, d[i]); } assert.ok(hi - lo > 25, `${type} ${time} ${weather} looks empty`); }
+test('ink style: every place, time and weather draws a picture, and the same frame is always identical', async () => {
+  for (const type of Object.keys(INK_PLACES)) for (const [time, weather] of [...TIME_NAMES.map(t => [t, 'clear']), ...WEATHER_NAMES.map(w => ['night', w])]) { const f = load(s => { s.drawing = 'ink'; s.scenes[0].place = { type, time: time as 'day', weather: weather as 'clear' }; s.scenes[0].shots = [s.scenes[0].shots[1]]; s.scenes[0].shots[0].seconds = 1; }), d = new Renderer(f, buildTimeline(f, null, false), 'preview', quiet).render(8).data(); let lo = 255, hi = 0; for (let i = 0; i < d.length; i += 4004) { lo = Math.min(lo, d[i]); hi = Math.max(hi, d[i]); } assert.ok(hi - lo > 25, `${type} ${time} ${weather} looks empty`); await breathe(); }
   const f = load(s => { s.drawing = 'ink'; }), tl = buildTimeline(f, null, false), one = (n: number, first = n) => { const r = new Renderer(f, tl, 'preview', quiet); r.render(first); return sha(Buffer.from(r.render(n).data())); }; assert.equal(one(30), one(30)); assert.equal(one(30), one(30, 4), 'a frame does not depend on the frames before it');
 });
 test('ink style: every character with every mood, gesture, pose and prop can be drawn', () => {

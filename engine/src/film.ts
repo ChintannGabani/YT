@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { CharacterDNA, Drawing, FilmSpec, Format, VoiceProfile } from './types.ts';
 import type { Person } from '../library/map/scene.ts';
-import { loadChannel, type Channel } from './channel.ts';
+import { SKILLS, loadChannel, type Channel } from './channel.ts';
+import { fixesOf, sayWords, type Fixes } from './takes.ts';
 import { ROOT, StudioError, didYouMean, readJson } from './util.ts';
 
 export interface Settings {
@@ -39,7 +40,7 @@ export interface Film {
   fps: number;
   cast: Record<string, CharacterDNA>;
   voiceOf: (who: string, override?: string | VoiceProfile) => VoiceProfile;
-  pronunciation: Record<string, string>;
+  pronunciation: Fixes;
   paths: { build: string; cache: string; renders: string; export: string; reports: string; approvals: string; recorded: string; notes: string };
 }
 
@@ -117,9 +118,7 @@ export function loadFilm(name: string, opts: { format?: Format; drawing?: Drawin
     return lookup(dna?.age === 'child' ? 'boy' : dna?.age === 'elder' ? 'old-man' : 'man', who);
   };
 
-  const pron = readJson<{ words: Record<string, string> }>(path.join(ROOT, 'settings', 'pronunciation.json')).words ?? {};
-  const local = path.join(dir, 'pronunciation.json');
-  const pronunciation = { ...pron, ...channel?.pronunciation, ...(fs.existsSync(local) ? readJson<{ words: Record<string, string> }>(local).words : {}) };
+  const pronunciation = fixesOf(ROOT, SKILLS, dir);
 
   // every line gets a stable id, so voice files, notes and anchors can point at it
   for (const scene of spec.scenes ?? []) for (const shot of scene.shots ?? []) (shot.lines ?? []).forEach((l, i) => { if (!l.id) l.id = `${shot.id}-${i + 1}`; });
@@ -133,8 +132,5 @@ export function loadFilm(name: string, opts: { format?: Format; drawing?: Drawin
 
 /** The text the voice should read: the line's own "say", else the caption text with the pronunciation fixes applied. */
 export function spokenText(film: Film, text: string, say?: string): string {
-  if (say) return say;
-  let out = text;
-  for (const [word, fix] of Object.entries(film.pronunciation)) out = out.split(word).join(fix);
-  return out;
+  return say || sayWords(text, film.pronunciation);
 }

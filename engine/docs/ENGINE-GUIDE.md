@@ -31,7 +31,7 @@ Three sample films are included. All are original stories made to test the engin
 
 ## 2. How a film is made
 
-**First the story, then the film.** A new story is written and tested with `studio write …`, see [STORY-ENGINE.md](STORY-ENGINE.md). The film starts after the user's yes to the script.
+**First the story, then the film.** A new story is written and tested with `studio write …`, see [STORY-ENGINE.md](STORY-ENGINE.md). It begins with ten ideas or with your own idea, and there are six kinds with an own guide: mystery, horror, gods, family, comedy, facts. The film starts after the user's yes to the script.
 
 ```
  your idea
@@ -73,6 +73,7 @@ Three sample films are included. All are original stories made to test the engin
 | `studio character maa` | picture of a character in every mood |
 | `studio check my-film` | script mistakes, copyright names, likeness to older films, and mistakes in the pictures (see "The picture check") |
 | `studio stills my-film` | one picture per shot in seconds. Best way to look at a new script |
+| `studio voice my-film` | the voices of a film: list, feelings, hard words, add, use (section 5) |
 | `studio preview my-film` | small quick video with real voice and sound |
 | `studio final my-film` | full 1080p video, then inspected |
 | `studio review my-film` | opens a page where you watch and write notes at the exact moment |
@@ -234,10 +235,40 @@ Run `studio show ...` for the full, current list.
 
 ## 5. Voice
 
-Named voices are in `settings/voices.json`.
+Every spoken line is a sound file. Three tools can make it, and you choose for every person which tool and which voice speaks: **Libra** and **Maya 2** (free, on this computer) and **ElevenLabs** (paid with credits, the best feelings). One person has one tool in the whole video, so the voice never changes in the middle.
 
-- **A word sounds wrong?** Add it to `settings/pronunciation.json`: on the left the word as written, on the right a spelling that sounds right. Captions still show the left side.
-- **Use your own voice (best for a human feeling).** Record a line and save it in the folder of the film as `voice/recorded/<line id>.wav`. The line id is the shot id plus a number, for example `s3-1` is the first line of shot s3. Your recording always wins over the computer voice, and lips, captions and timing follow it. You can record some lines and leave the others.
+**The easy way** is the page **Voices** of a video on the website: choose the voices, make the lines, listen, press "Use in the film". It is explained in [website/README.md](../../website/README.md).
+
+| File in the folder of the video | What it is | Goes to GitHub |
+|---|---|---|
+| `voice/voices.json` | who speaks with which tool and voice, the feeling of a line, what you chose | yes |
+| `voice/takes/` | every sound that was made, so nothing that cost credits is lost | no, it stays on the computer that made it |
+| `voice/recorded/` | the chosen sounds, the film uses these. `chosen.json` says which tool and voice made each one | yes |
+
+In the terminal:
+
+| Command | What it does |
+|---|---|
+| `studio voice my-film` | every line: its name, who speaks, the feeling, and if a sound is chosen. `--missing` shows only lines without a sound, `--tool libra` looks at one tool, `--json` is for programs |
+| `studio voice my-film add <line> <file> --tool elevenlabs --id <voice> --name "Viraj" --credits 29` | keeps a sound that was made somewhere else, for example by Claude in the chat |
+| `studio voice my-film feelings` | Claude reads the script and gives every line its feeling. Only lines without one; `--all` does all again, but never your own choices |
+| `studio voice my-film word "काव्या" "काव-या"` | a hard word: the voices say it like this, in every video. `--here` only in this one, `--tool libra` only with this tool, `--away` forgets it, `--right` means that it sounds fine |
+| `studio voice my-film words` | the saved hard words, and the ones that the computer did not understand |
+| `studio voice my-film use` | puts the chosen sounds into the film |
+
+**The same care for every script of every channel** (since 29 December 2026):
+
+- **Feelings.** Claude reads the whole script and gives every line one of the 17 feelings of `settings/voice-tools.json` ("when" says when each one fits). New stories get them by themselves before the report (`studio write feelings`), older videos with a button on the page. It costs no credits, only a little of the Claude plan. The order: your own choice, then Claude, then the `mood` in the film, then the usual feeling of the person.
+- **Word check.** The computer listens to every new sound and compares it word by word. Libra and Maya 2 make a line with an unclear word again by themselves, at most two more times, and the best try counts. A line of ElevenLabs is only marked, because a new try costs credits. A film gets the same check with `studio listen`.
+- **Hard words.** A word that a tool does not say clearly in two tries comes into the box "Hard words" on the page. Repair it once, and it is right in every video. The list for all videos is `settings/pronunciation.json`, for one channel `pronunciation` in its `channel.json`, for one video `pronunciation.json` in its folder. Only whole words change, and captions still show the right word. A finished film does not change.
+
+- **Without a sound** `preview` and `final` stop and name the missing lines. `preview --draft` shows the pictures without a voice.
+- **A Short** has its voices in the long video it belongs to. The same person with the same words is made only one time.
+- **A changed word** in the script makes the line new: it needs a new sound. A changed comma does not.
+- **A word sounds wrong?** Three dots at the line, then "A hard word". For one line only: "Say it differently".
+- **Your own voice.** On the page: "…" at a line, then "My own recording". Or save it as `voice/recorded/<line id>.wav`, this file always wins. The line id is the shot id plus a number, for example `s3-1` is the first line of shot s3. Lips, captions and timing follow it.
+- **Voices, feelings and prices of the tools** are in `settings/voice-tools.json`. One feeling (sad, whisper, angry and others) has a different sign in every tool, the file translates it.
+- **Installing Libra and Maya 2:** part 3 of [OFFICE-SETUP.md](OFFICE-SETUP.md). ElevenLabs needs no key: the page works through Claude Code. Press "Connect ElevenLabs" on the page "Voices" and sign in once on each computer.
 
 ## 6. Music and sound
 
@@ -253,7 +284,7 @@ The engine composes its own music for each scene and plays it with its own instr
 ## 7. Copyright safety
 
 - Pictures, characters and music are made by this engine's code. The sound effects are either made by the code too or come from public domain (CC0) recordings. `assets/sounds/sounds.json` names the source of every one.
-- Fonts have an open licence. The voice model (Kokoro) has the Apache 2.0 licence. Both allow business use. The list is `settings/rights.json`.
+- Fonts have an open licence. It allows business use. For a voice from a website, its plan must allow videos that earn. The list is `settings/rights.json`.
 - A file you add yourself is **blocked at export** until `rights` says where it came from and that commercial use is allowed.
 - Names of known cartoon characters, films and brands are stopped (`settings/blocked-names.json`). Add more names when you think of them.
 - `studio check` compares every new film with your old films, because YouTube does not pay for videos that repeat each other.
@@ -321,7 +352,9 @@ A shape (`--shape`) is only a skeleton. Change the people, the place, the confli
 | I want to change | File |
 |---|---|
 | Captions, loudness, music level, grain, pauses | `settings/style.json` |
-| Voices | `settings/voices.json` |
+| Voices of a video | the page "Voices" on the website, or `voice/voices.json` of the video |
+| Voices and feelings that the three tools have | `settings/voice-tools.json` |
+| Speaking speed of a kind of person (it also sets the guessed length of a line without a sound) | `settings/voices.json` |
 | How a word is spoken | `settings/pronunciation.json` |
 | A character's face, clothes, hair | `library/characters/<name>.json`, then `studio character <name>` |
 | New gesture or mood | `library/characters/acting.ts` |
@@ -333,7 +366,7 @@ A shape (`--shape`) is only a skeleton. Change the people, the place, the confli
 | New sound | a real one: `assets/sounds/sources.json`, then run `make.py` there (public domain only). From maths: `src/audio/sfx.ts` |
 | Music style | `src/audio/music.ts` |
 | The sound of the microphone | `src/audio/mic.ts` |
-| Another voice tool | one function in `voice/tts.py`, added to `TOOLS`, then `"tool"` in the voice |
+| Another free voice tool | one function in `voice/speak.py`, its voices and feelings in `settings/voice-tools.json`, its name in `VOICE_TOOLS` (`src/takes.ts`) |
 | The map drawing: camera, light, walls, people, marks, cards | `library/map/` |
 | Look, people, places, things, voices of one channel | the `box/` in the skill of the channel |
 
@@ -359,7 +392,10 @@ src/
   text.ts       fonts, captions, title, cards, end card
   render.ts     draws shots in parallel, keeps them, joins the film
   worker.ts     one drawing process
-  voice.ts      asks Python for voices, reads mouth movement
+  takes.ts      the voices of a video: lines, tries, choices. The website uses the same file
+  feelings.ts   Claude reads a script and gives every line its feeling
+  voice-command.ts  the command "studio voice"
+  voice.ts      gives every line its sound, asks Python for the word times, reads mouth movement
   audio/        synth.ts, sfx.ts (sounds by name), samples.ts (plays the real recordings), music.ts, mic.ts (warm near voice), staging.ts (which sound when), mix.ts
   checks.ts     script mistakes and copyright guard
   originality.ts  compares films
@@ -368,7 +404,7 @@ src/
   publish.ts    approvals, notes, subtitles, thumbnail, export
   review.ts     the review page (only on this computer)
 library/        characters, props, places, looks, story shapes, ink (the comic style), map (the lit model on the desk)
-voice/          tts.py makes lines, listen.py checks them
+voice/          speak.py speaks with Libra and Maya 2 and checks the lines, tts.py finds the word times, listen.py checks a film
 settings/       things you can edit
 ../videos/<channel>/<name>/   film.json, notes, recordings, renders, reports, export
 ../.claude/skills/<channel>/box/   everything that belongs to one channel
@@ -383,7 +419,8 @@ docs/           this guide, the plan, work for later, history
 | Anything strange | `studio doctor` |
 | Red line from `check` | It says the shot and the mistake. Fix `film.json` |
 | The computer stopped in the middle | Run the same command again. Finished shots are kept |
-| The first voice line takes minutes | Normal. The voice model is loading |
+| The first voice line takes minutes | Normal. The model that finds the word times is loading |
+| "No voice file for … lines" | Page "Voices" of the video, or `studio voice <film>`. Only pictures: `preview --draft` |
 | Out of memory | Close the browser and other programs, then run it again |
 | New computer | Follow [OFFICE-SETUP.md](OFFICE-SETUP.md): the programs, then `npm ci`, the voice tools from `voice/requirements-exact.txt`, then `studio doctor` |
 
@@ -391,7 +428,7 @@ docs/           this guide, the plan, work for later, history
 
 - Characters are shown from the front and three-quarter view. There is no back view, and no lying down.
 - 16 places and 27 characters. More can be added when a story needs them.
-- The free Hindi voices are clear but not very emotional, and breathy sounds (ध, ठ, भ) can come out soft. Your own voice is better.
+- The free voices (Libra, Maya 2) are clear, but they show a feeling only sometimes. ElevenLabs is better there and costs credits. Nobody can hear a wrong feeling for you: the automatic check finds wrong words, lost words and long silence. One wrong letter inside a word is mostly not noticed.
 - Cows, dogs, people walking by, a train and an auto rickshaw are part of the background only. They cannot act. Fights are not built.
 - One film has not been tested above about one minute. Longer films should work, because sound is mixed scene by scene and shots are drawn one by one, but watch the first long one carefully.
 
@@ -403,7 +440,7 @@ docs/           this guide, the plan, work for later, history
 
 | Part | What is in it |
 |---|---|
-| `channel.json` | name, drawing style, picture settings, story-teller, voices, how words are spoken, blocked words, music, background |
+| `channel.json` | name, drawing style, usual kind of story (`story`, for example `suspense`), picture settings, story-teller, voices, how words are spoken, blocked words, music, background |
 | `people/*.json` | people of the channel: clothes, colours, hair, height, voice, job |
 | `places/*.json` | one file for a place: rooms, doors, things, lamps, spots with names, crowds, background sounds |
 | `pieces/*.ts` | things and clue pictures, drawn by code |

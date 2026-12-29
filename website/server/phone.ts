@@ -1,5 +1,5 @@
 // The website on your phone: only in your home Wi-Fi, only with a password, and only when you switch it on.
-// The phone gets its own door (port 4410). It can look, watch, say yes or no, write notes and talk to Claude. Deleting, files, settings, engine work and closing are not possible there.
+// The phone gets its own door (port 4410). It can look, watch, listen to voices, say yes or no, write notes and talk to Claude. Deleting, files, settings, engine work and closing are not possible there.
 import type { Express, NextFunction, Request, Response } from 'express';
 import crypto from 'node:crypto';
 import http from 'node:http';
@@ -18,8 +18,8 @@ export const isPhone = (q: Request) => q.socket.localPort === PHONE_PORT;
 const hashOf = (p: string, salt: string) => crypto.scryptSync(p, salt, 32).toString('hex'), cookie = (q: Request) => /(?:^|;\s*)sutradhar=([\w-]{43})/.exec(q.headers.cookie ?? '')?.[1] ?? '';
 const page = (text = '') => `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sutradhar</title><style>body{font:17px system-ui,sans-serif;background:#14213d;color:#fff;display:grid;place-items:center;min-height:100vh;margin:0}form{display:grid;gap:14px;width:min(320px,86vw)}input,button{font:inherit;padding:13px 15px;border-radius:12px;border:0}button{background:#f5b82e;color:#14213d;font-weight:700}p{margin:0;color:#ffd9d4;min-height:1.4em}</style><form method="post" action="/enter"><h1 style="margin:0">Sutradhar</h1><label for="p">Password</label><input id="p" name="password" type="password" autocomplete="current-password" autofocus required><button>Open</button><p role="alert">${text}</p></form></html>`;
 /** What a phone may ask for. Everything else is closed. */
-const LOOK = [/^\/$/, /^\/theme\.js$/, /^\/assets\//, /^\/[\w-]+\.(svg|png|ico|woff2|webmanifest)$/, /^\/fonts\//, /^\/media\//, /^\/api\/(live|status|home|search|channels|videos|ideas|notes|jobs|stories|activity|settings|bin)(\/|$)/, /^\/api\/files\/(text|versions|library|picture|peek|sound|strip|strip-info)(\/|$)/, /^\/(videos|ideas|stories|calendar|channels|notes|engine|guide)(\/|$)/], VIDEO = '[a-z0-9-]+\\/[a-z0-9-]+';
-const DO: [string, RegExp][] = [['POST', new RegExp(`^/api/videos/${VIDEO}/(yes|notes)$`)], ['PATCH', new RegExp(`^/api/videos/${VIDEO}/notes/[^/]+$`)], ['POST', new RegExp(`^/api/stories/${VIDEO}/(task|choose|people)$`)], ['POST', /^\/api\/stories\/tasks\/[\w-]+\/(stop|again)$/]];
+const LOOK = [/^\/$/, /^\/theme\.js$/, /^\/assets\//, /^\/[\w-]+\.(svg|png|ico|woff2|webmanifest)$/, /^\/fonts\//, /^\/media\//, /^\/api\/(live|status|home|search|channels|videos|ideas|notes|jobs|stories|activity|settings|bin)(\/|$)/, /^\/api\/voices\/(tools|[a-z0-9-]+\/[a-z0-9-]+)$/, /^\/api\/files\/(text|versions|library|picture|peek|sound|strip|strip-info)(\/|$)/, /^\/(videos|ideas|stories|calendar|channels|notes|engine|guide)(\/|$)/], VIDEO = '[a-z0-9-]+\\/[a-z0-9-]+';
+const DO: [string, RegExp][] = [['POST', new RegExp(`^/api/videos/${VIDEO}/(yes|notes)$`)], ['POST', new RegExp(`^/api/voices/${VIDEO}/mark$`)], ['PATCH', new RegExp(`^/api/videos/${VIDEO}/notes/[^/]+$`)], ['POST', new RegExp(`^/api/stories/${VIDEO}/(task|choose|people)$`)], ['POST', /^\/api\/stories\/tasks\/[\w-]+\/(stop|again)$/]];
 
 export async function guard(q: Request, r: Response, next: NextFunction) {
   if (!isPhone(q)) { next(); return; } const host = (q.headers.host ?? '').replace(/:\d+$/, ''), origin = q.headers.origin; r.setHeader('cache-control', 'no-store');

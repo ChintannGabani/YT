@@ -64,7 +64,7 @@ export function checkFilm(film: Film): Issue[] {
         if (l.who !== 'narrator' && !cast.includes(l.who)) err(lw, `Speaker "${l.who}" is not in the cast.${didYouMean(l.who, [...cast, 'narrator'])}`); else if (!map && l.who !== 'narrator' && !actors.includes(l.who)) warn(lw, `"${l.who}" speaks but is not in the picture (fine for a voice from outside).`);
         if (!map) { known(lw, 'Mood', l.mood, Object.keys(MOODS)); known(lw, 'Gesture', l.gesture, Object.keys(GESTURES)); } try { film.voiceOf(l.who, l.voice); } catch (e) { err(lw, (e as Error).message); }
         if (/^\[.*\]$/.test(l.text.trim())) warn(lw, 'This is still a hint in [ ]. Write the real words of your story.');
-        const say = l.say ?? l.text; if (!recordingFor(film, l.id!) && spec.language === 'hi' && /[A-Za-z]{2,}/.test(say)) warn(lw, `English letters in "${say.match(/[A-Za-z]{2,}/)![0]}": the Hindi voice may say it wrongly. Write it in Hindi letters, or put the sound in "say".`);
+        const say = l.say ?? l.text; if (!recordingFor(film, l.id!) && spec.language === 'hi' && /[A-Za-z]{2,}|[0-9०-९]/.test(say)) warn(lw, `English letters or digits in "${say.match(/[A-Za-z]{2,}|[0-9०-९][0-9०-९.,:]*/)![0]}": the Hindi voice may say it wrongly. Write it the way it is spoken, in Hindi letters, or put the sound in "say".`);
         if (l.whisper !== undefined && typeof l.whisper !== 'boolean') err(lw, '"whisper" must be true or false.');
         if (l.text.length > 170) warn(lw, `Very long line (${l.text.length} letters). Split it: short lines sound more natural.`);
         const d = estimateLine(l.text).duration; if (l.who === 'narrator') narr += d; else talk += d;

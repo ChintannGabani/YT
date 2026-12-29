@@ -1,6 +1,6 @@
 # Start here: what is in each folder
 
-**The easy way: double-click [OPEN-WEBSITE.cmd](OPEN-WEBSITE.cmd).** The website "Sutradhar" opens in your browser (http://localhost:4400). There you see, play, add, rename and delete everything of all channels, and Claude writes new stories there (page **Stories**): you only click yes, or say what to change. "Guide" at the bottom left explains every feature. From a terminal: `npm run dev` in `website/`. It works on the same folders that are listed here. More in [website/README.md](website/README.md).
+**The easy way: double-click [OPEN-WEBSITE.cmd](OPEN-WEBSITE.cmd).** The website "Sutradhar" opens in your browser (http://localhost:4400). There you see, play, add, rename and delete everything of all channels, and Claude writes new stories there (page **Stories**): you only click yes, or say what to change. **"Explain this page"** on top of every page shows step by step what you can do there. "Guide" at the bottom left explains every feature. From a terminal: `npm run dev` in `website/`. It works on the same folders that are listed here. More in [website/README.md](website/README.md).
 
 **One engine, one skill for each channel.** The engine makes the videos. The skill of a channel knows how this channel must look, sound and tell its stories.
 
@@ -44,9 +44,9 @@ YouT/
 |---|---|
 | `film.json` | the script |
 | `renders/` | the finished videos |
-| `voice/recorded/` | your own voice files, or files from another voice tool |
+| `voice/` | the voices: `voices.json` (who speaks with which voice), `takes/` (every try, only on this computer), `recorded/` (the chosen sounds that the film uses). Easy to use on the website, tab **Voices** |
 | `assets/` | things that only this video needs |
-| `story/` | the story from the story engine: `script.md` (the words), `shorts.md`, `titles.json`, `card.json` (the answer), `changes.md`, `old/` (versions before) |
+| `story/` | the story from the story engine: `idea.json` (your own idea), `script.md` (the words), `shorts.md`, `titles.json`, `card.json` (the answer), `changes.md`, `old/` (versions before) |
 | `check/` | what the checks said: `report.md` is the one page for you |
 | `reports/` | results of the quality checks of the film |
 | `upload/` | title, description, tags and thumbnails, written on the website |
@@ -77,7 +77,7 @@ The sample films `aadhi-chhatri`, `aakhri-diya` and `aakhri-laltain` are in `vid
 |---|---|
 | `src/` | the main code |
 | `library/` | drawing: `map/` (the lit model on the desk), `ink/`, characters, places, props |
-| `voice/` | makes the Hindi voice. About 39,000 files of voice tools, which is normal |
+| `voice/` | speaks with the two free voice tools, finds the time of every word and moves the lips. About 3,700 files of tools, which is normal. `voice/models/` is for Libra and Maya 2 (not on GitHub) |
 | `settings/` | normal settings, how names are spoken, rights |
 | `assets/` | fonts, sound recordings and their source lists |
 | `docs/` | [the guide](engine/docs/ENGINE-GUIDE.md), [the story engine](engine/docs/STORY-ENGINE.md), the plan, the research, work for later, [all chats](engine/docs/PROJECT-CONTEXT.md#part-1-summary) |

@@ -1,0 +1,523 @@
+{
+ "name": "bad-voice",
+ "about": "Bad on purpose: the good bell story, but written for reading. Long lines, digits, English letters, only the narrator.",
+ "expect": "bad",
+ "most": 80,
+ "weak": [
+  "Lines are short enough to speak",
+  "One thought in one line",
+  "The narrator does not talk too long alone",
+  "No digits and no English letters",
+  "People speak themselves"
+ ],
+ "stops": [],
+ "card": {
+  "title": "रात तीन बजे की घंटी",
+  "genre": "suspense",
+  "strange": "घंटाघर बंद है, फिर भी हर रात तीन बजे घंटी बजती है।",
+  "question": "घंटी कौन बजाता है?",
+  "stake": {
+   "who": "पूरा गाँव",
+   "loses": "घंटाघर, जो कल गिराया जाएगा",
+   "until": "कल सुबह नौ बजे"
+  },
+  "truth": "आठ साल की गुड़िया घंटी बजाती है, ताकि दादी तीन बजे की दवा न भूलें।",
+  "why": "दादाजी ने मरने से पहले दादी से वादा किया था कि घंटी रोज़ बजेगी।",
+  "feeling": "गला भर आता है",
+  "people": [
+   {
+    "id": "gudiya",
+    "name": "गुड़िया",
+    "role": "आठ साल"
+   },
+   {
+    "id": "dadi",
+    "name": "दादी",
+    "role": "दादी"
+   },
+   {
+    "id": "hari",
+    "name": "हरि",
+    "role": "चौकीदार"
+   }
+  ],
+  "clues": [
+   {
+    "id": "jaggery",
+    "text": "रस्सी पर गुड़"
+   },
+   {
+    "id": "steps",
+    "text": "छोटे निशान"
+   },
+   {
+    "id": "sleep",
+    "text": "गुड़िया दिन में सोती है"
+   },
+   {
+    "id": "bottle",
+    "text": "दवा की शीशी"
+   }
+  ],
+  "simpler": [
+   {
+    "answer": "हवा",
+    "closed": "उस रात हवा नहीं थी"
+   },
+   {
+    "answer": "चौकीदार",
+    "closed": "हरि बाहर खड़ा था"
+   },
+   {
+    "answer": "बंदर",
+    "closed": "हर रात ठीक तीन बजे"
+   }
+  ]
+ },
+ "map": {
+  "main": "who",
+  "questions": [
+   {
+    "id": "who",
+    "text": "घंटी कौन बजाता है?"
+   },
+   {
+    "id": "how",
+    "text": "ताला बंद था, कोई अंदर कैसे गया?"
+   },
+   {
+    "id": "why",
+    "text": "तीन ही बजे क्यों?"
+   }
+  ],
+  "beats": [
+   {
+    "part": "hook",
+    "change": "घंटी बजती है, अंदर कोई नहीं",
+    "kind": "question",
+    "opens": [
+     "who"
+    ],
+    "closes": [],
+    "tools": [
+     "clock"
+    ]
+   },
+   {
+    "part": "lock",
+    "change": "ताला बंद मिला",
+    "kind": "clue",
+    "opens": [
+     "how"
+    ],
+    "closes": [],
+    "tools": [
+     "exits",
+     "plain"
+    ]
+   },
+   {
+    "part": "hari",
+    "change": "हरि पर शक, पर वह बाहर था",
+    "kind": "turn",
+    "opens": [
+     "why"
+    ],
+    "closes": [],
+    "tools": [
+     "wrong"
+    ]
+   },
+   {
+    "part": "calm",
+    "change": "एक हँसी का पल",
+    "kind": "breath",
+    "opens": [],
+    "closes": [],
+    "tools": [
+     "breath"
+    ]
+   },
+   {
+    "part": "trap",
+    "change": "रस्सी पर गुड़",
+    "kind": "danger",
+    "opens": [],
+    "closes": [
+     "how"
+    ],
+    "tools": [
+     "plain",
+     "silence"
+    ]
+   },
+   {
+    "part": "found",
+    "change": "गुड़िया मिली",
+    "kind": "answer",
+    "opens": [],
+    "closes": [
+     "who"
+    ],
+    "tools": [
+     "flip"
+    ]
+   },
+   {
+    "part": "reason",
+    "change": "वादा पता चला",
+    "kind": "heart",
+    "opens": [],
+    "closes": [
+     "why"
+    ],
+    "tools": [
+     "heart"
+    ]
+   }
+  ]
+ },
+ "titles": {
+  "titles": [
+   {
+    "text": "बंद घंटाघर में रात 3 बजे घंटी कौन बजाता है?"
+   },
+   {
+    "text": "बंद घंटाघर में रात 3 बजे घंटी कौन बजाता है? (2)"
+   },
+   {
+    "text": "बंद घंटाघर में रात 3 बजे घंटी कौन बजाता है? (3)"
+   }
+  ],
+  "chosen": 0,
+  "thumbs": [
+   {
+    "picture": "अंधेरे में एक चीज़",
+    "words": "-"
+   }
+  ],
+  "chosenThumb": 0,
+  "promise": {
+   "text": "बंद घंटाघर में रात 3 बजे घंटी कौन बजाता है?",
+   "shown": "hook",
+   "answered": "found"
+  }
+ },
+ "script": [
+  "# बंद घंटाघर में रात 3 बजे घंटी कौन बजाता है?",
+  "## hook · घंटी",
+  "> अंधेरा घंटाघर, घड़ी में तीन बजे",
+  "**कथावाचक:** रात के 3 बजे उस घंटाघर की घंटी बजी जो पिछले 10 साल से बंद पड़ा था और जिसकी चाबी किसी को याद भी नहीं थी।",
+  "**कथावाचक:** घंटी किसने बजाई? गाँव के लोग डर गए थे। मुखिया जी ने कहा कि कल सुबह 9 बजे इसे गिरा दिया जाएगा।",
+  "## lock · ताला",
+  "<!-- clue: steps -->",
+  "**कथावाचक:** दरवाज़े पर ताला वैसे ही लगा हुआ था और चौकीदार हरि ने बताया कि चाबी उसके पास थी लेकिन उसने दरवाज़ा नहीं खोला था।",
+  "**कथावाचक:** उस रात हवा भी नहीं चल रही थी और CCTV कैमरा भी बंद था। सीढ़ी पर धूल थी। धूल में छोटे निशान थे।",
+  "## hari · शक",
+  "**कथावाचक:** मुखिया को लगा कि हरि झूठ बोल रहा है इसलिए अगली रात गाँव के 25 लोग उसे चारों तरफ़ से घेरकर बैठ गए।",
+  "**कथावाचक:** ठीक 3 बजे घंटी फिर बजी जबकि हरि सबके सामने बैठा था और इस बात से यह सिद्ध हो गया कि घंटी बजाने वाला कोई और है।",
+  "<!-- like -->",
+  "**कथावाचक:** यदि आपको भी यही लगा था कि हरि ही दोषी है तो कृपया इस वीडियो को लाइक करें और चैनल को SUBSCRIBE करें।",
+  "## calm · गुड़िया",
+  "<!-- clue: sleep -->",
+  "**कथावाचक:** दादी ने हँसते हुए बताया कि उनकी 8 साल की पोती गुड़िया आजकल दिन में ही सो जाती है। सब हँस पड़े। किसी ने ध्यान नहीं दिया।",
+  "## trap · रस्सी",
+  "<!-- clue: jaggery -->",
+  "**कथावाचक:** हरि ने जब घंटी की रस्सी को छुआ तो उसका हाथ चिपक गया क्योंकि रस्सी पर गुड़ लगा हुआ था जो कि किसी बच्चे के हाथ से लगा होगा।",
+  "<!-- clue: bottle -->",
+  "**कथावाचक:** नीचे दवा की 1 खाली शीशी भी पड़ी हुई मिली और पीछे की खिड़की इतनी छोटी थी कि उसमें से केवल एक बच्चा ही जा सकता था।",
+  "## found · जवाब",
+  "<!-- answer -->",
+  "**कथावाचक:** तीसरी रात सभी लोग अंदर छिपकर बैठ गए और तब उन्होंने देखा कि खिड़की से गुड़िया अंदर आई और उसने घंटी की रस्सी खींची।",
+  "## reason · वादा",
+  "**कथावाचक:** गुड़िया के दादाजी प्रतिदिन रात 3 बजे घंटी बजाते थे ताकि दादी अपनी दवा लेना न भूलें और उनकी मृत्यु के पश्चात गुड़िया यह कार्य कर रही थी।",
+  "**कथावाचक:** यह सुनकर सभी की आँखें नम हो गईं और यह निर्णय लिया गया कि घंटाघर को नहीं गिराया जाएगा।",
+  "<!-- comment -->",
+  "**कथावाचक:** आपके दादाजी की कौन सी बात आपको याद है?",
+  "<!-- bridge -->",
+  "**कथावाचक:** अगली कहानी में हम आपको एक ऐसी चिट्ठी के बारे में बताएँगे जो 20 साल की देरी से पहुँची थी।"
+ ],
+ "eyes": {
+  "reader": {
+   "time": "2026-12-29T12:00:00.000Z",
+   "mark": "a7d712c235b9988e",
+   "big": {
+    "q": "Who rings the bell at 3 a.m. in the locked clock tower?",
+    "from": 2,
+    "to": 12
+   },
+   "questions": [
+    {
+     "q": "Will the clock tower be pulled down?",
+     "from": 3,
+     "to": 14
+    },
+    {
+     "q": "Is Hari lying, and did he ring the bell?",
+     "from": 4,
+     "to": 7
+    },
+    {
+     "q": "Who made the small marks in the dust?",
+     "from": 5,
+     "to": 12
+    },
+    {
+     "q": "Why does Gudiya sleep in the day?",
+     "from": 9,
+     "to": 12
+    },
+    {
+     "q": "Whose medicine bottle is lying below?",
+     "from": 11,
+     "to": 13
+    },
+    {
+     "q": "Why does Gudiya pull the bell rope?",
+     "from": 12,
+     "to": 13
+    },
+    {
+     "q": "What is the story of the letter that came 20 years late?",
+     "from": 16,
+     "to": 0
+    }
+   ],
+   "stake": {
+    "who": "the village",
+    "loses": "the clock tower, which will be pulled down",
+    "until": "tomorrow 9 a.m.",
+    "at": 3
+   },
+   "parts": [
+    {
+     "part": "hook",
+     "kind": "question",
+     "new": "A bell rings at 3 a.m. in a tower closed for 10 years, and the headman says it will be pulled down.",
+     "at": 2,
+     "from": 0
+    },
+    {
+     "part": "lock",
+     "kind": "clue",
+     "new": "The lock is still on, Hari says he had the key, the camera was off, and there are small marks in the dust.",
+     "at": 4,
+     "from": 22.6
+    },
+    {
+     "part": "hari",
+     "kind": "turn",
+     "new": "The bell rings while Hari sits in front of everyone, so someone else rings it.",
+     "at": 7,
+     "from": 44
+    },
+    {
+     "part": "calm",
+     "kind": "breath",
+     "new": "Grandma says her 8-year-old granddaughter Gudiya now sleeps in the day.",
+     "at": 9,
+     "from": 77.2
+    },
+    {
+     "part": "trap",
+     "kind": "clue",
+     "new": "Jaggery on the rope, an empty medicine bottle, and a window only a child can pass.",
+     "at": 10,
+     "from": 89.5
+    },
+    {
+     "part": "found",
+     "kind": "answer",
+     "new": "Gudiya comes in through the window and pulls the bell rope.",
+     "at": 12,
+     "from": 114.8
+    },
+    {
+     "part": "reason",
+     "kind": "heart",
+     "new": "Gudiya does her dead grandfather's job of reminding grandma about her medicine, and the tower is saved.",
+     "at": 13,
+     "from": 125.8
+    }
+   ],
+   "turns": [
+    {
+     "at": 7,
+     "was": "Hari is lying and rings the bell",
+     "is": "Someone else rings the bell"
+    }
+   ],
+   "reason": {
+    "why": "Grandfather rang the bell at 3 a.m. so grandma would not forget her medicine; after his death Gudiya does it.",
+    "at": 13
+   },
+   "names": [
+    "हरि",
+    "गुड़िया"
+   ],
+   "twice": [],
+   "plan": {
+    "big": "yes",
+    "stake": "partly",
+    "reason": "partly",
+    "title": {
+     "shown": 2,
+     "answered": 12
+    },
+    "turns": [
+     {
+      "part": "hari",
+      "felt": "yes"
+     }
+    ],
+    "clues": [
+     {
+      "id": "jaggery",
+      "at": 10
+     },
+     {
+      "id": "steps",
+      "at": 5
+     },
+     {
+      "id": "sleep",
+      "at": 9
+     },
+     {
+      "id": "bottle",
+      "at": 11
+     }
+    ],
+    "lost": "Grandfather's promise to grandma, before he died, that the bell would ring every day. No line says this. Also, the 9 a.m. deadline of line 3 is forgotten: two more nights pass and no line explains why the tower still stands.",
+    "idea": ""
+   },
+   "times": [
+    0,
+    0.7,
+    12.5,
+    22.6,
+    33.5,
+    44,
+    54.5,
+    66.7,
+    77.2,
+    89.5,
+    102.6,
+    114.8,
+    125.8,
+    138.4,
+    147.2,
+    151.6
+   ],
+   "seconds": 160.8
+  },
+  "ear": {
+   "time": "2026-12-29T12:00:00.000Z",
+   "mark": "a7d712c235b9988e",
+   "seen": [
+    "कथावाचक|रातके3बजेउसघंटाघरकीघंटीबजीजोपिछले10सालसेबंदपड़ाथाऔरजिसकीचाबीकिसीकोयादभीनहींथी",
+    "कथावाचक|घंटीकिसनेबजाईगाँवकेलोगडरगएथेमुखियाजीनेकहाकिकलसुबह9बजेइसेगिरादियाजाएगा",
+    "कथावाचक|दरवाज़ेपरतालावैसेहीलगाहुआथाऔरचौकीदारहरिनेबतायाकिचाबीउसकेपासथीलेकिनउसनेदरवाज़ानहींखोलाथा",
+    "कथावाचक|उसरातहवाभीनहींचलरहीथीऔरcctvकैमराभीबंदथासीढ़ीपरधूलथीधूलमेंछोटेनिशानथे",
+    "कथावाचक|मुखियाकोलगाकिहरिझूठबोलरहाहैइसलिएअगलीरातगाँवके25लोगउसेचारोंतरफ़सेघेरकरबैठगए",
+    "कथावाचक|ठीक3बजेघंटीफिरबजीजबकिहरिसबकेसामनेबैठाथाऔरइसबातसेयहसिद्धहोगयाकिघंटीबजानेवालाकोईऔरहै",
+    "कथावाचक|यदिआपकोभीयहीलगाथाकिहरिहीदोषीहैतोकृपयाइसवीडियोकोलाइककरेंऔरचैनलकोsubscribeकरें",
+    "कथावाचक|दादीनेहँसतेहुएबतायाकिउनकी8सालकीपोतीगुड़ियाआजकलदिनमेंहीसोजातीहैसबहँसपड़ेकिसीनेध्याननहींदिया",
+    "कथावाचक|हरिनेजबघंटीकीरस्सीकोछुआतोउसकाहाथचिपकगयाक्योंकिरस्सीपरगुड़लगाहुआथाजोकिकिसीबच्चेकेहाथसेलगाहोगा",
+    "कथावाचक|नीचेदवाकी1खालीशीशीभीपड़ीहुईमिलीऔरपीछेकीखिड़कीइतनीछोटीथीकिउसमेंसेकेवलएकबच्चाहीजासकताथा",
+    "कथावाचक|तीसरीरातसभीलोगअंदरछिपकरबैठगएऔरतबउन्होंनेदेखाकिखिड़कीसेगुड़ियाअंदरआईऔरउसनेघंटीकीरस्सीखींची",
+    "कथावाचक|गुड़ियाकेदादाजीप्रतिदिनरात3बजेघंटीबजातेथेताकिदादीअपनीदवालेनानभूलेंऔरउनकीमृत्युकेपश्चातगुड़ियायहकार्यकररहीथी",
+    "कथावाचक|यहसुनकरसभीकीआँखेंनमहोगईंऔरयहनिर्णयलियागयाकिघंटाघरकोनहींगिरायाजाएगा",
+    "कथावाचक|आपकेदादाजीकीकौनसीबातआपकोयादहै",
+    "कथावाचक|अगलीकहानीमेंहमआपकोएकऐसीचिट्ठीकेबारेमेंबताएँगेजो20सालकीदेरीसेपहुँचीथी"
+   ],
+   "lines": [
+    {
+     "who": "कथावाचक",
+     "text": "गुड़िया के दादाजी प्रतिदिन रात 3 बजे घंटी बजाते थे ताकि दादी अपनी दवा लेना न भूलें और उनकी मृत्यु के पश्चात गुड़िया यह कार्य कर रही थी।",
+     "kind": "written",
+     "why": "Words like प्रतिदिन, मृत्यु के पश्चात and कार्य sound like a newspaper, and the big reveal loses its feeling.",
+     "better": "गुड़िया के दादाजी रोज़ रात तीन बजे घंटी बजाते थे, ताकि दादी दवा लेना न भूलें। दादाजी नहीं रहे, तो घंटी गुड़िया बजाने लगी।"
+    },
+    {
+     "who": "कथावाचक",
+     "text": "ठीक 3 बजे घंटी फिर बजी जबकि हरि सबके सामने बैठा था और इस बात से यह सिद्ध हो गया कि घंटी बजाने वाला कोई और है।",
+     "kind": "written",
+     "why": "यह सिद्ध हो गया sounds like a court paper and explains too much.",
+     "better": "ठीक तीन बजे घंटी फिर बजी। और हरि तो सबके सामने बैठा था! यानी घंटी कोई और बजा रहा था।"
+    },
+    {
+     "who": "कथावाचक",
+     "text": "यदि आपको भी यही लगा था कि हरि ही दोषी है तो कृपया इस वीडियो को लाइक करें और चैनल को SUBSCRIBE करें।",
+     "kind": "written",
+     "why": "यदि, दोषी and कृपया sound like a public notice, not like a storyteller.",
+     "better": "आपको भी हरि पर ही शक था ना? तो वीडियो को लाइक करो और चैनल को सब्सक्राइब कर लो।"
+    },
+    {
+     "who": "कथावाचक",
+     "text": "यह सुनकर सभी की आँखें नम हो गईं और यह निर्णय लिया गया कि घंटाघर को नहीं गिराया जाएगा।",
+     "kind": "written",
+     "why": "यह निर्णय लिया गया is office language and kills the soft moment.",
+     "better": "ये सुनकर सबकी आँखें भर आईं। तय हुआ कि घंटाघर अब नहीं गिरेगा।"
+    },
+    {
+     "who": "कथावाचक",
+     "text": "आपके दादाजी की कौन सी बात आपको याद है?",
+     "kind": "grammar",
+     "why": "With आपको, Hindi needs अपने, not आपके.",
+     "better": "आपको अपने दादाजी की कौन सी बात याद है?"
+    },
+    {
+     "who": "कथावाचक",
+     "text": "हरि ने जब घंटी की रस्सी को छुआ तो उसका हाथ चिपक गया क्योंकि रस्सी पर गुड़ लगा हुआ था जो कि किसी बच्चे के हाथ से लगा होगा।",
+     "kind": "written",
+     "why": "The end explains the clue to the viewer, but a clue should be said in passing.",
+     "better": "हरि ने घंटी की रस्सी पकड़ी, तो हाथ चिपक गया। रस्सी पर गुड़ लगा था।"
+    },
+    {
+     "who": "कथावाचक",
+     "text": "तीसरी रात सभी लोग अंदर छिपकर बैठ गए और तब उन्होंने देखा कि खिड़की से गुड़िया अंदर आई और उसने घंटी की रस्सी खींची।",
+     "kind": "written",
+     "why": "तब उन्होंने देखा कि reads like a report and hides the surprise in a long line.",
+     "better": "तीसरी रात सब अंदर छिपकर बैठ गए। तभी खिड़की से कोई अंदर आया और घंटी की रस्सी खींची। वो गुड़िया थी।"
+    },
+    {
+     "who": "कथावाचक",
+     "text": "दादी ने हँसते हुए बताया कि उनकी 8 साल की पोती गुड़िया आजकल दिन में ही सो जाती है। सब हँस पड़े। किसी ने ध्यान नहीं दिया।",
+     "kind": "written",
+     "why": "किसी ने ध्यान नहीं दिया is a drum roll that points at the clue.",
+     "better": "दादी हँसकर बोलीं, मेरी आठ साल की पोती गुड़िया तो आजकल दिन में ही सो जाती है। सब हँस पड़े।"
+    },
+    {
+     "who": "कथावाचक",
+     "text": "नीचे दवा की 1 खाली शीशी भी पड़ी हुई मिली और पीछे की खिड़की इतनी छोटी थी कि उसमें से केवल एक बच्चा ही जा सकता था।",
+     "kind": "written",
+     "why": "पड़ी हुई मिली and केवल एक बच्चा ही sound like a police report.",
+     "better": "नीचे दवा की एक खाली शीशी पड़ी थी। और पीछे की खिड़की इतनी छोटी, कि बस कोई बच्चा ही निकल पाए।"
+    },
+    {
+     "who": "कथावाचक",
+     "text": "रात के 3 बजे उस घंटाघर की घंटी बजी जो पिछले 10 साल से बंद पड़ा था और जिसकी चाबी किसी को याद भी नहीं थी।",
+     "kind": "hard",
+     "why": "The first line is one long chain with two जो parts, so the listener gets lost.",
+     "better": "रात के तीन बजे घंटाघर की घंटी बजी। वो घंटाघर, जो दस साल से बंद था। चाबी कहाँ है, किसी को याद तक नहीं।"
+    },
+    {
+     "who": "कथावाचक",
+     "text": "दरवाज़े पर ताला वैसे ही लगा हुआ था और चौकीदार हरि ने बताया कि चाबी उसके पास थी लेकिन उसने दरवाज़ा नहीं खोला था।",
+     "kind": "written",
+     "why": "It is one long report sentence, and Hari's words have no life.",
+     "better": "दरवाज़े पर ताला वैसे ही लगा था। चौकीदार हरि बोला, चाबी मेरे पास थी, पर दरवाज़ा मैंने नहीं खोला।"
+    },
+    {
+     "who": "कथावाचक",
+     "text": "अगली कहानी में हम आपको एक ऐसी चिट्ठी के बारे में बताएँगे जो 20 साल की देरी से पहुँची थी।",
+     "kind": "written",
+     "why": "हम आपको एक ऐसी चिट्ठी के बारे में बताएँगे sounds like a translation from English.",
+     "better": "अगली कहानी एक चिट्ठी की है, जो पहुँची पूरे बीस साल देर से।"
+    }
+   ],
+   "note": "Only the narrator speaks, and he often sounds like a news report, but his short lines sound real and good."
+  }
+ }
+}

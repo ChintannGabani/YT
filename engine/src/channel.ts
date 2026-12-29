@@ -13,13 +13,14 @@ import type { PlaceDef } from '../library/map/world.ts';
 import type { Person } from '../library/map/scene.ts';
 import type { Clue } from '../library/map/hud.ts';
 import { ROOT, StudioError, didYouMean, hashSources, readJson, sha } from './util.ts';
+import type { Fix } from './takes.ts';
 
 export const SKILLS = path.join(ROOT, '..', '.claude', 'skills');
 export interface ChannelFile {
-  name: string; about?: string; drawing?: Drawing; language?: 'hi' | 'en'; format?: 'wide' | 'short';
+  name: string; about?: string; drawing?: Drawing; language?: 'hi' | 'en'; format?: 'wide' | 'short'; story?: string;      // story = the usual kind of its stories (library/stories/story-craft.json)
   style?: Partial<Omit<Settings, 'captions'>> & { captions?: Partial<Settings['captions']> };   // what is different from settings/style.json
   voices?: Record<string, VoiceProfile>; narrator?: string;             // voices of this channel; narrator = the voice that tells the story
-  pronunciation?: Record<string, string>; skin?: Record<string, string>; words?: Record<string, string>; music?: { mood?: string; tempo?: number; instruments?: string[]; volume?: number };
+  pronunciation?: Record<string, Fix>; skin?: Record<string, string>; words?: Record<string, string>; music?: { mood?: string; tempo?: number; instruments?: string[]; volume?: number };
   air?: Record<string, number>;
 }
 export interface Box { pieces: Record<string, Piece>; walls: Record<string, WallPaint>; clues: Record<string, Clue>; places: Record<string, PlaceDef>; people: Record<string, Person>; version: string }

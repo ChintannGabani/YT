@@ -5,7 +5,7 @@ import type { Action, Activity, BinItem, BoxInfo, Channel, FileInfo, FilePage, F
 export interface Fault { status: number; text: string; data?: { now?: string; db?: boolean } }
 const raw = fetchBaseQuery({ baseUrl: '/api', headers: { 'x-sutradhar': '1' } });
 const base: BaseQueryFn<Parameters<typeof raw>[0], unknown, Fault> = async (a, b, c) => { const r = await raw(a, b, c); if (!r.error) return { data: r.data }; const e = r.error, d = e.data as { error?: string } | undefined; return { error: { status: typeof e.status === 'number' ? e.status : 0, text: d?.error ?? (typeof e.status === 'number' ? 'Something went wrong.' : 'The website program is not running. Open it again with OPEN-WEBSITE.'), data: d as Fault['data'] } }; };
-export const TAGS = ['Home', 'Channels', 'Videos', 'Ideas', 'Notes', 'Files', 'Jobs', 'Bin', 'Activity', 'Settings', 'Rules', 'Versions', 'Status', 'Tales', 'Desk'] as const;
+export const TAGS = ['Home', 'Channels', 'Videos', 'Ideas', 'Notes', 'Files', 'Jobs', 'Bin', 'Activity', 'Settings', 'Rules', 'Versions', 'Status', 'Tales', 'Desk', 'Voices', 'VoiceTools'] as const;
 export type VideoChange = Partial<Pick<Video, 'title' | 'aside' | 'planned' | 'published' | 'youtube' | 'memo' | 'cover'>> & { stage?: Video['stage'] | null; numbers?: Partial<Numbers>[] };
 
 export const api = createApi({
@@ -84,7 +84,7 @@ export const api = createApi({
     seenJobs: b.mutation<void, void>({ query: () => ({ url: '/jobs/seen', method: 'POST' }), invalidatesTags: ['Jobs', 'Home'] }),
 
     bin: b.query<BinItem[], void>({ query: () => '/bin', providesTags: ['Bin'] }),
-    bringBack: b.mutation<{ item: BinItem; to: string }, string>({ query: id => ({ url: `/bin/${id}/back`, method: 'POST' }), invalidatesTags: ['Bin', 'Videos', 'Files', 'Ideas', 'Notes', 'Channels', 'Home'] }),
+    bringBack: b.mutation<{ item: BinItem; to: string }, string>({ query: id => ({ url: `/bin/${id}/back`, method: 'POST' }), invalidatesTags: ['Bin', 'Videos', 'Files', 'Ideas', 'Notes', 'Channels', 'Home', 'Voices'] }),
     destroy: b.mutation<void, string>({ query: id => ({ url: `/bin/${id}`, method: 'DELETE' }), invalidatesTags: ['Bin', 'Home'] }),
     emptyBin: b.mutation<void, void>({ query: () => ({ url: '/bin', method: 'DELETE' }), invalidatesTags: ['Bin', 'Home'] }),
 

@@ -3,6 +3,9 @@ node_modules/
 .venv/
 __pycache__/
 
+# the free voice tools Libra and Maya 2 (several GB; how to install them: docs/OFFICE-SETUP.md)
+voice/models/
+
 # temporary files
 tmp/
 *.mp4

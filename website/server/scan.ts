@@ -9,6 +9,7 @@ import { probe, thumb } from './media.ts';
 import { alone, readChannelMeta, readIdeas, readKit, readMeta, readNotes, videoDir } from './store.ts';
 import { parentOf, readYes, taleInfo } from './tale.ts';
 import { exists, isFolderName, readJson, same, sha, walk, type Walked } from './util.ts';
+import { voiceCount } from '../../engine/src/takes.ts';
 import { COLORS, LIMITS, UPLOAD_CHECKS, type Channel, type FileInfo, type Format, type Kind, type Kit, type Media, type Quality, type Render, type Run, type Video, type Yes, type YesStage } from '../shared/types.ts';
 
 // ------------------------------------------------------------------ what a file is
@@ -16,6 +17,10 @@ const KINDS: Record<string, Kind> = Object.fromEntries((Object.entries({ video: 
 export const extOf = (name: string) => path.extname(name).slice(1).toLowerCase();
 export const kindOf = (name: string): Kind => (/\.(m4a|mp3|aac)\.mp4$/i.test(name) ? 'audio' : KINDS[extOf(name)] ?? 'other');
 export const isWork = (inside: string) => /^(cache|build)(\/|$)/.test(inside);
+/** Tries of voices: they are on the page "Voices" and not in the lists of files. */
+export const isTry = (inside: string) => /^voice\/takes(\/|$)/.test(inside);
+/** The page "Voices" wants to know when something in the voice folder changes (server/voices.ts). */
+export const ears: { voice: (id: string) => void } = { voice: () => {} };
 /** What a file inside a video folder is for, in words. */
 function roleOf(p: string): string {
   if (p === 'film.json') return 'script'; if (p === 'video.json' || p === 'upload/kit.json') return 'website data'; if (p === 'notes.jsonl') return 'notes';
@@ -76,7 +81,7 @@ export const scanVideo = (id: string) => alone(`scan:${id}`, () => readVideo(id)
 async function readVideo(id: string): Promise<VideoRow | null> {
   if (!dbReady()) return null; const dir = videoDir(id), [channel, slug] = id.split('/'), st = await fsp.stat(dir).catch(() => null);
   if (!st?.isDirectory()) { const gone = await Videos.deleteOne({ _id: id }); await Files.deleteMany({ video: id }); await Notes.deleteMany({ video: id }); if (gone.deletedCount) changed('Videos', 'Home', 'Channels', 'Files', 'Notes'); return null; }
-  const all = await walk(dir, rel => rel.endsWith('.tmp')), shown = all.filter(f => !isWork(f.rel)), has = (re: RegExp) => shown.some(f => re.test(f.rel)), when = (rel: string) => shown.find(f => f.rel === rel)?.mtime ?? 0;
+  const all = await walk(dir, rel => rel.endsWith('.tmp')), shown = all.filter(f => !isWork(f.rel) && !isTry(f.rel)), has = (re: RegExp) => shown.some(f => re.test(f.rel)), when = (rel: string) => shown.find(f => f.rel === rel)?.mtime ?? 0;
   const rows = shown.map(f => fileRow('videos', `${id}/${f.rel}`, f)), filesNew = await saveFiles({ video: id }, rows, VIDEOS), meta = await readMeta(id);
 
   let film: FilmFile | null = null, scriptError: string | null = null;
@@ -112,7 +117,7 @@ async function readVideo(id: string): Promise<VideoRow | null> {
   const row: VideoRow = {
     _id: id, channel, slug, title, subtitle: film?.subtitle ?? '', logline: film?.logline ?? '', language: film?.language ?? '', format: film?.format ?? (main?.media && main.media.height > main.media.width ? 'short' : 'wide'),
     stage: meta.stage ?? auto, byHand: !!meta.stage, aside: !!meta.aside, planned: meta.planned ?? null, published: meta.published ?? null, youtube: meta.youtube ?? '', memo: meta.memo ?? '', cover, main, renders, duration: length,
-    has: { story: stories.length > 0, script: !!film || !!scriptError, stills: stills.length > 0, preview: !!preview, final: !!final, upload: has(/^export\//), voice: has(/^voice\//) },
+    has: { story: stories.length > 0, script: !!film || !!scriptError, stills: stills.length > 0, preview: !!preview, final: !!final, upload: has(/^export\//), voice: has(/^voice\/recorded\/.+\.(wav|flac|mp3|ogg)$/i) }, voices: film || tale ? voiceCount(dir, SKILLS) : null,
     scenes: film?.scenes?.length ?? 0, shots: shots.length, lines: lines.length, words: film ? lines.reduce((n, l) => n + wordsOf(l.text ?? ''), 0) : wordsOf(story), scriptError,
     yes, kit, kitDone: parts.filter(Boolean).length, kitAll: parts.length, numbers: [...(meta.numbers ?? [])].sort((a, b) => a.date.localeCompare(b.date)), runs,
     notes: notes.length, notesOpen: notes.filter(n => !n.done).length, files: rows.length, size: shown.reduce((n, f) => n + f.size, 0), work: all.reduce((n, f) => n + (isWork(f.rel) ? f.size : 0), 0),
@@ -137,7 +142,7 @@ export async function scanChannel(id: string): Promise<void> {
   if (!same(old, row)) { await Channels.replaceOne({ _id: id }, row, { upsert: true }); changed('Channels', 'Home'); } await scanIdeas(id);
 }
 export async function scanIdeas(channel: string) {
-  const rows = (await readIdeas(channel)).filter(i => i._id && i.title).map(i => ({ _id: i._id, channel, title: i.title, hook: i.hook ?? '', note: i.note ?? '', stars: i.stars ?? 0, state: i.state ?? 'new', checked: !!i.checked, video: i.video ?? null, made: i.made, changed: i.changed })), sort = (a: { _id: string }, b: { _id: string }) => (a._id < b._id ? -1 : 1), old = await Ideas.find({ channel }).lean();
+  const rows = (await readIdeas(channel)).filter(i => i._id && i.title).map(i => ({ _id: i._id, channel, title: i.title, hook: i.hook ?? '', note: i.note ?? '', stars: i.stars ?? 0, state: i.state ?? 'new', checked: !!i.checked, video: i.video ?? null, made: i.made, changed: i.changed, ...(i.by ? { by: i.by } : {}) })), sort = (a: { _id: string }, b: { _id: string }) => (a._id < b._id ? -1 : 1), old = await Ideas.find({ channel }).lean();
   if (same([...rows].sort(sort), [...old].sort(sort))) return; await Ideas.deleteMany({ channel }); if (rows.length) await Ideas.insertMany(rows); changed('Ideas', 'Home', 'Channels');
 }
 
@@ -171,7 +176,7 @@ export function watch() {
     if (!name || !dbReady()) return; const seg = String(name).replace(/\\/g, '/').split('/'); if (seg.at(-1)!.endsWith('.tmp')) return;
     if (seg[0] === '_bin') { changed('Bin'); return; } if (seg.length === 1) { if (seg[0] === 'ideas.json') soon('ideas', () => scanIdeas('')); else if (isFolderName(seg[0])) soon('all', scanAll, 700); return; }
     if (!isFolderName(seg[0])) return; if (seg.length === 2 && /\.json$/.test(seg[1])) { soon(`channel ${seg[0]}`, () => scanChannel(seg[0])); return; }
-    if (!isFolderName(seg[1]) || (seg.length > 2 && isWork(seg.slice(2).join('/')))) return; soon(`video ${seg[0]}/${seg[1]}`, () => scanVideo(`${seg[0]}/${seg[1]}`)); if (/^(story|check|numbers)$/.test(seg[2] ?? '')) changed('Tales');
+    if (!isFolderName(seg[1]) || (seg.length > 2 && isWork(seg.slice(2).join('/')))) return; if (isTry(seg.slice(2).join('/'))) { if (seg[4] === 'takes.jsonl') ears.voice(`${seg[0]}/${seg[1]}`); return; } soon(`video ${seg[0]}/${seg[1]}`, () => scanVideo(`${seg[0]}/${seg[1]}`)); if (/^(story|check|numbers)$/.test(seg[2] ?? '')) changed('Tales'); if (/^(story|film\.json|voice|pronunciation\.json)$/.test(seg[2] ?? '')) changed('Voices');
   });
   watcher.on('error', e => console.error(`! watching the videos folder stopped: ${e.message}`));
 }

@@ -6,8 +6,9 @@ const more = api.injectEndpoints({ endpoints: b => ({
   desk: b.query<Desk, void>({ query: () => '/stories/desk', providesTags: ['Desk'] }),
   tale: b.query<TalePage, string>({ query: id => `/stories/${id}`, providesTags: ['Tales'] }),
   setModel: b.mutation<Desk, 'opus' | 'sonnet'>({ query: model => ({ url: '/stories/desk', method: 'PATCH', body: { model } }), invalidatesTags: ['Desk'] }),
-  newStory: b.mutation<Video, { channel: string; wish: string; own: boolean; title?: string; idea?: string }>({ query: body => ({ url: '/stories', method: 'POST', body }), invalidatesTags: ['Videos', 'Desk', 'Home', 'Channels', 'Ideas'] }),
-  chooseIdea: b.mutation<Video, { id: string; idea: string; wish: string }>({ query: ({ id, idea, wish }) => ({ url: `/stories/${id}/choose`, method: 'POST', body: { id: idea, wish } }), invalidatesTags: ['Videos', 'Desk', 'Home', 'Ideas', 'Tales'] }),
+  newStory: b.mutation<Video, { channel: string; wish: string; own: boolean; kind?: string; title?: string; idea?: string }>({ query: body => ({ url: '/stories', method: 'POST', body }), invalidatesTags: ['Videos', 'Desk', 'Home', 'Channels', 'Ideas'] }),
+  /** One of the ten ideas (idea, wish), or an own one instead (own, kind). */
+  chooseIdea: b.mutation<Video, { id: string; idea?: string; wish?: string; own?: string; kind?: string }>({ query: ({ id, idea, ...body }) => ({ url: `/stories/${id}/choose`, method: 'POST', body: { id: idea, ...body } }), invalidatesTags: ['Videos', 'Desk', 'Home', 'Ideas', 'Tales'] }),
   giveTask: b.mutation<Task, { id: string; kind: TaskKind; text?: string }>({ query: ({ id, ...body }) => ({ url: `/stories/${id}/task`, method: 'POST', body }), invalidatesTags: ['Desk', 'Tales', 'Home', 'Videos'] }),
   stopTask: b.mutation<void, string>({ query: id => ({ url: `/stories/tasks/${id}/stop`, method: 'POST' }), invalidatesTags: ['Desk', 'Tales'] }),
   taskAgain: b.mutation<Task, string>({ query: id => ({ url: `/stories/tasks/${id}/again`, method: 'POST' }), invalidatesTags: ['Desk', 'Tales', 'Home'] }),

@@ -239,11 +239,205 @@
   "## reason · वादा",
   "**गुड़िया:** दादाजी रोज़ तीन बजे घंटी बजाते थे।",
   "**गुड़िया:** ताकि दादी दवा लेना न भूलें।",
+  "**गुड़िया:** जाने से पहले उन्होंने वादा किया था, घंटी रोज़ बजेगी।",
   "**दादी:** और मैं समझती रही… कि वे अब भी बजा रहे हैं।",
   "**कथावाचक:** घंटाघर आज भी खड़ा है।",
   "<!-- comment -->",
   "**कथावाचक:** आपके दादाजी की कौन सी बात आपको याद है?",
   "<!-- bridge -->",
   "**कथावाचक:** अगली बार: एक चिट्ठी, जो बीस साल देर से आई।"
- ]
+ ],
+ "eyes": {
+  "reader": {
+   "time": "2026-12-29T12:00:00.000Z",
+   "mark": "086be49c3ca1527b",
+   "big": {
+    "q": "Who rings the bell at 3 at night in the closed clock tower?",
+    "from": 2,
+    "to": 26
+   },
+   "questions": [
+    {
+     "q": "Will the clock tower be pulled down?",
+     "from": 5,
+     "to": 32
+    },
+    {
+     "q": "How does someone get in when the door is locked?",
+     "from": 7,
+     "to": 23
+    },
+    {
+     "q": "Who made the small marks in the dust?",
+     "from": 10,
+     "to": 26
+    },
+    {
+     "q": "Is Hari the one who rings the bell?",
+     "from": 11,
+     "to": 13
+    },
+    {
+     "q": "Why is there jaggery on the rope?",
+     "from": 21,
+     "to": 0
+    },
+    {
+     "q": "Why is there an empty medicine bottle below?",
+     "from": 22,
+     "to": 0
+    },
+    {
+     "q": "Why does Gudiya ring the bell?",
+     "from": 27,
+     "to": 30
+    }
+   ],
+   "stake": {
+    "who": "the clock tower",
+    "loses": "it will be pulled down",
+    "until": "tomorrow 9 in the morning",
+    "at": 5
+   },
+   "parts": [
+    {
+     "part": "hook",
+     "kind": "question",
+     "new": "A bell rings in a closed tower, and the tower is to be pulled down.",
+     "at": 4,
+     "from": 0
+    },
+    {
+     "part": "lock",
+     "kind": "clue",
+     "new": "The lock is still on, and there are small marks in the dust.",
+     "at": 10,
+     "from": 13.8
+    },
+    {
+     "part": "hari",
+     "kind": "turn",
+     "new": "The bell rings while Hari is in front of everyone.",
+     "at": 13,
+     "from": 29.3
+    },
+    {
+     "part": "calm",
+     "kind": "breath",
+     "new": "Gudiya sleeps in the day and says she is thinking.",
+     "at": 17,
+     "from": 52.4
+    },
+    {
+     "part": "trap",
+     "kind": "clue",
+     "new": "There is jaggery on the rope, a medicine bottle, and a child-sized window.",
+     "at": 23,
+     "from": 65.2
+    },
+    {
+     "part": "found",
+     "kind": "answer",
+     "new": "Gudiya is the one who comes in through the window.",
+     "at": 26,
+     "from": 79.6
+    },
+    {
+     "part": "reason",
+     "kind": "heart",
+     "new": "Grandfather rang the bell so Grandmother took her medicine, and he promised it would ring daily.",
+     "at": 29,
+     "from": 89.2
+    }
+   ],
+   "turns": [
+    {
+     "at": 13,
+     "was": "Hari may be ringing the bell, as he has the key.",
+     "is": "Hari is not up there when the bell rings."
+    }
+   ],
+   "reason": {
+    "why": "Grandfather rang it so Grandmother would not forget her medicine, and he promised before he left that it would ring daily.",
+    "at": 29
+   },
+   "names": [
+    "हरि",
+    "गुड़िया"
+   ],
+   "twice": [],
+   "plan": {
+    "big": "yes",
+    "stake": "partly",
+    "reason": "yes",
+    "title": {
+     "shown": 2,
+     "answered": 26
+    },
+    "turns": [
+     {
+      "part": "hari",
+      "felt": "partly"
+     }
+    ],
+    "clues": [
+     {
+      "id": "jaggery",
+      "at": 21
+     },
+     {
+      "id": "steps",
+      "at": 6
+     },
+     {
+      "id": "sleep",
+      "at": 16
+     },
+     {
+      "id": "bottle",
+      "at": 22
+     }
+    ],
+    "lost": "The village never appears as the one who can lose something. The 9 o'clock demolition is said once (line 5) and then dropped, until line 32 says the tower still stands.",
+    "idea": ""
+   },
+   "times": [
+    0,
+    0.7,
+    3.6,
+    7.1,
+    9.4,
+    13.8,
+    14.5,
+    18,
+    21.6,
+    24.7,
+    29.3,
+    33.7,
+    37.2,
+    41.8,
+    46.3,
+    52.4,
+    57.3,
+    61.2,
+    65.2,
+    65.9,
+    69.5,
+    71.9,
+    75.4,
+    79.6,
+    80.3,
+    83.4,
+    87,
+    89.2,
+    92.8,
+    95.9,
+    100.7,
+    106.2,
+    108.9,
+    113.3
+   ],
+   "seconds": 118.1
+  }
+ }
 }

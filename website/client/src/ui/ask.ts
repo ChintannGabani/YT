@@ -6,6 +6,8 @@ import { open, store, toast } from '../app/store.ts';
 const waiting = new Map<string, (v: string | null) => void>(); let n = 0;
 export const answer = (id: string, v: string | null) => { waiting.get(id)?.(v); waiting.delete(id); };
 export const sure = (q: { title: string; text: string; button: string; bad?: boolean }) => new Promise<boolean>(ok => { const id = `q${++n}`; waiting.set(id, v => ok(v !== null)); store.dispatch(open({ name: 'confirm', id, ...q })); });
+/** A question with two good answers: 'yes' is the yellow button, 'other' the one before it. */
+export const either = (q: { title: string; text: string; button: string; other: string }) => new Promise<'yes' | 'other' | null>(ok => { const id = `q${++n}`; waiting.set(id, v => ok(v as 'yes' | 'other' | null)); store.dispatch(open({ name: 'confirm', id, ...q })); });
 export const askText = (q: { title: string; text?: string; label: string; value?: string; button: string; area?: boolean }) => new Promise<string | null>(ok => { const id = `q${++n}`; waiting.set(id, ok); store.dispatch(open({ name: 'ask', id, ...q, value: q.value ?? '' })); });
 
 export const say = (text: string, more: { undo?: string; to?: string; toText?: string } = {}) => { store.dispatch(toast({ text, ...more })); };

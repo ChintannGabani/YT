@@ -19,7 +19,7 @@ export const claim = (el: HTMLMediaElement) => { if (now && now !== el && !now.p
 
 let loaded = '';
 store.subscribe(() => {
-  const { track, playing, volume, speed, muted, loop } = store.getState().player, src = track ? mediaUrl(track.place, track.path, track.v) : '';
+  const { track, playing, volume, speed, muted, loop } = store.getState().player, src = !track ? '' : track.place === 'voice' ? track.path : mediaUrl(track.place, track.path, track.v);
   sound.volume = volume; sound.muted = muted; sound.loop = loop; if (sound.playbackRate !== speed) sound.playbackRate = speed;
   if (src !== loaded) { loaded = src; if (src) { sound.src = src; sound.playbackRate = speed; } else { sound.pause(); sound.removeAttribute('src'); sound.load(); } }
   if (src && playing && sound.paused) void sound.play().catch(() => store.dispatch(tune({ playing: false }))); else if (!playing && !sound.paused) sound.pause();
@@ -30,6 +30,6 @@ export const playFile = (f: FileInfo, info = '', to = '', color: Color | 'none' 
 const curves = new Map<string, Promise<number[]>>();
 export function useCurve(place: string, path: string, v: number, wanted = true): number[] | null {
   const key = soundUrl(place, path, v), [got, setGot] = useState<{ key: string; p: number[] } | null>(null);
-  useEffect(() => { if (!wanted) return; let on = true, c = curves.get(key); if (!c) { c = fetch(key).then(r => (r.ok ? r.json() as Promise<number[]> : [])).catch(() => []); curves.set(key, c); } void c.then(p => { if (on) setGot({ key, p }); }); return () => { on = false; }; }, [key, wanted]);
+  useEffect(() => { if (!wanted) return; if (place === 'voice') { setGot({ key, p: [] }); return; } let on = true, c = curves.get(key); if (!c) { c = fetch(key).then(r => (r.ok ? r.json() as Promise<number[]> : [])).catch(() => []); curves.set(key, c); } void c.then(p => { if (on) setGot({ key, p }); }); return () => { on = false; }; }, [key, place, wanted]);
   return got?.key === key ? got.p : null;
 }

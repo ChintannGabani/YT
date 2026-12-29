@@ -68,5 +68,5 @@ And for the sound: does the first word come in the first second, is there a sile
 
 ## Decided, and still open
 
-Decided: name of the skill, **map look and pace (the user approved the sample `500-gawah` on 27 December 2026)**, night light, no AI pictures, one case per video, Kokoro voices for now.
-Open, ask before you treat it as fixed: the channel's public name (the handle "Raaz Ka Naksha" was already taken when checked on 26 December 2026), Master ji and Pihu as the regular pair, the voice tool that comes after Kokoro.
+Decided: name of the skill, **map look and pace (the user approved the sample `500-gawah` on 27 December 2026)**, night light, no AI pictures, one case per video, three voice tools (Libra, Maya 2, ElevenLabs) with one tool and one voice for each person, chosen by the user on the page "Voices".
+Open, ask before you treat it as fixed: the channel's public name (the handle "Raaz Ka Naksha" was already taken when checked on 26 December 2026), Master ji and Pihu as the regular pair, which tool and voice each person gets.

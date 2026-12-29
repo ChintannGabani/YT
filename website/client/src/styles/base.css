@@ -32,6 +32,8 @@ img, video, svg, canvas { display: block; max-width: 100%; } [hidden] { display:
 button.chip { cursor: pointer; } button.chip:hover { color: var(--ink); } button.chip[aria-pressed='true'], button.chip[aria-selected='true'] { background: var(--navy); color: var(--on-navy); } [data-theme='dark'] button.chip[aria-pressed='true'] { background: var(--sun); color: var(--on-sun); }
 .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c, var(--ink-3)); flex: none; } .count { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px; font-size: 12px; font-weight: 700; display: inline-grid; place-items: center; background: var(--well); color: var(--ink-2); } kbd { font: 600 11.5px var(--text); padding: 1px 6px; border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 5px; color: var(--ink-2); background: var(--card); }
 
+b.named { font-weight: 650; color: var(--ink); }
+
 /* forms */
 .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; } .field > span, .field > label { font-weight: 600; font-size: 13.5px; color: var(--ink-2); } .field small { color: var(--ink-3); font-size: 12.5px; }
 .input { width: 100%; min-height: 40px; padding: 7px 12px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--card); transition: border-color var(--fast), box-shadow var(--fast); } .input:hover { border-color: var(--ink-3); } .input:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 22%, transparent); } .input::placeholder { color: var(--ink-3); } textarea.input { resize: vertical; line-height: 1.55; min-height: 84px; } select.input { padding-right: 8px; } .input.s { min-height: 33px; padding: 4px 10px; font-size: 14px; }

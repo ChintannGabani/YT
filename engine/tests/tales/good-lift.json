@@ -28,6 +28,22 @@
     "name": "चिंटू",
     "role": "भाई"
    }
+  ],
+  "special": {
+   "rule": "रात बारह के बाद चौथी मंज़िल से कोई नहीं लौटता",
+   "normal": "लिफ़्ट, जो हर घर में रोज़ चलती है"
+  },
+  "clues": [
+   {
+    "id": "uniform",
+    "text": "चिंटू ने वर्दी वाले काका को देखा"
+   }
+  ],
+  "simpler": [
+   {
+    "answer": "सीढ़ी से भाग जाएँ",
+    "closed": "मीरा सीढ़ी की तरफ़ भागी। दरवाज़ा बंद।"
+   }
   ]
  },
  "map": {
@@ -178,6 +194,7 @@
   "## rest · आवाज़",
   "**चिंटू:** दीदी, यहाँ आओ। काका ने टॉफ़ी दी है।",
   "**मीरा:** कौन काका? और टॉफ़ी कौन लेता है अजनबी से!",
+  "<!-- clue: uniform -->",
   "**चिंटू:** अजनबी नहीं हैं। उन्होंने वर्दी पहनी है।",
   "## door · कमरा",
   "> एक खुला दरवाज़ा, अंदर हल्की रोशनी",
@@ -197,5 +214,190 @@
   "**कथावाचक:** आप होते, तो चौथी मंज़िल पर उतरते?",
   "<!-- bridge -->",
   "**कथावाचक:** अगली कहानी में: वह फ़ोन, जो कल से आता है।"
- ]
+ ],
+ "eyes": {
+  "reader": {
+   "time": "2026-12-29T12:00:00.000Z",
+   "mark": "ca91ce0d51fef154",
+   "big": {
+    "q": "Why does the lift stop on the fourth floor?",
+    "from": 2,
+    "to": 23
+   },
+   "questions": [
+    {
+     "q": "Who lives on the fourth floor?",
+     "from": 3,
+     "to": 0
+    },
+    {
+     "q": "Where did Chintu go?",
+     "from": 6,
+     "to": 15
+    },
+    {
+     "q": "Will they get back, if no one returns after twelve?",
+     "from": 9,
+     "to": 0
+    },
+    {
+     "q": "Where does the smoke smell come from?",
+     "from": 13,
+     "to": 22
+    },
+    {
+     "q": "Who is the uncle in uniform?",
+     "from": 16,
+     "to": 25
+    },
+    {
+     "q": "Where did the uncle go?",
+     "from": 20,
+     "to": 0
+    },
+    {
+     "q": "What is the phone call that comes from yesterday?",
+     "from": 29,
+     "to": 0
+    }
+   ],
+   "stake": {
+    "who": "Chintu",
+    "loses": "the chance to come back from the fourth floor",
+    "until": "twelve o'clock",
+    "at": 9
+   },
+   "parts": [
+    {
+     "part": "hook",
+     "kind": "question",
+     "new": "The lift stops at four, not seven. It is dark outside.",
+     "at": 2,
+     "from": 0
+    },
+    {
+     "part": "gone",
+     "kind": "danger",
+     "new": "Chintu is missing and twelve o'clock is near.",
+     "at": 6,
+     "from": 14.8
+    },
+    {
+     "part": "stairs",
+     "kind": "danger",
+     "new": "The stair door is shut, the lift light is out, there is no signal, and there is a smoke smell.",
+     "at": 13,
+     "from": 29.4
+    },
+    {
+     "part": "rest",
+     "kind": "clue",
+     "new": "Chintu is found. An uncle in uniform gave him toffee.",
+     "at": 15,
+     "from": 50.2
+    },
+    {
+     "part": "door",
+     "kind": "question",
+     "new": "Chintu is alone. The uncle is not there.",
+     "at": 19,
+     "from": 62.1
+    },
+    {
+     "part": "truth",
+     "kind": "turn",
+     "new": "There is a fire on floor seven. Stopping at four kept them away from it.",
+     "at": 23,
+     "from": 70.4
+    },
+    {
+     "part": "kaka",
+     "kind": "heart",
+     "new": "The uncle is in an old photo. Ten years ago he could not save a child.",
+     "at": 26,
+     "from": 82.5
+    }
+   ],
+   "turns": [
+    {
+     "at": 23,
+     "was": "The lift stopping on floor four was a danger to them.",
+     "is": "If it had gone to seven, they would have been where the fire was."
+    },
+    {
+     "at": 25,
+     "was": "The uncle was an ordinary person who was just there.",
+     "is": "He is the man in an old photo on the wall."
+    }
+   ],
+   "reason": {
+    "why": "Ten years ago the uncle could not save a child.",
+    "at": 26
+   },
+   "names": [
+    "मीरा",
+    "चिंटू"
+   ],
+   "twice": [],
+   "plan": {
+    "big": "partly",
+    "stake": "yes",
+    "reason": "yes",
+    "title": {
+     "shown": 2,
+     "answered": 23
+    },
+    "turns": [
+     {
+      "part": "stairs",
+      "felt": "yes"
+     },
+     {
+      "part": "door",
+      "felt": "partly"
+     }
+    ],
+    "clues": [
+     {
+      "id": "uniform",
+      "at": 17
+     }
+    ],
+    "lost": "The lines never clearly say that the uncle is the one who calls them to floor four or stops the lift there every night.",
+    "idea": ""
+   },
+   "times": [
+    0,
+    0.7,
+    4.4,
+    8.9,
+    11.7,
+    14.8,
+    18.8,
+    20.2,
+    24.2,
+    29.4,
+    33,
+    36.5,
+    40.3,
+    44,
+    50.2,
+    54.2,
+    58.6,
+    62.1,
+    62.8,
+    66.4,
+    68.2,
+    70.4,
+    74.8,
+    79.4,
+    82.5,
+    86.9,
+    92.2,
+    94.5,
+    98
+   ],
+   "seconds": 102.9
+  }
+ }
 }

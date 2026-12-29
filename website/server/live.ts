@@ -1,7 +1,7 @@
 // Tells every open page what changed, so nobody has to press "reload".
 import type { Request, Response } from 'express';
 
-export type Tag = 'Home' | 'Channels' | 'Videos' | 'Ideas' | 'Notes' | 'Files' | 'Jobs' | 'Bin' | 'Activity' | 'Settings' | 'Rules' | 'Versions' | 'Tales' | 'Desk';
+export type Tag = 'Home' | 'Channels' | 'Videos' | 'Ideas' | 'Notes' | 'Files' | 'Jobs' | 'Bin' | 'Activity' | 'Settings' | 'Rules' | 'Versions' | 'Tales' | 'Desk' | 'Voices' | 'VoiceTools';
 const open = new Set<Response>();
 
 export function connect(req: Request, res: Response) {

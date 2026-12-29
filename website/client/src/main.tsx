@@ -12,6 +12,8 @@ import './styles/media.css';
 import './styles/pages.css';
 import './styles/guide.css';
 import './styles/tale.css';
+import './styles/voices.css';
+import './styles/help.css';
 
 const NotFound = () => <div className="page"><Empty title="This page does not exist" action={<Btn kind="sun" to="/">Go home</Btn>}>Maybe the video was renamed or moved. Use the search on top.</Empty></div>;
 function Broken() { const e = useRouteError() as Error; return <div className="page"><Empty title="This page has a problem" action={<Btn kind="sun" onClick={() => location.reload()}>Load it again</Btn>}>{e?.message ?? 'Unknown'}</Empty></div>; }
@@ -25,6 +27,7 @@ const router = createBrowserRouter([{ path: '/', element: <Shell />, hydrateFall
   { path: 'videos/:channel/:slug', lazy: async () => ({ Component: (await import('./video/VideoPage.tsx')).VideoPageView }), children: [
     { index: true, lazy: async () => ({ Component: (await import('./video/Overview.tsx')).Overview }) },
     { path: 'story', lazy: async () => ({ Component: (await import('./video/Story.tsx')).Story }) },
+    { path: 'voices', lazy: async () => ({ Component: (await import('./video/Voices.tsx')).Voices }) },
     { path: 'pictures', lazy: async () => ({ Component: (await import('./video/Pictures.tsx')).Pictures }) },
     { path: 'upload', lazy: async () => ({ Component: (await import('./video/UploadKit.tsx')).UploadKit }) },
     { path: 'files', lazy: async () => ({ Component: (await import('./video/VideoFiles.tsx')).VideoFiles }) },

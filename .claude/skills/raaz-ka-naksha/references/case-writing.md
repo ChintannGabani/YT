@@ -1,5 +1,7 @@
 # Writing a case
 
+This file is only for what this channel needs: the map, the detective, true times. How a mystery holds the viewer stands in the guide for `suspense` that `write help-me <video>` prints. If a story of this channel is another kind, read the guide of that kind.
+
 Contents: the shape · the case sheet · fair clues · hooks · dialogue · what we never do · the `case` block · Shorts
 
 ## The shape of a long video (8 to 12 minutes)

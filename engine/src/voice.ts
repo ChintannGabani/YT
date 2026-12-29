@@ -1,9 +1,11 @@
-// Makes (or reuses) the voice for every line. Your own recording always wins over the computer voice.
+// Makes (or reuses) the voice for every line. The sounds come from the page "Voices" (src/takes.ts); your own recording always wins.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { SKILLS } from './channel.ts';
 import type { Film } from './film.ts';
 import { spokenText } from './film.ts';
+import { filmSounds } from './takes.ts';
 import type { LineSpec, TimedLine, Word } from './types.ts';
 import type { MouthSource } from './motion.ts';
 import type { VoiceResult } from './timeline.ts';
@@ -11,17 +13,20 @@ import { findTool, pythonPath } from './tools.ts';
 import { ROOT, StudioError, ensureDir, fmtDur, lerp, log, readJson, sha, writeJson } from './util.ts';
 
 interface VoiceFile { duration: number; words: Word[]; mouth: { hz: number; open: number[]; wide: number[]; round: number[] }; match: number }
-interface Job { key: string; id: string; text: string; voice: string; tool?: string; speed: number; pitch: number; gain: number; out: string; recorded?: string }
+interface Job { key: string; id: string; text: string; voice?: string; tool?: string; speed: number; pitch: number; gain: number; out: string; recorded?: string }
 
 const REC_EXT = ['.wav', '.flac', '.mp3', '.ogg'];
-/** The user's own recording for a line, if there is one: videos/<channel>/<film>/voice/recorded/<line id>.wav */
+const chosen = new WeakMap<Film, Map<string, string>>();
+/** The sound file of a line: your own recording (videos/<channel>/<film>/voice/recorded/<line id>.wav), else the voice that you chose on the page "Voices". */
 export function recordingFor(film: Film, id: string): string | undefined {
-  return REC_EXT.map(e => path.join(film.paths.recorded, id + e)).find(f => fs.existsSync(f));
+  const own = REC_EXT.map(e => path.join(film.paths.recorded, id + e)).find(f => fs.existsSync(f)); if (own) return own;
+  let all = chosen.get(film); if (!all) { all = filmSounds(film.dir, SKILLS); chosen.set(film, all); } return all.get(id);
 }
 const allLines = (film: Film): LineSpec[] => film.spec.scenes.flatMap(s => s.shots.flatMap(sh => sh.lines ?? []));
 
 function jobFor(film: Film, l: LineSpec, version: string): Job {
-  const v = film.voiceOf(l.who, l.voice), text = spokenText(film, l.text, l.say), rec = recordingFor(film, l.id!);
+  // a sound that is there already speaks the words of the script, whatever spelling the tool got: a new hard word must not change a finished film
+  const v = film.voiceOf(l.who, l.voice), rec = recordingFor(film, l.id!), text = rec ? l.say || l.text : spokenText(film, l.text, l.say);
   const key = rec ? sha(Buffer.concat([fs.readFileSync(rec), Buffer.from(text + (v.gain ?? 0) + version)])) : sha(JSON.stringify([text, v.voice, v.speed ?? 1, v.pitch ?? 0, v.gain ?? 0, version, ...(v.tool ? [v.tool] : [])]));
   return { key, id: l.id!, text, voice: v.voice, tool: v.tool, speed: v.speed ?? 1, pitch: v.pitch ?? 0, gain: v.gain ?? 0, out: path.join(film.paths.cache, 'voice', key), recorded: rec };
 }
@@ -38,6 +43,8 @@ export function cachedVoices(film: Film): Map<string, VoiceResult> | null {
 export async function makeVoices(film: Film, opts: { force?: boolean } = {}): Promise<Map<string, VoiceResult>> {
   const version = sha(fs.readFileSync(path.join(ROOT, 'voice', 'tts.py'))), jobs = allLines(film).map(l => jobFor(film, l, version));
   const todo = [...new Map(jobs.filter(j => opts.force || !fs.existsSync(`${j.out}.json`)).map(j => [j.key, j])).values()];
+  const silent = todo.filter(j => !j.recorded && !j.tool).map(j => j.id);
+  if (silent.length) throw new StudioError(`No voice file for ${silent.length} of ${jobs.length} lines: ${silent.slice(0, 8).join(', ')}${silent.length > 8 ? ' …' : ''}\n  Make them on the website: open the video, page "Voices", then "Use in the film". Or put <line id>.mp3 or .wav into ${path.relative(ROOT, film.paths.recorded)}\n  To see the pictures without a voice: studio preview ${film.name} --draft`);
   if (todo.length) {
     log.step(`Voice: ${todo.length} of ${jobs.length} lines to make (the first one is slow because the voice model has to load)`);
     ensureDir(film.paths.build); const file = path.join(film.paths.build, 'voice-jobs.json'); writeJson(file, { ffmpeg: findTool('ffmpeg'), jobs: todo });
@@ -54,8 +61,7 @@ export async function makeVoices(film: Film, opts: { force?: boolean } = {}): Pr
     });
     if (errors.length) throw new StudioError(`Some lines could not be spoken:\n  ${errors.join('\n  ')}`);
   }
-  const rec = jobs.filter(j => j.recorded).length;
-  log.ok(`Voice ready: ${jobs.length} lines${rec ? ` (${rec} recorded by you)` : ''}${todo.length ? '' : ', all reused'}`);
+  log.ok(`Voice ready: ${jobs.length} lines${todo.length ? '' : ', all reused'}`);
   return new Map(jobs.map(j => [j.id, toResult(j)]));
 }
 

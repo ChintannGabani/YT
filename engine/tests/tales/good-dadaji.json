@@ -1,0 +1,597 @@
+{
+ "name": "good-dadaji",
+ "about": "Comedy: one small lie for a day off, and it gets worse with every step.",
+ "expect": "good",
+ "weak": [],
+ "stops": [],
+ "card": {
+  "title": "दादाजी तीसरी बार गुज़र गए",
+  "genre": "comedy",
+  "strange": "दादाजी गुज़र गए हैं, और चाय में चीनी कम बता रहे हैं।",
+  "question": "गुप्ता जी का झूठ कब और कैसे खुलेगा?",
+  "stake": {
+   "who": "गुप्ता जी",
+   "loses": "नौकरी",
+   "until": "बॉस के घर से जाने तक"
+  },
+  "truth": "छक्के की ख़ुशी में दादाजी ख़ुद बोल पड़ते हैं कि उनका मरना सफल हो गया। और उसी पल खुलता है कि बॉस ने भी यही झूठ बोला था।",
+  "why": "दोनों को बस मैच देखना था, और दोनों सच बोलने से डरते थे।",
+  "feeling": "ज़ोर की हँसी, फिर अपनापन",
+  "people": [
+   {
+    "id": "gupta",
+    "name": "गुप्ता जी",
+    "role": "दफ़्तर का आदमी"
+   },
+   {
+    "id": "dadaji",
+    "name": "दादाजी",
+    "role": "मैच के दीवाने"
+   },
+   {
+    "id": "boss",
+    "name": "बॉस",
+    "role": "गुप्ता जी के साहब"
+   }
+  ],
+  "clues": [
+   {
+    "id": "boss-tv",
+    "text": "बॉस बार-बार टीवी की तरफ़ देखते हैं"
+   }
+  ],
+  "simpler": [
+   {
+    "answer": "दादाजी को छिपा दें",
+    "closed": "मैच की पहली पारी छोड़कर? बिल्कुल नहीं"
+   },
+   {
+    "answer": "बुख़ार का बहाना बना दें",
+    "closed": "बुख़ार वाला बहाना पिछले हफ़्ते ही चल चुका था"
+   }
+  ],
+  "special": {
+   "steps": "छुट्टी का झूठ, इसलिए बॉस घर आते हैं, इसलिए दादाजी अपने ही भाई बनते हैं, इसलिए पूरा दफ़्तर फूल लेकर आता है, इसलिए सब छक्के के समय वहीं होते हैं",
+   "back": "दादाजी का गुज़रना: पहली लाइन में तीसरी बार, आख़िरी लाइन में पहले दो बार"
+  }
+ },
+ "map": {
+  "main": "out",
+  "questions": [
+   {
+    "id": "out",
+    "text": "झूठ कब खुलेगा?"
+   },
+   {
+    "id": "third",
+    "text": "तीसरी बार क्यों?"
+   },
+   {
+    "id": "boss",
+    "text": "बॉस क्या करेंगे?"
+   }
+  ],
+  "beats": [
+   {
+    "part": "hook",
+    "change": "ज़िंदा दादाजी के लिए फूल",
+    "kind": "question",
+    "opens": [
+     "out",
+     "third"
+    ],
+    "closes": [],
+    "tools": [
+     "promise"
+    ]
+   },
+   {
+    "part": "lie",
+    "change": "बॉस ख़ुद घर आ रहे हैं",
+    "kind": "danger",
+    "opens": [],
+    "closes": [],
+    "tools": [
+     "yesbut",
+     "clock"
+    ]
+   },
+   {
+    "part": "door",
+    "change": "दादाजी अपने भाई बन गए",
+    "kind": "turn",
+    "opens": [],
+    "closes": [],
+    "tools": [
+     "wrong"
+    ]
+   },
+   {
+    "part": "office",
+    "change": "बॉस ने पूरा दफ़्तर बुला लिया",
+    "kind": "danger",
+    "opens": [],
+    "closes": [],
+    "tools": [
+     "yesbut"
+    ]
+   },
+   {
+    "part": "calm",
+    "change": "लगता है सब ठीक हो गया",
+    "kind": "breath",
+    "opens": [],
+    "closes": [],
+    "tools": [
+     "breath"
+    ]
+   },
+   {
+    "part": "six",
+    "change": "दादाजी ने ख़ुद अपना झूठ खोल दिया",
+    "kind": "turn",
+    "opens": [
+     "boss"
+    ],
+    "closes": [
+     "out"
+    ],
+    "tools": [
+     "flip"
+    ]
+   },
+   {
+    "part": "truth",
+    "change": "बॉस का भी वही झूठ",
+    "kind": "turn",
+    "opens": [],
+    "closes": [
+     "boss"
+    ],
+    "tools": [
+     "plain",
+     "flip"
+    ]
+   },
+   {
+    "part": "end",
+    "change": "सब साथ मैच देखते हैं",
+    "kind": "heart",
+    "opens": [],
+    "closes": [
+     "third"
+    ],
+    "tools": [
+     "heart"
+    ]
+   }
+  ]
+ },
+ "titles": {
+  "titles": [
+   {
+    "text": "दादाजी तीसरी बार गुज़र गए"
+   },
+   {
+    "text": "बॉस घर आ गए, और दादाजी ज़िंदा थे"
+   },
+   {
+    "text": "एक छुट्टी, चालीस मालाएँ"
+   }
+  ],
+  "chosen": 0,
+  "thumbs": [
+   {
+    "picture": "पहली तस्वीर",
+    "words": "-"
+   }
+  ],
+  "chosenThumb": 0,
+  "promise": {
+   "text": "दादाजी तीसरी बार गुज़र गए",
+   "shown": "hook",
+   "answered": "end"
+  }
+ },
+ "script": [
+  "# दादाजी तीसरी बार गुज़र गए",
+  "## hook · चाय",
+  "> फूलों से सजी कुर्सी, उस पर चाय पीते दादाजी",
+  "**कथावाचक:** गुप्ता जी के दादाजी गुज़र गए। तीसरी बार।",
+  "**दादाजी:** चाय में चीनी कम है।",
+  "**कथावाचक:** सवाल बस एक था। पकड़ा पहले कौन जाएगा?",
+  "## lie · छुट्टी",
+  "**कथावाचक:** सुबह गुप्ता जी को मैच देखना था। बस एक दिन की छुट्टी चाहिए थी।",
+  "**कथावाचक:** बुख़ार वाला बहाना पिछले हफ़्ते ही चल चुका था।",
+  "**गुप्ता जी:** सर… दादाजी नहीं रहे।",
+  "**बॉस:** हे भगवान। मैं अभी घर आता हूँ!",
+  "**कथावाचक:** और फ़ोन कट गया। ये… प्लान में नहीं था। बॉस के रहते झूठ खुला, तो नौकरी गई।",
+  "## door · दरवाज़ा",
+  "**गुप्ता जी:** दादाजी, अंदर छिप जाइए! बस एक घंटे के लिए गुज़र जाइए!",
+  "**दादाजी:** मैच की पहली पारी छोड़कर? बिल्कुल नहीं।",
+  "**कथावाचक:** घंटी बजी। और दरवाज़ा… दादाजी ने खोला।",
+  "**बॉस:** आप कौन?",
+  "**दादाजी:** मैं… उनका छोटा भाई। वो मुझसे कम सुंदर थे।",
+  "**बॉस:** और… अंतिम दर्शन?",
+  "**गुप्ता जी:** वो गाँव में गुज़रे, सर। हम रात की गाड़ी से जाएँगे।",
+  "<!-- clue: boss-tv -->",
+  "**कथावाचक:** बॉस अंदर आए। रोए भी। पर एक आँख… टीवी पर थी।",
+  "**दादाजी:** टीवी चलने दो। भैया को मैच बहुत पसंद था।",
+  "## office · मालाएँ",
+  "**बॉस:** आज दफ़्तर बंद! सब यहीं आ जाओ।",
+  "**कथावाचक:** चालीस लोग। चालीस मालाएँ। और एक बैंड… शादी वाला।",
+  "**बॉस:** उनके बारे में दो शब्द कौन बोलेगा?",
+  "**दादाजी:** दो क्यों? मैं बीस मिनट बोलूँगा।",
+  "<!-- like -->",
+  "**कथावाचक:** ऐसी छुट्टी आपने भी ली है, तो चुपचाप एक लाइक दबा दीजिए।",
+  "## calm · चुप्पी",
+  "**कथावाचक:** पाँच मिनट सब चुप रहे।",
+  "**गुप्ता जी:** बस। अब सब चले जाएँगे।",
+  "**कथावाचक:** और तभी… भारत ने छक्का मारा।",
+  "## six · छक्का",
+  "<!-- answer -->",
+  "**दादाजी:** छक्का! मेरा तो मरना सफल हो गया!",
+  "**कथावाचक:** चालीस लोग मुड़े। और दादाजी के हाथ से… माला गिर गई।",
+  "**बॉस:** आपका… मरना?",
+  "**गुप्ता जी:** सर… मुझे बस मैच देखना था। सच बोलने से डर गया।",
+  "## truth · फ़ोन",
+  "**कथावाचक:** बॉस लाल हो गए। मुँह खोला। और उनका फ़ोन बज गया।",
+  "**बड़े साहब:** तुम हो कहाँ? सुबह तो तुमने कहा था, तुम्हारे दादाजी गुज़र गए!",
+  "**बॉस:** सर… मैच था। मैं भी डर गया।",
+  "**कथावाचक:** अब चालीस लोग… बॉस को देख रहे थे।",
+  "## end · दूसरी पारी",
+  "**दादाजी:** बैठ जाओ बेटा। दूसरी पारी शुरू हो रही है।",
+  "**कथावाचक:** उस दिन दफ़्तर बंद रहा। और किसी ने किसी से कुछ नहीं पूछा।",
+  "<!-- comment -->",
+  "**कथावाचक:** छुट्टी के लिए आपका सबसे बढ़िया बहाना कौन सा था?",
+  "<!-- bridge -->",
+  "**कथावाचक:** अगली बार: वो बारात, जो ग़लत शहर पहुँच गई।",
+  "**कथावाचक:** और दादाजी? पहले दो बार भी… मैच ही था। बस तब बॉस दूसरे थे।"
+ ],
+ "eyes": {
+  "reader": {
+   "time": "2026-12-29T12:00:00.000Z",
+   "mark": "82b9c05b08bdfd42",
+   "big": {
+    "q": "Who gets caught in the lie first?",
+    "from": 4,
+    "to": 30
+   },
+   "questions": [
+    {
+     "q": "Why has grandpa 'died' for the third time?",
+     "from": 2,
+     "to": 39
+    },
+    {
+     "q": "Will the boss find out the lie at the house, and will Gupta lose his job?",
+     "from": 9,
+     "to": 36
+    },
+    {
+     "q": "Will grandpa hide before the boss comes in?",
+     "from": 10,
+     "to": 12
+    },
+    {
+     "q": "Will the boss believe grandpa is the younger brother and stay fooled?",
+     "from": 14,
+     "to": 29
+    },
+    {
+     "q": "Why does the boss keep one eye on the TV?",
+     "from": 17,
+     "to": 33
+    },
+    {
+     "q": "What will grandpa say in his speech about himself?",
+     "from": 22,
+     "to": 0
+    }
+   ],
+   "stake": {
+    "who": "Gupta ji",
+    "loses": "his job",
+    "until": "while the boss is there",
+    "at": 9
+   },
+   "parts": [
+    {
+     "part": "hook",
+     "kind": "question",
+     "new": "Grandpa 'died' a third time but is drinking tea. Someone will be caught.",
+     "at": 2,
+     "from": 0
+    },
+    {
+     "part": "lie",
+     "kind": "danger",
+     "new": "Gupta lied to watch a match, and now the boss is coming home.",
+     "at": 8,
+     "from": 11.3
+    },
+    {
+     "part": "door",
+     "kind": "danger",
+     "new": "Grandpa will not hide. He opens the door and says he is the younger brother.",
+     "at": 12,
+     "from": 36.4
+    },
+    {
+     "part": "office",
+     "kind": "danger",
+     "new": "The office is closed and forty people and a band come to the house.",
+     "at": 19,
+     "from": 72.1
+    },
+    {
+     "part": "calm",
+     "kind": "breath",
+     "new": "It is quiet, Gupta thinks they will leave, then India hits a six.",
+     "at": 26,
+     "from": 92.7
+    },
+    {
+     "part": "six",
+     "kind": "answer",
+     "new": "Grandpa gives himself away, and Gupta admits the truth.",
+     "at": 27,
+     "from": 101.3
+    },
+    {
+     "part": "truth",
+     "kind": "turn",
+     "new": "The boss also used a dead grandpa lie to watch the match.",
+     "at": 32,
+     "from": 117.4
+    },
+    {
+     "part": "end",
+     "kind": "answer",
+     "new": "Nobody asks anything, and the earlier two 'deaths' were also for matches.",
+     "at": 39,
+     "from": 136.3
+    }
+   ],
+   "turns": [
+    {
+     "at": 32,
+     "was": "The boss is an honest, caring man who came only to mourn.",
+     "is": "He told his own senior that his grandpa died, because of the match."
+    }
+   ],
+   "reason": {
+    "why": "Gupta wanted to watch the match and was afraid to tell the truth.",
+    "at": 30
+   },
+   "names": [
+    "गुप्ता जी"
+   ],
+   "twice": [],
+   "plan": {
+    "big": "yes",
+    "stake": "yes",
+    "reason": "yes",
+    "title": {
+     "shown": 2,
+     "answered": 39
+    },
+    "turns": [
+     {
+      "part": "door",
+      "felt": "yes"
+     },
+     {
+      "part": "six",
+      "felt": "yes"
+     },
+     {
+      "part": "truth",
+      "felt": "yes"
+     }
+    ],
+    "clues": [
+     {
+      "id": "boss-tv",
+      "at": 17
+     }
+    ],
+    "lost": "The boss looking at the TV again and again. It is in only one line (17).",
+    "idea": ""
+   },
+   "times": [
+    0,
+    0.7,
+    4.7,
+    7.4,
+    11.3,
+    17.9,
+    22.3,
+    24.8,
+    28.3,
+    36.4,
+    41.7,
+    45.2,
+    49,
+    50.3,
+    55,
+    57,
+    62.2,
+    67.7,
+    72.1,
+    75.7,
+    80.3,
+    83.8,
+    86.9,
+    92.7,
+    95.3,
+    98,
+    101.3,
+    104.9,
+    110.3,
+    111.9,
+    117.4,
+    122.7,
+    128.4,
+    132.1,
+    136.3,
+    140.7,
+    146.9,
+    151.7,
+    156.1
+   ],
+   "seconds": 162.9
+  },
+  "ear": {
+   "time": "2026-12-29T12:00:00.000Z",
+   "mark": "ffecf9fada4a514a",
+   "seen": [
+    "कथावाचक|गुप्ताजीकेदादाजीगुज़रगएतीसरीबार",
+    "दादाजी|चायमेंचीनीकमहै",
+    "कथावाचक|सवालबसएकथापकड़ापहलेकौनजाएगा",
+    "कथावाचक|सुबहगुप्ताजीकोमैचदेखनाथाबसएकदिनकीछुट्टीचाहिएथी",
+    "कथावाचक|बुख़ारवालाबहानापिछलेहफ़्तेहीचलचुकाथा",
+    "गुप्ता जी|सरदादाजीनहींरहे",
+    "बॉस|हेभगवानमैंअभीघरआताहूँ",
+    "कथावाचक|औरफ़ोनकटगयायेप्लानमेंनहींथाबॉसकेरहतेझूठखुलातोनौकरीगई",
+    "गुप्ता जी|दादाजीअंदरछिपजाइएबसएकघंटेकेलिएगुज़रजाइए",
+    "दादाजी|मैचकीपहलीपारीछोड़करबिल्कुलनहीं",
+    "कथावाचक|घंटीबजीऔरदरवाज़ादादाजीनेखोला",
+    "बॉस|आपकौन",
+    "दादाजी|मैंउनकाछोटाभाईवोमुझसेकमसुंदरथे",
+    "बॉस|औरअंतिमदर्शन",
+    "गुप्ता जी|वोगाँवमेंगुज़रेसरहमरातकीगाड़ीसेजाएँगे",
+    "कथावाचक|बॉसअंदरआएरोएभीपरएकआँखटीवीपरथी",
+    "दादाजी|टीवीचलनेदोभैयाकोमैचबहुतपसंदथा",
+    "बॉस|आजदफ़्तरबंदसबयहींआजाओ",
+    "कथावाचक|चालीसलोगचालीसमालाएँऔरएकबैंडशादीवाला",
+    "बॉस|उनकेबारेमेंदोशब्दकौनबोलेगा",
+    "दादाजी|दोक्योंमैंबीसमिनटबोलूँगा",
+    "कथावाचक|ऐसीछुट्टीआपनेभीलीहैतोचुपचापएकलाइकदबादीजिए",
+    "कथावाचक|पाँचमिनटसबचुपरहे",
+    "गुप्ता जी|बसअबसबचलेजाएँगे",
+    "कथावाचक|औरतभीभारतनेछक्कामारा",
+    "गुप्ता जी|दादाजीछक्का",
+    "कथावाचक|चालीसलोगमुड़ेऔरछोटेभाईकेहाथसेमालागिरगई",
+    "बॉस|गुप्तातुमनेइन्हेंदादाजीबोला",
+    "गुप्ता जी|सरमुझेबसमैचदेखनाथासचबोलनेसेडरगया",
+    "कथावाचक|बॉसलालहोगएमुँहखोलाऔरउनकाफ़ोनबजगया",
+    "बड़े साहब|तुमहोकहाँसुबहतोतुमनेकहाथातुम्हारेदादाजीगुज़रगए",
+    "बॉस|सरमैचथामैंभीडरगया",
+    "कथावाचक|अबचालीसलोगबॉसकोदेखरहेथे",
+    "दादाजी|बैठजाओबेटादूसरीपारीशुरूहोरहीहै",
+    "कथावाचक|उसदिनदफ़्तरबंदरहाऔरकिसीनेकिसीसेकुछनहींपूछा",
+    "कथावाचक|छुट्टीकेलिएआपकासबसेबढ़ियाबहानाकौनसाथा",
+    "कथावाचक|अगलीबारवोबारातजोग़लतशहरपहुँचगई",
+    "कथावाचक|औरदादाजीपहलेदोबारभीमैचहीथाबसतबबॉसदूसरेथे"
+   ],
+   "lines": [
+    {
+     "who": "दादाजी",
+     "text": "मैं… उनका छोटा भाई। वो मुझसे कम सुंदर थे।",
+     "kind": "written",
+     "why": "\"मुझसे कम सुंदर थे\" sounds like a translation from English, and the funny word is not last.",
+     "better": "मैं… उनका छोटा भाई। दोनों में सुंदर वाला।"
+    },
+    {
+     "who": "कथावाचक",
+     "text": "और तभी… भारत ने छक्का मारा।",
+     "kind": "written",
+     "why": "\"भारत ने\" sounds like a news reader; people watching a match say \"इंडिया\".",
+     "better": "और तभी… इंडिया ने छक्का मारा।"
+    },
+    {
+     "who": "कथावाचक",
+     "text": "और फ़ोन कट गया। ये… प्लान में नहीं था। बॉस के रहते झूठ खुला, तो नौकरी गई।",
+     "kind": "written",
+     "why": "\"बॉस के रहते झूठ खुला\" is stiff and sounds like an explanation for the viewer.",
+     "better": "और फ़ोन कट गया। ये… प्लान में नहीं था। अब झूठ पकड़ा गया, तो नौकरी गई।"
+    }
+   ],
+   "note": "The people sound real and different from each other: Gupta ji is scared, Dadaji is cheeky, and the boss is loud and emotional."
+  },
+  "breaker": {
+   "time": "2026-12-29T12:00:00.000Z",
+   "mark": "82b9c05b08bdfd42",
+   "holes": [
+    {
+     "part": "door",
+     "level": "soft",
+     "text": "The boss also lied to get the day off for the match. So why does he leave his own TV and go to a house of mourning? The clue shows he wants the match, but not why he came.",
+     "repair": "Add to the boss's phone line in the truth part: 'सर… मैच था। घर पर टीवी ख़राब था। मैं भी डर गया।'"
+    },
+    {
+     "part": "truth",
+     "level": "soft",
+     "text": "The big boss catches the lie, then disappears. The story said a lie can cost the job, but the boss pays nothing and the office stays closed.",
+     "repair": "Add one line after the boss confesses: 'बड़े साहब: अच्छा… स्कोर क्या हुआ?'"
+    },
+    {
+     "part": "truth",
+     "level": "soft",
+     "text": "Forty people react to the call, but nothing says they could hear the big boss.",
+     "repair": "Change the line to: 'और उनका फ़ोन बज गया। घबराहट में स्पीकर दब गया।'"
+    },
+    {
+     "part": "door",
+     "level": "soft",
+     "text": "Dadaji died in the village, but his own 'brother' and grandson sit in town and will only go at night. Last rites are usually done quickly, so the boss should ask why they are still here.",
+     "repair": "Change Gupta ji's line to: 'वो गाँव में गुज़रे, सर। पहली गाड़ी ही रात की है।'"
+    }
+   ],
+   "simpler": [
+    {
+     "answer": "दादाजी को छिपा दो",
+     "closed": "मैच की पहली पारी छोड़कर? बिल्कुल नहीं।"
+    },
+    {
+     "answer": "बुख़ार का बहाना बना दो",
+     "closed": "बुख़ार वाला बहाना पिछले हफ़्ते ही चल चुका था।"
+    },
+    {
+     "answer": "बॉस को फ़ोन पर ही आने से मना कर दो",
+     "closed": "और फ़ोन कट गया।"
+    },
+    {
+     "answer": "घर पर ताला लगाओ और मैच कहीं और देख लो",
+     "closed": ""
+    }
+   ],
+   "real": "",
+   "ads": "Jokes about a fake death and mourning, but mild and with no real death.",
+   "respect": "",
+   "kind": [
+    {
+     "ask": "Does every step make it worse, and does it come from the step before?",
+     "ok": true,
+     "part": "",
+     "why": "The lie brings the boss, the boss makes Dadaji play his brother, and then the boss calls the whole office."
+    },
+    {
+     "ask": "Do the people take their own problem seriously, without knowing that it is funny?",
+     "ok": true,
+     "part": "",
+     "why": "Gupta ji fears for his job, and Dadaji is fully serious about the match."
+    },
+    {
+     "ask": "Is nobody laughed at for body, language, village, faith, caste, being a woman or being poor?",
+     "ok": true,
+     "part": "",
+     "why": "The jokes are about lies and love of cricket; 'कम सुंदर' is only Dadaji's joke about himself."
+    },
+    {
+     "ask": "Does the last laugh bring back something from the first minute?",
+     "ok": true,
+     "part": "",
+     "why": "The last line explains the first two deaths behind 'तीसरी बार' in the first line."
+    },
+    {
+     "ask": "Do the jokes work for somebody who only listens?",
+     "ok": true,
+     "part": "",
+     "why": "The main jokes are all in the spoken lines, and the falling garland is also told."
+    }
+   ]
+  }
+ }
+}

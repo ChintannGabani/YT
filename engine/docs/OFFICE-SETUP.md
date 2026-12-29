@@ -53,15 +53,13 @@ git config user.email "140685717+ChintannGabani@users.noreply.github.com"
 cd ~/YouTube/Lto1/YouT/engine
 npm ci
 uv venv --python 3.12 voice/.venv
-uv pip install --python voice/.venv/bin/python torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
 uv pip install --python voice/.venv/bin/python -r voice/requirements-exact.txt
 node src/cli.ts doctor
 ```
 
 - Use `npm ci`, not `npm install`. `ci` installs exactly the same versions as at home. `requirements-exact.txt` does the same for the voice tools.
-- The line with `torch` comes first. Without it, some GB of graphics card programs are downloaded that we do not need.
 - `doctor` must show no red line.
-- The first voice downloads the voice models (about 800 MB, one time).
+- The first voice downloads the model that finds the time of every word (about 460 MB, one time).
 
 Open the website:
 
@@ -73,6 +71,45 @@ node website/open.mjs
 The first time it installs its own parts. Then http://localhost:4400 opens. For changing the code: `npm run dev` in `website`.
 
 On Linux write `node src/cli.ts <command>` where a text says `.\studio <command>`.
+
+### The two free voice tools (only when you want to use them)
+
+Everything works without them, also ElevenLabs. Or just tell Claude: "install Libra and Maya 2".
+
+| Tool | Download | Free memory it needs while it speaks |
+|---|---|---|
+| Libra | 1.8 GB | 2.5 GB |
+| Maya 2 | 3.8 GB | 4.7 GB, so only on a PC with 16 GB or more |
+
+These are the exact versions that were tested on 28 December 2026:
+
+```bash
+cd ~/YouTube/Lto1/YouT/engine/voice
+mkdir -p models/libra models/maya
+# Libra: its program, then its voices
+curl -L -o models/libra.tar.gz https://github.com/ekambrar100/Libra-TTS/archive/b5db690a9158d5e83e5f61b359682842f382c0d5.tar.gz
+tar -xzf models/libra.tar.gz -C models/libra --strip-components=1
+.venv/bin/hf download Ekam/Libra-TTS --revision a29b9e64155bffd08966f180502ca412cb358c92 --include "config.json" --include "tokenizer.json" --include "onnx/*" --include "frontend/*" --local-dir models/libra/model
+# Maya 2: program and voices together
+.venv/bin/hf download mrwine/maya2-native-fast --revision 9e5a07a27c6e92b604fe5b06a610f208df57e881 --include "src/*" --include "assets/v1/*" --local-dir models/maya
+```
+
+- On Windows: `mkdir models\libra, models\maya`, write `curl.exe` instead of `curl`, and `.venv\Scripts\hf.exe` instead of `.venv/bin/hf`.
+- No restart is needed. Open the page "Voices" of a video again: the tool is ready there. `node src/cli.ts doctor` shows it too.
+
+### ElevenLabs (only when you want to use it)
+
+No key and no extra program: the website works through Claude Code. On a PC where you do not want it, do nothing. Everything else works without it.
+
+1. Keep Claude Code new: `claude update`. `claude --version` must show 2.1.295 or higher.
+2. Open the page "Voices" of a video and press **Connect ElevenLabs**. A browser tab opens. Sign in with your ElevenLabs account and allow it.
+3. The page says "Connected through Claude Code". Make one short line first and listen, then the rest.
+
+- Every PC needs this once. "Disconnect" on the page takes it away again.
+- If it fails, the page shows the reason and a button with the command for the terminal.
+- The connection counts for the folder `YouT`. A Claude chat in VS Code that is opened in `YouT` sees the ElevenLabs tools too, a chat that is opened in the folder above does not.
+- **Office PC: not connected, by the user's wish (29 December 2026).** Claude must not add it there without a new yes.
+- Not tested yet: the real ElevenLabs, and the sign-in window on Windows. Both were built with a practice server on Ubuntu.
 
 ## 4. First message to Claude in the office
 
@@ -110,11 +147,14 @@ me in simple English what works and what does not.
 | Not there (`.gitignore`) | What to do in the office |
 |---|---|
 | `engine/node_modules`, `website/node_modules`, `website/dist` | made in part 3 |
-| `engine/voice/.venv` and the voice models | made in part 3 |
+| `engine/voice/.venv`, the model for the word times, `engine/voice/models` (Libra and Maya 2) | made in part 3 |
+| `videos/*/*/voice/takes` (every try of a voice) | stays on the PC that made it. The chosen sounds in `voice/recorded` and your choices in `voice/voices.json` come with GitHub |
+| `website/.env` (database address, and an ElevenLabs key if you use one) | write it again on each PC. Never into another file |
+| the ElevenLabs sign-in of Claude Code | press "Connect ElevenLabs" on each PC where you want it |
 | `videos/*/*/renders`, `cache`, `build`, `export` (finished videos) | make again with `final <name>`, or copy the MP4 by hand |
 | `story/claude.json`, `story/talk.jsonl` | nothing. The website starts a new chat for each video and reads the story files |
 | `check/usage.json`, `website/.cache`, `videos/_bin` | nothing |
-| the family voices of `my-film-30s` | stay at home. The repo is public. Do not make this film in the office: without the recordings the engine takes the computer voice |
+| the family voices of `my-film-30s` | stay at home. The repo is public. Do not make this film in the office: without the recordings the engine stops |
 | the older clips in `test-samples` | still only on the home laptop. Git no longer ignores the folder, so they come with the next push from there. Delete this line then |
 
 The MongoDB database is also not on GitHub. The website makes its list again from the folders. Only its history, old text versions, settings and the phone password start new.
@@ -125,7 +165,8 @@ The MongoDB database is also not on GitHub. The website makes its list again fro
 |---|---|
 | `Unknown file extension ".ts"` or "Node.js is too old" | `nvm use 22` |
 | a voice package finds no fitting version | the `.venv` has another Python. Delete `voice/.venv` and do part 3 again with `--python 3.12` |
-| the website says the database is not connected | `sudo systemctl start mongod` |
+| the website says the database is not running | `sudo systemctl start mongod` |
+| the website says the cloud database (Atlas) does not let this computer in | the internet address of the PC has changed. In [Atlas](https://cloud.mongodb.com): "Database & Network Access", "IP Access List", "Add IP Address", "Add Current IP Address", "Confirm". Wait a minute. **This office uses two internet lines, so two addresses must be on the list:** ask Claude to find both |
 | MongoDB asks for a user name and password, or you want Atlas | write `SUTRADHAR_DB=<full address>/sutradhar` into `website/.env`. Never into another file: the repo is public |
 | Claude does not start from the website | type `claude` in a terminal and log in |
 | "Port 4400 is busy" | the website is open already |

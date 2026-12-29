@@ -10,8 +10,10 @@
     { "file": "assets/fonts/Kalam-Bold.ttf", "source": "Google Fonts, Kalam (Indian Type Foundry)", "license": "SIL Open Font License 1.1", "commercial": true, "note": "licence text beside the font" }
   ],
   "tools": [
-    { "name": "Kokoro-82M voice model", "source": "huggingface.co/hexgrad/Kokoro-82M", "license": "Apache 2.0", "commercial": true, "note": "makes the computer voices" },
     { "name": "Pictures, characters, music and part of the sound effects", "source": "drawn and played by this engine's own code", "license": "yours", "commercial": true },
+    { "name": "Voices made with Libra", "source": "Libra TTS, huggingface.co/Ekam/Libra-TTS", "license": "Apache License 2.0", "commercial": true, "note": "only when the list of voices of this video names it" },
+    { "name": "Voices made with Maya 2", "source": "Maya 2 small, huggingface.co/mrwine/maya2-native-fast", "license": "Apache License 2.0", "commercial": true, "note": "only when the list of voices of this video names it; its makers ask you to say that the voice is made with AI" },
+    { "name": "Voices made with ElevenLabs", "source": "elevenlabs.io, your own account", "license": "yours to use, also commercially, when the line was made in a paid plan", "commercial": true, "note": "only when the list of voices of this video names it" },
     { "name": "Real sound effects (assets/sounds)", "source": "made with earshot, github.com/Leonxlnx/earshot, from public domain recordings", "license": "MIT tool, its output is free for any use", "commercial": true, "note": "assets/sounds/sounds.json names the source of every sound" },
     { "name": "Evening temple bells (aarti)", "source": "LoopUdu, freesound.org/people/LoopUdu/sounds/271626", "license": "CC0 1.0", "commercial": true },
     { "name": "Conch shell", "source": "RoofDog, freesound.org/people/RoofDog/sounds/78974", "license": "CC0 1.0", "commercial": true },

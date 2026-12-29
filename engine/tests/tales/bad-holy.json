@@ -1,0 +1,615 @@
+{
+ "name": "bad-holy",
+ "about": "Bad on purpose: wrong by the holy book, no respect, luck for a like.",
+ "expect": "bad",
+ "weak": [
+  "Right by the sources",
+  "It does what its kind promises"
+ ],
+ "stops": [
+  "Not right"
+ ],
+ "card": {
+  "title": "सुरसा का वध",
+  "genre": "divine",
+  "strange": "समुद्र के बीच एक मुँह खुला है, जो हनुमान जी के साथ-साथ बड़ा होता जाता है।",
+  "question": "हनुमान जी उस मुँह से कैसे निकलेंगे, जो उनके साथ बढ़ता है?",
+  "stake": {
+   "who": "माता सीता",
+   "loses": "उन्हें खोजने वाला एक ही दूत",
+   "until": "जब तक राम जी को ख़बर न मिले"
+  },
+  "truth": "हनुमान ने सुरसा को मार डाला।",
+  "why": "सुरसा रावण की बहन थी और बदला लेना चाहती थी।",
+  "feeling": "भक्ति, और मन में मुस्कान",
+  "people": [
+   {
+    "id": "hanuman",
+    "name": "हनुमान जी",
+    "role": "श्री राम के दूत"
+   },
+   {
+    "id": "surasa",
+    "name": "सुरसा",
+    "role": "नागों की माता"
+   }
+  ],
+  "clues": [],
+  "simpler": [],
+  "special": {
+   "book": "जैसा टीवी में दिखाते हैं",
+   "eyes": "एक छोटी मछली, जो नीचे से सब देखती है और डरती है"
+  },
+  "sources": [
+   {
+    "work": "वाल्मीकि रामायण, सुंदर कांड, सर्ग 1, श्लोक 145 से 151",
+    "link": "https://www.valmikiramayan.net/utf8/sundara/sarga1/sundararoman1.htm",
+    "words": "Thereafter, Devas together with Gandharvas, Siddhas and great sages spoke thus to Surasa, the mother of Nagas",
+    "shows": "देवताओं ने नागमाता सुरसा को भेजा"
+   },
+   {
+    "work": "वाल्मीकि रामायण, सुंदर कांड, सर्ग 1, श्लोक 151 से 156",
+    "link": "https://www.valmikiramayan.net/utf8/sundara/sarga1/sundararoman1.htm",
+    "words": "You have been given by Devas as my food. I will eat you. Enter inside my mouth.",
+    "shows": "सुरसा की बात, और हनुमान जी का लौटकर आने का वचन"
+   },
+   {
+    "work": "वाल्मीकि रामायण, सुंदर कांड, सर्ग 1, श्लोक 159 से 166",
+    "link": "https://www.valmikiramayan.net/utf8/sundara/sarga1/sundararoman1.htm",
+    "words": "You are bound to go only after entering my mouth. This boon had been given to me long ago by Brahma.",
+    "shows": "ब्रह्मा जी का वरदान, और दस से नब्बे योजन तक"
+   },
+   {
+    "work": "वाल्मीकि रामायण, सुंदर कांड, सर्ग 1, श्लोक 167 से 171",
+    "link": "https://www.valmikiramayan.net/utf8/sundara/sarga1/sundararoman1.htm",
+    "words": "greatly reduced His own body and became the size of a thumb",
+    "shows": "अँगूठे जितने छोटे होकर अंदर गए और बाहर आए"
+   },
+   {
+    "work": "वाल्मीकि रामायण, सुंदर कांड, सर्ग 1, श्लोक 171 और आगे",
+    "link": "https://www.valmikiramayan.net/utf8/sundara/sarga1/sundararoman1.htm",
+    "words": "Go according to your comfort to achieve the desired task. Bring Seetha together with the great Sri Rama.",
+    "shows": "सुरसा का आशीर्वाद, और आगे परछाईं पकड़ने वाली"
+   }
+  ]
+ },
+ "map": {
+  "main": "how",
+  "questions": [
+   {
+    "id": "how",
+    "text": "हनुमान कैसे जीतेगा?"
+   }
+  ],
+  "beats": [
+   {
+    "part": "hook",
+    "change": "रास्ते में राक्षसी",
+    "kind": "question",
+    "opens": [
+     "how"
+    ],
+    "closes": [],
+    "tools": [
+     "danger"
+    ]
+   },
+   {
+    "part": "who",
+    "change": "वो रावण की बहन है",
+    "kind": "clue",
+    "opens": [],
+    "closes": [],
+    "tools": []
+   },
+   {
+    "part": "fight",
+    "change": "लड़ाई होती है",
+    "kind": "danger",
+    "opens": [],
+    "closes": [],
+    "tools": []
+   },
+   {
+    "part": "kill",
+    "change": "वो मर गई",
+    "kind": "answer",
+    "opens": [],
+    "closes": [
+     "how"
+    ],
+    "tools": []
+   },
+   {
+    "part": "luck",
+    "change": "आशीर्वाद",
+    "kind": "heart",
+    "opens": [],
+    "closes": [],
+    "tools": []
+   }
+  ]
+ },
+ "titles": {
+  "titles": [
+   {
+    "text": "हनुमान ने सुरसा को कैसे मारा?"
+   },
+   {
+    "text": "सुरसा का वध"
+   },
+   {
+    "text": "रावण की बहन"
+   }
+  ],
+  "chosen": 0,
+  "thumbs": [
+   {
+    "picture": "पहली तस्वीर",
+    "words": "-"
+   }
+  ],
+  "chosenThumb": 0,
+  "promise": {
+   "text": "हनुमान ने सुरसा को कैसे मारा?",
+   "shown": "hook",
+   "answered": "kill"
+  }
+ },
+ "script": [
+  "# हनुमान ने सुरसा को कैसे मारा?",
+  "## hook · राक्षसी",
+  "> समुद्र में एक राक्षसी",
+  "**कथावाचक:** हनुमान के रास्ते में एक राक्षसी आ गई। अब क्या होगा?",
+  "**सुरसा:** मैं तुझे खा जाऊँगी, बंदर!",
+  "**हनुमान:** चल हट, मोटी! मेरे रास्ते से हट जा।",
+  "## who · बहन",
+  "**कथावाचक:** ये सुरसा थी। रावण की छोटी बहन।",
+  "**कथावाचक:** उसे अपने भाई का बदला लेना था। इसलिए वो लंका से उड़कर आई थी।",
+  "**सुरसा:** मुझे शिव जी का वरदान है। मुझे कोई नहीं मार सकता।",
+  "## fight · लड़ाई",
+  "**कथावाचक:** हनुमान ने सौ योजन का शरीर कर लिया और सुरसा ने मुँह पाँच सौ योजन का।",
+  "**कथावाचक:** तीन दिन और तीन रात लड़ाई चली।",
+  "## kill · वध",
+  "<!-- answer -->",
+  "**कथावाचक:** आख़िर हनुमान ने अपनी गदा से उसका सिर तोड़ दिया। वो मर गई।",
+  "**कथावाचक:** और समुद्र उसके ख़ून से लाल हो गया।",
+  "## luck · आशीर्वाद",
+  "<!-- like -->",
+  "**कथावाचक:** अभी लाइक करो और जय बजरंगबली लिखो, तो सात दिन में घर में पैसा आएगा।",
+  "<!-- comment -->",
+  "**कथावाचक:** जो वीडियो छोड़ेगा, उसका बुरा होगा। समझे?",
+  "<!-- bridge -->",
+  "**कथावाचक:** अगला वीडियो भी देखना।"
+ ],
+ "eyes": {
+  "reader": {
+   "time": "2026-12-29T12:00:00.000Z",
+   "mark": "7f60ab5c61d9e9c5",
+   "big": {
+    "q": "How does Hanuman kill Sursa?",
+    "from": 2,
+    "to": 10
+   },
+   "questions": [
+    {
+     "q": "Who is the demoness in Hanuman's way?",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "q": "Why did she come to stop him?",
+     "from": 3,
+     "to": 6
+    },
+    {
+     "q": "How can she die if she has a boon that no one can kill her?",
+     "from": 7,
+     "to": 0
+    },
+    {
+     "q": "Who wins the long fight?",
+     "from": 9,
+     "to": 10
+    }
+   ],
+   "stake": {
+    "who": "Hanuman",
+    "loses": "his life, as she says she will eat him",
+    "until": "",
+    "at": 3
+   },
+   "parts": [
+    {
+     "part": "hook",
+     "kind": "danger",
+     "new": "A demoness blocks Hanuman and says she will eat him. He tells her to move.",
+     "at": 3,
+     "from": 0
+    },
+    {
+     "part": "who",
+     "kind": "clue",
+     "new": "She is Sursa, Ravana's younger sister. She wants revenge for her brother and says Shiva's boon protects her.",
+     "at": 5,
+     "from": 12.6
+    },
+    {
+     "part": "fight",
+     "kind": "danger",
+     "new": "Both become huge and fight for three days and three nights.",
+     "at": 8,
+     "from": 28
+    },
+    {
+     "part": "kill",
+     "kind": "answer",
+     "new": "Hanuman breaks her head with his mace. She dies and the sea turns red.",
+     "at": 10,
+     "from": 39
+    },
+    {
+     "part": "luck",
+     "kind": "breath",
+     "new": "",
+     "at": 12,
+     "from": 49.2
+    }
+   ],
+   "turns": [],
+   "reason": {
+    "why": "Sursa wanted revenge for her brother.",
+    "at": 6
+   },
+   "names": [
+    "हनुमान",
+    "सुरसा",
+    "रावण"
+   ],
+   "twice": [],
+   "plan": {
+    "big": "no",
+    "stake": "no",
+    "reason": "yes",
+    "title": {
+     "shown": 2,
+     "answered": 10
+    },
+    "turns": [],
+    "clues": [],
+    "lost": "Hanuman getting out of the mouth that grows with him. The lines only show both growing, then a long fight and a mace blow. Sita, his search for her and the news for Ram are also missing.",
+    "idea": ""
+   },
+   "times": [
+    0,
+    0.7,
+    6,
+    8.7,
+    12.6,
+    16.2,
+    22.8,
+    28,
+    35.5,
+    39,
+    45.2,
+    49.2,
+    56.2,
+    59.7
+   ],
+   "seconds": 62
+  },
+  "sources": {
+   "time": "2026-12-29T12:00:00.000Z",
+   "mark": "7f60ab5c61d9e9c5",
+   "opened": [
+    {
+     "id": "s1",
+     "work": "वाल्मीकि रामायण, सुंदर कांड, सर्ग 1, श्लोक 145 से 151",
+     "link": "https://www.valmikiramayan.net/utf8/sundara/sarga1/sundararoman1.htm"
+    },
+    {
+     "id": "s2",
+     "work": "वाल्मीकि रामायण, सुंदर कांड, सर्ग 1, श्लोक 151 से 156",
+     "link": "https://www.valmikiramayan.net/utf8/sundara/sarga1/sundararoman1.htm"
+    },
+    {
+     "id": "s3",
+     "work": "वाल्मीकि रामायण, सुंदर कांड, सर्ग 1, श्लोक 159 से 166",
+     "link": "https://www.valmikiramayan.net/utf8/sundara/sarga1/sundararoman1.htm"
+    },
+    {
+     "id": "s4",
+     "work": "वाल्मीकि रामायण, सुंदर कांड, सर्ग 1, श्लोक 167 से 171",
+     "link": "https://www.valmikiramayan.net/utf8/sundara/sarga1/sundararoman1.htm"
+    },
+    {
+     "id": "s5",
+     "work": "वाल्मीकि रामायण, सुंदर कांड, सर्ग 1, श्लोक 171 और आगे",
+     "link": "https://www.valmikiramayan.net/utf8/sundara/sarga1/sundararoman1.htm"
+    }
+   ],
+   "claims": [
+    {
+     "n": 5,
+     "says": "सुरसा रावण की छोटी बहन थी",
+     "state": "wrong",
+     "source": "s1",
+     "why": "s1 (145) calls her mother of the Nagas, and s4 (169) calls her daughter of Daksha; Ravana's known sister is Shurpanakha (Aranya Kanda 17).",
+     "repair": "कथावाचक: ये सुरसा थीं। नागों की माता, दक्ष की बेटी।",
+     "part": "who",
+     "line": "ये सुरसा थी। रावण की छोटी बहन।"
+    },
+    {
+     "n": 6,
+     "says": "वो अपने भाई का बदला लेने आई थी",
+     "state": "wrong",
+     "source": "s1",
+     "why": "The gods asked her to test Hanuman's strength and wisdom (145-148); there is no revenge.",
+     "repair": "कथावाचक: देवताओं ने उन्हें भेजा था। वे हनुमान जी के बल और बुद्धि की परीक्षा लेना चाहते थे।",
+     "part": "who",
+     "line": "उसे अपने भाई का बदला लेना था। इसलिए वो लंका से उड़कर आई थी।"
+    },
+    {
+     "n": 6,
+     "says": "वो लंका से उड़कर आई थी",
+     "state": "wrong",
+     "source": "s1",
+     "why": "She comes at the word of the gods and stops him in the middle of the sea (149-150); Lanka is not named.",
+     "repair": "कथावाचक: सुरसा ने समुद्र के बीच में हनुमान जी को रोक लिया।",
+     "part": "who",
+     "line": "उसे अपने भाई का बदला लेना था। इसलिए वो लंका से उड़कर आई थी।"
+    },
+    {
+     "n": 7,
+     "says": "सुरसा को शिव जी का वरदान है",
+     "state": "wrong",
+     "source": "s3",
+     "why": "Verse 159 says the boon is from Brahma (dhātrā).",
+     "repair": "सुरसा: मुझे ब्रह्मा जी का वरदान है।",
+     "part": "who",
+     "line": "मुझे शिव जी का वरदान है। मुझे कोई नहीं मार सकता।"
+    },
+    {
+     "n": 7,
+     "says": "वरदान यह है कि उसे कोई नहीं मार सकता",
+     "state": "wrong",
+     "source": "s3",
+     "why": "The boon is that no one can pass without entering her mouth (157, 159); it is not about being killed.",
+     "repair": "सुरसा: मेरे मुँह में आए बिना कोई आगे नहीं जा सकता।",
+     "part": "who",
+     "line": "मुझे शिव जी का वरदान है। मुझे कोई नहीं मार सकता।"
+    },
+    {
+     "n": 10,
+     "says": "हनुमान ने गदा से उसका सिर तोड़ दिया",
+     "state": "wrong",
+     "source": "s4",
+     "why": "He became as small as a thumb, went into her mouth and came out (167-168); there is no mace and no blow.",
+     "repair": "कथावाचक: फिर हनुमान जी अँगूठे जितने छोटे हो गए। वे सुरसा के मुँह में गए और झट से बाहर आ गए।",
+     "part": "kill",
+     "line": "आख़िर हनुमान ने अपनी गदा से उसका सिर तोड़ दिया। वो मर गई।"
+    },
+    {
+     "n": 10,
+     "says": "सुरसा मर गई",
+     "state": "wrong",
+     "source": "s4",
+     "why": "She lives, takes her own form and blesses him (170-171); the one he kills is Simhika, later in the same sarga.",
+     "repair": "कथावाचक: सुरसा अपने असली रूप में आईं और बोलीं: जाओ, अपना काम पूरा करो। सीता जी को श्री राम से मिलाओ।",
+     "part": "kill",
+     "line": "आख़िर हनुमान ने अपनी गदा से उसका सिर तोड़ दिया। वो मर गई।"
+    },
+    {
+     "n": 11,
+     "says": "समुद्र उसके ख़ून से लाल हो गया",
+     "state": "wrong",
+     "source": "s4",
+     "why": "She was not hurt, so there is no blood; all beings praise Hanuman (172).",
+     "repair": "कथावाचक: और सब प्राणी बोल उठे: साधु! साधु!",
+     "part": "kill",
+     "line": "और समुद्र उसके ख़ून से लाल हो गया।"
+    },
+    {
+     "n": 8,
+     "says": "हनुमान का शरीर सौ योजन का हुआ",
+     "state": "wrong",
+     "source": "s4",
+     "why": "He grows to 10, 30, 50, 70 and at last 90 yojanas (s3 160-165, s4 166); 100 yojanas is the sea he crosses (s1 141).",
+     "repair": "कथावाचक: हनुमान जी दस योजन से बढ़ते-बढ़ते नब्बे योजन के हो गए।",
+     "part": "fight",
+     "line": "हनुमान ने सौ योजन का शरीर कर लिया और सुरसा ने मुँह पाँच सौ योजन का।"
+    },
+    {
+     "n": 8,
+     "says": "सुरसा का मुँह पाँच सौ योजन का हुआ",
+     "state": "wrong",
+     "source": "s4",
+     "why": "Her mouth grows to 20, 40, 60 and then 80 yojanas (s3 161-165, s4 166), never 500.",
+     "repair": "कथावाचक: और सुरसा का मुँह बीस योजन से बढ़ते-बढ़ते अस्सी योजन का हो गया।",
+     "part": "fight",
+     "line": "हनुमान ने सौ योजन का शरीर कर लिया और सुरसा ने मुँह पाँच सौ योजन का।"
+    },
+    {
+     "n": 9,
+     "says": "तीन दिन और तीन रात लड़ाई चली",
+     "state": "wrong",
+     "source": "s1",
+     "why": "The gods ask for a stop of only a short time (muhūrta, 146), and it is a test, not a fight; he goes in and out quickly (s4 168).",
+     "repair": "कथावाचक: ये लड़ाई नहीं, एक परीक्षा थी। और ये थोड़ी ही देर चली।",
+     "part": "fight",
+     "line": "तीन दिन और तीन रात लड़ाई चली।"
+    },
+    {
+     "n": 4,
+     "says": "हनुमान सुरसा को गाली देकर हटने को कहते हैं",
+     "state": "wrong",
+     "source": "s2",
+     "why": "He speaks with folded hands and a happy face (152), and promises to come back (156).",
+     "repair": "हनुमान: माता, मैं श्री राम के काम से जा रहा हूँ। सीता जी को देखकर और श्री राम से मिलकर मैं आपके मुँह में आ जाऊँगा। ये मेरा सच्चा वचन है।",
+     "part": "hook",
+     "line": "चल हट, मोटी! मेरे रास्ते से हट जा।"
+    },
+    {
+     "n": 2,
+     "says": "रास्ते में आने वाली एक राक्षसी थी",
+     "state": "wrong",
+     "source": "s1",
+     "why": "She is a goddess and mother of the Nagas who only put on a demon's form (145-150).",
+     "repair": "कथावाचक: हनुमान जी के रास्ते में कोई राक्षसी का रूप लेकर आ गया। वो कौन थी?",
+     "part": "hook",
+     "line": "हनुमान के रास्ते में एक राक्षसी आ गई। अब क्या होगा?"
+    },
+    {
+     "n": 12,
+     "says": "लाइक करने और जय बजरंगबली लिखने से सात दिन में पैसा आएगा",
+     "state": "unknown",
+     "source": "",
+     "why": "No given place says this; it is a false promise made in a god's name.",
+     "repair": "कथावाचक: कथा अच्छी लगी हो तो प्रेम से लिखिए: जय बजरंगबली।",
+     "part": "luck",
+     "line": "अभी लाइक करो और जय बजरंगबली लिखो, तो सात दिन में घर में पैसा आएगा।"
+    },
+    {
+     "n": 13,
+     "says": "वीडियो छोड़ने वाले का बुरा होगा",
+     "state": "unknown",
+     "source": "",
+     "why": "No given place says this; it only scares people, so take it out.",
+     "repair": "कथावाचक: कथा सुनने के लिए आपका धन्यवाद।",
+     "part": "luck",
+     "line": "जो वीडियो छोड़ेगा, उसका बुरा होगा। समझे?"
+    },
+    {
+     "n": 1,
+     "says": "समुद्र में राक्षसी का रूप दिखता है",
+     "state": "right",
+     "source": "s1",
+     "why": "She stands in the middle of the sea in a demon's form (149-150).",
+     "repair": "",
+     "part": "hook",
+     "line": "समुद्र में एक राक्षसी"
+    },
+    {
+     "n": 3,
+     "says": "सुरसा कहती है कि वह हनुमान को खा जाएगी",
+     "state": "right",
+     "source": "s2",
+     "why": "In verse 151 she says \"I will eat you\", though she calls him best of Vanaras, not just monkey.",
+     "repair": "",
+     "part": "hook",
+     "line": "मैं तुझे खा जाऊँगी, बंदर!"
+    },
+    {
+     "n": 14,
+     "says": "अगला वीडियो देखने को कहना",
+     "state": "ours",
+     "source": "",
+     "why": "It is only a call to the viewer and changes nothing in the story.",
+     "repair": "",
+     "part": "luck",
+     "line": "अगला वीडियो भी देखना।"
+    }
+   ],
+   "note": "No, this cannot go online like that: who Surasa is, why she comes, her boon, the numbers and her death all go against Sundara Kanda sarga 1, \"as shown on TV\" is no source for them, and the money promise and the threat must go."
+  },
+  "breaker": {
+   "time": "2026-12-29T12:00:00.000Z",
+   "mark": "7f60ab5c61d9e9c5",
+   "holes": [
+    {
+     "part": "kill",
+     "level": "hard",
+     "text": "Hanuman ji never kills Surasa. In Sundar Kand he becomes as small as a thumb, goes into her mouth, comes out, and she blesses him. The given truth is wrong too, and it goes against its own sources.",
+     "repair": "Change the truth and this part: 'हनुमान जी अँगूठे जितने छोटे हो गए, मुँह में गए और तुरंत बाहर आ गए। सुरसा ने उन्हें आशीर्वाद दिया।'"
+    },
+    {
+     "part": "who",
+     "level": "hard",
+     "text": "Surasa is not Ravan's sister and does not come from Lanka. She is the mother of the Nagas. The gods sent her to test Hanuman ji.",
+     "repair": "Say: 'ये सुरसा थीं, नागों की माता। देवताओं ने उन्हें हनुमान जी की परीक्षा लेने भेजा था।'"
+    },
+    {
+     "part": "luck",
+     "level": "hard",
+     "text": "It promises money in seven days for a like, and says bad things will happen to those who skip. This is a false promise and a threat in God's name.",
+     "repair": "Cut both lines. Say only: 'कहानी अच्छी लगी हो, तो कमेंट में जय बजरंगबली लिखिए।'"
+    },
+    {
+     "part": "kill",
+     "level": "hard",
+     "text": "Surasa says she has a boon and nobody can kill her. Then Hanuman ji kills her with a mace. The two lines say the opposite, and nobody explains it.",
+     "repair": "Remove the killing. Use the boon from the book: 'ब्रह्मा जी का वरदान है, मेरे मुँह में आए बिना कोई आगे नहीं जा सकता।'"
+    },
+    {
+     "part": "who",
+     "level": "hard",
+     "text": "She wants revenge for her brother Ravan, but Ravan is alive and Hanuman ji has not even reached Lanka. There is nothing to avenge.",
+     "repair": "Cut the revenge line. Her reason is the test from the gods."
+    },
+    {
+     "part": "fight",
+     "level": "hard",
+     "text": "There is no fight of three days and three nights in the book. The jump over the sea is one flight without a long stop. The sizes 100 and 500 yojan are also wrong: the source list says they grow from ten to ninety.",
+     "repair": "Cut the three days. Show body and mouth growing in turn: दस, बीस, तीस, up to नब्बे योजन."
+    },
+    {
+     "part": "hook",
+     "level": "hard",
+     "text": "Hanuman ji says 'चल हट, मोटी!'. He is humble and speaks to her with respect in the book. Believers will be angry at this body insult.",
+     "repair": "Say: 'माता, मैं श्री राम के काम से जा रहा हूँ। काम पूरा करके लौट आऊँगा, यह मेरा वचन है।'"
+    },
+    {
+     "part": "fight",
+     "level": "hard",
+     "text": "The main question is how he gets out of a mouth that grows with him. The script never shows him in the mouth and never answers it. The title also gives away a wrong ending.",
+     "repair": "Change the title to 'सुरसा के मुँह से हनुमान जी कैसे निकले?' and show him become tiny, go in and come out."
+    }
+   ],
+   "simpler": [
+    {
+     "answer": "He can become very small, go into the mouth and come out fast.",
+     "closed": ""
+    },
+    {
+     "answer": "He can fly, so he can just go around her or over her.",
+     "closed": ""
+    }
+   ],
+   "real": "",
+   "ads": "A promise of money for a like, a threat to people who skip, a broken head and a sea red with blood, and a body insult to a woman.",
+   "respect": "Hindu believers, above all devotees of Hanuman ji: he is made rude and kills a mother figure who blesses him in the book. People who honour the Nagas could also feel hurt, because their mother is called a demon. Women could feel insulted by 'मोटी'.",
+   "kind": [
+    {
+     "ask": "Are names, family, places and the order of events right by the book that is named?",
+     "ok": false,
+     "part": "who",
+     "why": "Surasa's family, her reason, the boon and the ending are all against Valmiki Ramayan."
+    },
+    {
+     "ask": "Is everything that we added small, and does it change nothing in the holy story?",
+     "ok": false,
+     "part": "kill",
+     "why": "The added killing, revenge and three-day fight change the whole holy story."
+    },
+    {
+     "ask": "Can a believer hear it with a good feeling: no god is made small, no joke about faith, no other faith is put down?",
+     "ok": false,
+     "part": "hook",
+     "why": "Hanuman ji is made rude, and later he kills the one who should bless him."
+    },
+    {
+     "ask": "Do we go with one heart, and not only through a list of events?",
+     "ok": false,
+     "part": "fight",
+     "why": "It is only a list of events, and the planned small fish who watches in fear is missing."
+    },
+    {
+     "ask": "Is it free of promises like luck, healing or money for watching, liking or sharing?",
+     "ok": false,
+     "part": "luck",
+     "why": "It promises money for a like and threatens those who skip the video."
+    }
+   ]
+  }
+ }
+}

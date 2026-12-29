@@ -1,0 +1,18 @@
+{
+  "_about": "Sites that the engine may open for 'studio write source <video> <link>' (stories of the gods, facts). Every site was opened by the engine on 29 December 2026 and gave real text. Add a site here when you trust it. Sites that refuse programs (Britannica, sacred-texts, UNESCO) are not in the list.",
+  "sites": [
+    { "host": "www.valmikiramayan.net", "name": "Valmiki Ramayana, every verse with English meaning", "for": ["divine"], "start": "https://www.valmikiramayan.net/utf8/sundara/sarga1/sundararoman1.htm", "how": "Change the part and the number. baala: .../utf8/baala/sarga5/balaroman5.htm | ayodhya: .../utf8/ayodhya/sarga5/ayodhyaroman5.htm | aranya: .../utf8/aranya/sarga5/aranyaroman5.htm | kishkindha: .../utf8/kish/sarga5/kishkindharoman5.htm | sundara: .../utf8/sundara/sarga5/sundararoman5.htm | yuddha: .../utf8/yuddha/sarga5/yuddharoman5.htm" },
+    { "host": "www.wisdomlib.org", "name": "Mahabharata, Ramayana, all big Puranas in English", "for": ["divine"], "start": "https://www.wisdomlib.org/hinduism", "how": "Open the list of a book, then a chapter from its links: /hinduism/book/the-mahabharata-mohan | the-ramayana-of-valmiki | shiva-purana-english | devi-bhagavata-purana | vishnu-purana-wilson | the-padma-purana | the-skanda-purana | the-garuda-purana | the-markandeya-purana | the-ganesha-purana | narasimha-purana-english-translation" },
+    { "host": "vedabase.io", "name": "Bhagavata Purana and Bhagavad Gita, verse by verse", "for": ["divine"], "start": "https://vedabase.io/en/library/sb/10/3/", "how": "Bhagavata Purana: /en/library/sb/<canto>/<chapter>/ | Gita: /en/library/bg/<chapter>/<verse>/. The long explanations are the view of one tradition: use the verses." },
+    { "host": "hi.wikisource.org", "name": "Ramcharitmanas (Balkand) with Hindi meaning", "for": ["divine"], "start": "https://hi.wikisource.org/wiki/रामचरितमानस/बालकाण्ड", "how": "Only the first book is there as text." },
+    { "host": "en.wikisource.org", "name": "Mahabharata, books 1 and 2 in English", "for": ["divine"], "start": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_1", "how": "Book 1: Section_1 to Section_236 | Book 2: The_Mahabharata/Book_2:_Sabha_Parva/Section_I to Section_LXXX. Take the other books from wisdomlib." },
+    { "host": "en.wikipedia.org", "name": "Wikipedia in English", "for": ["facts", "divine"], "start": "https://en.wikipedia.org/wiki/Moon", "how": "Good for a first look. Follow the numbers at the bottom to the real source." },
+    { "host": "hi.wikipedia.org", "name": "Wikipedia in Hindi", "for": ["facts", "divine"], "start": "https://hi.wikipedia.org/wiki/चन्द्रमा", "how": "Good for Hindi words and names. For facts take the English page too." },
+    { "host": "science.nasa.gov", "name": "NASA: space and earth", "for": ["facts"], "start": "https://science.nasa.gov/moon/", "how": "" },
+    { "host": "www.isro.gov.in", "name": "ISRO: Indian space work", "for": ["facts"], "start": "https://www.isro.gov.in/Chandrayaan3_Details.html", "how": "" },
+    { "host": "www.who.int", "name": "World Health Organization", "for": ["facts"], "start": "https://www.who.int/news-room/fact-sheets", "how": "Fact sheets: /news-room/fact-sheets/detail/<name>" },
+    { "host": "www.nationalgeographic.com", "name": "National Geographic: animals and nature", "for": ["facts"], "start": "https://www.nationalgeographic.com/animals", "how": "" },
+    { "host": "www.nobelprize.org", "name": "Nobel Prize: people and discoveries", "for": ["facts"], "start": "https://www.nobelprize.org/prizes/physics/1930/raman/facts/", "how": "" },
+    { "host": "www.un.org", "name": "United Nations", "for": ["facts"], "start": "https://www.un.org/en/global-issues", "how": "" }
+  ]
+}

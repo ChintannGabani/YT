@@ -42,6 +42,7 @@ export interface Video {
   stage: Exclude<Stage, 'idea'>; byHand: boolean; aside: boolean; planned: string | null; published: string | null; youtube: string; memo: string;
   cover: { path: string; t: number | null } | null; main: Render | null; renders: Render[]; duration: number | null;
   has: { story: boolean; script: boolean; stills: boolean; preview: boolean; final: boolean; upload: boolean; voice: boolean };
+  voices: { lines: number; ready: number } | null;   // spoken lines, and how many of them have a sound for the film
   scenes: number; shots: number; lines: number; words: number; scriptError: string | null;
   yes: Record<YesStage, { state: Yes; at: string | null }>; kit: Kit; kitDone: number; kitAll: number; numbers: Numbers[]; runs: Run[];
   notes: number; notesOpen: number; files: number; size: number; work: number; changed: number; made: number;
@@ -55,10 +56,57 @@ export interface ScriptShot { id: string; beat: string; start: number | null; du
 export interface Script { path: string; hash: string; title: string; subtitle: string; logline: string; scenes: { id: string; title: string; shots: ScriptShot[] }[]; people: { id: string; name: string }[]; error: string | null }
 export interface Timeline { tag: string; duration: number; shots: { id: string; start: number; dur: number }[]; lines: { id: string; who: string; name: string; text: string; start: number; end: number; shot: string }[] }
 
+// ------------------------------------------------------------------ voices (the page "Voices"; the files are explained in engine/src/takes.ts)
+export const VOICE_TOOLS = ['libra', 'maya', 'elevenlabs'] as const;
+export type VoiceTool = (typeof VOICE_TOOLS)[number];
+export type Sex = 'f' | 'm' | '';
+export type Age = 'child' | 'young' | 'adult' | 'old' | '';
+/** One voice that a person has in one tool. "rate" more than 1: this voice of ElevenLabs costs more credits. */
+export interface VoicePick { id: string; name: string; rate?: number }
+export interface VoiceInfo { id: string; name: string; sex: Sex; age: Age; about: string; rate?: number }
+export interface ElevenVoice extends VoiceInfo { rate: number; mine: boolean; owner: string; sample: boolean; hindi: boolean }
+/** How the website reaches ElevenLabs. "claude": Claude Code makes the lines with your sign-in, without a key. "key": the website makes them itself with an API key. */
+export const ELEVEN_WAYS = ['claude', 'key'] as const;
+export type ElevenWay = (typeof ELEVEN_WAYS)[number];
+/** The connection between Claude Code and ElevenLabs. none: no claude program here. look: it is being checked. off: not connected. sign: the sign-in is missing. bad: it does not answer. "url" and "command" are for the sign-in. */
+export interface ElevenLink { state: 'none' | 'look' | 'off' | 'sign' | 'on' | 'bad'; busy: boolean; url: string; command: string; note: string }
+/** The account of ElevenLabs. The key itself never leaves the server. "way" is empty as long as nothing works. "part" is what counts of the price (0.5: half price) up to the day "until"; "units" are the credits for one letter of a voice, as ElevenLabs told them. */
+export interface ElevenAccount { key: boolean; ok: boolean; tier: string; left: number | null; limit: number | null; resets: string | null; note: string; way: ElevenWay | null; link: ElevenLink; part: number; until: string | null; units: Record<string, number> }
+/** Credits for one letter of a voice. */
+export const unitFor = (voice: { id: string; rate?: number } | undefined, a: Pick<ElevenAccount, 'part' | 'units'>): number => (voice && a.units[voice.id]) || (voice?.rate && voice.rate > 0 ? voice.rate : 1) * a.part;
+/** What a line costs. Page and server count the same way, so the price on a button is the price that you agree to. */
+export const creditsFor = (letters: number, voice: { id: string; rate?: number } | undefined, a: Pick<ElevenAccount, 'part' | 'units'>): number => Math.ceil(Math.round(letters * unitFor(voice, a) * 1000) / 1000);
+export interface VoiceToolState { id: VoiceTool; name: string; about: string; paid: boolean; ready: boolean; why: string; memory: number; voices: VoiceInfo[] }
+export interface VoiceTools { tools: Record<VoiceTool, VoiceToolState>; feelings: { id: string; name: string; weak: VoiceTool[] }[]; account: ElevenAccount; checks: string }
+/** What the computer heard. "off" are single words of the line that it did not hear at their place. */
+export interface VoiceCheck { wrong: number | null; heard: string; gap: number; hints: ('words' | 'silence' | 'fast' | 'slow')[]; off: string[] }
+/** One try of a line. "path" is its place inside videos/. */
+export interface VoiceTry { id: string; path: string; tool: VoiceTool | 'own'; voice: string; name: string; feeling: string; said: string; otherText: boolean; seconds: number; credits: number; at: string; kept: boolean; check: VoiceCheck | null; bad: boolean; /** Made again by itself, because the computer heard a wrong word in the try before. */ auto: boolean }
+export interface VoiceLineRow {
+  key: string; who: string; text: string; id: string; feeling: string; ownFeeling: boolean; /** Nobody thought about its feeling yet. */ flat: boolean; say: string;
+  /** What is different now from the sound that counts: a new feeling, or a word with another spelling. */ old: ('feeling' | 'words')[];
+  tries: VoiceTry[]; chosen: string | null; only: boolean; mark: '' | 'ok' | 'bad'; inFilm: boolean;
+  busy: Partial<Record<VoiceTool, 'waiting' | 'working'>>; failed: Partial<Record<VoiceTool, string>>;
+  /** Voices that are being made for this line now. */ asked: string[]; /** What ElevenLabs counts, and what it costs with the voice of this person. */ letters: number; price: number;
+}
+export interface VoicePerson { who: string; lines: number; letters: number; sex: Sex; age: Age; feeling: string; use: VoiceTool | null; voices: Partial<Record<VoiceTool, VoicePick>>; made: Record<VoiceTool, number>; ready: number }
+/** A word that a tool could not say so that the computer understands it, in at least two tries. */
+export interface HardWord { word: string; tool: VoiceTool; lines: string[]; tries: number }
+/** A word that you repaired, or found right. "where": it counts in every video, in this channel, or only in this video. "lines": so many lines of this video have it. */
+export interface SavedWord { word: string; say: Partial<Record<VoiceTool, string>>; where: 'all' | 'channel' | 'video'; right: boolean; lines: number }
+export interface VoicePage {
+  video: string; home: string | null; part: string; from: 'film' | 'script' | ''; yes: boolean; groups: { part: string; id: string; name: string; keys: string[] }[]; lines: Record<string, VoiceLineRow>; people: VoicePerson[];
+  /** "claude": so many of the paid lines are made by Claude Code, and "step" is what it does now. "stopped": why the last list ended before its last line. */ work: { free: number; paid: number; claude: number; step: string; stopped: string; tools: VoiceTool[]; seconds: number | null; holds: string; /** Lines that are made again by themselves, and new sounds that the computer still listens to. */ again: number; hears: number }; film: { ready: number; news: number; missing: number }; spent: number;
+  /** "missing": so many lines have no feeling yet. "reading": Claude reads the script right now. */ feelings: { missing: number; reading: boolean }; words: { hard: HardWord[]; saved: SavedWord[] };
+}
+/** What a click would make, before anything is made. */
+export interface VoicePlan { lines: number; price: number; left: number | null; noVoice: string[]; seconds: number | null }
+
 // ------------------------------------------------------------------ ideas, notes, files
 export const IDEA_STATES = ['new', 'good', 'later', 'used'] as const;
 export type IdeaState = (typeof IDEA_STATES)[number];
-export interface Idea { _id: string; channel: string; title: string; hook: string; note: string; stars: number; state: IdeaState; checked: boolean; video: string | null; made: string; changed: string }
+/** by: "claude" means that Claude found it. An idea without it is the user's own: nobody asks if it is new. */
+export interface Idea { _id: string; channel: string; title: string; hook: string; note: string; stars: number; state: IdeaState; checked: boolean; video: string | null; made: string; changed: string; by?: 'claude' }
 export interface Note { _id: string; video: string; channel: string; title: string; time: string; at: number | null; shot: string; text: string; done: boolean }
 export interface Rule { id: number; date: string; about: string; text: string }
 
@@ -90,27 +138,33 @@ export interface Job { _id: string; action: Action; video: string; channel: stri
 // ------------------------------------------------------------------ the story engine and Claude
 /** The short story of a story, for lists and the next step. */
 export interface TaleInfo { stage: 'ideas' | 'choose' | 'writing' | 'ready' | 'yes' | 'changed'; points: number | null; goal: number; stops: number; round: number; minutes: number | null; shorts: number }
-export const TALE_STEPS = { card: 'Story card', titles: 'Titles and thumbnail ideas', map: 'Question map', script: 'Script', polish: 'Every line again', code: 'Counting check', viewers: 'Fresh viewers', breaker: 'Story breaker', new: 'Is it new?', repair: 'Repairs', shorts: 'Shorts', report: 'Report' } as const;
+/** The kinds of stories. Each one has a writing guide in engine/library/stories/guides. */
+export const KINDS = { suspense: 'Mystery', horror: 'Horror', divine: 'Gods', family: 'Family', comedy: 'Comedy', facts: 'Facts' } as const;
+export type StoryKind = keyof typeof KINDS;
+/** In the order in which Claude does them (engine/src/tale/format.ts). */
+export const TALE_STEPS = { card: 'Story card', titles: 'Titles and thumbnail ideas', map: 'Question map', new: 'Is it new?', script: 'Script', polish: 'Every line again', code: 'Counting check', reader: 'Reader without notes', ear: 'Does it sound spoken?', sources: 'Right by the sources', viewers: 'Fresh viewers', breaker: 'Story breaker', repair: 'Repairs', shorts: 'Shorts', feelings: 'Feelings for the voices', report: 'Report' } as const;
 export type TaleStep = keyof typeof TALE_STEPS;
-export interface StepState { state: 'working' | 'done' | 'failed' | 'skipped'; at: string; text: string }
-export interface TaleIdea { id: string; title: string; first: string; last: string; strange?: string; why?: string; like?: string }
+export interface StepState { /** "open": not done yet, and the text says why. */ state: 'working' | 'done' | 'failed' | 'skipped' | 'open'; at: string; text: string }
+export interface TaleIdea { id: string; title: string; first: string; last: string; strange?: string; why?: string; like?: string; genre?: string }
 export interface Weak { id: string; group: string; part: string; level: 'stop' | 'weak' | 'tip'; text: string; repair: string }
 /** check/report.json, written by the engine (engine/src/tale/report.ts). */
 export interface TaleReport {
-  time: string; mark: string; title: string; minutes: number; words: number; ready: boolean; goal: number; points: number; before: number | null;
+  time: string; mark: string; /** 2 since 29 December 2026. Missing: older, friendlier points. */ scale?: number; genre?: string; own?: boolean; title: string; minutes: number; words: number; ready: boolean; goal: number; points: number; before: number | null;
   groups: { id: string; name: string; got: number; of: number; counted: number; seen: number | null }[]; stops: Weak[]; weakest: Weak[]; all: Weak[];
   curve: { at: number; open: number; part: string; kind: string }[]; stay: { at: number; to: number; part: string; yes: number; maybe: number; no: number; answer: boolean }[]; parts: { id: string; name: string; at: number; dur: number }[];
-  viewers: { id: string; name: string; right: boolean; guess: string; happy: string; share: string; fair: string; best: string; worst: string; left: number | null }[]; guessed: number | null;
+  viewers: { id: string; name: string; right: boolean; guess: string; happy: string; share: string; fair: string; best: string; worst: string; left: number | null; feels?: string; felt?: boolean; cut?: string }[]; guessed: number | null;
+  reader?: { question: string; loses: string; until: string; reason: string; turns: { at: number; was: string; is: string }[]; names: string[] } | null; kind?: { ask: string; ok: boolean; part: string; why: string }[];
+  ear?: { lines: { who: string; text: string; kind: string; why: string; better: string }[]; note: string } | null; sources?: { opened: { work: string; link: string }[]; claims: { n: number; part: string; line: string; state: 'wrong' | 'other' | 'unknown' | 'ours' | 'right'; why: string; repair: string }[]; note: string } | null;
   compare: { against: string; votes: { pick: 'new' | 'old'; why: string }[]; better: 'new' | 'old' } | null; shorts: { shorts: { id: string; name: string; seconds: number; ok: boolean; problems: string[] }[] } | null;
   known: { known: { work: string; same: string; risk: string }[]; note: string } | null; breaker: { simpler: { answer: string; closed: string }[] } | null;
-  titles: { text: string; votes: number; chosen: boolean }[]; tools: string[]; missing: string[]; old: string[]; changes: string; used: { helpers: number; seconds: number; limit: Limit | null };
+  titles: { text: string; votes: number; chosen: boolean }[]; tools: string[]; missing: string[]; old: string[]; notAsked?: { name: string; why: string }[]; changes: string; used: { helpers: number; seconds: number; limit: Limit | null };
 }
 export interface PersonTest { id: string; name: string; date: string; want: string; guess: string; dull: string; unclear: string; goOn: 'yes' | 'maybe' | 'no' }
 export interface Drop { at: number; to: number; lost: number; line: string; who: string; part: string }
 export interface Retention { time: string; seconds: number; points: { at: number; kept: number }[]; drops: Drop[]; rises: Drop[]; half: number | null; start30: number | null; real: boolean }
 export interface TitleTest { time: string; kind: 'title' | 'thumbnail'; tried: { text: string; share: number }[]; won: number; note: string }
 export interface TalePage {
-  info: TaleInfo | null; steps: Partial<Record<TaleStep, StepState>>; ideas: { best: string[]; chosen: string | null; ideas: TaleIdea[] } | null; report: TaleReport | null; fresh: boolean;
+  info: TaleInfo | null; steps: Partial<Record<TaleStep, StepState>>; ideas: { best: string[]; chosen: string | null; ideas: TaleIdea[] } | null; /** The user's own idea, word for word. */ own: string | null; report: TaleReport | null; fresh: boolean;
   texts: { id: string; name: string; path: string; there: boolean }[]; thumbs: { picture: string; words: string }[]; shorts: { id: string; name: string; seconds: number; ok: boolean; problems: string[]; film: string | null }[];
   people: PersonTest[]; retention: Retention | null; titleTests: TitleTest[]; talk: TalkLine[]; session: { id: string; link: string; busy: string | null } | null; task: Task | null; old: { file: string; time: string; why: string; points: number | null }[];
 }
@@ -119,7 +173,7 @@ export interface TalkLine { id: string; at: string; who: 'you' | 'claude' | 'cli
 
 export const TASKS = {
   ideas: { name: 'Find ten ideas', about: 'Claude looks for ten ideas and shows the best three.' },
-  story: { name: 'Write the story', about: 'Story card, titles, question map, script, all checks, Shorts and the report.' },
+  story: { name: 'Write the story', about: 'Story card, titles, thumbnail ideas, question map, script, all checks, repairs, Shorts and the report.' },
   change: { name: 'Change the story', about: 'Claude changes only what you say and checks it again.' },
   ask: { name: 'Answer a question', about: '' },
   go: { name: 'Go on', about: 'Claude goes on where it stopped.' },

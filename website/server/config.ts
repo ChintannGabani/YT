@@ -5,7 +5,7 @@ import path from 'node:path';
 import { parseEnv } from 'node:util';
 
 /** website/.env: own settings of this computer, for example another database. Git ignores it. It is not put into process.env, so the engine and Claude never get the password. */
-const own = (() => { try { return parseEnv(fs.readFileSync(path.resolve(import.meta.dirname, '..', '.env'), 'utf8')); } catch { return {}; } })();
+const ENV_FILE = process.env.SUTRADHAR_ENV?.trim() || path.resolve(import.meta.dirname, '..', '.env'), own = (() => { try { return parseEnv(fs.readFileSync(ENV_FILE, 'utf8')); } catch { return {}; } })();
 const env = (k: string) => process.env[k]?.trim() || own[k]?.trim() || undefined;
 
 export const SITE = path.resolve(import.meta.dirname, '..');
@@ -30,6 +30,20 @@ export const DB = env('SUTRADHAR_DB') ?? 'mongodb://127.0.0.1:27017/sutradhar';
 /** The same address without name and password. Only this one may be shown on a page or in a message. */
 export const withoutLogin = (s: string) => s.replace(/(mongodb(?:\+srv)?:\/\/)[^/]*@/g, '$1');
 export const DB_SHOWN = withoutLogin(DB);
+
+/** A stand-in for the voice helper (engine/voice/speak.py), for the tests. */
+export const SPEAKER = env('SUTRADHAR_SPEAKER');
+export const ELEVEN = (env('SUTRADHAR_ELEVENLABS') ?? 'https://api.elevenlabs.io').replace(/\/+$/, '');
+/** Another connection for Claude Code than the one in engine/settings/voice-tools.json, for the tests. */
+export const ELEVEN_MCP = env('SUTRADHAR_ELEVEN_MCP');
+/** The key of ElevenLabs stays in this one place. No page, no log, no started program (engine, Claude) ever gets it. */
+let key = env('ELEVENLABS_API_KEY') ?? ''; delete process.env.ELEVENLABS_API_KEY;
+export const elevenKey = () => key;
+/** Saves the key in website/.env and leaves every other line there as it is. An empty key takes the line away. */
+export function saveElevenKey(k: string) {
+  const old = fs.existsSync(ENV_FILE) ? fs.readFileSync(ENV_FILE, 'utf8') : '', rows = old.split('\n').filter(l => !/^\s*(export\s+)?ELEVENLABS_API_KEY\s*=/.test(l)); while (rows.length && !rows.at(-1)!.trim()) rows.pop(); if (k) rows.push(`ELEVENLABS_API_KEY=${k}`);
+  const tmp = `${ENV_FILE}.new`; fs.writeFileSync(tmp, rows.length ? rows.join('\n') + '\n' : '', { mode: 0o600 }); fs.renameSync(tmp, ENV_FILE); key = k;
+}
 
 /** The places that the Files page shows. "allow" says which files of a place may be seen at all. */
 export interface Place { id: string; name: string; about: string; dir: string; write: boolean; allow: (rel: string) => boolean }

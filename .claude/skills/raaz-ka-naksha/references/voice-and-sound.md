@@ -4,27 +4,32 @@
 
 They are in `box/channel.json`, `voices`. A person gets a voice in `box/people/*.json`; a film can change it with `"voice"` in the cast or in one line. The story-teller is `narrator`.
 
-A voice is a Kokoro voice or **our own mix**: `"hm_omega*0.65+hm_psi*0.35"`. Mixing gives this channel a story-teller that no other channel has. `speed` 0.85 to 1.05, `pitch` in semitones, small steps (more than 2 sounds false).
-
-Only four Hindi voices exist in Kokoro (two men, two women). In a case with five speakers give each one another speed, pitch and mix, and another way to talk in the script. That does more than the setting.
+The box says how fast a kind of person speaks. The sound itself comes from one of three tools, see "Where the voice comes from". People who come back in many videos (the story-teller, the detective pair) keep the same tool and voice in all of them.
 
 ## Writing for the voice
 
-- "…" makes a real silence of 0.42 seconds. The voice says the whole line in one breath and the engine makes the gap longer, so the tune of the sentence stays whole. Write "…" only where a person would really stop: between two parts of the sentence, never inside "एक दुल्हन".
+- "…" is a pause in the voice. The engine does not make it longer: listen if the file has it. Write "…" only where a person would really stop: between two parts of the sentence, never inside "एक दुल्हन".
 - "।" and "," are normal short pauses. "?" lifts the end.
 - Write numbers and times as words: "नौ बजकर बयालीस मिनट". Captions can still show digits when you give both: `"text": "9:42"`, `"say": "नौ बयालीस"`.
-- A word that comes out wrong: put the sound into `box/channel.json`, `pronunciation`, or `"say"` in the line.
+- A word that comes out wrong: `voice <video> word "<word>" "<how it should sound>"`, or "A hard word" on the page "Voices". It counts in every video from then on. Only for this channel: `pronunciation` in `box/channel.json`. Only for one line: `"say"`.
+- The feeling of a line does not stand in the script. A helper reads the finished script and sets it (`write feelings`), the user can change it on the page. `voice <video> --json` shows it for every line: the acting in the picture must fit to it.
 - Lines longer than 12 words become flat. Cut them.
 - `listen <film>` lets speech recognition hear the film. Lines under 85 % need other words, not more volume. It cannot tell you if the voice has feeling: say that honestly to the user.
 
-## Another voice tool
+## Where the voice comes from
 
-The user wants a better tool later. Two ways, both work with everything else (word times, lips, captions):
+Three equal tools: **Libra** and **Maya 2** (free, on this computer) and **ElevenLabs** (credits, the best feelings). **One person = one tool = one voice.** The user chooses on the website, tab "Voices" of the video; the choice is in `voice/voices.json`.
 
-1. **Files.** Put `<line id>.wav` (or mp3, flac, ogg) into `videos/raaz-ka-naksha/<film>/voice/recorded/`. A file always wins over Kokoro. Good for every website without an interface, and for the user's own voice. Give the lines short ids first, and hand over a list "id, who, text".
-2. **A tool with an interface.** Write one function in `engine/voice/tts.py`, add it to `TOOLS`, and put `"tool": "<name>"` into the voices here. Keep keys out of the repo.
+1. **On the page.** The user makes the lines, listens, and presses "Use in the film". This works from the finished script, before `film.json` exists. For ElevenLabs the page starts Claude Code by itself (no API key, half price until 31 December 2026). Nothing for you to do.
+2. **In the chat,** only when the user asks you to make the lines there and the ElevenLabs connection (MCP) is on this PC:
+   - `node src/cli.ts voice <video> list --tool elevenlabs --missing --json` gives for every line its name (`key`), the exact words with the feeling marks (`say`), the voice, and the price in credits (`letters`). Say the total price first and wait for the yes.
+   - Send `say` as it is. Keep every sound at once: `voice <video> add <key> <file> --tool elevenlabs --id <voice> --name "<name>" --credits <n>`.
+   - At the end `voice <video> use`. The user hears everything on the page.
+3. **A recording of the user** in `voice/recorded/<line id>.wav` always wins.
 
-Check the licence for paid YouTube use before you use any tool, and write it into `rights`.
+- Do not change the text of a line that has a voice: new words need a new sound, and a new sound can cost credits.
+- `export` writes the tool and voice of every line into `rights.json`. If Maya 2 speaks in the film, write in the description that this voice is made by AI: its makers ask for it.
+- Never copy the voice of a real person.
 
 ## The microphone
 

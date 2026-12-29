@@ -37,6 +37,8 @@ import { AMBIENCE, SFX } from './audio/sfx.ts';
 import { MUSIC_MOODS } from './audio/music.ts';
 import { findTool, pythonPath } from './tools.ts';
 import { write } from './tale/index.ts';
+import { VOICE_TOOLS, missingFiles, readTools } from './takes.ts';
+import { voiceCommand } from './voice-command.ts';
 import { ROOT, StudioError, didYouMean, ensureDir, fmtDur, fmtTime, log, readJson, rel, writeJson } from './util.ts';
 
 const HELP = `studio <command> [film] [options]
@@ -62,6 +64,15 @@ const HELP = `studio <command> [film] [options]
     final <film>               full quality video, then inspected
       options:  --format wide|short   --shot s3,s4   --draft (no voice)   --drawing soft|ink|map (map comes from the channel)
 
+  VOICE (the page "Voices" of the website does the same)
+    voice <video>              every line: its name, who speaks, the feeling, and which sound is chosen
+    voice <video> add <line> <file> --tool elevenlabs --id <voice> --name "Viraj" [--credits 29]     keep a sound that was made somewhere else
+    voice <video> use          put the chosen sounds into the film
+    voice <video> feelings     Claude reads the script and gives every line its feeling (--all: again for all lines, never the user's own choices)
+    voice <video> word <word> <how it sounds>     a hard word, for every video (--here: only this one, --tool libra: only this tool, --away, --right: it sounds fine)
+    voice <video> words        the saved hard words, and the ones that the computer did not understand
+      options:  --tool libra|maya|elevenlabs (what this tool would get)   --missing (only lines without a sound)   --json
+
   DECIDE
     review <film>              open the film in your browser and write notes on it
     note <film> "text"         save a note        [--shot s3] [--always = remember for every film]
@@ -71,7 +82,7 @@ const HELP = `studio <command> [film] [options]
     clean <film>               delete old cached shots
 `;
 
-const VALUED = ['format', 'drawing', 'channel', 'shot', 'title', 'at', 'port', 'shape', 'source', 'link', 'genre'], FLAGS = ['draft', 'always', 'help'];
+const VALUED = ['format', 'drawing', 'channel', 'shot', 'title', 'at', 'port', 'shape', 'source', 'link', 'genre', 'tool', 'id', 'name', 'credits', 'find'], FLAGS = ['draft', 'always', 'help', 'missing', 'json', 'all', 'anyway'];
 function parse(argv: string[]) {
   const pos: string[] = [], opt: Record<string, string | true> = {};
   for (let i = 0; i < argv.length; i++) { const a = argv[i]; if (!a.startsWith('--')) { pos.push(a); continue; } const [k, inline] = a.slice(2).split(/=(.*)/s); if (FLAGS.includes(k)) opt[k] = true; else if (VALUED.includes(k)) { const v = inline ?? argv[++i]; if (v === undefined) throw new StudioError(`--${k} needs a value.`); opt[k] = v; } else throw new StudioError(`Unknown option --${k}.${didYouMean(k, [...VALUED, ...FLAGS])}`); }
@@ -141,7 +152,7 @@ function showChannel(what: string, ch: Channel) {
     things: () => note(box.pieces), clues: () => note(box.clues), walls: () => rows(Object.fromEntries(Object.keys(box.walls).map(k => [k, '']))), people: () => rows(Object.fromEntries(Object.entries(box.people).map(([k, p]) => [k, `${p.name}. ${p.note ?? ''}`]))), places: () => rows(Object.fromEntries(Object.entries(box.places).map(([k, p]) => [k, `${p.name ?? ''}. ${p.note ?? ''}`]))),
     spots: () => Object.entries(box.places).map(([k, p]) => `  ${k}\n    rooms:   ${p.rooms.map(r => r.id).join(', ')}\n    doors:   ${(p.openings ?? []).map(d => d.id).join(', ')}\n    spots:   ${Object.keys(p.spots ?? {}).join(', ')}\n    crowds:  ${Object.keys(p.crowds ?? {}).join(', ')}`).join('\n'),
     acts: () => note(ACTS), outfits: () => `${note(OUTFITS)}\n\n  hair: ${HAIRS.join(', ')}\n  things for the hand: ${HOLDS.join(', ')}`, actions: () => `  people (with "who")\n${rows(PERSON_ACTIONS)}\n\n  the map and the screen\n${rows(MAP_ACTIONS)}`, camera: () => `  size: ${SIZES.join(', ')}, or metres\n  move: ${CAMERA_MOVES.join(', ')}\n  at:   "all", a room, a spot, a person, [x, y], or a list of them`,
-    voices: () => rows(Object.fromEntries(Object.entries(ch.voices ?? {}).map(([k, v]) => [k, `${v.voice}, speed ${v.speed ?? 1}, pitch ${v.pitch ?? 0}${k === ch.narrator ? '   (tells the story)' : ''}`]))),
+    voices: () => rows(Object.fromEntries(Object.entries(ch.voices ?? {}).map(([k, v]) => [k, `${v.voice ? `${v.voice}, ` : ''}speed ${v.speed ?? 1}, pitch ${v.pitch ?? 0}${k === ch.narrator ? '   (tells the story)' : ''}`]))),
   };
   if (!lists[what]) throw new StudioError(`Show what?${what ? didYouMean(what, Object.keys(lists)) : ''} Choices for ${ch.id}: ${Object.keys(lists).join(', ')}`); log.info(lists[what]());
 }
@@ -158,7 +169,8 @@ async function doctor() {
   test('Node.js', () => { const v = process.versions.node; const [a, b] = v.split('.').map(Number); if (a < 22 || (a === 22 && b < 18)) throw new Error(`${v} is too old, version 22.18 or newer is needed (nvm install 22)`); return v; });
   test('FFmpeg', () => execFileSync(findTool('ffmpeg'), ['-version'], { encoding: 'utf8' }).split(' ')[2]); test('FFprobe', () => (findTool('ffprobe'), 'found'));
   test('Fonts', () => { loadFonts(); return 'Hindi fonts loaded'; }); test('Drawing', () => { const c = newCanvas(8, 8), x = c.getContext('2d'); x.fillStyle = '#f00'; x.fillRect(0, 0, 8, 8); if (c.data()[0] !== 255) throw new Error('the drawing library gives wrong colours'); return 'works'; });
-  test('Voice tools', () => execFileSync(pythonPath(), ['-c', 'import importlib.metadata as m; print("Python packages: kokoro", m.version("kokoro") + ", faster-whisper", m.version("faster-whisper"))'], { encoding: 'utf8' }).trim());
+  test('Voice tools', () => execFileSync(pythonPath(), ['-c', 'import importlib.metadata as m; print("Python package faster-whisper", m.version("faster-whisper"))'], { encoding: 'utf8' }).trim());
+  test('Free voices', () => { const t = readTools(ROOT), all = VOICE_TOOLS.filter(v => !t.tools[v].paid).map(v => ({ name: t.tools[v].name, there: !missingFiles(ROOT, v, t).length })); return all.map(v => `${v.name} ${v.there ? 'is ready' : 'is not installed'}`).join(', ') + (all.every(v => v.there) ? '' : ' (only if you want to use it: part 3 of docs/OFFICE-SETUP.md)'); });
   test('Channels', () => listChannels().map(c => { const b = loadChannel(c).box; return `${c} (${Object.keys(b.pieces).length} things, ${Object.keys(b.places).length} place${Object.keys(b.places).length === 1 ? '' : 's'}, ${Object.keys(b.people).length} people)`; }).join(', ') || `none yet in ${rel(SKILLS)}`);
   test('Settings', () => { for (const f of fs.readdirSync(path.join(ROOT, 'settings'))) if (f.endsWith('.json')) readJson(path.join(ROOT, 'settings', f)); return 'all files can be read'; });
   const free = os.freemem() / 1e9; (free < 1.5 ? log.warn : log.ok)(`Memory: ${free.toFixed(1)} GB free of ${(os.totalmem() / 1e9).toFixed(1)} GB${free < 1.5 ? '. Close some programs before a final render' : ''}`);
@@ -181,7 +193,7 @@ async function main() {
     case 'final': await make('final'); break;
     case 'review': { const f = film(), tl = buildTimeline(f, cachedVoices(f), false); if (!fs.existsSync(f.paths.renders) || !fs.readdirSync(f.paths.renders).some(x => x.endsWith('.mp4') && x.includes(tl.format))) throw new StudioError(`Nothing to watch yet. Run: studio preview ${f.name}`); const url = await startReview(f, tl, opt.port ? Number(opt.port) : 4310); log.ok(`Open ${url} in your browser. Press Ctrl+C here when you are finished.`); break; }
     case 'note': { const f = film(), text = rest.join(' ').trim(); if (!text) { for (const n of readNotes(f)) log.info(`  ${n.time.slice(0, 10)}  ${(n.shot ?? '').padEnd(6)} ${n.at !== undefined ? fmtTime(n.at) : ''}  ${n.text}`); break; } addNote(f, { text, shot: typeof opt.shot === 'string' ? opt.shot : undefined }, !!opt.always); log.ok(opt.always ? 'Saved here and in lessons.md for every future film' : 'Note saved'); break; }
-    case 'listen': { const f = film(); mustPass(f); const v = await makeVoices(f), tl = buildTimeline(f, v), a = await buildAudio(f, tl); log.step('Listening to every line'); const h = await listen(f, tl, a); for (const x of h) { const l = tl.lines.find(q => q.id === x.id)!; (x.error > 0.35 ? log.warn : log.ok)(`${x.id}  ${Math.round((1 - x.error) * 100)}% understood${x.error > 0.15 ? `\n     script: ${l.text}\n     heard:  ${x.heard}` : ''}`); } log.info('\nIf a word sounds wrong, add it to settings/pronunciation.json. The recogniser also makes mistakes, so trust your ears first.'); break; }
+    case 'listen': { const f = film(); mustPass(f); const v = await makeVoices(f), tl = buildTimeline(f, v), a = await buildAudio(f, tl); log.step('Listening to every line'); const h = await listen(f, tl, a); for (const x of h) { const l = tl.lines.find(q => q.id === x.id)!; (x.error > 0.35 || x.off?.length ? log.warn : log.ok)(`${x.id}  ${Math.round((1 - x.error) * 100)}% understood${x.off?.length ? `, not heard: ${x.off.join(', ')}` : ''}${x.error > 0.15 || x.off?.length ? `\n     script: ${l.text}\n     heard:  ${x.heard}` : ''}`); } log.info(`\nThe recogniser also makes mistakes, so trust your ears first. If a word really sounds wrong, repair it once for every video, on the page "Voices" or with: studio voice ${f.name} word "<word>" "<how it sounds>"`); break; }
     case 'approve': { const stage = rest[0] as Stage; if (!STAGES.includes(stage)) throw new StudioError(`Approve what? ${STAGES.join(', ')}`); const f = film(), v = cachedVoices(f), tl = stage === 'story' ? null : buildTimeline(f, v); if (tl?.draft) throw new StudioError(`Make the video first: studio ${stage} ${f.name}`); if (tl && !lastQc(f, tl, stage as Quality)?.passed) throw new StudioError(`There is no ${stage} video that passed the quality check. Run: studio ${stage} ${f.name}`); approve(f, stage, tl); log.ok(`Approved: ${stage}${tl ? ` (${tl.format})` : ''}. If the film changes later, you will be asked again.`); break; }
     case 'export': {
       const f = film(), tl = buildTimeline(f, cachedVoices(f)), stop: string[] = []; if (!report(checkFilm(f))) stop.push('the script or the rights have errors'); if (checkRights(f).some(i => i.level === 'error')) stop.push('copyright problems must be solved'); if (likeness(f) > 0.5) stop.push('it is too close to another film on the channel');
@@ -189,8 +201,9 @@ async function main() {
       if (stop.length) throw new StudioError(`Not exported:\n  - ${stop.join('\n  - ')}`); const audio = await buildAudio(f, tl), fresh = await inspect(f, tl, file, 'final', audio); if (!fresh.passed) { printReport(fresh); throw new StudioError('The video file did not pass inspection. Render it again.'); } log.ok(`Upload folder: ${rel(exportFilm(f, tl, file))}`); break;
     }
     case 'write': await write(pos.slice(1), opt); break;
+    case 'voice': await voiceCommand(name, rest, opt); break;
     case 'clean': { const f = film(), tls = (['wide', 'short'] as Format[]).flatMap(x => (f.drawing === 'map' ? ['map' as const] : ['soft' as const, 'ink' as const]).map(d => loadFilm(name, { format: x, drawing: d }))).map(g => { return buildTimeline(g, cachedVoices(g), false); }); log.ok(`Freed ${(cleanCache(f, tls) / 1e6).toFixed(0)} MB`); break; }
-    default: { const all = ['doctor', 'new', 'list', 'show', 'character', 'samples', 'write', 'check', 'story', 'stills', 'preview', 'final', 'review', 'note', 'listen', 'approve', 'export', 'clean', 'help']; throw new StudioError(`Unknown command "${cmd}".${didYouMean(cmd, all)} Run "studio help".`); }
+    default: { const all = ['doctor', 'new', 'list', 'show', 'character', 'samples', 'write', 'voice', 'check', 'story', 'stills', 'preview', 'final', 'review', 'note', 'listen', 'approve', 'export', 'clean', 'help']; throw new StudioError(`Unknown command "${cmd}".${didYouMean(cmd, all)} Run "studio help".`); }
   }
 }
 main().catch(e => { if (e instanceof StudioError) log.error(e.message); else console.error(e); process.exitCode = 1; });

@@ -1,8 +1,8 @@
 // All windows: new video, new idea, new channel, add files, move, questions, keys.
-import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { CalendarDays, CircleHelp, Clapperboard, FileUp, FolderPlus, Keyboard, Lightbulb, PenLine, Plus, Trash2, Tv, X } from 'lucide-react';
 import { useNavigate } from 'react-router';
-import { COLORS, COLOR_NAME, LANGUAGES, type Color, type Idea, type Language } from '../../../shared/types.ts';
+import { COLORS, COLOR_NAME, KINDS, LANGUAGES, type Color, type Idea, type Language } from '../../../shared/types.ts';
 import { useAddChannelMutation, useAddIdeaMutation, useAddVideoMutation, useChannelsQuery, useEditIdeaMutation, useMoveFilesMutation, useVideosQuery } from '../app/api.ts';
 import { bytes, cx, videoUrl } from '../app/lib.ts';
 import { useNewStoryMutation } from '../app/tales.ts';
@@ -10,7 +10,8 @@ import { close, open, useApp, useSend } from '../app/store.ts';
 import { answer, dropped, refresh, run, say, sendFile } from './ask.ts';
 import { Btn, ChannelMark, Field, IconBtn, Stars } from './parts.tsx';
 
-function Box({ title, children, foot, onSubmit, big, icon }: { title: string; children: ReactNode; foot?: ReactNode; onSubmit?: () => void; big?: boolean; icon?: ReactNode }) {
+const VoiceBox = lazy(async () => ({ default: (await import('../video/VoiceBox.tsx')).VoiceBox })), WordBox = lazy(async () => ({ default: (await import('../video/WordBox.tsx')).WordBox })), Help = lazy(async () => ({ default: (await import('../help/Help.tsx')).Help }));
+export function Box({ title, children, foot, onSubmit, big, icon }: { title: string; children: ReactNode; foot?: ReactNode; onSubmit?: () => void; big?: boolean; icon?: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null), send = useSend(); useEffect(() => { const d = ref.current!; if (!d.open) d.showModal(); d.querySelector<HTMLElement>('[data-first]')?.focus(); return () => d.close(); }, []);
   const inside = <><header>{icon}<h2 className="grow">{title}</h2><IconBtn label="Close (Esc)" onClick={() => send(close())}><X size={20} /></IconBtn></header><div className="body">{children}</div>{foot ? <footer>{foot}</footer> : null}</>;
   return <dialog ref={ref} className={cx('box', big && 'big')} aria-label={title} onCancel={e => { e.preventDefault(); send(close()); }} onPointerDown={e => { if (e.target === e.currentTarget) { const b = e.currentTarget.getBoundingClientRect(); if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) send(close()); } }}>{onSubmit ? <form style={{ display: 'contents' }} onSubmit={(e: FormEvent) => { e.preventDefault(); onSubmit(); }}>{inside}</form> : inside}</dialog>;
@@ -19,6 +20,8 @@ const Cancel = () => { const send = useSend(); return <Btn kind="plain" onClick=
 export function ChannelPick({ value, onChange, none }: { value: string; onChange: (id: string) => void; none?: string }) {
   const { data } = useChannelsQuery(); return <div className="picks" role="radiogroup" aria-label="Channel">{none !== undefined ? <button type="button" role="radio" aria-checked={value === ''} onClick={() => onChange('')}>{none}</button> : null}{data?.map(c => <button key={c._id} type="button" role="radio" aria-checked={value === c._id} onClick={() => onChange(c._id)}><ChannelMark channel={c} size={24} />{c.name}</button>)}</div>;
 }
+/** Which kind of story. Every kind has its own writing guide and its own strict questions. */
+export const KindPick = ({ value, onChange }: { value: string; onChange: (kind: string) => void }) => <div className="picks kinds" role="radiogroup" aria-label="Kind of story">{[['', 'Claude decides'], ...Object.entries(KINDS)].map(([k, n]) => <button key={k} type="button" role="radio" aria-checked={value === k} onClick={() => onChange(k)}>{n}</button>)}</div>;
 const useStart = (wish?: string) => { const { data } = useChannelsQuery(), scope = useApp(s => s.ui.channel); return wish || scope || data?.find(c => !c.resting)?._id || data?.[0]?._id || ''; };
 
 function NewVideo({ idea, channel: wish, planned: day }: { idea?: Idea; channel?: string; planned?: string }) {
@@ -71,19 +74,19 @@ function Move({ paths }: { paths: string[] }) {
   const go = async (copy: boolean) => { const target = [video, dir].filter(Boolean).join('/'), r = await run(move({ paths, dir: target, copy })); if (r) { say(r.moved ? `${copy ? 'Copied' : 'Moved'} to ${here?.title ?? video}` : 'It is already there'); send(close()); } };
   return <Box title={paths.length === 1 ? `Move "${paths[0].split('/').at(-1)}"` : `Move ${paths.length} files`} foot={<><Cancel /><Btn busy={isLoading} onClick={() => go(true)}>Copy</Btn><Btn kind="sun" busy={isLoading} onClick={() => go(false)}>Move</Btn></>}><Field label="To which video?"><select className="input" data-first value={video} onChange={e => setVideo(e.target.value)}>{videos?.map(v => <option key={v._id} value={v._id}>{v.title} ({v.slug})</option>)}</select></Field><Field label="Folder inside it"><select className="input" value={dir} onChange={e => setDir(e.target.value)}>{dirs.map(d => <option key={d} value={d}>{d || 'main folder of the video'}</option>)}</select></Field></Box>;
 }
-function Confirm({ id, title, text, button, bad }: { id: string; title: string; text: string; button: string; bad?: boolean }) {
-  const send = useSend(); useEffect(() => () => answer(id, null), [id]); return <Box title={title} foot={<><Cancel /><Btn kind={bad ? 'bad full' : 'sun'} data-first onClick={() => { answer(id, 'yes'); send(close()); }}>{button}</Btn></>}><p className="soft" style={{ fontSize: 16 }}>{text}</p></Box>;
+function Confirm({ id, title, text, button, other, bad }: { id: string; title: string; text: string; button: string; other?: string; bad?: boolean }) {
+  const send = useSend(); useEffect(() => () => answer(id, null), [id]); return <Box title={title} foot={<><Cancel />{other ? <Btn onClick={() => { answer(id, 'other'); send(close()); }}>{other}</Btn> : null}<Btn kind={bad ? 'bad full' : 'sun'} data-first onClick={() => { answer(id, 'yes'); send(close()); }}>{button}</Btn></>}><p className="soft" style={{ fontSize: 16 }}>{text}</p></Box>;
 }
 function Ask({ id, title, text, label, value: v0, button, area }: { id: string; title: string; text?: string; label: string; value: string; button: string; area?: boolean }) {
   const [v, setV] = useState(v0), send = useSend(); useEffect(() => () => answer(id, null), [id]); const save = () => { if (v.trim()) { answer(id, v.trim()); send(close()); } };
   return <Box title={title} onSubmit={save} foot={<><Cancel /><Btn type="submit" kind="sun" disabled={!v.trim()}>{button}</Btn></>}>{text ? <p className="soft">{text}</p> : null}<Field label={label}>{area ? <textarea className="input" data-first value={v} onChange={e => setV(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && e.ctrlKey) save(); }} /> : <input className="input" data-first value={v} onChange={e => setV(e.target.value)} onFocus={e => e.target.select()} />}</Field></Box>;
 }
-export const KEYS: [string, string][] = [['Ctrl K', 'Find anything'], ['Space', 'Play or pause'], ['← →', '5 seconds back or on'], [', .', 'One picture back or on'], ['N', 'Note at this second'], ['F', 'Full screen'], ['M', 'Sound off or on'], ['Ctrl S', 'Save a text'], ['?', 'All keys']];
+export const KEYS: [string, string][] = [['Ctrl K', 'Find anything'], ['Space', 'Play or pause'], ['← →', '5 seconds back or on'], [', .', 'One picture back or on'], ['N', 'Note at this second'], ['F', 'Full screen'], ['M', 'Sound off or on'], ['Ctrl S', 'Save a text'], ['G B', 'A voice is good or not good'], ['H', 'Explain this page'], ['?', 'All keys']];
 function Keys() { const go = useNavigate(), send = useSend(); return <Box title="Keys" icon={<Keyboard size={22} />} foot={<Btn icon={<CircleHelp size={17} />} onClick={() => { send(close()); void go('/guide'); }}>Open the guide</Btn>}><dl className="keys">{KEYS.map(([k, t]) => <div key={k}><dt>{k.split(' ').map(x => <kbd key={x}>{x}</kbd>)}</dt><dd>{t}</dd></div>)}</dl></Box>; }
 export function Dialogs() {
   const d = useApp(s => s.ui.dialog); if (!d) return null;
   switch (d.name) {
-    case 'video': return <NewVideo {...d} />; case 'idea': return <IdeaBox {...d} />; case 'channel': return <NewChannel />; case 'upload': return <Upload {...d} />; case 'move': return <Move {...d} />; case 'confirm': return <Confirm key={d.id} {...d} />; case 'ask': return <Ask key={d.id} {...d} />; case 'keys': return <Keys />; default: return null;
+    case 'video': return <NewVideo {...d} />; case 'idea': return <IdeaBox {...d} />; case 'channel': return <NewChannel />; case 'upload': return <Upload {...d} />; case 'move': return <Move {...d} />; case 'confirm': return <Confirm key={d.id} {...d} />; case 'ask': return <Ask key={d.id} {...d} />; case 'keys': return <Keys />; case 'help': return <Suspense fallback={null}><Help /></Suspense>; case 'voice': return <Suspense fallback={null}><VoiceBox key={`${d.who} ${d.tool}`} {...d} /></Suspense>; case 'word': return <Suspense fallback={null}><WordBox key={`${d.line} ${d.word}`} {...d} /></Suspense>; default: return null;
   }
 }
 /** What the "+ New" button offers. */

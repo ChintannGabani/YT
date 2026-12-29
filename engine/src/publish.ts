@@ -1,9 +1,11 @@
 // Approvals, notes, captions file, thumbnail and the upload folder.
 import fs from 'node:fs';
 import path from 'node:path';
+import { SKILLS } from './channel.ts';
 import type { Film } from './film.ts';
 import type { Timeline } from './types.ts';
 import { makeRenderer } from './drawing.ts';
+import { voiceSources } from './takes.ts';
 import { mouthSource } from './voice.ts';
 import { captionPages, drawThumbText } from './text.ts';
 import { newCanvas, resetCtx } from './draw.ts';
@@ -44,6 +46,7 @@ export function exportFilm(film: Film, tl: Timeline, video: string): string {
   fs.copyFileSync(video, path.join(dir, `${film.name}.mp4`)); fs.writeFileSync(path.join(dir, `${film.name}.hi.srt`), '\ufeff' + srt(film, tl)); thumbnail(film, tl, path.join(dir, 'thumbnail.jpg'));
   fs.writeFileSync(path.join(dir, 'youtube.txt'), '\ufeff' + [`TITLE\n${y.title ?? film.spec.title}`, `DESCRIPTION\n${y.description ?? film.spec.logline ?? ''}${chapters.length ? `\n\n${chapters.map((c, i) => `${i ? fmtTime(c.t).replace(/\.\d$/, '') : '0:00'} ${c.n}`).join('\n')}` : ''}`, `TAGS\n${(y.tags ?? []).join(', ')}`,
     'BEFORE YOU PRESS PUBLISH\n- Watch the whole video once with headphones.\n- YouTube asks if the video has "altered or synthetic" realistic content. A drawn cartoon normally does not need it, but read the question and answer honestly.\n- "Made for kids": say yes only if the film is really aimed at children. It turns off comments and personal ads.\n- Upload the .srt file under Subtitles > Hindi.'].join('\n\n') + '\n', 'utf8');
-  writeJson(path.join(dir, 'rights.json'), { film: film.spec.title, made: new Date().toISOString(), filmFiles: film.spec.rights ?? [], engine: readJson(path.join(ROOT, 'settings', 'rights.json')), recordedByYou: tl.lines.filter(l => l.recorded).map(l => l.id) });
+  const own = new Set(fs.existsSync(film.paths.recorded) ? fs.readdirSync(film.paths.recorded).map(f => path.parse(f).name) : []);
+  writeJson(path.join(dir, 'rights.json'), { film: film.spec.title, made: new Date().toISOString(), filmFiles: film.spec.rights ?? [], engine: readJson(path.join(ROOT, 'settings', 'rights.json')), voices: voiceSources(film.dir, SKILLS), recordedByYou: tl.lines.filter(l => own.has(l.id)).map(l => l.id) });
   return dir;
 }

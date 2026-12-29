@@ -49,7 +49,7 @@ Seen as weak: the burst with "रुको!" goes over the top edge of the safe 
 | **Sarvam Bulbul** (Indian company) | ₹2 for 1,000 letters (v4 Flash), ₹3 (v3). **₹100 free at the start** | **Yes, also with the free credit** ([their page](https://docs.sarvam.ai/api/getting-started/commercial-licensing), it names v3) | 37 voices in v3 and more than 200 in v4. They call `varun` (v3) "deep, dramatic", for suspense |
 | ElevenLabs | from about $5 to $6 a month | only on a paid plan | Known for feeling. Its Hindi was not compared here |
 | Google Cloud Chirp 3 HD | 1 million letters a month free, card needed | yes | Not heard yet |
-| Kokoro (now) | free | yes | Clear, not much feeling |
+| Kokoro (removed on 29 December 2026) | free | yes | Clear, not much feeling |
 
 *Calculation:* `aakhri-laltain` (1 min 6 s) has about 530 spoken letters. That is less than ₹2 a film before tax, so ₹100 is enough for about 60 films of that length if no line is made twice.
 

@@ -10,7 +10,7 @@ import { useMenu } from '../ui/menu.tsx';
 import { StepBtn, setStage, stepOf, videoItems } from '../video/actions.tsx';
 
 /** The rest of the way hangs loose, the part that is done is pulled tight. */
-function Track({ at, from, color, label, onMove }: { at: number; from: number; color: string; label: string; onMove: (i: number) => void }) {
+export function Track({ at, from, color, label, onMove }: { at: number; from: number; color: string; label: string; onMove: (i: number) => void }) {
   const box = useRef<HTMLDivElement>(null), [drag, setDrag] = useState<number | null>(null), pos = drag ?? at * 25, near = Math.max(from, Math.min(4, Math.round(pos / 25))), part = (e: React.PointerEvent) => { const b = box.current!.getBoundingClientRect(); return Math.max(from * 25, Math.min(100, ((e.clientX - b.left) / b.width) * 100)); };
   return <div ref={box} className={cx('track', color, drag !== null && 'drag')}><svg viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d={`M${pos} 12${Array.from({ length: Math.max(0, Math.round((100 - pos) / 6.25)) }, (_, i) => { const a = pos + i * 6.25, b = Math.min(100, a + 6.25); return `Q${(a + b) / 2} ${i % 2 ? 4 : 20} ${b} 12`; }).join('')}`} className="loose" /><path d={`M0 12H${pos}`} className="tight" /></svg>
     {STAGES.map((s, i) => <button key={s} type="button" tabIndex={-1} className={cx('stop', i < pos / 25 && 'done', drag !== null && i === near && 'near')} style={{ left: `${i * 25}%` }} title={i < from ? STAGE_NAME[s] : `Move to "${STAGE_NAME[s]}"`} disabled={i < from || i === at} onClick={() => onMove(i)} />)}

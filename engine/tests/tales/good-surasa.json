@@ -1,0 +1,820 @@
+{
+ "name": "good-surasa",
+ "about": "Gods: the big mouth in the sea, told after Valmiki. Respect, one question to the last minute.",
+ "expect": "good",
+ "weak": [],
+ "stops": [],
+ "card": {
+  "title": "समुद्र के बीच एक मुँह",
+  "genre": "divine",
+  "strange": "समुद्र के बीच एक मुँह खुला है, जो हनुमान जी के साथ-साथ बड़ा होता जाता है।",
+  "question": "हनुमान जी उस मुँह से कैसे निकलेंगे, जो उनके साथ बढ़ता है?",
+  "stake": {
+   "who": "माता सीता",
+   "loses": "उन्हें खोजने वाला एक ही दूत, और फिर अपनी जान",
+   "until": "रावण के दिए समय तक, बस दो महीने"
+  },
+  "truth": "हनुमान जी अचानक अँगूठे जितने छोटे हो गए, मुँह में गए और तुरंत बाहर आ गए। वरदान भी सच रहा।",
+  "why": "देवता हनुमान जी का बल और बुद्धि देखना चाहते थे, इसलिए उन्होंने नागमाता सुरसा को भेजा।",
+  "feeling": "भक्ति, और मन में मुस्कान",
+  "people": [
+   {
+    "id": "hanuman",
+    "name": "हनुमान जी",
+    "role": "श्री राम के दूत"
+   },
+   {
+    "id": "surasa",
+    "name": "सुरसा",
+    "role": "नागों की माता"
+   }
+  ],
+  "clues": [
+   {
+    "id": "boon",
+    "text": "वरदान में सिर्फ़ मुँह के अंदर आने की बात है"
+   }
+  ],
+  "simpler": [
+   {
+    "answer": "मुँह के ऊपर से या बगल से उड़ जाएँ, या लड़कर निकल जाएँ",
+    "closed": "मेरे मुँह में आए बिना… कोई आगे नहीं जा सकता"
+   },
+   {
+    "answer": "पहले ही छोटे हो जाएँ",
+    "closed": "अब हनुमान जी को क्रोध आ गया"
+   }
+  ],
+  "special": {
+   "book": "वाल्मीकि रामायण, सुंदर कांड, पहला सर्ग। छोटी मछली हमारी है, किताब में नहीं।",
+   "eyes": "एक छोटी मछली, जो नीचे से सब देखती है और डरती है"
+  },
+  "sources": [
+   {
+    "work": "वाल्मीकि रामायण, सुंदर कांड, सर्ग 1, श्लोक 145 से 151",
+    "link": "https://www.valmikiramayan.net/utf8/sundara/sarga1/sundararoman1.htm",
+    "words": "Thereafter, Devas together with Gandharvas, Siddhas and great sages spoke thus to Surasa, the mother of Nagas",
+    "shows": "देवताओं ने नागमाता सुरसा को भेजा"
+   },
+   {
+    "work": "वाल्मीकि रामायण, सुंदर कांड, सर्ग 1, श्लोक 151 से 156",
+    "link": "https://www.valmikiramayan.net/utf8/sundara/sarga1/sundararoman1.htm",
+    "words": "You have been given by Devas as my food. I will eat you. Enter inside my mouth.",
+    "shows": "सुरसा की बात, और हनुमान जी का लौटकर आने का वचन"
+   },
+   {
+    "work": "वाल्मीकि रामायण, सुंदर कांड, सर्ग 1, श्लोक 159 से 166",
+    "link": "https://www.valmikiramayan.net/utf8/sundara/sarga1/sundararoman1.htm",
+    "words": "You are bound to go only after entering my mouth. This boon had been given to me long ago by Brahma.",
+    "shows": "ब्रह्मा जी का वरदान, और दस से नब्बे योजन तक"
+   },
+   {
+    "work": "वाल्मीकि रामायण, सुंदर कांड, सर्ग 1, श्लोक 167 से 171",
+    "link": "https://www.valmikiramayan.net/utf8/sundara/sarga1/sundararoman1.htm",
+    "words": "greatly reduced His own body and became the size of a thumb",
+    "shows": "अँगूठे जितने छोटे होकर अंदर गए और बाहर आए"
+   },
+   {
+    "work": "वाल्मीकि रामायण, सुंदर कांड, सर्ग 1, श्लोक 171 और 172",
+    "link": "https://www.valmikiramayan.net/utf8/sundara/sarga1/sundararoman1.htm",
+    "words": "Go according to your comfort to achieve the desired task. Bring Seetha together with the great Sri Rama.",
+    "shows": "सुरसा का आशीर्वाद"
+   },
+   {
+    "work": "वाल्मीकि रामायण, सुंदर कांड, सर्ग 1, श्लोक 182 से 186",
+    "link": "https://www.valmikiramayan.net/utf8/sundara/sarga1/sundararoman1.htm",
+    "words": "A demoness by the name of Simhika with the power to assume desired form, saw Hanuma flying",
+    "shows": "आगे परछाईं पकड़ने वाली सिंहिका"
+   },
+   {
+    "work": "वाल्मीकि रामायण, सुंदर कांड, सर्ग 22, श्लोक 8 और 9",
+    "link": "https://www.valmikiramayan.net/utf8/sundara/sarga22/sundararoman22.htm",
+    "words": "Whatever limit has been made by me to you, those two months are protectable to me.",
+    "shows": "रावण का दिया समय, बस दो महीने बचे"
+   }
+  ]
+ },
+ "map": {
+  "main": "how",
+  "questions": [
+   {
+    "id": "how",
+    "text": "उस मुँह से कैसे निकलेंगे?"
+   },
+   {
+    "id": "who",
+    "text": "देवता श्री राम के दूत को भोजन क्यों बनाएँगे?"
+   }
+  ],
+  "beats": [
+   {
+    "part": "hook",
+    "change": "समुद्र के बीच मुँह खुला",
+    "kind": "question",
+    "opens": [
+     "how",
+     "who"
+    ],
+    "closes": [],
+    "tools": [
+     "danger"
+    ]
+   },
+   {
+    "part": "talk",
+    "change": "वो लौटकर आने का वचन देते हैं",
+    "kind": "clue",
+    "opens": [],
+    "closes": [],
+    "tools": [
+     "heart"
+    ]
+   },
+   {
+    "part": "boon",
+    "change": "बिना मुँह में गए कोई नहीं जा सकता",
+    "kind": "danger",
+    "opens": [],
+    "closes": [],
+    "tools": [
+     "exits"
+    ]
+   },
+   {
+    "part": "grow",
+    "change": "हनुमान जी को क्रोध आया, वो बढ़ते गए, पर मुँह भी बढ़ता गया",
+    "kind": "turn",
+    "opens": [],
+    "closes": [],
+    "tools": [
+     "yesbut"
+    ]
+   },
+   {
+    "part": "calm",
+    "change": "वो क्रोध छोड़कर मुँह को ध्यान से देखते हैं",
+    "kind": "breath",
+    "opens": [],
+    "closes": [],
+    "tools": [
+     "breath"
+    ]
+   },
+   {
+    "part": "small",
+    "change": "छोटे होकर निकल गए",
+    "kind": "answer",
+    "opens": [],
+    "closes": [
+     "how"
+    ],
+    "tools": [
+     "flip"
+    ]
+   },
+   {
+    "part": "sent",
+    "change": "सुरसा को देवताओं ने भेजा था",
+    "kind": "turn",
+    "opens": [],
+    "closes": [
+     "who"
+    ],
+    "tools": [
+     "flip",
+     "heart"
+    ]
+   }
+  ]
+ },
+ "titles": {
+  "titles": [
+   {
+    "text": "वो मुँह, जो हनुमान जी के साथ बढ़ता गया"
+   },
+   {
+    "text": "सुरसा ने हनुमान जी का रास्ता क्यों रोका?"
+   },
+   {
+    "text": "समुद्र के बीच एक मुँह"
+   }
+  ],
+  "chosen": 0,
+  "thumbs": [
+   {
+    "picture": "पहली तस्वीर",
+    "words": "-"
+   }
+  ],
+  "chosenThumb": 0,
+  "promise": {
+   "text": "वो मुँह, जो हनुमान जी के साथ बढ़ता गया",
+   "shown": "hook",
+   "answered": "small"
+  }
+ },
+ "script": [
+  "# वो मुँह, जो हनुमान जी के साथ बढ़ता गया",
+  "## hook · समुद्र के बीच",
+  "> नीला समुद्र, ऊपर हनुमान जी, सामने एक विशाल मुँह",
+  "**कथावाचक:** समुद्र के बीच… एक मुँह खुला था।",
+  "**सुरसा:** देवताओं ने तुम्हें मेरा भोजन बनाया है। आओ, अंदर आओ।",
+  "**कथावाचक:** पर देवता… श्री राम के दूत को भोजन क्यों बनाएँगे?",
+  "**कथावाचक:** और जो मुँह उनके साथ-साथ बढ़ता जाए… उससे वो निकलेंगे कैसे?",
+  "## talk · एक वचन",
+  "**कथावाचक:** माता सीता रावण की क़ैद में थीं। रावण का दिया समय… बस दो महीने बचा था।",
+  "**कथावाचक:** और श्री राम को पता भी नहीं था कि वो कहाँ हैं।",
+  "**कथावाचक:** हनुमान जी यहाँ रुक गए… तो ख़बर कौन देगा?",
+  "**हनुमान जी:** माता, पहले मुझे सीता जी को खोज लेने दीजिए।",
+  "**हनुमान जी:** श्री राम को ख़बर दे दूँ। फिर मैं ख़ुद आपके मुँह में आ जाऊँगा। वचन देता हूँ।",
+  "**कथावाचक:** सोचिए। वो लौटकर भोजन बनने का वचन दे रहे थे।",
+  "## boon · वरदान",
+  "**सुरसा:** नहीं। मुझे ब्रह्मा जी का वरदान है।",
+  "<!-- clue: boon -->",
+  "**सुरसा:** मेरे मुँह में आए बिना… कोई आगे नहीं जा सकता।",
+  "**कथावाचक:** उन्हें आगे जाना ही था। और आगे… मुँह था।",
+  "## grow · बढ़ता मुँह",
+  "**हनुमान जी:** तो मुँह इतना बड़ा कीजिए, जिसमें मैं समा सकूँ।",
+  "**कथावाचक:** अब हनुमान जी को क्रोध आ गया। वो दस योजन के हो गए।",
+  "**कथावाचक:** सुरसा ने मुँह… बीस योजन का कर लिया।",
+  "**कथावाचक:** वो तीस हुए, मुँह चालीस। वो पचास हुए, मुँह साठ।",
+  "**सुरसा:** और बड़े हो जाओ। मेरा मुँह छोटा नहीं पड़ेगा।",
+  "**कथावाचक:** वो नब्बे योजन के हो गए। और वो मुँह… अब भी खुला था।",
+  "<!-- like -->",
+  "**कथावाचक:** अगर ये कथा आपकी दादी ने भी सुनाई थी, तो उनके नाम एक लाइक।",
+  "## calm · एक मछली",
+  "> लहर के नीचे एक छोटी मछली ऊपर देख रही है",
+  "**कथावाचक:** नीचे एक छोटी-सी मछली सब देख रही थी। डर के मारे हिली तक नहीं।",
+  "**कथावाचक:** हनुमान जी ने उस खुले मुँह को ध्यान से देखा।",
+  "**कथावाचक:** इस बार क्रोध नहीं… बुद्धि।",
+  "## small · अँगूठे जितने",
+  "<!-- answer -->",
+  "**कथावाचक:** अगले पल वो अँगूठे जितने छोटे हो गए।",
+  "**कथावाचक:** मुँह के अंदर गए। और पलक झपकते ही… बाहर।",
+  "**हनुमान जी:** माता, मैं आपके मुँह में आ गया। आपका वरदान भी सच रहा।",
+  "**कथावाचक:** वरदान में बस अंदर आने की बात थी। अंदर रहने की नहीं।",
+  "## sent · असली रूप",
+  "**कथावाचक:** अब वो भयानक रूप मिट गया। सामने… नागों की माता खड़ी थीं।",
+  "**कथावाचक:** तो क्या देवताओं ने सच में उन्हें भोजन बनाया था? नहीं।",
+  "**कथावाचक:** देवताओं ने ही सुरसा को भेजा था। परीक्षा लेने।",
+  "**कथावाचक:** उन्हें हनुमान जी का बल देखना था। और बुद्धि भी।",
+  "**सुरसा:** जाओ, सौम्य। सीता जी को श्री राम से मिला दो।",
+  "**कथावाचक:** जो नब्बे योजन का होकर नहीं हुआ… वो छोटा होकर हो गया।",
+  "<!-- comment -->",
+  "**कथावाचक:** आप कब झुके… और जीत गए? कमेंट में बताइए।",
+  "**कथावाचक:** ये कथा वाल्मीकि रामायण से है। सुंदर कांड, पहला सर्ग।",
+  "<!-- bridge -->",
+  "**कथावाचक:** और आगे समुद्र में एक और थी… जो परछाईं पकड़ लेती थी।"
+ ],
+ "eyes": {
+  "reader": {
+   "time": "2026-12-29T12:00:00.000Z",
+   "mark": "e7a172441c9c88be",
+   "big": {
+    "q": "How will Hanuman get past a mouth that grows as he grows?",
+    "from": 5,
+    "to": 27
+   },
+   "questions": [
+    {
+     "q": "Why would the gods make Shri Ram's messenger into food?",
+     "from": 4,
+     "to": 32
+    },
+    {
+     "q": "Will Shri Ram learn where Sita is before her time ends?",
+     "from": 6,
+     "to": 0
+    },
+    {
+     "q": "Will Sursa let him go on his promise to come back?",
+     "from": 10,
+     "to": 12
+    },
+    {
+     "q": "What will he do with his wit, now that growing has not worked?",
+     "from": 25,
+     "to": 26
+    },
+    {
+     "q": "Who is the other one in the sea that catches shadows?",
+     "from": 38,
+     "to": 0
+    }
+   ],
+   "stake": {
+    "who": "माता सीता",
+    "loses": "Ram may not get news of where she is, if Hanuman stops here",
+    "until": "two months, the time Ravan gave",
+    "at": 8
+   },
+   "parts": [
+    {
+     "part": "hook",
+     "kind": "question",
+     "new": "A huge mouth calls Hanuman in as food and may grow with him",
+     "at": 5,
+     "from": 0
+    },
+    {
+     "part": "talk",
+     "kind": "heart",
+     "new": "Sita has little time, and Hanuman promises to come back and be eaten",
+     "at": 10,
+     "from": 20.3
+    },
+    {
+     "part": "boon",
+     "kind": "danger",
+     "new": "Nobody can go ahead without entering her mouth",
+     "at": 13,
+     "from": 55.4
+    },
+    {
+     "part": "grow",
+     "kind": "danger",
+     "new": "He grows to ninety yojan, but the mouth is still open around him",
+     "at": 20,
+     "from": 68.6
+    },
+    {
+     "part": "calm",
+     "kind": "breath",
+     "new": "He stops using anger and starts using his wit",
+     "at": 25,
+     "from": 105.5
+    },
+    {
+     "part": "small",
+     "kind": "answer",
+     "new": "He turns tiny, goes in and out, and the boon stays true",
+     "at": 27,
+     "from": 121
+    },
+    {
+     "part": "sent",
+     "kind": "turn",
+     "new": "The gods sent Sursa as a test, and she lets him go",
+     "at": 32,
+     "from": 141
+    }
+   ],
+   "turns": [
+    {
+     "at": 27,
+     "was": "He must grow bigger to beat the mouth",
+     "is": "He gets through by becoming very small"
+    },
+    {
+     "at": 31,
+     "was": "The gods had made him her food",
+     "is": "No, the gods sent her to test him"
+    }
+   ],
+   "reason": {
+    "why": "The gods wanted to see Hanuman's strength and wit",
+    "at": 33
+   },
+   "names": [
+    "हनुमान जी",
+    "सुरसा",
+    "सीता",
+    "श्री राम"
+   ],
+   "twice": [],
+   "plan": {
+    "big": "yes",
+    "stake": "yes",
+    "reason": "yes",
+    "title": {
+     "shown": 5,
+     "answered": 27
+    },
+    "turns": [
+     {
+      "part": "grow",
+      "felt": "yes"
+     },
+     {
+      "part": "sent",
+      "felt": "yes"
+     }
+    ],
+    "clues": [
+     {
+      "id": "boon",
+      "at": 13
+     }
+    ],
+    "lost": "",
+    "idea": ""
+   },
+   "times": [
+    0,
+    0.7,
+    4.4,
+    9.3,
+    14.3,
+    20.3,
+    27.9,
+    33.6,
+    38.2,
+    42.7,
+    50.5,
+    55.4,
+    58.9,
+    64,
+    68.6,
+    73,
+    79.2,
+    83.3,
+    88.2,
+    92.6,
+    99,
+    105.5,
+    106.2,
+    113.3,
+    118.1,
+    121,
+    125,
+    129.6,
+    135.3,
+    141,
+    146.9,
+    152.2,
+    156.6,
+    161.5,
+    166.3,
+    172.2,
+    176.9,
+    181.7
+   ],
+   "seconds": 187.6
+  },
+  "sources": {
+   "time": "2026-12-29T12:00:00.000Z",
+   "mark": "e7a172441c9c88be",
+   "opened": [
+    {
+     "id": "s1",
+     "work": "वाल्मीकि रामायण, सुंदर कांड, सर्ग 1, श्लोक 145 से 151",
+     "link": "https://www.valmikiramayan.net/utf8/sundara/sarga1/sundararoman1.htm"
+    },
+    {
+     "id": "s2",
+     "work": "वाल्मीकि रामायण, सुंदर कांड, सर्ग 1, श्लोक 151 से 156",
+     "link": "https://www.valmikiramayan.net/utf8/sundara/sarga1/sundararoman1.htm"
+    },
+    {
+     "id": "s3",
+     "work": "वाल्मीकि रामायण, सुंदर कांड, सर्ग 1, श्लोक 159 से 166",
+     "link": "https://www.valmikiramayan.net/utf8/sundara/sarga1/sundararoman1.htm"
+    },
+    {
+     "id": "s4",
+     "work": "वाल्मीकि रामायण, सुंदर कांड, सर्ग 1, श्लोक 167 से 171",
+     "link": "https://www.valmikiramayan.net/utf8/sundara/sarga1/sundararoman1.htm"
+    },
+    {
+     "id": "s5",
+     "work": "वाल्मीकि रामायण, सुंदर कांड, सर्ग 1, श्लोक 171 और 172",
+     "link": "https://www.valmikiramayan.net/utf8/sundara/sarga1/sundararoman1.htm"
+    },
+    {
+     "id": "s6",
+     "work": "वाल्मीकि रामायण, सुंदर कांड, सर्ग 1, श्लोक 182 से 186",
+     "link": "https://www.valmikiramayan.net/utf8/sundara/sarga1/sundararoman1.htm"
+    },
+    {
+     "id": "s7",
+     "work": "वाल्मीकि रामायण, सुंदर कांड, सर्ग 22, श्लोक 8 और 9",
+     "link": "https://www.valmikiramayan.net/utf8/sundara/sarga22/sundararoman22.htm"
+    }
+   ],
+   "claims": [
+    {
+     "n": 7,
+     "says": "श्री राम को पता नहीं था कि सीता जी कहाँ हैं",
+     "state": "unknown",
+     "source": "",
+     "why": "No given place says this; it fits Kishkindha Kanda 4.7, where Sugriva does not know Ravana's home, so add that place to the sources.",
+     "repair": "",
+     "part": "talk",
+     "line": "और श्री राम को पता भी नहीं था कि वो कहाँ हैं।"
+    },
+    {
+     "n": 3,
+     "says": "सुरसा कहती हैं: देवताओं ने तुम्हें मेरा भोजन बनाया है, अंदर आओ",
+     "state": "right",
+     "source": "s2",
+     "why": "Verse 151 has these words.",
+     "repair": "",
+     "part": "hook",
+     "line": "देवताओं ने तुम्हें मेरा भोजन बनाया है। आओ, अंदर आओ।"
+    },
+    {
+     "n": 6,
+     "says": "सीता जी रावण की क़ैद में थीं, दो महीने बचे थे",
+     "state": "right",
+     "source": "s7",
+     "why": "Sarga 22, verses 8 and 9 give two months; this is not from sarga 1.",
+     "repair": "",
+     "part": "talk",
+     "line": "माता सीता रावण की क़ैद में थीं। रावण का दिया समय… बस दो महीने बचा था।"
+    },
+    {
+     "n": 10,
+     "says": "सीता जी को देखकर और राम जी को ख़बर देकर मुँह में आने का वचन",
+     "state": "right",
+     "source": "s2",
+     "why": "Verse 156 has this promise.",
+     "repair": "",
+     "part": "talk",
+     "line": "श्री राम को ख़बर दे दूँ। फिर मैं ख़ुद आपके मुँह में आ जाऊँगा। वचन देता हूँ।"
+    },
+    {
+     "n": 12,
+     "says": "सुरसा को ब्रह्मा जी का वरदान है",
+     "state": "right",
+     "source": "s3",
+     "why": "Verse 159 says Brahma (dhatra) gave the boon long ago.",
+     "repair": "",
+     "part": "boon",
+     "line": "नहीं। मुझे ब्रह्मा जी का वरदान है।"
+    },
+    {
+     "n": 13,
+     "says": "मुँह में आए बिना कोई आगे नहीं जा सकता",
+     "state": "right",
+     "source": "s3",
+     "why": "Verses 157 and 159 together say this.",
+     "repair": "",
+     "part": "boon",
+     "line": "मेरे मुँह में आए बिना… कोई आगे नहीं जा सकता।"
+    },
+    {
+     "n": 15,
+     "says": "हनुमान जी कहते हैं: मुँह इतना बड़ा करो कि मैं समा सकूँ",
+     "state": "right",
+     "source": "s3",
+     "why": "The Sanskrit of verse 160 says it; the English there leaves it out.",
+     "repair": "",
+     "part": "grow",
+     "line": "तो मुँह इतना बड़ा कीजिए, जिसमें मैं समा सकूँ।"
+    },
+    {
+     "n": 16,
+     "says": "हनुमान जी को क्रोध आया, वो दस योजन के हुए",
+     "state": "right",
+     "source": "s3",
+     "why": "Verse 160 gives the anger and the ten yojanas.",
+     "repair": "",
+     "part": "grow",
+     "line": "अब हनुमान जी को क्रोध आ गया। वो दस योजन के हो गए।"
+    },
+    {
+     "n": 17,
+     "says": "सुरसा ने मुँह बीस योजन का किया",
+     "state": "right",
+     "source": "s3",
+     "why": "Verse 162 says twenty yojanas.",
+     "repair": "",
+     "part": "grow",
+     "line": "सुरसा ने मुँह… बीस योजन का कर लिया।"
+    },
+    {
+     "n": 18,
+     "says": "तीस, चालीस, पचास, साठ योजन",
+     "state": "right",
+     "source": "s3",
+     "why": "Verses 163 to 165 give the same numbers in the same order.",
+     "repair": "",
+     "part": "grow",
+     "line": "वो तीस हुए, मुँह चालीस। वो पचास हुए, मुँह साठ।"
+    },
+    {
+     "n": 20,
+     "says": "हनुमान जी नब्बे योजन के हुए, मुँह खुला था",
+     "state": "right",
+     "source": "s4",
+     "why": "Verses 166 and 167 say ninety yojanas and an open mouth.",
+     "repair": "",
+     "part": "grow",
+     "line": "वो नब्बे योजन के हो गए। और वो मुँह… अब भी खुला था।"
+    },
+    {
+     "n": 25,
+     "says": "इस बार क्रोध नहीं, बुद्धि",
+     "state": "right",
+     "source": "s4",
+     "why": "Verse 167 calls him very wise (subuddhiman) here and names no anger.",
+     "repair": "",
+     "part": "calm",
+     "line": "इस बार क्रोध नहीं… बुद्धि।"
+    },
+    {
+     "n": 26,
+     "says": "वो अँगूठे जितने छोटे हो गए",
+     "state": "right",
+     "source": "s4",
+     "why": "Verse 167 says the size of a thumb.",
+     "repair": "",
+     "part": "small",
+     "line": "अगले पल वो अँगूठे जितने छोटे हो गए।"
+    },
+    {
+     "n": 27,
+     "says": "मुँह के अंदर गए और तुरंत बाहर आए",
+     "state": "right",
+     "source": "s4",
+     "why": "Verse 168 says he went in quickly and came out.",
+     "repair": "",
+     "part": "small",
+     "line": "मुँह के अंदर गए। और पलक झपकते ही… बाहर।"
+    },
+    {
+     "n": 28,
+     "says": "मैं मुँह में आ गया, आपका वरदान सच रहा",
+     "state": "right",
+     "source": "s4",
+     "why": "Verse 169 says this; there he calls her Dakshayani, not Mata, but the sense is the same.",
+     "repair": "",
+     "part": "small",
+     "line": "माता, मैं आपके मुँह में आ गया। आपका वरदान भी सच रहा।"
+    },
+    {
+     "n": 29,
+     "says": "वरदान में बस अंदर आने की बात थी, रहने की नहीं",
+     "state": "right",
+     "source": "s3",
+     "why": "Verse 159 says only: enter my mouth, then go.",
+     "repair": "",
+     "part": "small",
+     "line": "वरदान में बस अंदर आने की बात थी। अंदर रहने की नहीं।"
+    },
+    {
+     "n": 30,
+     "says": "भयानक रूप मिटा, सामने नागों की माता थीं",
+     "state": "right",
+     "source": "s4",
+     "why": "Verse 170 gives her own form; verse 158 in s3 calls her mother of the Nagas.",
+     "repair": "",
+     "part": "sent",
+     "line": "अब वो भयानक रूप मिट गया। सामने… नागों की माता खड़ी थीं।"
+    },
+    {
+     "n": 31,
+     "says": "देवताओं ने सच में उन्हें भोजन नहीं बनाया था",
+     "state": "right",
+     "source": "s1",
+     "why": "In verses 146 to 148 the gods ask only for a short obstacle and a test.",
+     "repair": "",
+     "part": "sent",
+     "line": "तो क्या देवताओं ने सच में उन्हें भोजन बनाया था? नहीं।"
+    },
+    {
+     "n": 32,
+     "says": "देवताओं ने ही सुरसा को परीक्षा लेने भेजा",
+     "state": "right",
+     "source": "s1",
+     "why": "Verses 145 to 148 say this.",
+     "repair": "",
+     "part": "sent",
+     "line": "देवताओं ने ही सुरसा को भेजा था। परीक्षा लेने।"
+    },
+    {
+     "n": 33,
+     "says": "उन्हें हनुमान जी का बल और बुद्धि देखनी थी",
+     "state": "right",
+     "source": "s1",
+     "why": "Verse 148 names strength, courage and clever means (upaya).",
+     "repair": "",
+     "part": "sent",
+     "line": "उन्हें हनुमान जी का बल देखना था। और बुद्धि भी।"
+    },
+    {
+     "n": 34,
+     "says": "सुरसा: जाओ सौम्य, सीता जी को श्री राम से मिला दो",
+     "state": "right",
+     "source": "s5",
+     "why": "Verse 171 has these words.",
+     "repair": "",
+     "part": "sent",
+     "line": "जाओ, सौम्य। सीता जी को श्री राम से मिला दो।"
+    },
+    {
+     "n": 37,
+     "says": "कथा वाल्मीकि रामायण, सुंदर कांड, पहले सर्ग से है",
+     "state": "right",
+     "source": "s1",
+     "why": "The Surasa story is there; only the two months in line 6 come from sarga 22.",
+     "repair": "",
+     "part": "sent",
+     "line": "ये कथा वाल्मीकि रामायण से है। सुंदर कांड, पहला सर्ग।"
+    },
+    {
+     "n": 38,
+     "says": "आगे समुद्र में एक और थी जो परछाईं पकड़ती थी",
+     "state": "right",
+     "source": "s6",
+     "why": "Verses 182 to 187 tell of Simhika, who catches the shadow.",
+     "repair": "",
+     "part": "sent",
+     "line": "और आगे समुद्र में एक और थी… जो परछाईं पकड़ लेती थी।"
+    },
+    {
+     "n": 19,
+     "says": "सुरसा: और बड़े हो जाओ, मेरा मुँह छोटा नहीं पड़ेगा",
+     "state": "ours",
+     "source": "",
+     "why": "These words are not in the verses, but they only say what her growing mouth shows.",
+     "repair": "",
+     "part": "grow",
+     "line": "और बड़े हो जाओ। मेरा मुँह छोटा नहीं पड़ेगा।"
+    },
+    {
+     "n": 23,
+     "says": "एक छोटी मछली डर से सब देख रही थी",
+     "state": "ours",
+     "source": "",
+     "why": "The writer says the fish is added, and it changes nothing.",
+     "repair": "",
+     "part": "calm",
+     "line": "नीचे एक छोटी-सी मछली सब देख रही थी। डर के मारे हिली तक नहीं।"
+    }
+   ],
+   "note": "Yes, it can go online like that: I found nothing wrong, only line 7 needs a source added to your list."
+  },
+  "breaker": {
+   "time": "2026-12-29T12:00:00.000Z",
+   "mark": "e7a172441c9c88be",
+   "holes": [
+    {
+     "part": "grow",
+     "level": "soft",
+     "text": "योजन is never explained. Many viewers do not know how big it is, so 10, 20 and 90 are only numbers.",
+     "repair": "Add one short line after 'दस योजन के हो गए': 'एक योजन… यानी कई कोस।'"
+    },
+    {
+     "part": "sent",
+     "level": "soft",
+     "text": "The comment question says 'झुके', but Hanuman ji did not bow or give in. He became small by his wit. The question does not fit the story.",
+     "repair": "Change it to: 'आप कब छोटे बने… और जीत गए? कमेंट में बताइए।'"
+    }
+   ],
+   "simpler": [
+    {
+     "answer": "मुँह के ऊपर से या बगल से उड़ जाएँ",
+     "closed": "मेरे मुँह में आए बिना… कोई आगे नहीं जा सकता।"
+    },
+    {
+     "answer": "सुरसा से लड़कर निकल जाएँ",
+     "closed": "मेरे मुँह में आए बिना… कोई आगे नहीं जा सकता।"
+    },
+    {
+     "answer": "वापस लौट जाएँ",
+     "closed": "उन्हें आगे जाना ही था।"
+    },
+    {
+     "answer": "पहले ही छोटे हो जाएँ",
+     "closed": "अब हनुमान जी को क्रोध आ गया।"
+    }
+   ],
+   "real": "",
+   "ads": "",
+   "respect": "",
+   "kind": [
+    {
+     "ask": "Are names, family, places and the order of events right by the book that is named?",
+     "ok": true,
+     "part": "",
+     "why": "Names, the sizes, the boon, the thumb size and the blessing follow Sundara Kanda, sarga 1."
+    },
+    {
+     "ask": "Is everything that we added small, and does it change nothing in the holy story?",
+     "ok": true,
+     "part": "",
+     "why": "Only the small fish is added, and it only watches."
+    },
+    {
+     "ask": "Can a believer hear it with a good feeling: no god is made small, no joke about faith, no other faith is put down?",
+     "ok": true,
+     "part": "",
+     "why": "Hanuman ji is wise and polite, Surasa is honoured as a mother, and no faith is put down."
+    },
+    {
+     "ask": "Do we go with one heart, and not only through a list of events?",
+     "ok": true,
+     "part": "",
+     "why": "We stay with Hanuman ji: his worry for Sita ji, his promise, his anger and then his calm."
+    },
+    {
+     "ask": "Is it free of promises like luck, healing or money for watching, liking or sharing?",
+     "ok": true,
+     "part": "",
+     "why": "The like is only in the name of the grandmother, and no luck, healing or money is promised."
+    }
+   ]
+  }
+ }
+}

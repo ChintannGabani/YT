@@ -10,7 +10,7 @@ Everything in this folder goes to GitHub, and the repo is public. A single file 
 |---|---|
 | `voice-test.html` | The same six lines in seven voices, all in one file (ElevenLabs has no sad line yet). Open it in a browser (GitHub only shows the code) |
 | `voice-test-files/` | The same 41 sounds as normal files, one folder for each voice |
-| `voices-28-dec/` | The first samples: Kokoro, Maya 2 from its online demo, and four official samples of the makers |
+| `voices-28-dec/` | The first samples: Maya 2 from its online demo, and four official samples of the makers |
 
 | Voice | Made by | Licence |
 |---|---|---|
@@ -21,7 +21,6 @@ Everything in this folder goes to GitHub, and the repo is public. A single file 
 | Indic-Mio | [SPRING Lab, IIT Madras](https://huggingface.co/SPRINGLab/Indic-Mio) | Apache 2.0 |
 | Higgs TTS 3 | [Boson AI](https://huggingface.co/bosonai/higgs-tts-3-4b) | its own licence: free for tests, and for creators who credit it |
 | ElevenLabs Eleven v4 (added 29 December) | [ElevenLabs](https://elevenlabs.io) | made with elevenlabs.io on the Free plan: only for testing, not for videos that earn |
-| Kokoro | [hexgrad](https://huggingface.co/hexgrad/Kokoro-82M) | Apache 2.0 |
 | Svara, one official sample | [Kenpath](https://huggingface.co/kenpath/svara-tts-v1) | Apache 2.0 |
 
 The results are in [engine/docs/RND.md](../engine/docs/RND.md), section 4b.

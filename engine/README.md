@@ -21,7 +21,7 @@ idea -> film.json (script) -> voice -> timeline -> pictures + sound -> video -> 
 | Main program, timing, camera, characters | Node.js 22 + TypeScript (Node runs the `.ts` files directly, there is no build step) |
 | Drawing | [`@napi-rs/canvas`](https://www.npmjs.com/package/@napi-rs/canvas) (Skia) |
 | Music and sound effects | Music is made in TypeScript code. Effects are made in code or come from public domain recordings (`assets/sounds/`) |
-| Hindi voice | Python 3.12 + [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) |
+| Hindi voice | Three tools, one for each person: Libra and Maya 2 (free, on this computer) and ElevenLabs (paid). Chosen on the website, page "Voices" |
 | Time of every word, clarity check | Python + [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (small model) |
 | Joining picture and sound | FFmpeg |
 | Preview page | Plain HTML, served on your own computer |
@@ -95,7 +95,7 @@ Every line should have a ✓. A line with `!` is only a warning, for example whe
 .\studio review aakhri-diya
 ```
 
-The first run is slow, because it downloads the voice models (about 800 MB, only once). `preview` makes a small, quick video. `review` opens it in your browser, where you can write notes. Press `Ctrl+C` in the terminal to close the review page.
+The first run is slow, because it downloads the model that finds the time of every word (about 460 MB, only once). `preview` makes a small, quick video. `review` opens it in your browser, where you can write notes. Press `Ctrl+C` in the terminal to close the review page.
 
 For the full 1080p video:
 
@@ -144,6 +144,7 @@ The upload folder has the video, Hindi subtitles (`.srt`), a thumbnail, the titl
 | `.\studio check <film>` | checks the script |
 | `.\studio story <film>` | points for the shape of the story |
 | `.\studio stills <film>` | one picture per shot |
+| `.\studio voice <film>` | the lines and their voices. `add` keeps a sound from outside, `use` puts the chosen sounds into the film |
 | `.\studio preview <film>` | quick video. Add `--draft` to skip the voice |
 | `.\studio final <film>` | full quality video |
 | `.\studio review <film>` | opens the review page |
@@ -170,8 +171,8 @@ npm run typecheck
 | `library/` | drawing: characters, props, places, looks, story shapes, the ink style, the map style |
 | `../videos/` | one folder per film, sorted by channel. Three sample story films are included |
 | `../.claude/skills/` | one skill per channel, with its box |
-| `settings/` | style, voices, how names are spoken, rights |
-| `voice/` | Python voice tools |
+| `settings/` | style, the three voice tools and their feelings, how names are spoken, rights |
+| `voice/` | Python: speaks with Libra and Maya 2, finds the time of every word |
 | `assets/fonts/` | Hindi fonts |
 | `tests/` | automatic tests |
 | `docs/ENGINE-GUIDE.md` | **the full guide**: script format, voices, music, how to change things |
@@ -192,7 +193,8 @@ Finished videos, voice files, `node_modules` and `.venv` are not in the repo. Th
 | `The voice tools are not installed` | Do step 4 again |
 | `py` is not recognised | Install Python 3.12 (step 1), then open a new terminal |
 | `Unknown file extension ".ts"` | Node.js is too old. Install version 22.18 or newer |
-| The first voice line takes minutes | Normal. The voice model is loading |
+| `No voice file for … lines` | Make the voices on the website, page "Voices", or use `--draft` |
+| The first voice line takes minutes | Normal. The model that finds the word times is loading |
 | Making the video is slow | Use `preview` while you work. A final wide video takes about 4 minutes per minute of video on a 4-core laptop |
 
 **Linux:** the office PC runs Ubuntu, see [docs/OFFICE-SETUP.md](docs/OFFICE-SETUP.md). The first engine worked there on 24 December, the version of 28 December is not tested there yet. **Mac:** not tested. Use `node src/cli.ts` in place of `.\studio`, and `voice/.venv/bin/python` in place of `voice\.venv\Scripts\python.exe`.
@@ -202,6 +204,5 @@ Finished videos, voice files, `node_modules` and `.venv` are not in the repo. Th
 | Part | Licence |
 |---|---|
 | Noto Sans Devanagari, Tiro Devanagari Hindi, Fraunces, Rozha One, Khand, Kalam (fonts) | SIL Open Font License 1.1 |
-| Kokoro-82M (voice model) | Apache 2.0 |
 
 `settings/rights.json` keeps this list, and every export includes a copy.

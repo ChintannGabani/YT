@@ -1,0 +1,745 @@
+{
+ "name": "good-moon",
+ "about": "Facts: why the moon goes away from us. Every number has a source that was opened.",
+ "expect": "good",
+ "weak": [],
+ "stops": [],
+ "card": {
+  "title": "चाँद हर साल दूर जा रहा है",
+  "genre": "facts",
+  "strange": "धरती चाँद को खींचती है, फिर भी वो हर साल दूर जाता है।",
+  "question": "धरती खींचती है, तो चाँद दूर क्यों जा रहा है?",
+  "stake": {
+   "who": "हम सब",
+   "loses": "पूरा सूर्य ग्रहण",
+   "until": "करोड़ों साल बाद"
+  },
+  "truth": "धरती घूमते हुए ज्वार को आगे ले जाती है, और वही चाँद को थोड़ा ऊपर धकेल देता है।",
+  "why": "हम उस छोटे-से समय में हैं, जब चाँद सूरज को पूरा ढक सकता है। हमारी क़िस्मत अच्छी है।",
+  "feeling": "हैरानी, और आसमान देखने का मन",
+  "people": [
+   {
+    "id": "gudiya",
+    "name": "गुड़िया",
+    "role": "दस साल की, सब पूछती है"
+   }
+  ],
+  "clues": [
+   {
+    "id": "mirror",
+    "text": "चाँद पर छोड़े गए शीशे"
+   }
+  ],
+  "simpler": [
+   {
+    "answer": "कोई नाप ही नहीं सकता",
+    "closed": "रोशनी भेजो, वो लौटे, और समय नाप लो"
+   }
+  ],
+  "special": {
+   "belief": "सब सोचते हैं कि खींचने से चीज़ पास आती है। यहाँ खींचने से ही चाँद दूर जाता है।",
+   "home": "आपका नाख़ून लगभग उतनी ही तेज़ी से बढ़ता है"
+  },
+  "sources": [
+   {
+    "work": "Wikipedia: Moon, System evolution",
+    "link": "https://en.wikipedia.org/wiki/Moon",
+    "words": "the Moon's distance increases by 38 mm (1.5 in) per year (roughly the rate at which human fingernails grow)",
+    "shows": "हर साल लगभग चार सेंटीमीटर, नाख़ून की रफ़्तार, शीशों से नापा गया"
+   },
+   {
+    "work": "Wikipedia: Moon, tidal acceleration",
+    "link": "https://en.wikipedia.org/wiki/Moon",
+    "words": "the solar day was only around 13 hours",
+    "shows": "तीन अरब साल पहले दिन तेरह घंटे का था, धरती धीमी हो रही है"
+   },
+   {
+    "work": "Wikipedia: Moon, eclipses",
+    "link": "https://en.wikipedia.org/wiki/Moon",
+    "words": "the Moon will no longer cover the Sun completely, and total solar eclipses will not occur",
+    "shows": "एक दिन पूरा सूर्य ग्रहण नहीं होगा"
+   },
+   {
+    "work": "NASA Science: Tides",
+    "link": "https://science.nasa.gov/moon/tides/",
+    "words": "Earth's spin carries the tidal bulge forward",
+    "shows": "चाँद पानी को उठाता है, और धरती उसे चाँद से थोड़ा आगे ले जाती है"
+   },
+   {
+    "work": "NASA Science: Moon Facts",
+    "link": "https://science.nasa.gov/moon/facts/",
+    "words": "The Moon is slowly moving away from Earth, getting about an inch farther away each year.",
+    "shows": "चाँद सच में दूर जा रहा है"
+   }
+  ]
+ },
+ "map": {
+  "main": "why",
+  "questions": [
+   {
+    "id": "why",
+    "text": "चाँद दूर क्यों जाता है?"
+   },
+   {
+    "id": "what",
+    "text": "वो अपने साथ क्या ले जाएगा?"
+   },
+   {
+    "id": "know",
+    "text": "पता कैसे चला?"
+   }
+  ],
+  "beats": [
+   {
+    "part": "hook",
+    "change": "चाँद दूर जा रहा है",
+    "kind": "question",
+    "opens": [
+     "why"
+    ],
+    "closes": [],
+    "tools": [
+     "promise"
+    ]
+   },
+   {
+    "part": "lose",
+    "change": "वो कुछ ले जाएगा",
+    "kind": "danger",
+    "opens": [
+     "what",
+     "know"
+    ],
+    "closes": [],
+    "tools": [
+     "clock"
+    ]
+   },
+   {
+    "part": "mirror",
+    "change": "शीशों से नापा गया",
+    "kind": "clue",
+    "opens": [],
+    "closes": [
+     "know"
+    ],
+    "tools": [
+     "next"
+    ]
+   },
+   {
+    "part": "pull",
+    "change": "खींचने से ही दूर जाता है",
+    "kind": "turn",
+    "opens": [],
+    "closes": [],
+    "tools": [
+     "wrong",
+     "flip"
+    ]
+   },
+   {
+    "part": "sea",
+    "change": "ज्वार उसे धकेलता है",
+    "kind": "answer",
+    "opens": [],
+    "closes": [
+     "why"
+    ],
+    "tools": [
+     "next"
+    ]
+   },
+   {
+    "part": "day",
+    "change": "दिन तेरह घंटे का था",
+    "kind": "breath",
+    "opens": [],
+    "closes": [],
+    "tools": [
+     "breath"
+    ]
+   },
+   {
+    "part": "last",
+    "change": "एक दिन पूरा ग्रहण नहीं होगा",
+    "kind": "turn",
+    "opens": [],
+    "closes": [
+     "what"
+    ],
+    "tools": [
+     "flip",
+     "heart"
+    ]
+   }
+  ]
+ },
+ "titles": {
+  "titles": [
+   {
+    "text": "चाँद हर साल हमसे दूर जा रहा है। पर क्यों?"
+   },
+   {
+    "text": "एक दिन पूरा सूर्य ग्रहण नहीं होगा"
+   },
+   {
+    "text": "चाँद पर रखे शीशे"
+   }
+  ],
+  "chosen": 0,
+  "thumbs": [
+   {
+    "picture": "पहली तस्वीर",
+    "words": "-"
+   }
+  ],
+  "chosenThumb": 0,
+  "promise": {
+   "text": "चाँद हर साल हमसे दूर जा रहा है। पर क्यों?",
+   "shown": "hook",
+   "answered": "sea"
+  }
+ },
+ "script": [
+  "# चाँद हर साल हमसे दूर जा रहा है। पर क्यों?",
+  "## hook · छत पर",
+  "> रात, एक छत, गुड़िया पूरे चाँद को देख रही है",
+  "**कथावाचक:** आपके दादाजी के बचपन में… चाँद हमसे थोड़ा और पास था।",
+  "**गुड़िया:** चाँद दूर जा रहा है? पर धरती तो उसे खींचती है!",
+  "**कथावाचक:** यही तो पहेली है।",
+  "## lose · क्या जाएगा",
+  "**कथावाचक:** और जाते-जाते वो हमसे कुछ ले जाएगा।",
+  "**कथावाचक:** ऐसी चीज़, जो भरी दोपहर में रात कर देती है।",
+  "**गुड़िया:** क्या? और आपको पता कैसे, कि वो जा रहा है?",
+  "## mirror · शीशे",
+  "**कथावाचक:** पचास साल से ज़्यादा हुए। कुछ लोग चाँद पर गए, और वहाँ… शीशे छोड़ आए।",
+  "<!-- clue: mirror -->",
+  "**कथावाचक:** यहाँ से रोशनी भेजो। वो शीशे से लौटती है। इसी से दूरी नाप ली।",
+  "**गुड़िया:** और कितना दूर जाता है?",
+  "**कथावाचक:** हर साल लगभग चार सेंटीमीटर। जितना आपका नाख़ून बढ़ता है।",
+  "<!-- like -->",
+  "**कथावाचक:** अपना नाख़ून देखा? तो अब एक लाइक भी दबा दीजिए।",
+  "## pull · उल्टी बात",
+  "**गुड़िया:** पर धरती उसे खींचती है। फिर तो पास आना चाहिए।",
+  "**कथावाचक:** अब सुनो सबसे उल्टी बात। वो दूर जाता है… इसी खींचने से।",
+  "**गुड़िया:** हैं? कैसे?",
+  "## sea · समुद्र",
+  "**कथावाचक:** चाँद हमारे समुद्र को खींचता है। पानी थोड़ा उठ जाता है। वही ज्वार है।",
+  "<!-- answer -->",
+  "**कथावाचक:** पर धरती घूमती है। वो उस उठे पानी को चाँद से आगे ले जाती है।",
+  "**कथावाचक:** और वो पानी चाँद को आगे की ओर खींचता है। हर दिन, थोड़ा-सा।",
+  "**गुड़िया:** जैसे झूले को धक्का! और वो ऊपर चला जाता है।",
+  "## day · छोटे दिन",
+  "**कथावाचक:** धक्का देने वाला थकता भी है। धरती धीमी हो रही है।",
+  "**कथावाचक:** लगभग तीन अरब साल पहले पूरा दिन… बस तेरह घंटे के आसपास था।",
+  "**गुड़िया:** तेरह घंटे? फिर तो होमवर्क कभी ख़त्म ही नहीं होता।",
+  "## last · आख़िरी ग्रहण",
+  "**गुड़िया:** और वो ले क्या जाएगा? आपने बताया नहीं।",
+  "**कथावाचक:** पूरा सूर्य ग्रहण। आज चाँद कई बार सूरज को पूरा ढक लेता है।",
+  "**कथावाचक:** करोड़ों साल बाद वो इतना छोटा दिखेगा… कि सूरज कभी पूरा नहीं छिपेगा।",
+  "**गुड़िया:** मतलब हमारी क़िस्मत अच्छी है। हम इसे देख सकते हैं!",
+  "<!-- comment -->",
+  "**कथावाचक:** आपने पूरा सूर्य ग्रहण देखा है? कमेंट में बताइए।",
+  "<!-- bridge -->",
+  "**कथावाचक:** और चाँद पर वो शीशे अकेले नहीं हैं। वहाँ क्या-क्या छूटा… अगली बार।"
+ ],
+ "eyes": {
+  "sources": {
+   "time": "2026-12-29T12:00:00.000Z",
+   "mark": "e79380ffd5f19724",
+   "opened": [
+    {
+     "id": "s1",
+     "work": "Wikipedia: Moon, System evolution",
+     "link": "https://en.wikipedia.org/wiki/Moon"
+    },
+    {
+     "id": "s2",
+     "work": "Wikipedia: Moon, tidal acceleration",
+     "link": "https://en.wikipedia.org/wiki/Moon"
+    },
+    {
+     "id": "s3",
+     "work": "Wikipedia: Moon, eclipses",
+     "link": "https://en.wikipedia.org/wiki/Moon"
+    },
+    {
+     "id": "s4",
+     "work": "NASA Science: Tides",
+     "link": "https://science.nasa.gov/moon/tides/"
+    },
+    {
+     "id": "s5",
+     "work": "NASA Science: Moon Facts",
+     "link": "https://science.nasa.gov/moon/facts/"
+    }
+   ],
+   "claims": [
+    {
+     "n": 6,
+     "says": "पूरा सूर्य ग्रहण भरी दोपहर में रात कर देता है",
+     "state": "unknown",
+     "source": "",
+     "why": "s3 says the Moon covers the whole Sun and the corona shows, but not that day turns dark; it is known to get dark like deep twilight, so add a source.",
+     "repair": "",
+     "part": "lose",
+     "line": "ऐसी चीज़, जो भरी दोपहर में रात कर देती है।"
+    },
+    {
+     "n": 18,
+     "says": "उठा हुआ पानी चाँद को आगे की ओर खींचता है",
+     "state": "unknown",
+     "source": "",
+     "why": "This is the known physics, but s1 only says that Earth's spin passes to the Moon and lifts its orbit, not that the water pulls it forward; add a source.",
+     "repair": "",
+     "part": "sea",
+     "line": "और वो पानी चाँद को आगे की ओर खींचता है। हर दिन, थोड़ा-सा।"
+    },
+    {
+     "n": 2,
+     "says": "दादाजी के बचपन में चाँद थोड़ा और पास था",
+     "state": "right",
+     "source": "s1",
+     "why": "s1 says the distance grows 38 mm each year, so it was a few metres less then.",
+     "repair": "",
+     "part": "hook",
+     "line": "आपके दादाजी के बचपन में… चाँद हमसे थोड़ा और पास था।"
+    },
+    {
+     "n": 3,
+     "says": "चाँद दूर जा रहा है, और धरती उसे खींचती है",
+     "state": "right",
+     "source": "s4",
+     "why": "s4 says Earth and Moon pull on each other, and s5 says the Moon is slowly moving away.",
+     "repair": "",
+     "part": "hook",
+     "line": "चाँद दूर जा रहा है? पर धरती तो उसे खींचती है!"
+    },
+    {
+     "n": 5,
+     "says": "चाँद दूर जाते-जाते हमसे कुछ ले जाएगा",
+     "state": "right",
+     "source": "s3",
+     "why": "s3 says total solar eclipses will not occur in the far future.",
+     "repair": "",
+     "part": "lose",
+     "line": "और जाते-जाते वो हमसे कुछ ले जाएगा।"
+    },
+    {
+     "n": 8,
+     "says": "पचास साल से ज़्यादा पहले लोग चाँद पर गए और शीशे छोड़ आए",
+     "state": "right",
+     "source": "s1",
+     "why": "s1 says reflectors were left during the Apollo missions, and it puts Apollo astronauts on the Moon from 1969 to 1972.",
+     "repair": "",
+     "part": "mirror",
+     "line": "पचास साल से ज़्यादा हुए। कुछ लोग चाँद पर गए, और वहाँ… शीशे छोड़ आए।"
+    },
+    {
+     "n": 9,
+     "says": "रोशनी शीशे से लौटती है, और इससे दूरी नापी जाती है",
+     "state": "right",
+     "source": "s1",
+     "why": "s1 says the distance change was measured with laser reflectors on the Moon.",
+     "repair": "",
+     "part": "mirror",
+     "line": "यहाँ से रोशनी भेजो। वो शीशे से लौटती है। इसी से दूरी नाप ली।"
+    },
+    {
+     "n": 11,
+     "says": "चाँद हर साल लगभग चार सेंटीमीटर दूर जाता है",
+     "state": "right",
+     "source": "s1",
+     "why": "s1 says 38 mm per year; s5 says about an inch, which is only a rough number.",
+     "repair": "",
+     "part": "mirror",
+     "line": "हर साल लगभग चार सेंटीमीटर। जितना आपका नाख़ून बढ़ता है।"
+    },
+    {
+     "n": 11,
+     "says": "यह नाख़ून बढ़ने जितना है",
+     "state": "right",
+     "source": "s1",
+     "why": "s1 says it is roughly the rate at which fingernails grow.",
+     "repair": "",
+     "part": "mirror",
+     "line": "हर साल लगभग चार सेंटीमीटर। जितना आपका नाख़ून बढ़ता है।"
+    },
+    {
+     "n": 14,
+     "says": "चाँद इसी खींचने की वजह से दूर जाता है",
+     "state": "right",
+     "source": "s1",
+     "why": "s1 says the tides, which come from gravity, lift the Moon into a higher orbit.",
+     "repair": "",
+     "part": "pull",
+     "line": "अब सुनो सबसे उल्टी बात। वो दूर जाता है… इसी खींचने से।"
+    },
+    {
+     "n": 16,
+     "says": "चाँद समुद्र को खींचता है, पानी उठता है, वही ज्वार है",
+     "state": "right",
+     "source": "s4",
+     "why": "s4 says the Moon's pull makes the oceans bulge, and the bulges are high tides.",
+     "repair": "",
+     "part": "sea",
+     "line": "चाँद हमारे समुद्र को खींचता है। पानी थोड़ा उठ जाता है। वही ज्वार है।"
+    },
+    {
+     "n": 17,
+     "says": "घूमती धरती उठे पानी को चाँद से आगे ले जाती है",
+     "state": "right",
+     "source": "s4",
+     "why": "s4 says Earth's spin carries the bulge a little ahead of the Moon.",
+     "repair": "",
+     "part": "sea",
+     "line": "पर धरती घूमती है। वो उस उठे पानी को चाँद से आगे ले जाती है।"
+    },
+    {
+     "n": 20,
+     "says": "धरती का घूमना धीमा हो रहा है",
+     "state": "right",
+     "source": "s1",
+     "why": "s1 says the tides slow Earth's spin, and the day grows about 17 microseconds each year.",
+     "repair": "",
+     "part": "day",
+     "line": "धक्का देने वाला थकता भी है। धरती धीमी हो रही है।"
+    },
+    {
+     "n": 21,
+     "says": "लगभग तीन अरब साल पहले दिन तेरह घंटे के आसपास था",
+     "state": "right",
+     "source": "s2",
+     "why": "s2 says the solar day was only around 13 hours 3.2 billion years ago.",
+     "repair": "",
+     "part": "day",
+     "line": "लगभग तीन अरब साल पहले पूरा दिन… बस तेरह घंटे के आसपास था।"
+    },
+    {
+     "n": 24,
+     "says": "आज चाँद कई बार सूरज को पूरा ढक लेता है",
+     "state": "right",
+     "source": "s3",
+     "why": "s3 says that in a total eclipse the Moon completely covers the Sun, and that ring eclipses also happen.",
+     "repair": "",
+     "part": "last",
+     "line": "पूरा सूर्य ग्रहण। आज चाँद कई बार सूरज को पूरा ढक लेता है।"
+    },
+    {
+     "n": 25,
+     "says": "करोड़ों साल बाद चाँद छोटा दिखेगा और सूरज कभी पूरा नहीं छिपेगा",
+     "state": "right",
+     "source": "s3",
+     "why": "s3 says this comes in hundreds of millions of years, so करोड़ों is true but loose; the Sun also slowly looks bigger.",
+     "repair": "",
+     "part": "last",
+     "line": "करोड़ों साल बाद वो इतना छोटा दिखेगा… कि सूरज कभी पूरा नहीं छिपेगा।"
+    },
+    {
+     "n": 28,
+     "says": "चाँद पर शीशों के अलावा और चीज़ें भी छूटी हैं",
+     "state": "right",
+     "source": "s1",
+     "why": "s1 says Apollo astronauts also placed seismometers on the Moon.",
+     "repair": "",
+     "part": "last",
+     "line": "और चाँद पर वो शीशे अकेले नहीं हैं। वहाँ क्या-क्या छूटा… अगली बार।"
+    },
+    {
+     "n": 1,
+     "says": "गुड़िया रात में छत से पूरा चाँद देखती है",
+     "state": "ours",
+     "source": "",
+     "why": "It is only a picture for the story.",
+     "repair": "",
+     "part": "hook",
+     "line": "रात, एक छत, गुड़िया पूरे चाँद को देख रही है"
+    },
+    {
+     "n": 13,
+     "says": "गुड़िया सोचती है कि खींचने से चाँद पास आना चाहिए",
+     "state": "ours",
+     "source": "",
+     "why": "It is a child's guess, and line 14 corrects it.",
+     "repair": "",
+     "part": "pull",
+     "line": "पर धरती उसे खींचती है। फिर तो पास आना चाहिए।"
+    },
+    {
+     "n": 19,
+     "says": "यह झूले को धक्का देने जैसा है",
+     "state": "ours",
+     "source": "",
+     "why": "It is a simple picture for the higher orbit that s1 describes.",
+     "repair": "",
+     "part": "sea",
+     "line": "जैसे झूले को धक्का! और वो ऊपर चला जाता है।"
+    },
+    {
+     "n": 22,
+     "says": "तेरह घंटे के दिन में होमवर्क ख़त्म नहीं होता",
+     "state": "ours",
+     "source": "",
+     "why": "It is a joke.",
+     "repair": "",
+     "part": "day",
+     "line": "तेरह घंटे? फिर तो होमवर्क कभी ख़त्म ही नहीं होता।"
+    },
+    {
+     "n": 26,
+     "says": "हमारी क़िस्मत अच्छी है कि हम ग्रहण देख सकते हैं",
+     "state": "ours",
+     "source": "",
+     "why": "It is a feeling, and it fits s3.",
+     "repair": "",
+     "part": "last",
+     "line": "मतलब हमारी क़िस्मत अच्छी है। हम इसे देख सकते हैं!"
+    }
+   ],
+   "note": "Yes, it can go online, as I found nothing wrong, but first add a source for lines 6 and 18, and if you like, say 'दसियों करोड़ साल बाद' in line 25 to be more exact."
+  },
+  "reader": {
+   "time": "2026-12-29T12:00:00.000Z",
+   "mark": "e79380ffd5f19724",
+   "big": {
+    "q": "Why is the moon going away from us every year, when the Earth pulls it?",
+    "from": 2,
+    "to": 18
+   },
+   "questions": [
+    {
+     "q": "What will the moon take from us as it goes?",
+     "from": 5,
+     "to": 24
+    },
+    {
+     "q": "How do we know the moon is going away?",
+     "from": 7,
+     "to": 9
+    },
+    {
+     "q": "How much farther does it go?",
+     "from": 10,
+     "to": 11
+    },
+    {
+     "q": "What else was left on the moon?",
+     "from": 28,
+     "to": 0
+    }
+   ],
+   "stake": {
+    "who": "we, people on Earth",
+    "loses": "the total solar eclipse, because the moon will look too small to cover the whole sun",
+    "until": "after crores of years",
+    "at": 25
+   },
+   "parts": [
+    {
+     "part": "hook",
+     "kind": "question",
+     "new": "The moon is going away although the Earth pulls it.",
+     "at": 3,
+     "from": 0
+    },
+    {
+     "part": "lose",
+     "kind": "question",
+     "new": "The moon will take away something that makes night at noon.",
+     "at": 6,
+     "from": 13.7
+    },
+    {
+     "part": "mirror",
+     "kind": "clue",
+     "new": "Mirrors on the moon show the distance; it grows about 4 cm each year.",
+     "at": 11,
+     "from": 27.4
+    },
+    {
+     "part": "pull",
+     "kind": "turn",
+     "new": "The pull itself is why the moon goes away.",
+     "at": 14,
+     "from": 53.6
+    },
+    {
+     "part": "sea",
+     "kind": "answer",
+     "new": "Raised sea water is carried ahead by the spinning Earth and pulls the moon forward.",
+     "at": 18,
+     "from": 65.7
+    },
+    {
+     "part": "day",
+     "kind": "clue",
+     "new": "The Earth is slowing; a day was once about 13 hours.",
+     "at": 21,
+     "from": 90.7
+    },
+    {
+     "part": "last",
+     "kind": "answer",
+     "new": "The thing we will lose is the total solar eclipse.",
+     "at": 24,
+     "from": 107.2
+    }
+   ],
+   "turns": [
+    {
+     "at": 14,
+     "was": "The Earth's pull should bring the moon closer.",
+     "is": "The moon goes away because of this pulling."
+    },
+    {
+     "at": 21,
+     "was": "A day is always about 24 hours.",
+     "is": "About three billion years ago a day was about 13 hours."
+    }
+   ],
+   "reason": {
+    "why": "We are lucky to live at a time when we can see a total solar eclipse.",
+    "at": 26
+   },
+   "names": [],
+   "twice": [
+    [
+     3,
+     13
+    ]
+   ],
+   "plan": {
+    "big": "yes",
+    "stake": "yes",
+    "reason": "partly",
+    "title": {
+     "shown": 2,
+     "answered": 18
+    },
+    "turns": [
+     {
+      "part": "pull",
+      "felt": "yes"
+     },
+     {
+      "part": "last",
+      "felt": "partly"
+     }
+    ],
+    "clues": [
+     {
+      "id": "mirror",
+      "at": 8
+     }
+    ],
+    "lost": "That we live in a small window of time when the moon can fully cover the sun. Line 26 only says we are lucky; the shortness of this time is never said.",
+    "idea": ""
+   },
+   "times": [
+    0,
+    0.7,
+    6.2,
+    11.5,
+    13.7,
+    17.7,
+    22.5,
+    27.4,
+    34.6,
+    41.2,
+    43.9,
+    48.7,
+    53.6,
+    58.4,
+    64.3,
+    65.7,
+    72.3,
+    79.3,
+    85.9,
+    90.7,
+    96,
+    102.4,
+    107.2,
+    111.2,
+    117.3,
+    123.7,
+    128.5,
+    133
+   ],
+   "seconds": 139.7
+  },
+  "breaker": {
+   "time": "2026-12-29T12:00:00.000Z",
+   "mark": "e79380ffd5f19724",
+   "holes": [
+    {
+     "part": "mirror",
+     "level": "soft",
+     "text": "The light comes back, but nobody says that we measure the time. Also, one measurement gives only the distance. It does not show that the moon is going away. Gudiya asked exactly this: how do you know?",
+     "repair": "Change the last line to: \"लौटने में कितना समय लगा, उसी से दूरी पता चलती है। हर साल नापा, और दूरी बढ़ती गई।\""
+    },
+    {
+     "part": "sea",
+     "level": "soft",
+     "text": "The water pulls the moon forward, not up. Why does it then go farther away? Only Gudiya's swing gives the answer, and the narrator never says yes to it. This is the main answer of the video.",
+     "repair": "After the swing line add: \"**कथावाचक:** बिल्कुल। आगे का धक्का मिला, तो चाँद का रास्ता थोड़ा बड़ा हो गया।\""
+    },
+    {
+     "part": "last",
+     "level": "soft",
+     "text": "\"आज चाँद कई बार सूरज को पूरा ढक लेता है\" can sound like it happens many times today.",
+     "repair": "Say: \"आजकल चाँद कभी-कभी सूरज को पूरा ढक लेता है।\""
+    }
+   ],
+   "simpler": [
+    {
+     "answer": "कोई नाप ही नहीं सकता",
+     "closed": "यहाँ से रोशनी भेजो। वो शीशे से लौटती है। इसी से दूरी नाप ली।"
+    },
+    {
+     "answer": "धरती की पकड़ कमज़ोर हो रही है, इसलिए चाँद छूट रहा है",
+     "closed": "वो दूर जाता है… इसी खींचने से।"
+    },
+    {
+     "answer": "सूरज चाँद को अपनी ओर खींच रहा है",
+     "closed": ""
+    }
+   ],
+   "real": "",
+   "ads": "Small point: the end invites children to watch a solar eclipse, but there is no word about eye safety. A short on-screen note about eclipse glasses is enough.",
+   "respect": "",
+   "kind": [
+    {
+     "ask": "Does every number and every surprising sentence come from a source that is named on the card?",
+     "ok": false,
+     "part": "last",
+     "why": "The card says total eclipses will end one day, but it does not show the time \"करोड़ों साल\"; \"पचास साल से ज़्यादा\" for the mirrors is also not on the card."
+    },
+    {
+     "ask": "Is a guess called a guess, and does the story say it when nobody knows for sure?",
+     "ok": false,
+     "part": "day",
+     "why": "The 13-hour day is a scientists' estimate; the script says \"लगभग\" but never says that it is an estimate."
+    },
+    {
+     "ask": "Is every big number put next to something from daily life in India?",
+     "ok": false,
+     "part": "day",
+     "why": "Four centimetres gets the nail, but three billion years and \"करोड़ों साल\" get nothing from daily life."
+    },
+    {
+     "ask": "Does one question pull through the whole video, and is it answered at the end?",
+     "ok": true,
+     "part": "",
+     "why": "What the moon will take away is asked at the start and answered in the last part, and the why is answered on the way."
+    },
+    {
+     "ask": "Is it free of health advice, money advice and made-up fear?",
+     "ok": true,
+     "part": "",
+     "why": "There is no health or money advice, and the loss is far away and told calmly."
+    }
+   ]
+  }
+ }
+}

@@ -14,12 +14,61 @@
     "heart":   { "name": "A human reason", "does": "The answer must touch us, not only be clever.", "example": "She did it for नानी.", "from": "Abhay PS Rajawat" }
   },
   "genres": {
-    "suspense": { "name": "Suspense, crime puzzle", "question": "What really happened?", "strong": ["clock", "wrong", "plain"], "special": "Is it possible and fair? Every clue is seen before the answer.", "needs": { "clues": 4, "turns": 3 } },
-    "horror":   { "name": "Horror", "question": "What will happen to them?", "strong": ["danger", "silence", "exits"], "special": "No cheap shock, no blood, safe for ads.", "needs": { "clues": 1, "turns": 2 } },
-    "divine":   { "name": "Divine", "question": "Will faith win, and how?", "strong": ["exits", "heart", "breath"], "special": "Right by the holy books, full respect. Say the source.", "needs": { "clues": 0, "turns": 2 } },
-    "family":   { "name": "Family, emotional", "question": "Will they find each other again?", "strong": ["plain", "heart", "flip"], "special": "Real feeling, no forced tears.", "needs": { "clues": 1, "turns": 2 } },
-    "comedy":   { "name": "Comedy", "question": "How much worse can it get?", "strong": ["yesbut", "wrong", "breath"], "special": "Do fresh viewers laugh? Nobody is laughed at for what they are.", "needs": { "clues": 0, "turns": 3 } },
-    "facts":    { "name": "Facts, what if", "question": "Why is it like this?", "strong": ["promise", "next", "flip"], "special": "Every fact has a source that you opened.", "needs": { "clues": 0, "turns": 2 } }
+    "suspense": {
+      "name": "Suspense, crime puzzle", "question": "What really happened?", "strong": ["clock", "wrong", "plain"],
+      "special": "Is it possible and fair? Every clue is seen before the answer.", "needs": { "clues": 4, "turns": 3 }, "secret": true,
+      "boxes": {},
+      "asks": ["Could a careful viewer find the answer from what was shown before it?", "Is everything possible in the time and at the place that the story gives?", "Does everybody who looks guilty have an honest reason for it, and do we hear that reason?", "Does the answer come without a coincidence and without a new person?"],
+      "hit": "the line that turned around what you believed",
+      "ear": "A clue is said in passing, never with a drum roll.",
+      "fan": { "id": "detective", "name": "Detective fan, guesses early", "is": "You are Farah, 31, from Hyderabad. You have seen every mystery film and love to guess the answer before the others. You look for clues in every line. You are angry when the answer was hidden from you, and bored when it was too easy." }
+    },
+    "horror": {
+      "name": "Horror", "question": "What will happen to them?", "strong": ["danger", "silence", "exits"],
+      "special": "No cheap shock, no blood, safe for ads.", "needs": { "clues": 1, "turns": 2 }, "secret": true,
+      "boxes": { "rule": "what must not be done here, and what happens then (the story keeps this rule until the end)", "normal": "the everyday thing that is a little wrong" },
+      "asks": ["Do we hear early what must not be done here, and is this rule kept until the end?", "Does the fear come from waiting and from what we do not see, and not from a sudden noise or an ugly face?", "Do the ways out close one after the other, each for a different reason?", "Does the end explain enough and still leave one thing in the head, without \"it was only a dream\"?", "Is it free of blood, torture, suicide and hurt children, so that ads can run?"],
+      "hit": "the line that gave you goose bumps",
+      "ear": "Short, quiet lines. No line explains the fear, and nobody says \"it was very scary\".",
+      "fan": { "id": "ghosts", "name": "Horror fan, hard to scare", "is": "You are Imran, 24, from Lucknow. At night you watch every horror video there is, alone, with headphones. Loud noises and ugly faces only make you laugh. You are afraid when something normal is suddenly a little wrong, and when you know what will happen and nobody listens. You are angry when it was only a dream." }
+    },
+    "divine": {
+      "name": "Gods and holy stories", "question": "Will faith win, and how?", "strong": ["exits", "heart", "breath"],
+      "special": "Right by the holy books, full respect. Say the source.", "needs": { "clues": 1, "turns": 2 }, "secret": false, "sources": 1, "old": true,
+      "boxes": { "book": "which book and chapter we follow, and what is only told in folk tales or on TV", "eyes": "through whose eyes we see it, and what this person or creature feels" },
+      "asks": ["Are names, family, places and the order of events right by the book that is named?", "Is everything that we added small, and does it change nothing in the holy story?", "Can a believer hear it with a good feeling: no god is made small, no joke about faith, no other faith is put down?", "Do we go with one heart, and not only through a list of events?", "Is it free of promises like luck, healing or money for watching, liking or sharing?"],
+      "hit": "the line that touched your heart or your faith",
+      "ear": "Gods and holy people get the respectful form: हनुमान जी बोले, माता सीता ने कहा, never हनुमान बोला. No slang and no English word in their mouth.",
+      "fan": { "id": "devotee", "name": "Devotee, knows the holy books", "is": "You are Kamla, 63, a retired Sanskrit teacher from Ayodhya. Every morning you read the Ramcharitmanas, and you know the Ramayana, the Mahabharata and the Puranas well. You love a story that touches your faith. You notice every wrong name, every wrong order and every scene that is only from a TV serial. You leave when a god is made small or funny, and when somebody promises luck for a like." }
+    },
+    "family": {
+      "name": "Family, emotional", "question": "Will they find each other again?", "strong": ["plain", "heart", "flip"],
+      "special": "Real feeling, no forced tears.", "needs": { "clues": 1, "turns": 2 }, "secret": true,
+      "boxes": { "thing": "the small thing from the beginning that comes back at the end", "both": "why each side is right in its own eyes" },
+      "asks": ["Does each side have a reason that we can understand, so that nobody is only bad?", "Do the tears come from something that somebody does, and not from words about sadness?", "Does a small thing from the beginning come back at the end with a new meaning?", "Does nobody change their heart without something that happens to them?", "Does it end with a picture or an act, and not with a lesson?"],
+      "hit": "the line that really touched you",
+      "ear": "Nobody says their feeling like a speech. At home people talk in half sentences, about food, keys and the phone, and mean something else.",
+      "fan": { "id": "family", "name": "Loves family stories, cries only when it is true", "is": "You are Rekha, 38, from Bhopal. You work in an office and watch family stories on the way home. You cry easily, but only when somebody does something good in silence. Sad music and big words about mothers do not move you. You notice when one person is only bad and the other only good." }
+    },
+    "comedy": {
+      "name": "Comedy", "question": "How much worse can it get?", "strong": ["yesbut", "wrong", "breath"],
+      "special": "Do fresh viewers laugh? Nobody is laughed at for what they are.", "needs": { "clues": 1, "turns": 3 }, "secret": false,
+      "boxes": { "steps": "how it gets worse, at least four steps, each one because of the step before", "back": "the joke or thing from the first minute that comes back as the last laugh" },
+      "asks": ["Does every step make it worse, and does it come from the step before?", "Do the people take their own problem seriously, without knowing that it is funny?", "Is nobody laughed at for body, language, village, faith, caste, being a woman or being poor?", "Does the last laugh bring back something from the first minute?", "Do the jokes work for somebody who only listens?"],
+      "hit": "the line where you laughed aloud",
+      "ear": "The funny word comes last in the line. Nobody explains a joke, and nobody laughs about the own joke.",
+      "fan": { "id": "laughs", "name": "Comedy fan, laughs rarely", "is": "You are Bittu, 27, from Jaipur. Your friends call you the funny one. You have heard every joke, and you laugh aloud only when you did not see it coming. You like it when serious people make their own problem bigger. Old jokes, shouting, and laughing at fat, poor or village people bore you." }
+    },
+    "facts": {
+      "name": "Facts, what if", "question": "Why is it like this?", "strong": ["promise", "next", "flip"],
+      "special": "Every fact has a source that was opened.", "needs": { "clues": 1, "turns": 2 }, "secret": true, "sources": 3, "old": true,
+      "boxes": { "belief": "what almost everybody believes, and what is true", "home": "how the viewer can see it in the own life" },
+      "asks": ["Does every number and every surprising sentence come from a source that is named on the card?", "Is a guess called a guess, and does the story say it when nobody knows for sure?", "Is every big number put next to something from daily life in India?", "Does one question pull through the whole video, and is it answered at the end?", "Is it free of health advice, money advice and made-up fear?"],
+      "heart": "why it matters for the own life of the viewer",
+      "hit": "the line that you would tell a friend tomorrow",
+      "ear": "A number is said the way a friend says it: \"लगभग चार करोड़\", never with three digits after the point.",
+      "fan": { "id": "curious", "name": "Curious one, checks everything", "is": "You are Nikhil, 34, an engineer from Bengaluru. You love to learn one thing that you can tell at dinner. After every number you ask: says who? You open the browser and check. You leave when a video says that scientists were shocked and shows no reason, or when it holds back the answer too long." }
+    }
   },
   "repairs": {
     "start":   { "weak": "Nobody asks anything at the start", "repair": "The strange fact comes first, the introduction goes out." },
@@ -35,6 +84,14 @@
     "long":    { "weak": "Lines are too long to speak", "repair": "One thought in one line, 4 to 14 words. Cut the rest." },
     "hole":    { "weak": "A hole in the logic", "repair": "Close it with one short line or picture before the answer, or change the truth. Never explain it away later." },
     "unclear": { "weak": "Viewers get lost", "repair": "Say it again in other words, and show it on the picture." },
-    "promise": { "weak": "The title promises something else", "repair": "Show the promise in the first 30 seconds, or change the title." }
+    "promise": { "weak": "The title promises something else", "repair": "Show the promise in the first 30 seconds, or change the title." },
+    "lost":    { "weak": "Planned, but nobody felt it", "repair": "Do not explain it. Let it happen: in a picture, or in a line that a person says." },
+    "two":     { "weak": "Two feelings in one line", "repair": "Make two lines. A voice can speak one line only with one feeling." },
+    "alone":   { "weak": "The narrator speaks too long alone", "repair": "Let somebody of the story answer, or show a picture without words." },
+    "ear":     { "weak": "It does not sound like people talk", "repair": "Say it aloud and write down what you really said." },
+    "voices2": { "weak": "Too many different voices", "repair": "Two small roles become one. The narrator can say what a person with one single line says." },
+    "kind":    { "weak": "It does not do what its kind promises", "repair": "Read the guide of this kind again (write help-me) and change what happens, not the words around it." },
+    "source":  { "weak": "The source does not say this", "repair": "Change the line to what the source says, or say openly that it is a folk tale, or take it out." },
+    "idea":    { "weak": "The idea of the user got lost", "repair": "Bring the heart of the idea back: into the first minute and into the end." }
   }
 }

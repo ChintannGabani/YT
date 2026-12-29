@@ -13,10 +13,10 @@ const channel = new Schema({ _id: String, name: String, about: String, color: St
 const video = new Schema({
   _id: String, channel: { type: String, index: true }, slug: String, title: String, subtitle: String, logline: String, language: String, format: String,
   stage: { type: String, index: true }, byHand: Boolean, aside: Boolean, planned: { type: String, index: true }, published: String, youtube: String, memo: String, cover: any, main: any, renders: [any], duration: Number, has: any,
-  scenes: Number, shots: Number, lines: Number, words: Number, scriptError: String, yes: any, kit: any, kitDone: Number, kitAll: Number, numbers: [any], runs: [any],
+  voices: any, scenes: Number, shots: Number, lines: Number, words: Number, scriptError: String, yes: any, kit: any, kitDone: Number, kitAll: Number, numbers: [any], runs: [any],
   notes: Number, notesOpen: Number, files: Number, size: Number, work: Number, changed: Number, made: Number, tale: any, parent: String, all: String,
 }, own);
-const idea = new Schema({ _id: String, channel: { type: String, index: true }, title: String, hook: String, note: String, stars: Number, state: String, checked: Boolean, video: String, made: String, changed: String }, own);
+const idea = new Schema({ _id: String, channel: { type: String, index: true }, title: String, hook: String, note: String, stars: Number, state: String, checked: Boolean, video: String, made: String, changed: String, by: String }, own);
 const note = new Schema({ _id: String, video: { type: String, index: true }, channel: String, title: String, time: String, at: Number, shot: String, text: String, done: Boolean }, own);
 const file = new Schema({ _id: String, place: String, path: String, dir: String, name: String, ext: String, kind: String, role: String, channel: String, video: { type: String, index: true }, size: Number, mtime: Number, work: Boolean, media: any }, own);
 file.index({ place: 1, dir: 1 }); file.index({ kind: 1, mtime: -1 });

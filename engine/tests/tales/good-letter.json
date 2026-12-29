@@ -39,6 +39,16 @@
     "id": "box",
     "text": "माँ का संदूक"
    }
+  ],
+  "special": {
+   "thing": "कपूर की खुशबू वाला संदूक",
+   "both": "माँ दूसरा बेटा खोने से डरती थी, और शंकर को अपना भाई चाहिए था"
+  },
+  "simpler": [
+   {
+    "answer": "डाकघर ने देर की",
+    "closed": "यह तो मुझे कल ही मिली। आपके ही घर के बाहर।"
+   }
   ]
  },
  "map": {
@@ -178,6 +188,7 @@
   "**शंकर:** माँ, चिट्ठी आपने रखी थी?",
   "**माँ:** हाँ। मुझे लगा… तू भी उसके पीछे चला जाएगा।",
   "**माँ:** एक बेटा खो चुकी थी। दूसरा खोने की हिम्मत नहीं थी।",
+  "**माँ:** कल उसका बचपन का स्वेटर हाथ लगा। फिर… और छिपाया नहीं गया।",
   "**कथावाचक:** और कल… उसी माँ ने चिट्ठी दरवाज़े पर रख दी।",
   "## train · स्टेशन",
   "> सूना स्टेशन, एक आदमी बेंच पर",
@@ -188,5 +199,161 @@
   "**कथावाचक:** आप होते, तो माँ को माफ़ कर देते?",
   "<!-- bridge -->",
   "**कथावाचक:** अगली बार: वह शादी, जिसमें दुल्हन नहीं थी।"
- ]
+ ],
+ "eyes": {
+  "reader": {
+   "time": "2026-12-29T12:00:00.000Z",
+   "mark": "c6370c8a04ae61e8",
+   "big": {
+    "q": "Why did a letter written 20 years ago arrive today?",
+    "from": 2,
+    "to": 20
+   },
+   "questions": [
+    {
+     "q": "Where was the letter all these years, and who hid it?",
+     "from": 3,
+     "to": 17
+    },
+    {
+     "q": "Why did Mohan leave home one night?",
+     "from": 4,
+     "to": 0
+    },
+    {
+     "q": "Will Shankar reach the evening train in time and find Mohan?",
+     "from": 7,
+     "to": 23
+    },
+    {
+     "q": "Would you forgive the mother?",
+     "from": 25,
+     "to": 0
+    },
+    {
+     "q": "What is the story of the wedding with no bride?",
+     "from": 26,
+     "to": 0
+    }
+   ],
+   "stake": {
+    "who": "Shankar",
+    "loses": "the chance to meet his brother Mohan",
+    "until": "the evening train, in two hours",
+    "at": 7
+   },
+   "parts": [
+    {
+     "part": "hook",
+     "kind": "question",
+     "new": "A letter written 20 years ago came today, from the brother who left home.",
+     "at": 2,
+     "from": 0
+    },
+    {
+     "part": "read",
+     "kind": "danger",
+     "new": "The letter says to come to the evening train, and only two hours are left.",
+     "at": 7,
+     "from": 17.6
+    },
+    {
+     "part": "post",
+     "kind": "turn",
+     "new": "The letter had arrived 20 years ago, and someone at home hid it.",
+     "at": 10,
+     "from": 30.6
+    },
+    {
+     "part": "box",
+     "kind": "clue",
+     "new": "The envelope smells of the mother's trunk.",
+     "at": 14,
+     "from": 54
+    },
+    {
+     "part": "maa",
+     "kind": "answer",
+     "new": "The mother hid the letter from fear, and put it at the door yesterday.",
+     "at": 17,
+     "from": 67
+    },
+    {
+     "part": "train",
+     "kind": "heart",
+     "new": "Mohan is at the station, and the mother takes the blame for the delay.",
+     "at": 24,
+     "from": 90.5
+    }
+   ],
+   "turns": [
+    {
+     "at": 10,
+     "was": "The letter was late and had not reached the house until now.",
+     "is": "It had reached the house 20 years ago."
+    }
+   ],
+   "reason": {
+    "why": "The mother had lost one son and was afraid the other would follow him.",
+    "at": 18
+   },
+   "names": [
+    "शंकर",
+    "मोहन"
+   ],
+   "twice": [],
+   "plan": {
+    "big": "yes",
+    "stake": "partly",
+    "reason": "yes",
+    "title": {
+     "shown": 2,
+     "answered": 20
+    },
+    "turns": [
+     {
+      "part": "post",
+      "felt": "yes"
+     }
+    ],
+    "clues": [
+     {
+      "id": "box",
+      "at": 14
+     }
+    ],
+    "lost": "That this evening is the last chance to meet Mohan. The lines say he waits every year, so Shankar could also go next year.",
+    "idea": ""
+   },
+   "times": [
+    0,
+    0.7,
+    6.6,
+    12.3,
+    17.6,
+    24,
+    26.6,
+    30.6,
+    34.2,
+    40.3,
+    44.3,
+    48.3,
+    54,
+    58,
+    62.6,
+    67,
+    69.7,
+    74.3,
+    79.6,
+    85.5,
+    90.5,
+    91.2,
+    97.4,
+    100.1,
+    104,
+    108
+   ],
+   "seconds": 112
+  }
+ }
 }
