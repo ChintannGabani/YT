@@ -2,7 +2,7 @@
 
 This engine turns a **script file** into a **finished Hindi animated video**: voice, moving characters, lip movement, captions, music, sound effects, thumbnail and subtitles. Everything runs on your own computer and is free to use.
 
-**One engine, many channels.** Each channel has its own skill with a box of its own people, places, things, voices and colours (section 14). Sections 4 to 8 are about the story films in soft and ink. For the map mysteries read section 14 and the skill `raaz-ka-naksha`, for the clay horror stories section 14 and the skill `mitti-ke-putle`.
+**One engine, many channels.** Each channel has its own skill with a box of its own people, places, things, voices and colours (section 14). Sections 4 to 8 are about the old styles soft and ink; their films were deleted on 30 December 2026, the code stays. For the map mysteries read section 14 and the skill `raaz-ka-naksha`, for the clay horror stories section 14 and the skill `mitti-ke-putle`, for the what-if stories in the cartoon look section 14 and the skill `kal-subah-se`.
 
 You give the idea. Claude writes the script. The engine makes the film. You watch it and say what to change.
 
@@ -15,23 +15,17 @@ Open a terminal in the `engine` folder and type:
 ```
 .\studio doctor                      is everything installed?
 .\studio list                        your films
-.\studio preview aakhri-diya         make a quick, small version
-.\studio review aakhri-diya          watch it in the browser and write notes
+.\studio preview 500-gawah --draft   make a quick, small version without a voice
+.\studio review 500-gawah            watch it in the browser and write notes
 ```
 
-Three sample films are included. All are original stories made to test the engine:
-
-| Film | Shape | Story |
-|---|---|---|
-| `aadhi-chhatri` (आधी छतरी) | wide, about 53 s | An old man gives a boy his umbrella and walks home wet |
-| `aakhri-diya` (आख़िरी दीया) | vertical Short, about 30 s | A grandmother lights a lamp every night, and one foggy night it saves someone |
-| `aakhri-laltain` (आख़िरी लालटेन) | vertical Short, about 1 minute | No train has stopped here for 12 years, but the old station master lights his lantern every night. **Look at this one to see the newest look, cards and story shape** |
+The samples show the look of each channel: `500-gawah` (map), `kori-mitti` (clay) and `pehla-cup` (cartoon). They have no chosen voice yet, so use `--draft`.
 
 **The easy way:** just tell Claude what you want in normal words. For example: *"Make a 2 minute sad story about a rickshaw driver and his daughter, night, rain, Short format."* Claude writes the script and runs the commands.
 
 ## 2. How a film is made
 
-**First the story, then the film.** A new story is written and tested with `studio write …`, see [STORY-ENGINE.md](STORY-ENGINE.md). It begins with ten ideas or with your own idea, and there are six kinds with an own guide: mystery, horror, gods, family, comedy, facts. The film starts after the user's yes to the script.
+**First the story, then the film.** A new story is written and tested with `studio write …`, see [STORY-ENGINE.md](STORY-ENGINE.md). It begins with ten ideas or with your own idea, and there are seven kinds with an own guide: mystery, horror, gods, family, comedy, what if, facts. The film starts after the user's yes to the script.
 
 ```
  your idea
@@ -67,7 +61,7 @@ Three sample films are included. All are original stories made to test the engin
 | `studio new my-film --title "नाम" --shape kindness` | the same, but with a full story skeleton: 12 shots with hints in `[ ]` to replace |
 | `studio story my-film` | does the story grab, keep moving and pay off? Gives points out of 100 and says what to fix |
 | `studio new my-case --channel raaz-ka-naksha` | a new video of a channel, with a working map script |
-| `studio samples raaz-ka-naksha` | draws pictures of everything in the box of a channel. Add a name (`people`, `things`, `clues`, `acts`, `outfits`, for a clay channel also `moods` and `cards`, or a place) for only that one |
+| `studio samples raaz-ka-naksha` | draws pictures of everything in the box of a channel. Add a name (`people`, `things`, `clues`, `acts`, `outfits`, for a clay or toon channel also `moods` and `cards`, or a place) for only that one |
 | `studio list` | the channels, your films and what you approved |
 | `studio show characters` | what scripts can use. Also: moods, gestures, poses, props, worn, places, sounds, music, camera, voices, looks (clothes and hair), style (picture looks), shapes, beats, cards. With `--channel <name>`: people, places, spots, things, clues, walls, acts, outfits, actions, camera, voices |
 | `studio character maa` | picture of a character in every mood |
@@ -383,7 +377,7 @@ src/
   cli.ts        the studio command
   film.ts       loads a script, its characters and settings
   channel.ts    opens the box of a channel
-  drawing.ts    chooses the drawing style: soft, ink, map or clay
+  drawing.ts    chooses the drawing style: soft, ink, map, clay or toon
   timeline.ts   voice lengths → exact frames; decides which shots changed
   motion.ts     acting: walking, looking, blinking, gestures, lips
   pictures.ts   the picture check: cut faces, words on faces, jumping arms
@@ -403,7 +397,7 @@ src/
   qc.ts         inspects the finished video
   publish.ts    approvals, notes, subtitles, thumbnail, export
   review.ts     the review page (only on this computer)
-library/        characters, props, places, looks, story shapes, ink (the comic style), map (the lit model on the desk), clay (the handmade town at eye level)
+library/        characters, props, places, looks, story shapes, ink (the comic style), map (the lit model on the desk), clay (the handmade town at eye level, and the cartoon style toon)
 voice/          speak.py speaks with Libra and Maya 2 and checks the lines, tts.py finds the word times, listen.py checks a film
 settings/       things you can edit
 ../videos/<channel>/<name>/   film.json, notes, recordings, renders, reports, export
@@ -432,7 +426,7 @@ docs/           this guide, the plan, work for later, history
 - Cows, dogs, people walking by, a train and an auto rickshaw are part of the background only. They cannot act. Fights are not built.
 - One film has not been tested above about one minute. Longer films should work, because sound is mixed scene by scene and shots are drawn one by one, but watch the first long one carefully.
 
-## 14. Channels, the map drawing and the clay drawing
+## 14. Channels, and the drawings map, clay and toon
 
 ### The box of a channel
 
@@ -494,3 +488,22 @@ library/clay/
 ```
 
 **Speed on the office PC** (i5-6500, 4 cores, 24 GB, no graphics card), measured on 29 December 2026: a preview needs about 5 to 8 minutes for one minute of film, with 3 drawing processes of about 0.4 GB each. In full quality one new picture needs about 2.6 seconds and 0.7 GB, so about 15 to 20 minutes for one minute of film (calculated from single pictures, no full film was made yet). Shots that did not change are kept. `engine/tmp/clay` holds finished people and surfaces and may be deleted at any time.
+
+### The toon drawing
+
+The same stage as clay (`library/clay/`), with other people, other light and other cards: cartoon people with big heads and a dark line around them, in bright real rooms and lanes. The what-if channel `kal-subah-se` uses it. `"drawing": "toon"` stands in the box.
+
+- **People.** Round heads, faces painted new for every frame on the head, two tones of colour with a hard edge, a line that is equally thick near and far. Things in the hand and things with `ink` get the line too.
+- **Light.** `dawn` is 5:47 in the morning. The hours of this drawing are clear and warm, and faces stay readable at night.
+- **Own actions:** `rule` (the new rule on a card), `vote` (a question with two buttons), `magic` (a burst of light where something appears). `time`, `word` and `letter` have their own look. No `bare` and `become`: these belong to clay.
+- **The title** takes the words of the show from the box (`words.tag`): "कल सुबह से… गरम चाय" becomes big letters and a label.
+- **`studio check`** also looks for the rule card (after 20 seconds in a Short or 45 seconds in a long video at the latest), the vote card, and enough near and wide shots.
+- **How to write it:** `../.claude/skills/kal-subah-se/references/shots-and-light.md`. All actions with help: `studio show actions --channel kal-subah-se`. All of them in one script: `references/every-move.json` there.
+
+```
+library/clay/
+  toon.ts       cartoon people: heads, faces, ink lines, the light of the hours
+  toonwords.ts  captions, cards, vote, title and the burst of light
+```
+
+**Speed on the home laptop** (8 threads, 7.8 GB, no graphics card), measured on 29 December 2026: 14 minutes for a preview of 47 seconds with one drawing process, because there was no memory for a second one. Full quality needs about 2 seconds for one new picture, so 25 to 50 minutes for one minute of film (calculated).

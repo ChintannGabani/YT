@@ -1,0 +1,433 @@
+{
+  "time": "2026-12-29T19:24:43.403Z",
+  "seconds": 846,
+  "words": 1675,
+  "ok": true,
+  "items": [
+    {
+      "group": "start",
+      "name": "First line is short",
+      "of": 4,
+      "got": 4,
+      "by": "text"
+    },
+    {
+      "group": "start",
+      "name": "No greeting, no introduction",
+      "of": 4,
+      "got": 4,
+      "by": "text"
+    },
+    {
+      "group": "start",
+      "name": "A question in the first 15 seconds",
+      "of": 6,
+      "got": 6,
+      "by": "text"
+    },
+    {
+      "group": "start",
+      "name": "We know what can be lost, and until when",
+      "of": 6,
+      "got": 6,
+      "by": "reader"
+    },
+    {
+      "group": "questions",
+      "name": "One question is always open",
+      "of": 8,
+      "got": 8,
+      "by": "reader"
+    },
+    {
+      "group": "questions",
+      "name": "The big question is answered late",
+      "of": 5,
+      "got": 5,
+      "by": "reader"
+    },
+    {
+      "group": "questions",
+      "name": "Something new at least every minute",
+      "of": 7,
+      "got": 4.2,
+      "by": "reader"
+    },
+    {
+      "group": "care",
+      "name": "People speak themselves",
+      "of": 6,
+      "got": 6,
+      "by": "text"
+    },
+    {
+      "group": "care",
+      "name": "A human reason",
+      "of": 5,
+      "got": 5,
+      "by": "reader"
+    },
+    {
+      "group": "care",
+      "name": "Not too many people",
+      "of": 4,
+      "got": 1.2,
+      "by": "text"
+    },
+    {
+      "group": "turns",
+      "name": "Big turns (about 3)",
+      "of": 6,
+      "got": 6,
+      "by": "reader"
+    },
+    {
+      "group": "turns",
+      "name": "Not the same step again and again",
+      "of": 4,
+      "got": 4,
+      "by": "reader"
+    },
+    {
+      "group": "turns",
+      "name": "The planned turns are felt",
+      "of": 3,
+      "got": 3,
+      "by": "reader"
+    },
+    {
+      "group": "turns",
+      "name": "A calm moment",
+      "of": 2,
+      "got": 2,
+      "by": "reader"
+    },
+    {
+      "group": "clear",
+      "name": "The clues are seen before the answer",
+      "of": 6,
+      "got": 6,
+      "by": "reader"
+    },
+    {
+      "group": "clear",
+      "name": "Easy answers are closed",
+      "of": 4,
+      "got": 4,
+      "by": "breaker"
+    },
+    {
+      "group": "clear",
+      "name": "It does what its kind promises",
+      "of": 6,
+      "got": 4.5,
+      "by": "breaker"
+    },
+    {
+      "group": "end",
+      "name": "One question stays open for the last minutes",
+      "of": 7,
+      "got": 7,
+      "by": "reader"
+    },
+    {
+      "group": "end",
+      "name": "One time \"like\", after a strong moment",
+      "of": 2,
+      "got": 2,
+      "by": "text"
+    },
+    {
+      "group": "end",
+      "name": "A question for the comments",
+      "of": 2,
+      "got": 2,
+      "by": "text"
+    },
+    {
+      "group": "end",
+      "name": "A bridge to the next video",
+      "of": 1,
+      "got": 1,
+      "by": "text"
+    },
+    {
+      "group": "end",
+      "name": "The title keeps its promise",
+      "of": 3,
+      "got": 3,
+      "by": "reader"
+    },
+    {
+      "group": "voice",
+      "name": "Lines are short enough to speak",
+      "of": 4,
+      "got": 4,
+      "by": "text"
+    },
+    {
+      "group": "voice",
+      "name": "One thought in one line",
+      "of": 3,
+      "got": 3,
+      "by": "text"
+    },
+    {
+      "group": "voice",
+      "name": "The narrator does not talk too long alone",
+      "of": 2,
+      "got": 2,
+      "by": "text"
+    },
+    {
+      "group": "voice",
+      "name": "No digits and no English letters",
+      "of": 2,
+      "got": 2,
+      "by": "text"
+    },
+    {
+      "group": "voice",
+      "name": "It sounds like people talk",
+      "of": 5,
+      "got": 5,
+      "by": "ear"
+    }
+  ],
+  "found": [
+    {
+      "id": "care-10",
+      "group": "care",
+      "part": "",
+      "level": "weak",
+      "text": "A listener must remember 9 names. About five is good.",
+      "repair": "At most five names. Two small roles become one."
+    },
+    {
+      "id": "kind-6",
+      "group": "clear",
+      "part": "phatak",
+      "level": "weak",
+      "text": "Not yet: Does the answer come without a coincidence and without a new person? The third town happens only because Bunty takes the wrong bus in the fog by chance.",
+      "repair": "Read the guide of this kind again (write help-me) and change what happens, not the words around it."
+    },
+    {
+      "id": "hole-7",
+      "group": "clear",
+      "part": "phatak",
+      "level": "weak",
+      "text": "Bunty's yellow ticket is from 2:58 and says 'फाटक से कमलपुर'. So he knew right away he was on the wrong bus, maybe before the bridge. But the story says he found out only when the conductor called Kamalpur after the तिराहा.",
+      "repair": "Change the ticket time to after the तिराहा (for example 3:20), or show that Bunty fell asleep and the conductor gave the ticket later."
+    },
+    {
+      "id": "hole-8",
+      "group": "clear",
+      "part": "phatak",
+      "level": "weak",
+      "text": "Tara planned the 40-minute stop at the फाटक, and she knows bus routes well. Then she would know her old bus will arrive late. So her 6:10 'we reached Ratangarh' lie does not fit her.",
+      "repair": "Let Tara say only 'हम पहुँचने वाले हैं, फ़ोन बंद कर रही हूँ', and let the lie be caught by the horn, not the time. Or say the voice note was recorded earlier by mistake."
+    },
+    {
+      "id": "hole-9",
+      "group": "clear",
+      "part": "subah",
+      "level": "weak",
+      "text": "At 6:05 Bunty's phone works. He sends a kachori photo but does not tell Mummy he is in the wrong town, even though he sends her everything. Why stay quiet?",
+      "repair": "Add one line: Raghu had told him on the phone not to tell anyone before nine."
+    },
+    {
+      "id": "hole-10",
+      "group": "clear",
+      "part": "pathar",
+      "level": "weak",
+      "text": "Mummy keeps count of every photo, but she does not see the 2:58 ticket until Pihu looks at the stone.",
+      "repair": "Let the 2:58 photo come in late, when Bunty's network comes back near Kamalpur."
+    },
+    {
+      "id": "hole-11",
+      "group": "clear",
+      "part": "maa",
+      "level": "weak",
+      "text": "For a bus driver test in India you usually need a heavy vehicle licence first. A small car licence is not enough.",
+      "repair": "Say Maa paid for a heavy vehicle learner licence, or say the poster asks for a car licence plus training."
+    },
+    {
+      "id": "hole-12",
+      "group": "clear",
+      "part": "sach",
+      "level": "weak",
+      "text": "The full poster is shown only after the answer. The reason for the trip comes a little late.",
+      "repair": "Before the stop, show one more piece of the poster, for example the word 'महिला'."
+    },
+    {
+      "id": "questions-7",
+      "group": "questions",
+      "part": "raat",
+      "level": "tip",
+      "text": "85 seconds pass after 1:50 without something new.",
+      "repair": "A new question, a turn, or a cut."
+    },
+    {
+      "id": "twice-3",
+      "group": "questions",
+      "part": "hook",
+      "level": "tip",
+      "text": "Two lines say the same: \"और सुबह सात बजे… वो तीन अलग शहरों में थे।\" (0:04) and \"एक बस से… तीन शहर? ये कैसे?\" (0:09).",
+      "repair": "Take one of them out, or let the second one say something new."
+    },
+    {
+      "id": "twice-63",
+      "group": "questions",
+      "part": "pathar",
+      "level": "tip",
+      "text": "Two lines say the same: \"रुकिए! बंटी भैया के पीछे का पत्थर… रतनगढ़, बानवे किलोमीटर!\" (4:02) and \"वो रतनगढ़ में है, तो रतनगढ़ बानवे किलोमीटर दूर कैसे?\" (4:07).",
+      "repair": "Take one of them out, or let the second one say something new."
+    },
+    {
+      "id": "twice-71",
+      "group": "questions",
+      "part": "phatak",
+      "level": "tip",
+      "text": "Two lines say the same: \"रोज़ रात सवा दो बजे वहाँ लंबी मालगाड़ी निकलती है। चालीस मिनट…\" (4:37) and \"चालीस मिनट फाटक बंद। और जग्गी के पापा की बस, आधा घंटा पीछे।\" (9:08).",
+      "repair": "Take one of them out, or let the second one say something new."
+    },
+    {
+      "id": "twice-126",
+      "group": "questions",
+      "part": "baari",
+      "level": "tip",
+      "text": "Two lines say the same: \"अब आपकी बारी।\" (8:16) and \"वीडियो रोकिए, और सोचिए… एक बस से तीन शहर कैसे बने?\" (8:40).",
+      "repair": "Take one of them out, or let the second one say something new."
+    },
+    {
+      "id": "names",
+      "group": "voice",
+      "part": "",
+      "level": "tip",
+      "text": "These names begin with the same sound: तारा and तारा के पापा and तारा की माँ; बंटी and बंटी की मम्मी; जग्गी and मास्टर जी. Somebody who only listens mixes them up.",
+      "repair": "Give one of them another name."
+    }
+  ],
+  "curve": [
+    {
+      "at": 0,
+      "open": 1,
+      "part": "hook",
+      "kind": "question"
+    },
+    {
+      "at": 45,
+      "open": 2,
+      "part": "naksha",
+      "kind": "clue"
+    },
+    {
+      "at": 78,
+      "open": 4,
+      "part": "thana",
+      "kind": "danger"
+    },
+    {
+      "at": 107,
+      "open": 4,
+      "part": "raat",
+      "kind": "clue"
+    },
+    {
+      "at": 164,
+      "open": 5,
+      "part": "subah",
+      "kind": "danger"
+    },
+    {
+      "at": 198,
+      "open": 6,
+      "part": "dhaba",
+      "kind": "question"
+    },
+    {
+      "at": 242,
+      "open": 7,
+      "part": "pathar",
+      "kind": "clue"
+    },
+    {
+      "at": 316,
+      "open": 8,
+      "part": "horn",
+      "kind": "clue"
+    },
+    {
+      "at": 363,
+      "open": 9,
+      "part": "jaggi",
+      "kind": "danger"
+    },
+    {
+      "at": 396,
+      "open": 9,
+      "part": "chabi",
+      "kind": "heart"
+    },
+    {
+      "at": 414,
+      "open": 9,
+      "part": "bunty",
+      "kind": "breath"
+    },
+    {
+      "at": 460,
+      "open": 10,
+      "part": "raghu",
+      "kind": "clue"
+    },
+    {
+      "at": 496,
+      "open": 10,
+      "part": "baari",
+      "kind": "question"
+    },
+    {
+      "at": 526,
+      "open": 6,
+      "part": "phatak",
+      "kind": "answer"
+    },
+    {
+      "at": 616,
+      "open": 3,
+      "part": "sach",
+      "kind": "heart"
+    },
+    {
+      "at": 672,
+      "open": 2,
+      "part": "maa",
+      "kind": "turn"
+    },
+    {
+      "at": 710,
+      "open": 2,
+      "part": "nau",
+      "kind": "danger"
+    },
+    {
+      "at": 758,
+      "open": 0,
+      "part": "kohra",
+      "kind": "heart"
+    }
+  ],
+  "mix": [
+    "clock",
+    "plain",
+    "next",
+    "yesbut",
+    "silence",
+    "wrong",
+    "heart"
+  ],
+  "mistakes": [],
+  "by": "reader",
+  "mark": "c043f49cecadd69c"
+}

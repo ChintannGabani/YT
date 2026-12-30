@@ -18,11 +18,14 @@ YouT/
 │   │   ├── SKILL.md                 the same parts as above, for this channel
 │   │   ├── references/              stories, shots and light, drawing, voice, research of other channels
 │   │   └── box/                     its own people, places, things, voices, colours
-│   └── hindi-story-video/           the older story films (soft and ink drawing)
+│   └── kal-subah-se/                CHANNEL: "what if", one new rule every morning (कल सुबह से, working name)
+│       ├── SKILL.md                 the same parts as above, for this channel
+│       ├── references/              rules and stories, shots and light, drawing, voice, research of other channels
+│       └── box/                     its own lane, people, places, things, voices, colours
 └── videos/
     ├── raaz-ka-naksha/<case>/       one folder for each video of the channel
     ├── mitti-ke-putle/<story>/      the horror channel
-    └── stories/<film>/              the older story films
+    └── kal-subah-se/<rule>/         the what-if channel
 ```
 
 | Folder or file | What it is | Do I use it? |
@@ -31,7 +34,8 @@ YouT/
 | `videos/` | **Your videos**, one folder for each channel | **Yes** |
 | [raaz-ka-naksha/box/samples/](.claude/skills/raaz-ka-naksha/box/samples/) | Pictures of everything the channel can draw: people, things, clues, places | **Yes, good to look at** |
 | [mitti-ke-putle/box/samples/](.claude/skills/mitti-ke-putle/box/samples/) | The same for the horror channel: people, feelings, things, eight places | **Yes, good to look at** |
-| [CHANNEL-IDEAS.pdf](CHANNEL-IDEAS.pdf), [CHANNEL-IDEAS.md](CHANNEL-IDEAS.md) | 15 channel ideas, best to last, and your own ideas. "Raaz Ka Naksha" comes from here | To read |
+| [kal-subah-se/box/samples/](.claude/skills/kal-subah-se/box/samples/) | The same for the what-if channel: people, feelings, things, cards, five places | **Yes, good to look at** |
+| [CHANNEL-IDEAS.pdf](CHANNEL-IDEAS.pdf), [CHANNEL-IDEAS.md](CHANNEL-IDEAS.md) | 15 channel ideas, best to last, and your own ideas. "Raaz Ka Naksha" and "Kal Subah Se" come from here | To read |
 | [STORY-ENGINE-OPTIONS.pdf](STORY-ENGINE-OPTIONS.pdf) | The numbered options of the story engine and the website. You chose Pack C, it is built. How it works now: [engine/docs/STORY-ENGINE.md](engine/docs/STORY-ENGINE.md) | To read |
 | `Hindi-YouTube-15-Ideas.pdf`, `channel-ideas-full-answers/` | The same ideas ranked by ChatGPT, and the three AI answers word for word | Only to compare |
 | `engine/` | **Our engine** | No, Claude changes it |
@@ -66,9 +70,7 @@ Deleted things are in `videos/_bin/`. Bring them back on the website under "Bin"
 | [500-gawah](videos/raaz-ka-naksha/500-gawah/film.json) | the 35-second look sample of Raaz Ka Naksha: `500-gawah-wide-final.mp4` |
 | [case-01-dulhan](videos/raaz-ka-naksha/case-01-dulhan/story/script.md) | the script of the first long video and [three Shorts](videos/raaz-ka-naksha/case-01-dulhan/story/shorts.md). Waits for your yes. No video yet |
 | [kori-mitti](videos/mitti-ke-putle/kori-mitti/film.json) | the 30-second look sample of the horror channel, without voice: `kori-mitti-wide-preview.mp4`, or on any PC [test-samples/horror-look/kori-mitti.mp4](test-samples/horror-look/kori-mitti.mp4). Waits for your yes |
-| [my-film-30s](videos/stories/my-film-30s/film.json), [my-film](videos/stories/my-film/film.json) | कल की चिट्ठी, the older ink and soft versions |
-
-The sample films `aadhi-chhatri`, `aakhri-diya` and `aakhri-laltain` are in `videos/stories/`. Finished videos stay on the computer that made them.
+| [pehla-cup](videos/kal-subah-se/pehla-cup/film.json) | the 47-second look sample of the what-if channel, without voice: `pehla-cup-wide-preview.mp4`, or on any PC [test-samples/what-if-look/pehla-cup.mp4](test-samples/what-if-look/pehla-cup.mp4). Waits for your yes |
 
 ## Where does a new thing go?
 
@@ -83,7 +85,7 @@ The sample films `aadhi-chhatri`, `aakhri-diya` and `aakhri-laltain` are in `vid
 | Folder | What it is |
 |---|---|
 | `src/` | the main code |
-| `library/` | drawing: `map/` (the lit model on the desk), `clay/` (the town of clay), `ink/`, characters, places, props |
+| `library/` | drawing: `map/` (the lit model on the desk), `clay/` (the town of clay, and the bright cartoon lane), `ink/`, characters, places, props |
 | `voice/` | speaks with the two free voice tools, finds the time of every word and moves the lips. About 3,700 files of tools, which is normal. `voice/models/` is for Libra and Maya 2 (not on GitHub) |
 | `settings/` | normal settings, how names are spoken, rights |
 | `assets/` | fonts, sound recordings and their source lists |

@@ -10,6 +10,7 @@ import { CLAUDE, DESK, ENGINE, SKILLS } from './config.ts';
 import { Tasks, Videos, diary, recall, remember } from './db.ts';
 import { GROUP, kill, working as engineWorks } from './jobs.ts';
 import { changed, taskNews } from './live.ts';
+import { begin, follow, learn, mark, slept } from './pace.ts';
 import { scanVideo } from './scan.ts';
 import { videoDir } from './store.ts';
 import { addClick, addTalk, busyElsewhere, clickText, patchClaude, readClaude, readIdea, readYes, taleInfo } from './tale.ts';
@@ -52,7 +53,7 @@ async function question(t: Task, guided: boolean, clicks: string): Promise<strin
 }
 
 // ------------------------------------------------------------------ the list of work
-let current: { task: Task; child: ChildProcess | null; stopping: boolean } | null = null, closing = false, clock: NodeJS.Timeout | null = null, starting = false;
+let current: { task: Task; child: ChildProcess | null; stopping: boolean } | null = null, closing = false, clock: NodeJS.Timeout | null = null, starting = false, beat = Date.now();
 export const working = () => current?.task ?? null;
 export const desk = async (): Promise<Desk> => ({ program: !!program(), model: (await recall<'opus' | 'sonnet'>('model')) ?? 'opus', limit: await recall<Limit & { at: string }>('limit'), tasks: await Tasks.find().sort({ made: -1 }).limit(60).lean() });
 export const setModel = async (m: 'opus' | 'sonnet') => { await remember('model', m); changed('Desk'); };
@@ -83,14 +84,14 @@ async function next(): Promise<void> {
   try {
     await save(); taskNews(task); changed('Desk', 'Tales', 'Home', 'Videos'); const prog = program()!; let session: string = crypto.randomUUID(), begun = false, guided = false, clicks = '';
     if (task.video) { if (!(await Videos.exists({ _id: task.video }))) throw new Error('The video is not there any more.'); const c = await patchClaude(task.video, x => ({ session: x?.session || session, made: x?.made ?? new Date().toISOString(), begun: x?.begun ?? false, ...(x?.guide === undefined ? {} : { guide: x.guide }), clicks: x?.clicks ?? [], last: x?.last ?? null })); session = c.session; begun = c.begun; guided = begun && (c.guide ?? true); clicks = clickText(c.clicks); const busy = begun ? await busyElsewhere(session) : null; if (busy) throw new Error(busy); }
-    const { allow, deny } = mayDo(task), model = (await recall<string>('model')) ?? 'opus', heard = clicks ? (await readClaude(task.video))!.clicks.length : 0;
+    const { allow, deny } = mayDo(task), model = (await recall<string>('model')) ?? 'opus', heard = clicks ? (await readClaude(task.video))!.clicks.length : 0; await begin(task, model);
     const run = (resume: boolean, prompt: string) => new Promise<number | null>(ok => {
       const child = spawn(prog.cmd, [...prog.first, '-p', ...(resume ? ['--resume', session] : ['--session-id', session, '--name', `Story: ${task.title || TASKS[task.kind].name}`.slice(0, 80)]), '--model', model, '--tools', 'Read,Glob,Grep,Edit,Write,Bash,WebSearch', '--permission-mode', 'dontAsk', '--allowedTools', allow.join(','), '--disallowedTools', deny.join(','), '--strict-mcp-config', '--append-system-prompt', RULES, '--output-format', 'stream-json', '--verbose'], { cwd: DESK, env: surroundings(), windowsHide: true, detached: GROUP, stdio: ['pipe', 'pipe', 'pipe'] }); me.child = child; if (me.stopping) void kill(child); const tooLong = setTimeout(() => { err = 'It took longer than three hours.'; void kill(child); }, HOURS);
       child.on('error', e => { err = e.message; ok(1); }); child.on('close', c => { clearTimeout(tooLong); ok(c); }); child.stdin.on('error', () => {}); child.stdin.end(prompt); child.stderr.setEncoding('utf8').on('data', d => { err = (err + d).slice(-1500); });
       readline.createInterface({ input: child.stdout }).on('line', l => {
         let j: Out; try { j = JSON.parse(l); } catch { return; }
         if (j.type === 'system' && j.subtype === 'init') { if (task.video && (!begun || !guided)) { begun = true; if (task.kind !== 'ask') guided = true; const guide = guided; void patchClaude(task.video, c => ({ ...c!, begun: true, guide })); } note('Claude is reading'); }
-        else if (j.type === 'assistant') for (const b of j.message?.content ?? []) { if (b.type === 'tool_use') note(step(b.name ?? '', b.input ?? {})); else if (b.type === 'text' && b.text?.trim()) note(plain(b.text)); }
+        else if (j.type === 'assistant') for (const b of j.message?.content ?? []) { if (b.type === 'tool_use') { follow(task, b.name ?? '', b.input ?? {}); note(step(b.name ?? '', b.input ?? {})); } else if (b.type === 'text' && b.text?.trim()) note(plain(b.text)); }
         else if (j.type === 'rate_limit_event' && j.rate_limit_info) { const l = heardLimit(j.rate_limit_info); if (l.week !== null) { task.weekFrom ??= l.week; task.weekTo = l.week; } if (l.until !== null) until = l.until; }
         else if (j.type === 'result') { task.words += j.usage?.output_tokens ?? 0; end = { ok: !j.is_error && j.subtype === 'success', text: (j.result ?? '').trim() }; }
       });
@@ -99,8 +100,8 @@ async function next(): Promise<void> {
     if (code !== 0 && !end.text) end = { ok: false, text: '' }; if (end.ok && task.video && heard) await patchClaude(task.video, c => ({ ...c!, clicks: c!.clicks.slice(heard) }));
   } catch (e) { err = (e as Error).message; }
   if (late) clearTimeout(late); const limit = !end.ok && (until !== null || /limit (reached|will reset)|hit your .*limit|usage limit/i.test(`${end.text} ${err}`));
-  task.ended = new Date().toISOString(); if (me.stopping) Object.assign(task, { state: 'stopped', step: closing ? 'The website was closed. Press "Go on"' : 'You stopped it', seen: true }); else if (limit) { const when = until && until > Date.now() ? until : Date.now() + 1800_000; Object.assign(task, { state: 'paused', until: new Date(when + 60_000).toISOString(), step: 'The limit of your Claude plan is used up. It goes on by itself' }); } else if (end.ok) Object.assign(task, { state: 'done', step: 'Done', answer: end.text }); else Object.assign(task, { state: 'failed', step: plain(end.text || err.trim().split('\n').at(-1) || 'Claude stopped with an error') });
-  try { if (task.video && !me.stopping) { if (end.ok && end.text) await addTalk(task.video, 'claude', end.text); await patchClaude(task.video, c => ({ ...c!, last: new Date().toISOString() })); } await save(); if (task.video) { await scanVideo(task.video); await diary('claude', `Claude, ${TASKS[task.kind].name.toLowerCase()}: ${{ done: 'done', stopped: 'stopped by you', paused: 'waits for the limit', failed: 'stopped with an error' }[task.state as 'done']}`, task.video); } } catch (e) { console.error('! Claude work:', (e as Error).message); }
+  mark(task, ''); task.ended = new Date().toISOString(); if (me.stopping) Object.assign(task, { state: 'stopped', step: closing ? 'The website was closed. Press "Go on"' : 'You stopped it', seen: true }); else if (limit) { const when = until && until > Date.now() ? until : Date.now() + 1800_000; Object.assign(task, { state: 'paused', until: new Date(when + 60_000).toISOString(), step: 'The limit of your Claude plan is used up. It goes on by itself' }); } else if (end.ok) Object.assign(task, { state: 'done', step: 'Done', answer: end.text }); else Object.assign(task, { state: 'failed', step: plain(end.text || err.trim().split('\n').at(-1) || 'Claude stopped with an error') });
+  try { if (task.state === 'done') await learn(task); if (task.video && !me.stopping) { if (end.ok && end.text) await addTalk(task.video, 'claude', end.text); await patchClaude(task.video, c => ({ ...c!, last: new Date().toISOString() })); } await save(); if (task.video) { await scanVideo(task.video); await diary('claude', `Claude, ${TASKS[task.kind].name.toLowerCase()}: ${{ done: 'done', stopped: 'stopped by you', paused: 'waits for the limit', failed: 'stopped with an error' }[task.state as 'done']}`, task.video); } } catch (e) { console.error('! Claude work:', (e as Error).message); }
   current = null; taskNews(task); changed('Desk', 'Tales', 'Home', 'Videos'); if (!closing) void next().catch(e => console.error('!', e));
 }
 
@@ -117,6 +118,6 @@ export async function remove(id: string) { if (current?.task._id === id) throw n
 export const click = async (video: string, text: string) => { await addClick(video, text); changed('Tales'); };
 export const moved = async (from: string, to: string) => { await Tasks.updateMany({ video: from }, { video: to, channel: to.split('/')[0] }); };
 export async function resume() {
-  await Tasks.updateMany({ state: 'working' }, { state: 'stopped', ended: new Date().toISOString(), step: 'The website was closed. Press "Go on"' }); clock ??= setInterval(() => { void (async () => { const r = await Tasks.updateMany({ state: 'paused', until: { $lt: new Date().toISOString() } }, { state: 'waiting', until: null }); if (r.modifiedCount) changed('Desk', 'Tales'); await next(); })().catch(() => {}); }, 30_000); clock.unref(); void next();
+  await Tasks.updateMany({ state: 'working' }, { state: 'stopped', ended: new Date().toISOString(), step: 'The website was closed. Press "Go on"' }); beat = Date.now(); clock ??= setInterval(() => { const last = beat; beat = Date.now(); if (beat - last > 150_000 && current) slept(current.task, last, beat); void (async () => { const r = await Tasks.updateMany({ state: 'paused', until: { $lt: new Date().toISOString() } }, { state: 'waiting', until: null }); if (r.modifiedCount) changed('Desk', 'Tales'); await next(); })().catch(() => {}); }, 30_000); clock.unref(); void next();
 }
 export async function shutdown() { closing = true; if (clock) clearInterval(clock); if (current) { current.stopping = true; await kill(current.child); for (let i = 0; i < 30 && current; i++) await new Promise(r => setTimeout(r, 100)); } }

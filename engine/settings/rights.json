@@ -7,7 +7,8 @@
     { "file": "assets/fonts/RozhaOne-Regular.ttf", "source": "Google Fonts, Rozha One (Indian Type Foundry)", "license": "SIL Open Font License 1.1", "commercial": true, "note": "licence text beside the font" },
     { "file": "assets/fonts/Khand-Bold.ttf", "source": "Google Fonts, Khand (Indian Type Foundry)", "license": "SIL Open Font License 1.1", "commercial": true, "note": "licence text beside the font" },
     { "file": "assets/fonts/Khand-SemiBold.ttf", "source": "Google Fonts, Khand (Indian Type Foundry)", "license": "SIL Open Font License 1.1", "commercial": true, "note": "licence text beside the font" },
-    { "file": "assets/fonts/Kalam-Bold.ttf", "source": "Google Fonts, Kalam (Indian Type Foundry)", "license": "SIL Open Font License 1.1", "commercial": true, "note": "licence text beside the font" }
+    { "file": "assets/fonts/Kalam-Bold.ttf", "source": "Google Fonts, Kalam (Indian Type Foundry)", "license": "SIL Open Font License 1.1", "commercial": true, "note": "licence text beside the font" },
+    { "file": "assets/fonts/Baloo2.ttf", "source": "Google Fonts, Baloo 2 (Ek Type)", "license": "SIL Open Font License 1.1", "commercial": true, "note": "licence text beside the font" }
   ],
   "tools": [
     { "name": "Pictures, characters, music and part of the sound effects", "source": "drawn and played by this engine's own code", "license": "yours", "commercial": true },

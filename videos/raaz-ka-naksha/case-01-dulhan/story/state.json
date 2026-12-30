@@ -3,12 +3,12 @@
   "steps": {
     "code": {
       "state": "done",
-      "at": "2026-12-27T20:20:31.367Z",
-      "text": "100% of the points that can be counted, 0 stop signs"
+      "at": "2026-12-29T20:03:54.712Z",
+      "text": "91 of 100 counted points, 0 stop signs"
     },
     "shorts": {
       "state": "done",
-      "at": "2026-12-27T20:20:32.070Z",
+      "at": "2026-12-29T20:05:20.368Z",
       "text": "3 of 3 are good"
     },
     "card": {
@@ -33,13 +33,13 @@
     },
     "viewers": {
       "state": "done",
-      "at": "2026-12-27T20:27:14.061Z",
-      "text": "1 of 4 knew the answer early, 4 of 4 are happy with the end"
+      "at": "2026-12-29T20:07:54.340Z",
+      "text": "3 of 4 knew the answer early, 4 of 4 are happy with the end"
     },
     "breaker": {
       "state": "done",
-      "at": "2026-12-27T20:25:27.798Z",
-      "text": "0 hard and 6 soft holes"
+      "at": "2026-12-29T20:05:04.911Z",
+      "text": "0 hard and 5 soft holes, 3 of 4 questions of its kind are yes"
     },
     "new": {
       "state": "done",
@@ -48,19 +48,39 @@
     },
     "repair": {
       "state": "done",
-      "at": "2026-12-27T20:20:29.952Z",
-      "text": ""
+      "at": "2026-12-29T20:08:11.311Z",
+      "text": "all 15 weak places fixed, 89 points, 0 stop signs"
     },
     "report": {
       "state": "done",
-      "at": "2026-12-27T20:27:23.935Z",
-      "text": "99 points, 0 stop signs"
+      "at": "2026-12-29T20:14:41.337Z",
+      "text": "89 points, 0 stop signs"
     },
     "polish": {
       "state": "done",
       "at": "2026-12-27T20:20:29.253Z",
       "text": ""
+    },
+    "sources": {
+      "state": "skipped",
+      "at": "2026-12-29T19:33:29.440Z",
+      "text": "Not needed: this kind of story needs no source"
+    },
+    "reader": {
+      "state": "done",
+      "at": "2026-12-29T20:03:45.519Z",
+      "text": "follows your question, felt 3 of 5 planned turns"
+    },
+    "ear": {
+      "state": "done",
+      "at": "2026-12-29T20:04:10.193Z",
+      "text": "2 of 221 lines do not sound like people talk (7 new lines read)"
+    },
+    "feelings": {
+      "state": "done",
+      "at": "2026-12-29T20:05:34.153Z",
+      "text": "221 lines: 58 Suspense, 45 Sad, 24 Storyteller, 22 Normal, 19 Serious, 10 Scared, 9 Excited, 9 Warm, 8 Shocked, 6 Crying, 3 Angry, 3 Calm, 2 With a sigh, 1 Whisper, 1 Happy, 1 Shouting"
     }
   },
-  "ready": "2026-12-27T20:27:23.930Z"
+  "ready": "2026-12-29T20:14:41.332Z"
 }

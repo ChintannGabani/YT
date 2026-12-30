@@ -1,0 +1,35 @@
+{
+  "name": "Kal Subah Se",
+  "about": "What if one small rule of the world changed at 5:47 tomorrow morning? Funny and warm stories from one bright lane, where the rule happens to people we know.",
+  "drawing": "toon",
+  "language": "hi",
+  "format": "wide",
+  "story": "whatif",
+  "host": "nanhi",
+  "style": {
+    "animateOnTwos": true,
+    "mic": "close",
+    "handheld": 0.35,
+    "captions": { "burn": true, "size": 58, "style": "word", "color": "#fffaf0", "highlight": "#ffd23f" }
+  },
+  "narrator": "narrator",
+  "voices": {
+    "narrator": { "speed": 0.98, "pitch": 0 },
+    "nanhi": { "speed": 1.03, "pitch": 3.4 },
+    "chacha": { "speed": 0.98, "pitch": -1.8 },
+    "dadi": { "speed": 0.88, "pitch": -1.2 },
+    "bhola": { "speed": 1.0, "pitch": -0.8 },
+    "raghu": { "speed": 1.04, "pitch": 1.2 },
+    "meena": { "speed": 1.0, "pitch": 0.8 },
+    "masterji": { "speed": 0.9, "pitch": -1.0 },
+    "pinky": { "speed": 1.06, "pitch": 1.6 },
+    "bunty": { "speed": 1.06, "pitch": 1.8 },
+    "sethji": { "speed": 0.95, "pitch": -2.4 },
+    "rohan": { "speed": 0.98, "pitch": 0 },
+    "golu": { "speed": 1.02, "pitch": 4 }
+  },
+  "pronunciation": {},
+  "skin": { "text": "#fffaf0", "ink": "#3a2140", "sun": "#ffb52e", "hot": "#ff5f3c", "accent": "#ffd23f" },
+  "words": { "tag": "कल सुबह से…", "yes": "रहने दो", "no": "हटा दो", "write": "कमेंट में लिखिए", "lane": "नीम वाली गली", "time": "5:47" },
+  "music": { "mood": "happy", "volume": 0.42 }
+}

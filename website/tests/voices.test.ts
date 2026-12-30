@@ -5,11 +5,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
+import { pathToFileURL } from 'node:url';
 import mongoose from 'mongoose';
 import type { VoiceLineRow, VoicePage, VoiceTool } from '../shared/types.ts';
 
 interface Eleven { port: number; state: { used: number; limit: number; calls: { method: string; path: string; body: { inputs: { text: string; voice_id: string }[] } | null }[] }; close: () => Promise<void> }
-const { eleven, KEY } = (await import(path.join(import.meta.dirname, 'stand-in-voices.mjs'))) as { eleven: (port: number, limit?: number) => Promise<Eleven>; KEY: string };
+const { eleven, KEY } = (await import(pathToFileURL(path.join(import.meta.dirname, 'stand-in-voices.mjs')).href)) as { eleven: (port: number, limit?: number) => Promise<Eleven>; KEY: string };
 const DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'sutradhar-')), HOME = path.join(DIR, 'YouT'), PORT = 4510 + (process.pid % 9), DB = `mongodb://127.0.0.1:27017/sutradhar_test_v${process.pid}`, AT = `http://localhost:${PORT}`, V = '/api/voices/mystery/one', sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 let server: ChildProcess, said = '', shop: Eleven;
 const put = (p: string, s: string) => { const f = path.join(HOME, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); }, has = (p: string) => fs.existsSync(path.join(HOME, p)), read = (p: string) => fs.readFileSync(path.join(HOME, p), 'utf8'), video = 'videos/mystery/one';

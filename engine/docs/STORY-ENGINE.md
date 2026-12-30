@@ -14,11 +14,12 @@ Command: `node YouT/engine/src/cli.ts write <step> <video>` from the main folder
 
 ## The kind of story
 
-There are six kinds: `suspense`, `horror`, `divine` (gods), `family`, `comedy`, `facts`. Every kind has its own guide, own boxes on the card, own strict questions, own viewers and own best tools. The kind stands on the card (`genre`). Before the card is there, it comes from the user's choice, then from the channel.
+There are seven kinds: `suspense`, `horror`, `divine` (gods), `family`, `comedy`, `whatif` (one new rule of the world), `facts`. Every kind has its own guide, own boxes on the card, own strict questions, own viewers and own best tools. The kind stands on the card (`genre`). Before the card is there, it comes from the user's choice, then from the channel.
 
 `write help-me <video>` prints the whole guide of the kind (`library/stories/guides/`). Read it before the card and once more before the script. If the idea clearly belongs to another kind than the one it shows, write that kind on the card and read its guide: `write help-me <video> --genre divine`.
 
 - **Gods and facts need sources.** At least three places go on the card under `sources`. Open every page yourself with `write source <link> --find <word>` and copy the words from there, never from memory. `help-me` lists the sites that the engine can open. What we add to a holy story is small, changes nothing in it, and stands on the card.
+- **What if needs its rule on the card** (`rule`) and the sentence "Because of this rule, ___ can finally ___" (`finally`). The rule never bends, and nobody explains where it comes from.
 - **Suspense and horror need a secret.** The clues are seen before the answer.
 - **Family and comedy** need no list of suspects, but what decides the end was shown before.
 

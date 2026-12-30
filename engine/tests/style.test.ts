@@ -12,6 +12,7 @@ import { storyReport } from '../src/story.ts';
 import { LOOKS } from '../library/looks.ts';
 import { SHAPES, filmFromShape } from '../library/stories/shapes.ts';
 import type { FilmSpec } from '../src/types.ts';
+import { cleanFilm } from './clean.ts';
 
 const NAME = '_test_style', quiet = () => ({ open: 0.4, wide: 0.5, round: 0 });
 const base = (): FilmSpec => ({
@@ -23,7 +24,7 @@ const base = (): FilmSpec => ({
 });
 const load = (change: (s: FilmSpec) => void = () => {}) => { const s = base(); change(s); writeJson(path.join(filmDir(NAME), 'film.json'), s); return loadFilm(NAME); };
 const picture = (change: (s: FilmSpec) => void, frame: number) => { const f = load(change), r = new Renderer(f, buildTimeline(f, null, false), 'preview', quiet); return sha(Buffer.from(r.render(frame).data())); };
-const clean = () => fs.rmSync(filmDir(NAME), { recursive: true, force: true });
+const clean = () => cleanFilm(NAME);
 before(clean); after(clean);
 
 test('every look draws, and no two looks give the same picture', () => {

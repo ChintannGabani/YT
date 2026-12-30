@@ -1,0 +1,316 @@
+{
+ "name": "good-udhaar",
+ "about": "What if: every borrowed thing calls its owner. First funny, then one thing that stays silent.",
+ "expect": "good",
+ "weak": [],
+ "stops": [],
+ "card": {
+  "title": "उधार की हर चीज़ मालिक को पुकारेगी",
+  "genre": "whatif",
+  "strange": "एक छाता ज़ोर-ज़ोर से अपने असली मालिक को पुकारता है।",
+  "question": "मनोहर जी की छिपाई हुई घड़ी चुप क्यों है?",
+  "stake": { "who": "मनोहर जी", "loses": "पूरी गली का भरोसा", "until": "आज शाम तक, जब सब उनके घर आएँगे" },
+  "truth": "घड़ी चोरी की नहीं थी। भाई ने जाते समय उसे मनोहर जी के नाम कर दिया था। जो तोहफ़ा है, वह किसी और को नहीं पुकारता।",
+  "why": "मनोहर जी तीस साल से शर्मिंदा थे, इसलिए भाई को कभी फ़ोन नहीं किया।",
+  "feeling": "पहले हँसी, फिर किसी अपने को फ़ोन करने का मन",
+  "people": [
+   { "id": "manohar", "name": "मनोहर", "role": "घर के बड़े, जिन पर सब भरोसा करते हैं" },
+   { "id": "chintu", "name": "चिंटू", "role": "उनका पोता" },
+   { "id": "sharma", "name": "शर्मा जी", "role": "पड़ोसी, जो सब कुछ माँगकर लाते हैं" },
+   { "id": "bimla", "name": "बिमला", "role": "पड़ोसन" },
+   { "id": "suresh", "name": "सुरेश", "role": "मनोहर जी का छोटा भाई" }
+  ],
+  "clues": [ { "id": "silent", "text": "घड़ी सुबह से एक बार भी नहीं बोली" } ],
+  "simpler": [ { "answer": "घड़ी पुरानी और ख़राब है, इसलिए चुप है", "closed": "एक टूटी कुर्सी तो तीन मालिकों के नाम ले रही थी" } ],
+  "special": {
+   "rule": "सुबह छह बजे से हर उधार की चीज़ अपने मालिक को ज़ोर से पुकारती है, जब तक कोई उसे लौटा न दे। जो चीज़ सच में आपकी है, वह चुप रहती है।",
+   "finally": "इस नियम की वजह से मनोहर जी तीस साल बाद आख़िर अपने भाई से बात कर पाते हैं।"
+  }
+ },
+ "map": {
+  "main": "speak",
+  "questions": [
+   { "id": "what", "text": "छाता बोल कैसे रहा है?" },
+   { "id": "speak", "text": "घड़ी बोली, तो मनोहर जी का क्या होगा?" },
+   { "id": "why", "text": "घड़ी चुप क्यों है?" },
+   { "id": "angry", "text": "क्या भाई आज भी नाराज़ है?" }
+  ],
+  "beats": [
+   { "part": "hook", "change": "एक छाता अपने मालिक को पुकारता है", "kind": "question", "opens": ["what"], "closes": [], "tools": ["promise"] },
+   { "part": "rule", "change": "शाम तक मनोहर जी पकड़े जा सकते हैं", "kind": "danger", "opens": ["speak"], "closes": ["what"], "tools": ["clock"] },
+   { "part": "lane", "change": "पूरी गली की पोल खुल गई", "kind": "breath", "opens": [], "closes": [], "tools": ["breath"] },
+   { "part": "watch", "change": "घड़ी भाई की है, और चुप है", "kind": "clue", "opens": ["why", "angry"], "closes": [], "tools": ["plain"] },
+   { "part": "party", "change": "मनोहर जी ख़ुद सच बोल देते हैं", "kind": "turn", "opens": [], "closes": [], "tools": ["yesbut"] },
+   { "part": "call", "change": "घड़ी चोरी की नहीं, तोहफ़ा थी", "kind": "turn", "opens": [], "closes": ["speak", "why"], "tools": ["flip"] },
+   { "part": "end", "change": "दो भाई फिर बात करते हैं", "kind": "heart", "opens": [], "closes": ["angry"], "tools": ["heart"] }
+  ]
+ },
+ "titles": {
+  "titles": [
+   { "text": "कल सुबह से… उधार की हर चीज़ मालिक को पुकारेगी" },
+   { "text": "पूरी गली चिल्लाई। बस एक घड़ी चुप थी" },
+   { "text": "शर्मा जी का छाता बोल पड़ा" }
+  ],
+  "chosen": 0,
+  "thumbs": [ { "picture": "चिल्लाता हुआ छाता, और शर्मा जी का चेहरा", "words": "मुझे घर ले चलो!" } ],
+  "chosenThumb": 0,
+  "promise": { "text": "उधार की हर चीज़ मालिक को पुकारेगी", "shown": "hook", "answered": "call" }
+ },
+ "script": [
+  "# उधार की हर चीज़ मालिक को पुकारेगी",
+  "## hook · छाता",
+  "> दीवार पर टंगा एक छाता, जो बोल रहा है",
+  "**कथावाचक:** सुबह छह बजे शर्मा जी का छाता अचानक बोल पड़ा।",
+  "**छाता:** बिमला! ओ बिमला! मुझे घर ले चलो!",
+  "**शर्मा जी:** अरे, यह छाता बोल कैसे रहा है?",
+  "**कथावाचक:** यह छाता उन्होंने एक दिन के लिए माँगा था। दो साल पहले।",
+  "## rule · नियम",
+  "**कथावाचक:** उस सुबह से उधार की हर चीज़ अपने मालिक को पुकारने लगी।",
+  "**कथावाचक:** ज़ोर से, और तब तक, जब तक कोई उसे लौटा न दे।",
+  "**मनोहर:** चिंटू, सारी खिड़कियाँ बंद कर! जल्दी!",
+  "**कथावाचक:** मनोहर जी की अलमारी में एक घड़ी थी। तीस साल से छिपी हुई।",
+  "**मनोहर:** यह बोल पड़ी… तो सब जान जाएँगे कि मैं चोर हूँ।",
+  "**कथावाचक:** और आज शाम पूरी गली उन्हीं के घर आ रही थी।",
+  "## lane · गली",
+  "> लोग सीढ़ी, कढ़ाई और कुर्सियाँ लेकर भाग रहे हैं",
+  "**बिमला:** मेरी सीढ़ी! तो यह आपके यहाँ थी?",
+  "**कथावाचक:** एक टूटी कुर्सी तो तीन मालिकों के नाम ले रही थी।",
+  "**शर्मा जी:** मेरा तो पूरा घर चिल्ला रहा है। मैं सोऊँ कहाँ?",
+  "<!-- like -->",
+  "**कथावाचक:** आपके घर में भी कुछ बोल पड़ता, तो चुपचाप एक लाइक दबा दीजिए।",
+  "## watch · घड़ी",
+  "**चिंटू:** दादा जी, यह घड़ी किसकी है?",
+  "**मनोहर:** मेरे छोटे भाई सुरेश की। झगड़े की रात मैंने इसे छिपा दिया था।",
+  "**मनोहर:** अगली सुबह वह घर छोड़कर चला गया।",
+  "**मनोहर:** तीस साल से मैंने उसे फ़ोन नहीं किया। किस मुँह से करता?",
+  "<!-- clue: silent -->",
+  "**चिंटू:** पर दादा जी… यह तो सुबह से एक बार भी नहीं बोली।",
+  "## party · शाम",
+  "**कथावाचक:** शाम हुई। घर भर गया। घड़ी उनकी जेब में थी।",
+  "**बिमला:** पूरी गली में बस एक घर चुप है। मनोहर जी का!",
+  "**शर्मा जी:** इसे कहते हैं सच्चा आदमी।",
+  "**कथावाचक:** मनोहर जी से यह सुना नहीं गया।",
+  "**मनोहर:** नहीं। यह घड़ी मेरी नहीं है। मैंने चुराई थी।",
+  "## call · फ़ोन",
+  "**चिंटू:** चोरी की होती, तो यह चिल्लाती ना?",
+  "**कथावाचक:** चिंटू ने नंबर ढूँढा, और फ़ोन उनके हाथ में रख दिया।",
+  "<!-- answer -->",
+  "**सुरेश:** भैया… वह घड़ी ज़रा पलटिए।",
+  "**कथावाचक:** पीछे किसी ने कील से लिखा था। बड़े भैया के लिए।",
+  "**सुरेश:** मुझे पता था, आपने कहाँ छिपाई है। जाते-जाते लिख दिया था।",
+  "**कथावाचक:** इसीलिए घड़ी चुप थी। तोहफ़ा किसी और को नहीं पुकारता।",
+  "## end · रात",
+  "**मनोहर:** तीस साल मैं सोचता रहा, तू मुझसे नाराज़ है।",
+  "**सुरेश:** और मैं सोचता रहा… आप।",
+  "**कथावाचक:** उस रात गली की सारी चीज़ें चुप थीं। बस एक आदमी पुकार रहा था।",
+  "**मनोहर:** घर आ जा, छोटे।",
+  "<!-- comment -->",
+  "**कथावाचक:** अब आप बताइए। यह नियम रहे, या जाए?",
+  "<!-- bridge -->",
+  "**कथावाचक:** अगली बार: वह सुबह, जब सबकी परछाईं दो मिनट पहले निकल गई।",
+  "**छाता:** बिमला! मैं फिर शर्मा जी के घर हूँ!"
+ ],
+ "eyes": {
+  "reader": {
+   "time": "2026-12-29T18:10:28.756Z",
+   "mark": "09ccd4c2497cf828",
+   "big": {
+    "q": "Will the watch Manohar hid for thirty years call out and show the whole lane that he is a thief?",
+    "from": 10,
+    "to": 32
+   },
+   "questions": [
+    {
+     "q": "Why does the umbrella speak, and what is the rule of the borrowed things?",
+     "from": 4,
+     "to": 7
+    },
+    {
+     "q": "Why was the watch silent all day?",
+     "from": 21,
+     "to": 32
+    },
+    {
+     "q": "Whose watch is it, and why did Manohar hide it?",
+     "from": 9,
+     "to": 18
+    },
+    {
+     "q": "What was the fight between the two brothers about?",
+     "from": 18,
+     "to": 0
+    },
+    {
+     "q": "Will Manohar ever call his brother Suresh?",
+     "from": 20,
+     "to": 29
+    },
+    {
+     "q": "Where will Sharma ji sleep with his whole house shouting?",
+     "from": 15,
+     "to": 0
+    },
+    {
+     "q": "Should the rule stay or go?",
+     "from": 37,
+     "to": 0
+    }
+   ],
+   "stake": {
+    "who": "Manohar",
+    "loses": "his good name in the lane, because everyone will know he is a thief",
+    "until": "this evening, when the whole lane comes to his house",
+    "at": 11
+   },
+   "parts": [
+    {
+     "part": "hook",
+     "kind": "question",
+     "new": "The umbrella talks. It was borrowed two years ago.",
+     "at": 5,
+     "from": 0
+    },
+    {
+     "part": "rule",
+     "kind": "danger",
+     "new": "Every borrowed thing now calls its owner until it is returned. Manohar fears his hidden watch.",
+     "at": 10,
+     "from": 18.4
+    },
+    {
+     "part": "lane",
+     "kind": "breath",
+     "new": "People run around returning ladders, pots and chairs. Sharma ji cannot sleep.",
+     "at": 15,
+     "from": 49.8
+    },
+    {
+     "part": "watch",
+     "kind": "clue",
+     "new": "The watch is his brother Suresh's. Manohar hid it and has not called him for thirty years. The watch has not spoken once.",
+     "at": 21,
+     "from": 70.3
+    },
+    {
+     "part": "party",
+     "kind": "danger",
+     "new": "The lane praises Manohar for the silent house, but he confesses in front of everyone that he stole the watch.",
+     "at": 26,
+     "from": 94.8
+    },
+    {
+     "part": "call",
+     "kind": "answer",
+     "new": "Suresh says to turn the watch over. A message for his big brother is scratched on the back. A gift calls no one else.",
+     "at": 32,
+     "from": 115.5
+    },
+    {
+     "part": "end",
+     "kind": "heart",
+     "new": "The brothers talk after thirty years. Manohar calls him home. The rule question is left to the viewer.",
+     "at": 36,
+     "from": 143.1
+    }
+   ],
+   "turns": [
+    {
+     "at": 32,
+     "was": "The watch was stolen by Manohar, and its silence was not explained.",
+     "is": "The watch was a gift from Suresh with a message for Manohar, so it never called anyone."
+    },
+    {
+     "at": 34,
+     "was": "Suresh left angry with Manohar and stayed angry.",
+     "is": "Both brothers thought the other one was angry with him."
+    }
+   ],
+   "reason": {
+    "why": "Shame and fear kept Manohar from calling his brother for thirty years. Each brother thought the other was angry.",
+    "at": 33
+   },
+   "names": [
+    "शर्मा जी",
+    "बिमला",
+    "मनोहर",
+    "चिंटू",
+    "सुरेश"
+   ],
+   "twice": [
+    [
+     1,
+     2
+    ]
+   ],
+   "plan": {
+    "big": "partly",
+    "stake": "yes",
+    "reason": "yes",
+    "title": {
+     "shown": 3,
+     "answered": 6
+    },
+    "turns": [
+     {
+      "part": "party",
+      "felt": "yes"
+     },
+     {
+      "part": "call",
+      "felt": "yes"
+     }
+    ],
+    "clues": [
+     {
+      "id": "silent",
+      "at": 21
+     }
+    ],
+    "lost": "The question about why the watch is silent starts too late, at line 21. Before that the lines ask only whether it will expose Manohar. The cause of the fight, and why he hid the watch that night, is never told.",
+    "idea": ""
+   },
+   "times": [
+    0,
+    0.7,
+    5.5,
+    9.1,
+    12.6,
+    18.4,
+    24.1,
+    29.8,
+    32.9,
+    39,
+    44.5,
+    49.8,
+    50.5,
+    54.1,
+    59.3,
+    64.2,
+    70.3,
+    73.4,
+    79.6,
+    83.1,
+    88.9,
+    94.8,
+    99.6,
+    104.9,
+    107.6,
+    111.1,
+    115.5,
+    119.1,
+    124.4,
+    127.2,
+    132.5,
+    138.2,
+    143.1,
+    147.5,
+    150.4,
+    157,
+    159.2,
+    163.2,
+    168.9
+   ],
+   "seconds": 172.9
+  }
+ }
+}

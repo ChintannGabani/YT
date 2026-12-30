@@ -1,0 +1,48 @@
+{
+  "time": "2026-12-29T19:24:29.735Z",
+  "mark": "da830fc5ba87b50e",
+  "shorts": [
+    {
+      "id": "short-1",
+      "name": "बानवे किलोमीटर",
+      "seconds": 47,
+      "ok": true,
+      "problems": [],
+      "look": {
+        "id": "short-1",
+        "stay": "yes",
+        "wantLong": "yes",
+        "tells": "no",
+        "why": "पत्थर पर कमलपुर 8 किमी है, रतनगढ़ 92 किमी, और बस पौने सात बजे पहुँचेगी, तो वे अभी रास्ते में हैं।"
+      }
+    },
+    {
+      "id": "short-2",
+      "name": "तीन सुर",
+      "seconds": 47,
+      "ok": true,
+      "problems": [],
+      "look": {
+        "id": "short-2",
+        "stay": "maybe",
+        "wantLong": "yes",
+        "tells": "no",
+        "why": "हॉर्न वाली बस नीमघाट जाती है, रतनगढ़ नहीं, और फ़ोन बंद हैं, तो कुछ गड़बड़ है, इसलिए पूरा वीडियो देखना है।"
+      }
+    },
+    {
+      "id": "short-3",
+      "name": "चालीस सिर",
+      "seconds": 45,
+      "ok": true,
+      "problems": [],
+      "look": {
+        "id": "short-3",
+        "stay": "maybe",
+        "wantLong": "yes",
+        "tells": "no",
+        "why": "रहस्य अच्छा है, पर मुझे अभी भी समझ नहीं आया कि तीनों कहाँ गए।"
+      }
+    }
+  ]
+}

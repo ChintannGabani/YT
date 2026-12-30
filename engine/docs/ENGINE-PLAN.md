@@ -159,7 +159,7 @@ Not done: separate style packs or channels per kind of story, animals and vehicl
 
 ## 13b. Research (25 December 2026)
 
-The user said the engine makes very bad videos, then asked for research on everything. Results and the 7-step plan are in `RND.md`. Our way of working is now a skill in `../../.claude/skills/hindi-story-video/`.
+The user said the engine makes very bad videos, then asked for research on everything. Results and the 7-step plan are in `RND.md`. Our way of working became the skill `hindi-story-video` (deleted on 30 December 2026 with the old story films, by the user's decision; each channel has its own skill).
 
 - The base stays. A new drawing kit is added next to the old one and chosen with `drawing` (see 13c).
 - Arms and legs are built from bones, not bent from a finished drawing (tested).
@@ -279,11 +279,25 @@ The user: "i want to make accurate there are common engine and channel wise skil
 - **Common for all channels** are only: the fourth drawing style, new sounds (wheel, clay, howl, stick, blow, flame, scratch), and lower priority of the drawing processes, so that the computer stays usable.
 - **State:** skill, box (15 people, more than 85 things, 8 places), check, sample pictures, tests and website entry are ready. The look sample `kori-mitti` (about 30 seconds, without voice) waits for the user's yes. No long film before that.
 
+## 13k. The third channel: "what if", and the toon drawing (29 December 2026)
+
+The user: "i want to add the channal what if … we have bheed lab and kal subah se like that idea and in youtube we have what if channel and channel name with TOI like taht i want to make one more channel skill … name take anything right now after we can change it", built like the other two in the skill folder, the engine and the website.
+
+- **Which idea.** Their own idea "Kal Subah Se" from `CHANNEL-IDEAS.md`: one impossible new rule in every video, from 5:47 in the morning, in one lane, and the viewers vote if it stays. Bheed Lab (a computer test with crowds) stays a separate idea.
+- **The look: `toon`.** The user liked the French channel TOI: cartoon people with outlines in 3D rooms. Style yes, copy no: own people, own lane, own colours (houses in turquoise, yellow, lilac, pink), Indian morning light. No other channel of ours looks like it.
+- **One 3D engine for two drawings.** `toon` uses the stage, camera, ways and light of `clay`. New are only the people, the faces, the ink lines, the hours and the cards (`toon.ts`, `toonwords.ts`). What is better now for both: nine new acts (brush, wonder, palm, warm, write, salute, belly, shrug, cheer), riding a bicycle.
+- **A seventh kind of story, `whatif`.** Its guide, boxes (`rule`, `finally`), strict questions, viewer and test story are in the story engine, for every channel. The exam has eleven stories. "Facts, what if" is now "Facts and science".
+- **For adults.** A cartoon can be taken for a children's film. Then YouTube switches comments off, and the vote with them. The rules against that stand in the skill (`case-writing.md`, "For adults", and `research.md`).
+- **An old small fault is gone:** a film that was called with its channel (`channel/name`) was compared with itself in the check for originality.
+- **State:** skill with six pages, box (12 people, 75 things, 5 places), check, sample pictures, tests, website entry with eight ideas. The look sample `pehla-cup` (47 seconds, without voice) waits for the user's yes. No long film before that.
+
 ## 14. Still open
 
 0. **Is the look of the map right?** The user got one picture and a sample of about 32 seconds. No full case before a yes. Also open: the public name of the channel ("Raaz Ka Naksha" is taken as a handle), the detective pair.
 
 0b. **Is the clay look right?** Sample `videos/mitti-ke-putle/kori-mitti`. Also open: the public name (`Mitti Ke Putle` is a working name), the potter as story-teller of every video, the voices.
+
+0c. **Is the cartoon look right, and its pace?** Sample `videos/kal-subah-se/pehla-cup`. Also open: the public name (`Kal Subah Se` is a working name), who tells the stories (now a narrator who is not in the picture), the voices.
 
 1. What kind of stories does the user want first, and how long?
 2. Acted film or illustrated narration for the first real film?

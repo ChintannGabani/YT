@@ -1,6 +1,6 @@
 // Compares a film with every other film on the channel, so videos never become copies of each other.
 import type { Film } from './film.ts';
-import { listFilms, loadFilm } from './film.ts';
+import { filmDir, listFilms, loadFilm } from './film.ts';
 import { hex } from './util.ts';
 
 export interface Likeness { film: string; score: number; reasons: string[] }
@@ -24,4 +24,4 @@ export function compareFilms(a: Film, b: Film): Likeness {
   if (script > 0.35) reasons.push(`the words are ${Math.round(Math.min(1, script) * 100)}% alike`); if (idea > 0.45) reasons.push('the story idea is very close'); if (people > 0.6) reasons.push(`${twins} character${twins > 1 ? 's look' : ' looks'} the same`); if (places > 0.7) reasons.push('same places, time and weather'); if (cut > 0.75 && shotsOf(a).length > 4) reasons.push('the camera follows the same pattern'); if (end > 0.6) reasons.push('the ending uses the same words');
   return { film: b.name, score: Math.min(1, 0.38 * Math.min(1, script) + 0.27 * idea + 0.13 * people + 0.1 * places + 0.07 * cut + 0.05 * end), reasons };
 }
-export function compareWithChannel(film: Film): Likeness[] { return listFilms().filter(n => n !== film.name).flatMap(n => { try { return [compareFilms(film, loadFilm(n))]; } catch { return []; } }).sort((x, y) => y.score - x.score); }
+export function compareWithChannel(film: Film): Likeness[] { const me = filmDir(film.name); return listFilms().filter(n => filmDir(n) !== me).flatMap(n => { try { return [compareFilms(film, loadFilm(n))]; } catch { return []; } }).sort((x, y) => y.score - x.score); }

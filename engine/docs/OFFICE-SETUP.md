@@ -94,7 +94,7 @@ tar -xzf models/libra.tar.gz -C models/libra --strip-components=1
 .venv/bin/hf download mrwine/maya2-native-fast --revision 9e5a07a27c6e92b604fe5b06a610f208df57e881 --include "src/*" --include "assets/v1/*" --local-dir models/maya
 ```
 
-- On Windows: `mkdir models\libra, models\maya`, write `curl.exe` instead of `curl`, and `.venv\Scripts\hf.exe` instead of `.venv/bin/hf`.
+- On Windows: `mkdir models\libra, models\maya`, write `curl.exe` instead of `curl`, and `.venv\Scripts\python.exe -m huggingface_hub.cli.hf` instead of `.venv/bin/hf`. (`hf.exe` stops without a message when the folder was renamed after the installation, as on the home laptop.)
 - No restart is needed. Open the page "Voices" of a video again: the tool is ready there. `node src/cli.ts doctor` shows it too.
 
 ### ElevenLabs (only when you want to use it)
@@ -154,7 +154,7 @@ me in simple English what works and what does not.
 | `videos/*/*/renders`, `cache`, `build`, `export` (finished videos) | make again with `final <name>`, or copy the MP4 by hand |
 | `story/claude.json`, `story/talk.jsonl` | nothing. The website starts a new chat for each video and reads the story files |
 | `check/usage.json`, `website/.cache`, `videos/_bin` | nothing |
-| the family voices of `my-film-30s` | stay at home. The repo is public. Do not make this film in the office: without the recordings the engine stops |
+| the family voices of the old film `my-film-30s` | stay at home in `E:\YouTube\family-voices`. The film was deleted on 30 December 2026 |
 | the older clips in `test-samples` | still only on the home laptop. Git no longer ignores the folder, so they come with the next push from there. Delete this line then |
 
 The MongoDB database is also not on GitHub. The website makes its list again from the folders. Only its history, old text versions, settings and the phone password start new.

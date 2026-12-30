@@ -1,0 +1,93 @@
+{
+  "time": "2026-12-29T19:24:03.528Z",
+  "mark": "c043f49cecadd69c",
+  "holes": [
+    {
+      "part": "phatak",
+      "level": "soft",
+      "text": "Bunty's yellow ticket is from 2:58 and says 'फाटक से कमलपुर'. So he knew right away he was on the wrong bus, maybe before the bridge. But the story says he found out only when the conductor called Kamalpur after the तिराहा.",
+      "repair": "Change the ticket time to after the तिराहा (for example 3:20), or show that Bunty fell asleep and the conductor gave the ticket later."
+    },
+    {
+      "part": "phatak",
+      "level": "soft",
+      "text": "Tara planned the 40-minute stop at the फाटक, and she knows bus routes well. Then she would know her old bus will arrive late. So her 6:10 'we reached Ratangarh' lie does not fit her.",
+      "repair": "Let Tara say only 'हम पहुँचने वाले हैं, फ़ोन बंद कर रही हूँ', and let the lie be caught by the horn, not the time. Or say the voice note was recorded earlier by mistake."
+    },
+    {
+      "part": "subah",
+      "level": "soft",
+      "text": "At 6:05 Bunty's phone works. He sends a kachori photo but does not tell Mummy he is in the wrong town, even though he sends her everything. Why stay quiet?",
+      "repair": "Add one line: Raghu had told him on the phone not to tell anyone before nine."
+    },
+    {
+      "part": "pathar",
+      "level": "soft",
+      "text": "Mummy keeps count of every photo, but she does not see the 2:58 ticket until Pihu looks at the stone.",
+      "repair": "Let the 2:58 photo come in late, when Bunty's network comes back near Kamalpur."
+    },
+    {
+      "part": "maa",
+      "level": "soft",
+      "text": "For a bus driver test in India you usually need a heavy vehicle licence first. A small car licence is not enough.",
+      "repair": "Say Maa paid for a heavy vehicle learner licence, or say the poster asks for a car licence plus training."
+    },
+    {
+      "part": "sach",
+      "level": "soft",
+      "text": "The full poster is shown only after the answer. The reason for the trip comes a little late.",
+      "repair": "Before the stop, show one more piece of the poster, for example the word 'महिला'."
+    }
+  ],
+  "simpler": [
+    {
+      "answer": "ढाबे पर ही बसें बदल लीं",
+      "closed": "ढाबे के बाद वाली सेल्फ़ी देखो, पीहू। चारों अपनी सीटों पर हैं।"
+    },
+    {
+      "answer": "लालगंज से ही अलग-अलग बसों में बैठे",
+      "closed": "दस बजकर पाँच पर तारा ने चारों टिकटों की फ़ोटो भेजी।"
+    },
+    {
+      "answer": "चारों साथ रतनगढ़ में हैं, फ़ोटो पुरानी हैं",
+      "closed": "वो रतनगढ़ में है, तो रतनगढ़ बानवे किलोमीटर दूर कैसे?"
+    },
+    {
+      "answer": "रास्ते में कुछ बुरा हुआ",
+      "closed": "बंटी: कमलपुर में, मम्मी! चाय वाले ने फ़ोन चार्ज करने दिया।"
+    },
+    {
+      "answer": "तारा जग्गी के साथ भाग गई",
+      "closed": "ड्राइवर की सीट पर तारा, नौ बजे का टेस्ट।"
+    }
+  ],
+  "real": "",
+  "ads": "",
+  "respect": "",
+  "kind": [
+    {
+      "ask": "Could a careful viewer find the answer from what was shown before it?",
+      "ok": true,
+      "part": "",
+      "why": "The closed bridge, the फाटक ticket, the horn, the stone and the depot nights are all shown before the stop."
+    },
+    {
+      "ask": "Is everything possible in the time and at the place that the story gives?",
+      "ok": true,
+      "part": "",
+      "why": "The times fit: dhaba at 12:30, फाटक closed from 2:15 for 40 minutes, Neemghat by 6:10."
+    },
+    {
+      "ask": "Does everybody who looks guilty have an honest reason for it, and do we hear that reason?",
+      "ok": true,
+      "part": "",
+      "why": "Jaggi, Maa, Raghu and Papa all get their reason on screen."
+    },
+    {
+      "ask": "Does the answer come without a coincidence and without a new person?",
+      "ok": false,
+      "part": "phatak",
+      "why": "The third town happens only because Bunty takes the wrong bus in the fog by chance."
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+ "nanhi": {
+  "name": "नन्ही",
+  "note": "9 years. Two braids with red ribbons, yellow frock. She is the first who sees every new rule, and the only one who asks why. The heart of the channel: the last look of a video is often hers",
+  "voice": "nanhi",
+  "look": { "sex": "f", "age": "child", "build": "normal", "skin": "#c98a5c", "hair": "braids", "hairColor": "#2a1a1c", "outfit": "frock", "colors": ["#ffc93a", "#fff3d2", "#ff8f3a", "#fff6e6", "#e8433f", "#c5342f"], "wears": ["ribbons", "bindi"] }
+ },
+ "chacha": {
+  "name": "गिरधारी चाचा",
+  "note": "about 55. Owner of the tea stall under the neem tree. Big belly, bald, big moustache, white vest, blue checked lungi, red towel. Loud, warm, always counting: every new rule is bad for his business, and he finds a way to earn with it by noon",
+  "voice": "chacha",
+  "look": { "sex": "m", "age": "adult", "build": "big", "skin": "#b0744a", "hair": "bald", "hairColor": "#2e2224", "beard": "mustache", "outfit": "vest", "colors": ["#fff8ec", "#3f7fc8", "#fff8ec", "#fff8ec", "#e8433f", "#7a4a30"], "wears": ["gamchha"], "nose": 1.25, "jaw": 1.12 }
+ },
+ "dadi": {
+  "name": "सावित्री दादी",
+  "note": "about 74. White bun, round glasses, white saree with a violet border. Lives alone in the turquoise house. Says that she needs nobody. Sharp tongue, soft heart: the rule always finds her in the end",
+  "voice": "dadi",
+  "look": { "sex": "f", "age": "old", "build": "thin", "skin": "#c08a62", "hair": "bun", "hairColor": "#f1ece6", "outfit": "saree", "colors": ["#fff6e8", "#9a6ad0", "#8a5ac8", "#ffd23f", "#8a5ac8", "#5a3a5a"], "wears": ["glasses", "bindi"], "nose": 1.1 }
+ },
+ "bhola": {
+  "name": "हवलदार भोला",
+  "note": "about 40. The constable of the lane, tall and thin, with a cap and a moustache that is too big. Wants to do everything right. He writes a complaint against every new rule, but does not know the address of the one who made it",
+  "voice": "bhola",
+  "look": { "sex": "m", "age": "adult", "build": "thin", "tall": 1.84, "skin": "#a86f48", "hair": "short", "hairColor": "#251a1c", "beard": "mustache", "outfit": "uniform", "colors": ["#c9a062", "#b98f52", "#8a3a2a", "#c9a062", "#a8302f", "#5a3424"], "wears": ["cap"], "nose": 1.2 }
+ },
+ "raghu": {
+  "name": "रघु",
+  "note": "24. The milkman. Wild hair, green sweater, red muffler, always out of breath, always in love. His bicycle bell at 5:47 starts every video",
+  "voice": "raghu",
+  "look": { "sex": "m", "age": "young", "build": "thin", "skin": "#b87a50", "hair": "messy", "hairColor": "#2a1c20", "outfit": "sweater", "colors": ["#3fa07a", "#4a5f8f", "#2f7f62", "#fff3d2", "#e8433f", "#7a4a30"], "wears": ["muffler"] }
+ },
+ "meena": {
+  "name": "मीना",
+  "note": "33. Mother of Nanhi and Golu, does ten things at the same time. Pink kameez with a yellow scarf. Practical: the first who uses the new rule for work at home",
+  "voice": "meena",
+  "look": { "sex": "f", "age": "adult", "build": "normal", "skin": "#c98f66", "hair": "braid", "hairColor": "#2a1a1c", "outfit": "kameez", "colors": ["#ef6f9a", "#fff3d2", "#ffd23f", "#ffd23f", "#ffc93a", "#a8432f"], "wears": ["bindi", "jhumka"] }
+ },
+ "masterji": {
+  "name": "मास्टर जी",
+  "note": "68. Retired teacher of mathematics, sweater vest and topi. He explains every rule with logic, and is wrong once in every video. Plays chess against himself",
+  "voice": "masterji",
+  "look": { "sex": "m", "age": "old", "build": "thin", "skin": "#b98258", "hair": "short", "hairColor": "#eee8e0", "beard": "white-beard", "outfit": "kurta", "colors": ["#f3ead6", "#fffaf0", "#c98a3a", "#4a5f8f", "#8f5aa0", "#6a4430"], "wears": ["glasses", "topi", "shawl"] }
+ },
+ "pinky": {
+  "name": "पिंकी",
+  "note": "27. Has the beauty parlour in the lilac house. Loose hair, big earrings, knows every secret of the lane and tells it before noon",
+  "voice": "pinky",
+  "look": { "sex": "f", "age": "young", "build": "normal", "skin": "#d39a70", "hair": "loose", "hairColor": "#4a2430", "outfit": "saree", "colors": ["#3fb8b0", "#e85a9a", "#ffd23f", "#ffd23f", "#e85a9a", "#c5427a"], "wears": ["bindi", "jhumka"] }
+ },
+ "bunty": {
+  "name": "बंटी",
+  "note": "17. Grandson of the sweet maker. Orange shirt, never looks up from his mobile. Films every rule, understands it last",
+  "voice": "bunty",
+  "look": { "sex": "m", "age": "young", "build": "thin", "skin": "#c08558", "hair": "short", "hairColor": "#1f1618", "outfit": "shirt", "colors": ["#ff8f3a", "#3f5fa8", "#c5542f", "#fff3d2", "#3f5fa8", "#fff6e6"], "wears": [] }
+ },
+ "sethji": {
+  "name": "सेठ मक्खनलाल",
+  "note": "60. Has the sweet shop. Round, black topi, gold buttons, counts every laddoo. Always wants to buy the new rule, or to sell it",
+  "voice": "sethji",
+  "look": { "sex": "m", "age": "adult", "build": "big", "skin": "#c69066", "hair": "short", "hairColor": "#4a4044", "beard": "none", "outfit": "kurta", "colors": ["#fff1d0", "#fffaf0", "#c98a3a", "#3a3040", "#c5342f", "#7a3a2a"], "wears": ["topi", "tikka"], "nose": 1.3, "jaw": 1.15 }
+ },
+ "rohan": {
+  "name": "रोहन",
+  "note": "42. Son of Dadi, works in a far city and calls once a month. Blue shirt, tired eyes. He is the reason for the last minute of many videos",
+  "voice": "rohan",
+  "look": { "sex": "m", "age": "adult", "build": "normal", "skin": "#bd8660", "hair": "short", "hairColor": "#2a2024", "beard": "stubble", "outfit": "shirt", "colors": ["#6fa8e0", "#4a4f68", "#3a3040", "#fff6e6", "#4a4f68", "#3a2a2a"], "wears": [] }
+ },
+ "golu": {
+  "name": "गोलू",
+  "note": "5. Little brother of Nanhi, red shirt, asks for one thing again and again. He uses every rule wrong and is very happy with it",
+  "voice": "golu",
+  "look": { "sex": "m", "age": "child", "build": "big", "tall": 1.02, "skin": "#c98a5c", "hair": "boy", "hairColor": "#2a1a1c", "outfit": "shirt", "colors": ["#e8433f", "#3f6fb0", "#c5342f", "#fff3d2", "#3f6fb0", "#ffd23f"], "wears": [] }
+ }
+}

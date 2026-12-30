@@ -18,6 +18,7 @@ import { loadFonts } from '../src/text.ts';
 import { buildTimeline } from '../src/timeline.ts';
 import { ROOT, readJson, writeJson } from '../src/util.ts';
 import type { FilmSpec } from '../src/types.ts';
+import { cleanFilm } from './clean.ts';
 
 const NAME = '_maptest', CHANNEL = 'raaz-ka-naksha', skill = path.join(ROOT, '..', '.claude', 'skills', CHANNEL), quiet = () => ({ open: 0.4 }) as never;
 type Spec = FilmSpec & Record<string, any>;
@@ -29,7 +30,7 @@ const base = (): Spec => ({
 }) as unknown as Spec;
 const load = (change: (s: Spec) => void = () => {}) => { const s = base(); change(s); writeJson(path.join(filmDir(NAME), 'film.json'), s); return loadFilm(NAME); };
 const faults = (change: (s: Spec) => void) => checkFilm(load(change)).filter(i => i.level === 'error').map(i => `${i.where} ${i.text}`).join('\n');
-const clean = () => fs.rmSync(filmDir(NAME), { recursive: true, force: true });
+const clean = () => cleanFilm(NAME);
 before(() => { clean(); loadFonts(); }); after(clean);
 
 test('every channel box opens, and every place in it can be built and walked through', () => {

@@ -4,12 +4,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import type { Film } from './film.ts';
-import type { Drawing, Quality, Timeline } from './types.ts';
+import { in3D, type Drawing, type Quality, type Timeline } from './types.ts';
 import { ffmpeg, rename } from './tools.ts';
 import { ROOT, StudioError, ensureDir, fmtDur, log, writeJson } from './util.ts';
 
-/** How many drawing processes this computer can carry without slowing down everything else. The clay drawing takes long, so it gets more of them, but its processes step back when another program needs the processor (worker.ts). */
-export function workerCount(shots: number, drawing: Drawing = 'soft'): number { const clay = drawing === 'clay', cpus = os.cpus().length, byCpu = Math.max(1, Math.min(4, clay ? cpus - 1 : Math.floor(cpus / 2) - 1)), byRam = Math.max(1, Math.floor(os.freemem() / (clay ? 8e8 : 6.5e8))); return Math.max(1, Math.min(byCpu, byRam, shots)); }
+/** How many drawing processes this computer can carry without slowing down everything else. The 3D drawings (clay, toon) take long, so they get more of them, but these processes step back when another program needs the processor (worker.ts). */
+export function workerCount(shots: number, drawing: Drawing = 'soft'): number { const clay = in3D(drawing), cpus = os.cpus().length, byCpu = Math.max(1, Math.min(4, clay ? cpus - 1 : Math.floor(cpus / 2) - 1)), byRam = Math.max(1, Math.floor(os.freemem() / (clay ? 8e8 : 6.5e8))); return Math.max(1, Math.min(byCpu, byRam, shots)); }
 
 const segment = (film: Film, tl: Timeline, i: number, q: Quality) => path.join(film.paths.cache, 'video', `${tl.shots[i].hash}-${q}${q === 'final' ? `-g${film.settings.grain}` : ''}.mp4`);
 
@@ -32,7 +32,7 @@ export async function renderVideo(film: Film, tl: Timeline, quality: Quality, au
           if (m.type === 'error') reject(new StudioError(`Drawing failed: ${m.error}`));
         });
         k.on('exit', c => { if (!finished) reject(new StudioError(`A drawing process stopped early (${c}). Run the same command again: finished shots are kept.`)); });
-        k.send({ type: 'init', init: { film: film.name, format: tl.format, drawing: film.drawing, quality, timeline: tlFile, grain: film.settings.grain, threads: film.drawing === 'clay' ? 1 : n > 1 ? 2 : 4 } });
+        k.send({ type: 'init', init: { film: film.name, format: tl.format, drawing: film.drawing, quality, timeline: tlFile, grain: film.settings.grain, threads: in3D(film.drawing) ? 1 : n > 1 ? 2 : 4 } });
       })));
     } finally { for (const k of kids) if (k.exitCode === null && k.connected) k.kill(); fs.rmSync(tlFile, { force: true }); }
   } else log.ok(`Picture: all ${list.length} shots reused`);

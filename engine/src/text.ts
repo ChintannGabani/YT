@@ -8,7 +8,7 @@ import type { Settings } from './film.ts';
 import { ROOT, StudioError, backOut, easeOut, prog, smooth } from './util.ts';
 
 const FONTS: [string, string][] = [['NotoSansDevanagari.ttf', 'StudioSans'], ['TiroDevanagariHindi-Regular.ttf', 'StudioTitle'], ['Fraunces.ttf', 'StudioLatin'],
-  ['RozhaOne-Regular.ttf', 'StudioDisplay'], ['Khand-Bold.ttf', 'StudioLabel'], ['Khand-SemiBold.ttf', 'StudioNarrow'], ['Kalam-Bold.ttf', 'StudioHand']];
+  ['RozhaOne-Regular.ttf', 'StudioDisplay'], ['Khand-Bold.ttf', 'StudioLabel'], ['Khand-SemiBold.ttf', 'StudioNarrow'], ['Kalam-Bold.ttf', 'StudioHand'], ['Baloo2.ttf', 'StudioRound']];
 let ready = false;
 export function loadFonts() {
   if (ready) return;

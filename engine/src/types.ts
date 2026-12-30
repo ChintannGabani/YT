@@ -3,7 +3,9 @@
 
 export type Format = 'wide' | 'short';
 export type Quality = 'preview' | 'final';
-export type Drawing = 'soft' | 'ink' | 'map' | 'clay';
+export type Drawing = 'soft' | 'ink' | 'map' | 'clay' | 'toon';
+/** The two drawings that are filmed at eye level in 3D (library/clay): the handmade world of clay, and cartoon people with ink lines in lit rooms. */
+export const in3D = (d?: Drawing): boolean => d === 'clay' || d === 'toon';
 export type TimeOfDay = 'dawn' | 'morning' | 'day' | 'evening' | 'dusk' | 'night';
 export type Weather = 'clear' | 'cloudy' | 'rain' | 'storm' | 'fog';
 

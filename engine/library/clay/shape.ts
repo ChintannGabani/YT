@@ -13,7 +13,8 @@ export interface Mat {
   glow?: V3;                               // gives light by itself
   tex?: string;                            // name of a painted surface (surface.ts)
   round?: boolean;                         // the painted surface goes round the body (clothes)
-  kind?: 'eye' | 'flame' | 'glass';        // drawn in an own way
+  kind?: 'eye' | 'flame' | 'glass' | 'ink'; // drawn in an own way. ink = the dark line of the toon drawing: no light falls on it
+  toon?: boolean;                          // two flat tones instead of soft light: the people of the toon drawing
   two?: boolean;                           // both sides are visible (cloth, leaves)
   noShadow?: boolean;                      // throws no shadow (glass, flame)
   noSee?: boolean;                         // only throws a shadow (roof over a room)

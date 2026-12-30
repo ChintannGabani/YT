@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-27T20:20:32.068Z",
-  "mark": "d473d9061862eb39",
+  "time": "2026-12-29T20:05:20.365Z",
+  "mark": "60dde99191e30220",
   "shorts": [
     {
       "id": "short-1",
@@ -8,7 +8,13 @@
       "seconds": 44,
       "ok": true,
       "problems": [],
-      "look": null
+      "look": {
+        "id": "short-1",
+        "stay": "yes",
+        "wantLong": "yes",
+        "tells": "no",
+        "why": "मास्टर जी कहते हैं 'कब गई' पूछो, यानी अँधेरे से पहले ही गायब थी, और रुई वाली सैंडल नकली सुराग़ है।"
+      }
     },
     {
       "id": "short-2",
@@ -16,15 +22,27 @@
       "seconds": 40,
       "ok": true,
       "problems": [],
-      "look": null
+      "look": {
+        "id": "short-2",
+        "stay": "yes",
+        "wantLong": "yes",
+        "tells": "no",
+        "why": "मेहंदी अलग है और कुर्सी ख़ाली हुई, तो शायद दुल्हन बदली गई, और अब मुझे सच जानना है।"
+      }
     },
     {
       "id": "short-3",
       "name": "बत्ती किसने बुझाई",
-      "seconds": 43,
+      "seconds": 44,
       "ok": true,
       "problems": [],
-      "look": null
+      "look": {
+        "id": "short-3",
+        "stay": "maybe",
+        "wantLong": "yes",
+        "tells": "no",
+        "why": "बत्ती किसी ने जानबूझकर बुझाई, दूल्हे का मैसेज और मामा के पैसे देखकर लगता है सब पहले से तय था।"
+      }
     }
   ]
 }

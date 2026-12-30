@@ -8,7 +8,7 @@ import { buildTimeline, estimateLine } from './timeline.ts';
 import { checkMap } from '../library/map/check.ts';
 import { checkClay } from '../library/clay/check.ts';
 import { usesBox } from './channel.ts';
-import type { ActionSpec, SceneSpec, ShotSpec } from './types.ts';
+import { in3D, type ActionSpec, type SceneSpec, type ShotSpec } from './types.ts';
 import { GESTURES, MOODS, POSE_NAMES } from '../library/characters/acting.ts';
 import { FACES, FACIAL_HAIR, HAIR_STYLES, OUTFIT_STYLES, PATTERNS } from '../library/characters/draw.ts';
 import { LOOKS } from '../library/looks.ts';
@@ -76,7 +76,7 @@ export function checkFilm(film: Film): Issue[] {
       if (cam.framing === lastFraming) sameFraming++; else sameFraming = 0; lastFraming = cam.framing ?? 'wide'; if (sameFraming === 3) warn(w, `Four "${lastFraming}" shots in a row. Change the camera to keep it alive.`);
     });
   });
-  if (map) { let tl = null; try { if (!out.some(i => i.level === 'error')) tl = buildTimeline(film, null, false); } catch (e) { if (e instanceof StudioError) err('timing', e.message); else throw e; } (film.drawing === 'clay' ? checkClay : checkMap)(film, tl, err, warn); }
+  if (map) { let tl = null; try { if (!out.some(i => i.level === 'error')) tl = buildTimeline(film, null, false); } catch (e) { if (e instanceof StudioError) err('timing', e.message); else throw e; } (in3D(film.drawing) ? checkClay : checkMap)(film, tl, err, warn); }
   if (out.some(i => i.level === 'error')) return out;
   // ---- timing (needs a valid script)
   try {

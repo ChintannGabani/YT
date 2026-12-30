@@ -2,7 +2,7 @@
 // so picture, captions, mouths and sound effects always line up with the audio.
 import path from 'node:path';
 import fs from 'node:fs';
-import type { ActionSpec, Drawing, TimedAction, TimedLine, TimedShot, Timeline, Word } from './types.ts';
+import { in3D, type ActionSpec, type Drawing, type TimedAction, type TimedLine, type TimedShot, type Timeline, type Word } from './types.ts';
 import { usesBox } from './channel.ts';
 import type { Film } from './film.ts';
 import { spokenText } from './film.ts';
@@ -13,9 +13,9 @@ export interface VoiceResult { key: string; duration: number; words: Word[]; wav
 const codeHash: Record<string, string> = {};
 /** Only the code that can change a picture: editing sound, checks or commands never forces a redraw. */
 export const PICTURE_CODE = ['util', 'types', 'film', 'channel', 'timeline', 'motion', 'camera', 'frame', 'drawing', 'text', 'draw', 'letter'].map(f => path.join(ROOT, 'src', `${f}.ts`));
-/** The clay drawing has its own code: a change there does not touch the films in the other drawings, and the other way round. */
+/** The 3D drawings (clay, toon) have their own code: a change there does not touch the films in the other drawings, and the other way round. */
 const LIB = path.join(ROOT, 'library'), CLAY = [path.join(LIB, 'clay'), path.join(LIB, 'map', 'world.ts')];
-export const engineHash = (drawing: Drawing = 'soft') => (codeHash[drawing === 'clay' ? 'clay' : 'all'] ??= hashSources([...PICTURE_CODE, ...(drawing === 'clay' ? CLAY : fs.readdirSync(LIB).filter(n => n !== 'clay').sort().map(n => path.join(LIB, n)))], ['.ts']));
+export const engineHash = (drawing: Drawing = 'soft') => (codeHash[in3D(drawing) ? 'clay' : 'all'] ??= hashSources([...PICTURE_CODE, ...(in3D(drawing) ? CLAY : fs.readdirSync(LIB).filter(n => n !== 'clay').sort().map(n => path.join(LIB, n)))], ['.ts']));
 
 /** Rough speaking time for a line, used before the real voice exists ("draft" mode). */
 export function estimateLine(text: string, speed = 1): { duration: number; words: Word[] } {
@@ -102,7 +102,7 @@ export function buildTimeline(film: Film, voices: Map<string, VoiceResult> | nul
       if (l.spec.mood) actions.push({ at: ls, who: l.who, do: 'mood', name: l.spec.mood, t: ls });
       if (l.spec.gesture) actions.push({ at: ls, who: l.who, do: l.spec.gesture, t: ls + 0.05 });
     }
-    const own = film.drawing === 'clay';   // it brings its own sounds for the title and the end
+    const own = in3D(film.drawing);   // it brings its own sounds for the title and the end
     if (titled && !own && (cold || film.drawing === 'map')) actions.push({ at: 0.1, do: 'sfx', name: 'title', gain: -2, t: 0.1 });
     for (const a of [...actions]) if (a.do === 'card' && a.style !== 'place' && a.style !== 'letter') actions.push({ at: a.t, do: 'sfx', name: 'pop', gain: -6, t: a.t });
     if (ends && !own) actions.push({ at: dur - ends, do: 'sfx', name: 'chime', gain: -4, t: dur - ends + 0.2 });

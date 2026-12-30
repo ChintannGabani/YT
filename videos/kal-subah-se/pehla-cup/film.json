@@ -1,0 +1,620 @@
+{
+ "schema": 1,
+ "title": "कल सुबह से… गरम चाय अपने आप",
+ "channel": "kal-subah-se",
+ "language": "hi",
+ "format": "wide",
+ "logline": "Look sample, about 40 seconds. 5:47 in the morning: Raghu's bell, Nanhi brushes her teeth, and a hot cup of tea appears in her hand. Then everybody in the lane gets a cup. Only Dadi's hand stays empty.",
+ "cast": {
+  "nanhi": {
+   "person": "nanhi"
+  },
+  "raghu": {
+   "person": "raghu"
+  },
+  "chacha": {
+   "person": "chacha"
+  },
+  "bhola": {
+   "person": "bhola"
+  },
+  "dadi": {
+   "person": "dadi"
+  },
+  "masterji": {
+   "person": "masterji"
+  },
+  "pinky": {
+   "person": "pinky"
+  },
+  "golu": {
+   "person": "golu"
+  }
+ },
+ "titleCard": {
+  "shot": "t4",
+  "seconds": 3.6
+ },
+ "scenes": [
+  {
+   "id": "a",
+   "title": "गली, सुबह 5:47",
+   "mood": "happy",
+   "place": {
+    "type": "gali",
+    "time": "dawn",
+    "without": [
+     "cycle"
+    ]
+   },
+   "actors": [
+    {
+     "who": "raghu",
+     "at": [
+      1,
+      -8.4
+     ],
+     "face": "s",
+     "hold": "cycle",
+     "style": "ride",
+     "mood": "happy"
+    },
+    {
+     "who": "nanhi",
+     "at": "nanhi-darwaza",
+     "face": "e",
+     "act": "brush",
+     "hold": "brush",
+     "mood": "calm"
+    }
+   ],
+   "shots": [
+    {
+     "id": "t1",
+     "beat": "hook",
+     "seconds": 5.2,
+     "lead": 0.5,
+     "camera": {
+      "look": [
+       0,
+       1.5,
+       -4.5
+      ],
+      "size": 6.2,
+      "from": "s",
+      "height": 1.5,
+      "move": "creep"
+     },
+     "lines": [
+      {
+       "who": "narrator",
+       "text": "सुबह के पाँच बजकर सैंतालीस मिनट।"
+      },
+      {
+       "who": "narrator",
+       "text": "पूरी गली आधी नींद में है।",
+       "pause": 0.3
+      }
+     ],
+     "actions": [
+      {
+       "at": 0,
+       "who": "raghu",
+       "do": "walk",
+       "to": [
+        0.55,
+        4.6
+       ],
+       "speed": 2.4,
+       "style": "ride"
+      },
+      {
+       "at": 0.9,
+       "do": "sfx",
+       "name": "cycle-bell"
+      },
+      {
+       "at": 0.2,
+       "do": "time",
+       "text": "सुबह 5:47",
+       "sub": "नीम वाली गली",
+       "side": "left",
+       "dur": 4.4
+      }
+     ]
+    },
+    {
+     "id": "t2",
+     "seconds": 4.8,
+     "lead": 0.3,
+     "camera": {
+      "look": "nanhi",
+      "size": "half",
+      "from": "front-right",
+      "move": "creep"
+     },
+     "lines": [
+      {
+       "who": "narrator",
+       "text": "नन्ही ब्रश कर रही है… और अचानक…"
+      }
+     ],
+     "actions": [
+      {
+       "at": 3,
+       "who": "nanhi",
+       "do": "magic",
+       "side": "left"
+      },
+      {
+       "at": 3.15,
+       "who": "nanhi",
+       "do": "hold",
+       "left": "chai"
+      },
+      {
+       "at": 3.5,
+       "who": "nanhi",
+       "do": "mood",
+       "value": "shock"
+      },
+      {
+       "at": 3.5,
+       "who": "nanhi",
+       "do": "act",
+       "value": "freeze"
+      },
+      {
+       "at": 3.5,
+       "who": "nanhi",
+       "do": "hold",
+       "value": "brush"
+      }
+     ]
+    },
+    {
+     "id": "t3",
+     "seconds": 3.8,
+     "camera": {
+      "look": [
+       -2.05,
+       0.9,
+       -2.84
+      ],
+      "size": 0.98,
+      "from": "e",
+      "height": 1.05,
+      "move": "creep"
+     },
+     "lines": [
+      {
+       "who": "narrator",
+       "text": "गरम चाय का कप! पर… भेजा किसने?"
+      }
+     ],
+     "actors": [
+      {
+       "who": "nanhi",
+       "hold": "chai",
+       "left": "none",
+       "act": "wonder",
+       "mood": "shock"
+      }
+     ],
+     "actions": [
+      {
+       "at": 1.9,
+       "who": "nanhi",
+       "do": "look",
+       "to": "viewer"
+      },
+      {
+       "at": 2.5,
+       "who": "nanhi",
+       "do": "mood",
+       "value": "happy"
+      }
+     ]
+    },
+    {
+     "id": "t4",
+     "beat": "title",
+     "camera": {
+      "look": [
+       0,
+       2.4,
+       -6
+      ],
+      "size": 7.5,
+      "from": "s",
+      "height": 2.2
+     }
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "title": "सबके हाथ में चाय",
+   "mood": "happy",
+   "place": {
+    "type": "gali",
+    "time": "morning",
+    "without": [
+     "kutta"
+    ]
+   },
+   "actors": [
+    {
+     "who": "chacha",
+     "at": [
+      0.95,
+      -8.72
+     ],
+     "face": "s",
+     "act": "hips",
+     "mood": "calm"
+    },
+    {
+     "who": "bhola",
+     "at": [
+      -0.25,
+      -9
+     ],
+     "face": 20,
+     "act": "stand",
+     "mood": "calm"
+    },
+    {
+     "who": "golu",
+     "at": [
+      -0.95,
+      -8.2
+     ],
+     "face": "s",
+     "act": "stand",
+     "mood": "calm"
+    },
+    {
+     "who": "masterji",
+     "at": [
+      2.95,
+      -8.45
+     ],
+     "face": "w",
+     "sit": true,
+     "act": "stand",
+     "mood": "calm"
+    },
+    {
+     "who": "pinky",
+     "at": [
+      -1.75,
+      -8.9
+     ],
+     "face": 30,
+     "act": "stand",
+     "mood": "calm"
+    }
+   ],
+   "shots": [
+    {
+     "id": "t5",
+     "seconds": 5,
+     "camera": {
+      "look": [
+       0.2,
+       1.7,
+       -9
+      ],
+      "size": 5.2,
+      "from": "s",
+      "height": 1.9,
+      "move": "creep"
+     },
+     "actions": [
+      {
+       "at": 0.4,
+       "do": "rule",
+       "text": "जब कोई आपको *याद* करेगा, आपके हाथ में *गरम चाय* आ जाएगी"
+      }
+     ]
+    },
+    {
+     "id": "t6",
+     "seconds": 5.4,
+     "camera": {
+      "look": [
+       -0.35,
+       1,
+       -8.7
+      ],
+      "size": 2.9,
+      "from": "s",
+      "height": 1.5,
+      "move": "creep"
+     },
+     "lines": [
+      {
+       "who": "narrator",
+       "text": "और फिर… पूरी गली के हाथ में!"
+      }
+     ],
+     "actions": [
+      {
+       "at": 0.5,
+       "who": "golu",
+       "do": "magic"
+      },
+      {
+       "at": 0.62,
+       "who": "golu",
+       "do": "hold",
+       "value": "chai"
+      },
+      {
+       "at": 0.7,
+       "who": "golu",
+       "do": "mood",
+       "value": "shock"
+      },
+      {
+       "at": 0.7,
+       "who": "golu",
+       "do": "act",
+       "value": "wonder"
+      },
+      {
+       "at": 1.2,
+       "who": "pinky",
+       "do": "magic"
+      },
+      {
+       "at": 1.32,
+       "who": "pinky",
+       "do": "hold",
+       "value": "chai"
+      },
+      {
+       "at": 1.4,
+       "who": "pinky",
+       "do": "mood",
+       "value": "shock"
+      },
+      {
+       "at": 1.4,
+       "who": "pinky",
+       "do": "act",
+       "value": "wonder"
+      },
+      {
+       "at": 1.9,
+       "who": "bhola",
+       "do": "magic"
+      },
+      {
+       "at": 2.02,
+       "who": "bhola",
+       "do": "hold",
+       "value": "chai"
+      },
+      {
+       "at": 2.1,
+       "who": "bhola",
+       "do": "mood",
+       "value": "shock"
+      },
+      {
+       "at": 2.1,
+       "who": "bhola",
+       "do": "act",
+       "value": "wonder"
+      },
+      {
+       "at": 2.3,
+       "who": "masterji",
+       "do": "hold",
+       "value": "chai"
+      },
+      {
+       "at": 2.3,
+       "who": "masterji",
+       "do": "act",
+       "value": "drink"
+      },
+      {
+       "at": 2.3,
+       "who": "masterji",
+       "do": "mood",
+       "value": "happy"
+      },
+      {
+       "at": 2.7,
+       "who": "golu",
+       "do": "act",
+       "value": "cheer"
+      },
+      {
+       "at": 2.7,
+       "who": "golu",
+       "do": "mood",
+       "value": "laugh"
+      },
+      {
+       "at": 3.2,
+       "who": "pinky",
+       "do": "mood",
+       "value": "happy"
+      },
+      {
+       "at": 3,
+       "who": "chacha",
+       "do": "mood",
+       "value": "angry"
+      },
+      {
+       "at": 3.6,
+       "who": "bhola",
+       "do": "act",
+       "value": "drink"
+      },
+      {
+       "at": 3.6,
+       "who": "bhola",
+       "do": "mood",
+       "value": "happy"
+      }
+     ]
+    },
+    {
+     "id": "t7",
+     "seconds": 5,
+     "camera": {
+      "look": "chacha",
+      "size": "face",
+      "from": "front-left",
+      "move": "creep"
+     },
+     "lines": [
+      {
+       "who": "chacha",
+       "text": "सबको मुफ़्त की चाय! तो मेरी कौन पिएगा?"
+      }
+     ],
+     "actions": [
+      {
+       "at": 0.1,
+       "who": "chacha",
+       "do": "mood",
+       "value": "angry"
+      },
+      {
+       "at": 2.3,
+       "who": "chacha",
+       "do": "act",
+       "value": "shrug"
+      },
+      {
+       "at": 2.3,
+       "who": "chacha",
+       "do": "mood",
+       "value": "sad"
+      }
+     ],
+     "beat": "rehook"
+    }
+   ]
+  },
+  {
+   "id": "c",
+   "title": "एक ख़ाली हाथ",
+   "mood": "tender",
+   "place": {
+    "type": "gali",
+    "time": "evening",
+    "things": [
+     {
+      "do": "khaali-cup",
+      "id": "khaali",
+      "at": [
+       -3.17,
+       -0.36
+      ],
+      "y": 1.015,
+      "face": "e",
+      "scale": 1.35
+     }
+    ]
+   },
+   "actors": [
+    {
+     "who": "dadi",
+     "at": "dadi-darwaza",
+     "face": "e",
+     "act": "palm",
+     "mood": "sad"
+    },
+    {
+     "who": "nanhi",
+     "at": [
+      -0.75,
+      2.9
+     ],
+     "face": 215,
+     "hold": "chai",
+     "act": "stand",
+     "mood": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "id": "t8",
+     "beat": "twist",
+     "seconds": 3.4,
+     "camera": {
+      "look": "khaali",
+      "size": 0.5,
+      "from": -24,
+      "height": 1.3,
+      "move": "creep"
+     },
+     "lines": [
+      {
+       "who": "narrator",
+       "text": "पर एक कप… तीन दिन से ख़ाली है।"
+      }
+     ]
+    },
+    {
+     "id": "t8b",
+     "seconds": 3.2,
+     "camera": {
+      "look": "dadi",
+      "size": "face",
+      "from": "front-right",
+      "move": "creep"
+     },
+     "lines": [
+      {
+       "who": "narrator",
+       "text": "सावित्री दादी का।"
+      }
+     ],
+     "actions": [
+      {
+       "at": 1.7,
+       "who": "dadi",
+       "do": "look",
+       "to": "nanhi"
+      }
+     ]
+    },
+    {
+     "id": "t9",
+     "seconds": 6,
+     "camera": {
+      "look": [
+       -1.3,
+       1,
+       2.2
+      ],
+      "size": 2.6,
+      "from": 45,
+      "height": 1.3,
+      "move": "creep"
+     },
+     "actions": [
+      {
+       "at": 0.7,
+       "do": "vote",
+       "text": "यह नियम रहे या जाए?",
+       "items": [
+        "रहने दो",
+        "हटा दो"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

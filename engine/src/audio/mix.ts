@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Film } from '../film.ts';
-import type { MusicSpec, Timeline } from '../types.ts';
+import { in3D, type MusicSpec, type Timeline } from '../types.ts';
 import { PICTURE_CODE } from '../timeline.ts';
 import { ffmpeg } from '../tools.ts';
 import { ROOT, clamp, ensureDir, hashSources, hashStr, log, sha, smooth, writeJson, readJson } from '../util.ts';
@@ -28,7 +28,7 @@ const at = (env: Float32Array, i: number) => { const x = i / 480, k = Math.floor
 const rms = (b: Bus, n: number) => { let s = 0; for (let i = 0; i < n; i++) s += b.L[i] * b.L[i] + b.R[i] * b.R[i]; return Math.sqrt(s / (2 * Math.max(1, n))); };
 
 /** A clay draft without a voice stays lower: in the finished film the voice carries the loudness, and a quiet scene must sound as quiet as it will be. */
-export const loudnessOf = (film: Film, tl: Timeline) => film.settings.loudness - (tl.draft && film.drawing === 'clay' ? 6 : 0);
+export const loudnessOf = (film: Film, tl: Timeline) => film.settings.loudness - (tl.draft && in3D(film.drawing) ? 6 : 0);
 export async function buildAudio(film: Film, tl: Timeline): Promise<AudioReport> {
   const { spec, settings } = film, code = hashSources([path.join(ROOT, 'src', 'audio'), path.join(ROOT, 'library'), ...PICTURE_CODE], ['.ts']);
   const kind = spec.sounds ?? settings.sounds ?? 'real', life = kind === 'real' && settings.life !== false, soundFiles = kind === 'real' ? hashSources([SOUNDS_DIR], ['.json', '.flac', '.ogg']) : ''; useSounds(kind);
@@ -39,7 +39,7 @@ export async function buildAudio(film: Film, tl: Timeline): Promise<AudioReport>
   log.step('Sound: composing music and mixing');
   let licensed: Float32Array[] | null = null;
   if (musicFile) { const w = path.join(dir, 'music-file.wav'); await ffmpeg(['-i', musicFile, '-ar', String(SR), '-ac', '1', '-c:a', 'pcm_s16le', w]); licensed = [readWav(w)]; }
-  const staging = film.drawing === 'map' ? mapStaging(film, tl) : film.drawing === 'clay' ? clayStaging(film, tl) : softStaging(film, tl), writer = new WavWriter(raw); let carry: Bus | null = null, voiceE = 0, otherE = 0, voiceN = 0; const E = { voice: 0, music: 0, effects: 0, background: 0, n: 0 }, sp = { music: 0, effects: 0, background: 0 };
+  const staging = film.drawing === 'map' ? mapStaging(film, tl) : in3D(film.drawing) ? clayStaging(film, tl) : softStaging(film, tl), writer = new WavWriter(raw); let carry: Bus | null = null, voiceE = 0, otherE = 0, voiceN = 0; const E = { voice: 0, music: 0, effects: 0, background: 0, n: 0 }, sp = { music: 0, effects: 0, background: 0 };
 
   for (let si = 0; si < spec.scenes.length; si++) {
     const sc = spec.scenes[si], shots = tl.shots.filter(s => s.scene === si); if (!shots.length) continue;

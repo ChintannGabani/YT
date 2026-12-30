@@ -1,4 +1,5 @@
 // What the server and the page tell each other. Both sides use this one file.
+import type { Mark, Plan } from './pace.ts';
 
 // ------------------------------------------------------------------ steps of a video
 export const STAGES = ['idea', 'story', 'film', 'ready', 'uploaded'] as const;
@@ -139,7 +140,7 @@ export interface Job { _id: string; action: Action; video: string; channel: stri
 /** The short story of a story, for lists and the next step. */
 export interface TaleInfo { stage: 'ideas' | 'choose' | 'writing' | 'ready' | 'yes' | 'changed'; points: number | null; goal: number; stops: number; round: number; minutes: number | null; shorts: number }
 /** The kinds of stories. Each one has a writing guide in engine/library/stories/guides. */
-export const KINDS = { suspense: 'Mystery', horror: 'Horror', divine: 'Gods', family: 'Family', comedy: 'Comedy', facts: 'Facts' } as const;
+export const KINDS = { suspense: 'Mystery', horror: 'Horror', divine: 'Gods', family: 'Family', comedy: 'Comedy', whatif: 'What if', facts: 'Facts' } as const;
 export type StoryKind = keyof typeof KINDS;
 /** In the order in which Claude does them (engine/src/tale/format.ts). */
 export const TALE_STEPS = { card: 'Story card', titles: 'Titles and thumbnail ideas', map: 'Question map', new: 'Is it new?', script: 'Script', polish: 'Every line again', code: 'Counting check', reader: 'Reader without notes', ear: 'Does it sound spoken?', sources: 'Right by the sources', viewers: 'Fresh viewers', breaker: 'Story breaker', repair: 'Repairs', shorts: 'Shorts', feelings: 'Feelings for the voices', report: 'Report' } as const;
@@ -184,7 +185,7 @@ export type TaskKind = keyof typeof TASKS;
 export type TaskState = 'waiting' | 'working' | 'paused' | 'done' | 'failed' | 'stopped';
 /** How much of the plan of Claude is used, in percent. The times are seconds since 1970. */
 export interface Limit { five: number | null; fiveEnds: number | null; week: number | null; weekEnds: number | null; status: string }
-export interface Task { _id: string; kind: TaskKind; video: string; channel: string; title: string; ask: string; state: TaskState; step: string; log: string[]; answer: string; made: string; started: string | null; ended: string | null; until: string | null; words: number; weekFrom: number | null; weekTo: number | null; seen: boolean }
+export interface Task { _id: string; kind: TaskKind; video: string; channel: string; title: string; ask: string; state: TaskState; step: string; log: string[]; answer: string; made: string; started: string | null; ended: string | null; until: string | null; words: number; weekFrom: number | null; weekTo: number | null; seen: boolean; /** For the time that is left (shared/pace.ts). */ model?: string; marks?: Mark[]; plan?: Plan | null }
 export interface Desk { program: boolean; model: 'opus' | 'sonnet'; limit: (Limit & { at: string }) | null; tasks: Task[] }
 export interface StoryRule { id: string; text: string; genre: string; source: string; link?: string; since: string; state: 'new' | 'on' | 'off'; helped: number; hurt: number; note?: string }
 export interface RuleBook { version: number; rules: StoryRule[]; older: number; last: string }

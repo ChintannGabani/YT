@@ -27,6 +27,12 @@ export interface Grade { exposure: number; cold: V3; warm: V3; contrast: number;
 export interface Sky { top: V3; low: V3; glow?: V3; stars?: number; moon?: { dir: V3; size: number; color: V3 }; clouds?: number }
 export interface Thing { mesh: Mesh; box: Float32Array; hide?: boolean }   // box: middle x, y, z and radius. hide = only its shadow is there
 
+/** The dark line round a shape: the same shape a little larger, seen from inside. w = metres. It stands a little behind the shape (seen from "eye"), so that shallow folds give no broken lines. */
+const turned = new WeakMap<Uint32Array, Uint32Array>(), INK: Mat = { id: 'ink', kind: 'ink', glow: [0.013, 0.0075, 0.0065], noShadow: true, rough: 1, spec: 0, wrap: 0 };
+export function line(q: Thing, w: number, eye?: V3, back = 0.011): Thing {
+  const m = q.mesh; let i = turned.get(m.i); if (!i) { i = new Uint32Array(m.i.length); for (let k = 0; k < i.length; k += 3) { i[k] = m.i[k]; i[k + 1] = m.i[k + 2]; i[k + 2] = m.i[k + 1]; } turned.set(m.i, i); }
+  const p = new Float32Array(m.p.length); for (let k = 0; k < p.length; k++) p[k] = m.p[k] + m.n[k] * w; if (eye) for (let k = 0; k < p.length; k += 3) { const x = p[k] - eye[0], y = p[k + 1] - eye[1], z = p[k + 2] - eye[2], f = back / Math.sqrt(x * x + y * y + z * z || 1); p[k] += x * f; p[k + 1] += y * f; p[k + 2] += z * f; } return { mesh: { p, n: m.n, c: m.c, uv: null, r: null, i, mat: INK }, box: Float32Array.of(q.box[0], q.box[1], q.box[2], q.box[3] + w), hide: q.hide };
+}
 const NEAR = 0.06, LIN = Float32Array.from({ length: 256 }, (_, i) => lin(i));
 export const thing = (mesh: Mesh): Thing => { const p = mesh.p; let a = 1e9, b = 1e9, c = 1e9, d = -1e9, e = -1e9, f = -1e9; for (let i = 0; i < p.length; i += 3) { if (p[i] < a) a = p[i]; if (p[i] > d) d = p[i]; if (p[i + 1] < b) b = p[i + 1]; if (p[i + 1] > e) e = p[i + 1]; if (p[i + 2] < c) c = p[i + 2]; if (p[i + 2] > f) f = p[i + 2]; } return { mesh, box: Float32Array.of((a + d) / 2, (b + e) / 2, (c + f) / 2, Math.hypot(d - a, e - b, f - c) / 2) }; };
 
@@ -96,7 +102,8 @@ function grain() {
 }
 const TAPS = 8, TX = new Float32Array(16 * TAPS), TY = new Float32Array(16 * TAPS); { const order = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]; for (let q = 0; q < 16; q++) for (let i = 0; i < TAPS; i++) { const r = Math.sqrt((i + 0.5) / TAPS), a = i * 2.39996 + order[q] / 16 * Math.PI * 2; TX[q * TAPS + i] = Math.cos(a) * r; TY[q * TAPS + i] = Math.sin(a) * r; } }
 
-export interface Shot { sky?: Sky; things: Thing[]; still: number; lamps: Lamp[]; air: Air; lens: Lens; grade: Grade; key: string; flat?: (x: number, y: number, z: number) => number }
+/** "smooth" = no finger marks on anything (the toon drawing). */
+export interface Shot { smooth?: boolean; sky?: Sky; things: Thing[]; still: number; lamps: Lamp[]; air: Air; lens: Lens; grade: Grade; key: string; flat?: (x: number, y: number, z: number) => number }
 export class Film {
   readonly W: number; readonly H: number; private z: Float32Array; private id: Int32Array; private N: Float32Array; private C: Float32Array; private Q: Uint8Array; private E: Float32Array; private L: Float32Array; private sh: Float32Array; private sh2: Float32Array; private ao: Float32Array; private shades = new Map<string, Shade>(); private surfaces: Map<string, Surface>; times: Record<string, number> = {};
   readonly out: Uint8ClampedArray; S: number;
@@ -127,7 +134,7 @@ export class Film {
       for (let x = 0; x < W; x++, k++) {
         const q = id[k], k3 = k * 3; if (q < 0) { Q[k] = 255; if (!s.sky) { E[k3] = back[0]; E[k3 + 1] = back[1]; E[k3 + 2] = back[2]; continue; } const u = (x + 0.5 - e.cx) / e.F; skyAt(s.sky, dx0 + e.rx * u, dy0 + e.ry * u, dz0 + e.rz * u, E, k3); continue; }
         if (q !== last) {
-          last = q; const o = owner[q]; if (o !== own) { own = o; m = s.things[o].mesh; const w = m.mat; tex = w.tex ? this.surfaces.get(w.tex) : undefined; clay = (w.clay ?? 0) / 127; two = !!w.two; kind = w.kind === 'eye' ? 1 : w.kind === 'flame' ? 2 : 0; gx = w.glow?.[0] ?? 0; gy = w.glow?.[1] ?? 0; gz = w.glow?.[2] ?? 0; uv = m.uv; rr = m.r ?? m.p; mat = own2(this.mats, w); }
+          last = q; const o = owner[q]; if (o !== own) { own = o; m = s.things[o].mesh; const w = m.mat; tex = w.tex ? this.surfaces.get(w.tex) : undefined; clay = s.smooth ? 0 : (w.clay ?? 0) / 127; two = !!w.two; kind = w.kind === 'eye' ? 1 : w.kind === 'flame' ? 2 : w.kind === 'ink' ? 3 : 0; gx = w.glow?.[0] ?? 0; gy = w.glow?.[1] ?? 0; gz = w.glow?.[2] ?? 0; uv = m.uv; rr = m.r ?? m.p; mat = own2(this.mats, w); }
           const t = (q - base[o]) * 3, p = m.p; a = m.i[t] * 3; b = m.i[t + 1] * 3; c = m.i[t + 2] * 3; ax = p[a]; ay = p[a + 1]; az = p[a + 2]; e1x = p[b] - ax; e1y = p[b + 1] - ay; e1z = p[b + 2] - az; e2x = p[c] - ax; e2y = p[c + 1] - ay; e2z = p[c + 2] - az; d00 = e1x * e1x + e1y * e1y + e1z * e1z; d01 = e1x * e2x + e1y * e2y + e1z * e2z; d11 = e2x * e2x + e2y * e2y + e2z * e2z; inv = 1 / (d00 * d11 - d01 * d01 || 1e-12);
           if (tex) {
             if (uv) { const ia = a / 3 * 2, ib = b / 3 * 2, ic = c / 3 * 2; ua = uv[ia]; va = uv[ia + 1]; ub = uv[ib]; vb = uv[ib + 1]; uc = uv[ic]; vc = uv[ic + 1]; }
@@ -135,6 +142,7 @@ export class Film {
             else { const x1 = rr[b] - rr[a], y1 = rr[b + 1] - rr[a + 1], z1 = rr[b + 2] - rr[a + 2], x2 = rr[c] - rr[a], y2 = rr[c + 1] - rr[a + 1], z2 = rr[c + 2] - rr[a + 2], qx = Math.abs(y1 * z2 - z1 * y2), qy = Math.abs(z1 * x2 - x1 * z2), qz = Math.abs(x1 * y2 - y1 * x2), i = qx > qy && qx > qz ? 2 : 0, j = qy >= qx && qy > qz ? 2 : 1; ua = rr[a + i]; va = rr[a + j]; ub = rr[b + i]; vb = rr[b + j]; uc = rr[c + i]; vc = rr[c + j]; }
             const u1 = ub - ua, v1 = vb - va, u2 = uc - ua, v2 = vc - va, r = 1 / (u1 * v2 - u2 * v1 || 1e-9); Tx = (e1x * v2 - e2x * v1) * r; Ty = (e1y * v2 - e2y * v1) * r; Tz = (e1z * v2 - e2z * v1) * r; Bx = (e2x * u1 - e1x * u2) * r; By = (e2y * u1 - e1y * u2) * r; Bz = (e2z * u1 - e1z * u2) * r; const lt = 1 / (Math.hypot(Tx, Ty, Tz) || 1), lb = 1 / (Math.hypot(Bx, By, Bz) || 1); texel = tex.dots * Math.max(lt, lb); Tx *= lt; Ty *= lt; Tz *= lt; Bx *= lb; By *= lb; Bz *= lb; }
         }
+        if (kind === 3) { N[k3] = -e.fx; N[k3 + 1] = -e.fy; N[k3 + 2] = -e.fz; C[k3] = C[k3 + 1] = C[k3 + 2] = 0; Q[k] = mat; E[k3] = gx; E[k3 + 1] = gy; E[k3 + 2] = gz; continue; }
         const zz = 1 / z[k], u = (x + 0.5 - e.cx) / e.F, X = e.px + zz * (dx0 + e.rx * u) - ax, Y = e.py + zz * (dy0 + e.ry * u) - ay, Z = e.pz + zz * (dz0 + e.rz * u) - az, d20 = X * e1x + Y * e1y + Z * e1z, d21 = X * e2x + Y * e2y + Z * e2z, wb = (d11 * d20 - d01 * d21) * inv, wc = (d00 * d21 - d01 * d20) * inv, wa = 1 - wb - wc;
         const mn = m.n, mc = m.c; let nx = mn[a] * wa + mn[b] * wb + mn[c] * wc, ny = mn[a + 1] * wa + mn[b + 1] * wb + mn[c + 1] * wc, nz = mn[a + 2] * wa + mn[b + 2] * wb + mn[c + 2] * wc, R = mc[a] * wa + mc[b] * wb + mc[c] * wc, Gr = mc[a + 1] * wa + mc[b + 1] * wb + mc[c + 1] * wc, Bl = mc[a + 2] * wa + mc[b + 2] * wb + mc[c + 2] * wc;
         if (two && nx * (dx0 + e.rx * u) + ny * (dy0 + e.ry * u) + nz * (dz0 + e.rz * u) > 0) { nx = -nx; ny = -ny; nz = -nz; }
@@ -156,7 +164,7 @@ export class Film {
   }
   /** How bright a round part of the last picture is, before the film is developed: the average, and the bright tenth of it. */
   meter(x: number, y: number, r: number): { mid: number; top: number; half: number } { const { W, H, L, Q } = this, v: number[] = []; let s = 0; for (let j = Math.max(0, Math.floor(y - r)); j <= Math.min(H - 1, y + r); j++) for (let i = Math.max(0, Math.floor(x - r)); i <= Math.min(W - 1, x + r); i++) { if ((i - x) ** 2 + (j - y) ** 2 > r * r) continue; const k = j * W + i; if (Q[k] === 255) continue; const b = L[k * 3] * 0.3 + L[k * 3 + 1] * 0.55 + L[k * 3 + 2] * 0.15; s += b; v.push(b); } if (!v.length) return { mid: 0, top: 0, half: 0 }; v.sort((a, b) => b - a); const n = Math.max(1, v.length >> 3); let t = 0; for (let i = 0; i < n; i++) t += v[i]; return { mid: s / v.length, top: t / n, half: v[v.length >> 1] }; }
-  private mats: { list: Mat[]; at: Map<Mat, number>; w: Float32Array; sp: Float32Array; ex: Uint8Array; fz: Float32Array } = { list: [], at: new Map(), w: new Float32Array(255), sp: new Float32Array(255), ex: new Uint8Array(255), fz: new Float32Array(255) };
+  private mats: Mats = { list: [], at: new Map(), w: new Float32Array(255), sp: new Float32Array(255), ex: new Uint8Array(255), fz: new Float32Array(255), tn: new Uint8Array(255) };
 
   /** Dark corners: how much of the sky above a point is closed by things next to it. */
   private corners(e: Eye) {
@@ -172,9 +180,9 @@ export class Film {
 
   /** Light from everywhere: sky, ground, and the glow that a lamp throws back from the walls. */
   private soft(s: Shot, e: Eye) {
-    const { W, H, z, N, C, Q, L, ao } = this, { sky, ground } = s.air, near = s.lamps.filter(q => q.kind !== 'moon' && q.power > 0.0005), n = near.length, D = new Float64Array(n * 7); near.forEach((q, i) => { D.set([q.at[0], q.at[1], q.at[2], q.color[0] * q.power, q.color[1] * q.power, q.color[2] * q.power, (q.reach ?? 9) ** 2], i * 7); });
+    const { W, H, z, N, C, Q, L, ao } = this, { tn } = this.mats, { sky, ground } = s.air, near = s.lamps.filter(q => q.kind !== 'moon' && q.power > 0.0005), n = near.length, D = new Float64Array(n * 7); near.forEach((q, i) => { D.set([q.at[0], q.at[1], q.at[2], q.color[0] * q.power, q.color[1] * q.power, q.color[2] * q.power, (q.reach ?? 9) ** 2], i * 7); });
     for (let y = 0, k = 0; y < H; y++) { const v = (e.cy - y - 0.5) / e.F, dx0 = e.fx + e.ux * v, dy0 = e.fy + e.uy * v, dz0 = e.fz + e.uz * v; for (let x = 0; x < W; x++, k++) {
-      const k3 = k * 3; if (Q[k] === 255) { L[k3] = L[k3 + 1] = L[k3 + 2] = 0; continue; } const a = ao[k], ny = N[k3 + 1], t = ny * 0.5 + 0.5; let r = lerp(ground[0], sky[0], t), g = lerp(ground[1], sky[1], t), b = lerp(ground[2], sky[2], t); if (n) { const q = 1 / z[k], u = (x + 0.5 - e.cx) / e.F, X = e.px + q * (dx0 + e.rx * u), Y = e.py + q * (dy0 + e.ry * u), Z = e.pz + q * (dz0 + e.rz * u); for (let i = 0; i < D.length; i += 7) { const lx = D[i] - X, ly = D[i + 1] - Y, lz = D[i + 2] - Z, d2 = lx * lx + ly * ly + lz * lz; if (d2 > D[i + 6]) continue; const d = Math.sqrt(d2), c = (lx * N[k3] + ly * ny + lz * N[k3 + 2]) / (d + 0.01) * 0.5 + 0.5, f = 1 - d2 / D[i + 6], w = (0.35 + 0.65 * c) * f * f * 0.075 / (0.6 + d2); r += D[i + 3] * w; g += D[i + 4] * w; b += D[i + 5] * w; } }
+      const k3 = k * 3; if (Q[k] === 255) { L[k3] = L[k3 + 1] = L[k3 + 2] = 0; continue; } const flat = tn[Q[k]] === 1, a = flat ? 0.7 + 0.3 * ao[k] : ao[k], ny = flat ? N[k3 + 1] * 0.35 : N[k3 + 1], t = ny * 0.5 + 0.5; let r = lerp(ground[0], sky[0], t), g = lerp(ground[1], sky[1], t), b = lerp(ground[2], sky[2], t); if (n) { const q = 1 / z[k], u = (x + 0.5 - e.cx) / e.F, X = e.px + q * (dx0 + e.rx * u), Y = e.py + q * (dy0 + e.ry * u), Z = e.pz + q * (dz0 + e.rz * u); for (let i = 0; i < D.length; i += 7) { const lx = D[i] - X, ly = D[i + 1] - Y, lz = D[i + 2] - Z, d2 = lx * lx + ly * ly + lz * lz; if (d2 > D[i + 6]) continue; const d = Math.sqrt(d2), c = (lx * N[k3] + ly * ny + lz * N[k3 + 2]) / (d + 0.01) * 0.5 + 0.5, f = 1 - d2 / D[i + 6], w = (0.35 + 0.65 * c) * f * f * 0.075 / (0.6 + d2); r += D[i + 3] * w; g += D[i + 4] * w; b += D[i + 5] * w; } }
       const m = a * (0.45 + 0.55 * a); L[k3] = r * C[k3] * m; L[k3 + 1] = g * C[k3 + 1] * m; L[k3 + 2] = b * C[k3 + 2] * m;
     } }
   }
@@ -227,10 +235,15 @@ export class Film {
 
   /** The light of one lamp on everything. */
   private light(q: Lamp, e: Eye, sh: Float32Array | null) {
-    const { W, H, z, N, C, Q, L, ao, mats } = this, moon = q.kind === 'moon', spot = q.kind === 'spot', D = q.dir ? unit(q.dir) : [0, -1, 0], reach = q.reach ?? 9, r2 = reach * reach, soft2 = Math.max(0.02, (q.soft ?? 0.05) ** 2 * 2), R = q.color[0] * q.power, G = q.color[1] * q.power, B = q.color[2] * q.power, in0 = spot ? Math.cos(q.cone![0] * Math.PI / 180) : 0, out0 = spot ? Math.cos(q.cone![1] * Math.PI / 180) : 0, { w: wrap, sp, ex, fz } = mats;
+    const { W, H, z, N, C, Q, L, ao, mats } = this, moon = q.kind === 'moon', spot = q.kind === 'spot', D = q.dir ? unit(q.dir) : [0, -1, 0], reach = q.reach ?? 9, r2 = reach * reach, soft2 = Math.max(0.02, (q.soft ?? 0.05) ** 2 * 2), R = q.color[0] * q.power, G = q.color[1] * q.power, B = q.color[2] * q.power, in0 = spot ? Math.cos(q.cone![0] * Math.PI / 180) : 0, out0 = spot ? Math.cos(q.cone![1] * Math.PI / 180) : 0, { w: wrap, sp, ex, fz, tn } = mats;
     for (let y = 0, k = 0; y < H; y++) { const v = (e.cy - y - 0.5) / e.F, dx0 = e.fx + e.ux * v, dy0 = e.fy + e.uy * v, dz0 = e.fz + e.uz * v; for (let x = 0; x < W; x++, k++) {
       const m = Q[k]; if (m === 255) continue; const s = sh ? sh[k] : 1, wr = wrap[m]; if (s <= 0 && wr < 0.05) continue; const k3 = k * 3, w = 1 / z[k], u = (x + 0.5 - e.cx) / e.F, vx = -(dx0 + e.rx * u), vy = -(dy0 + e.ry * u), vz = -(dz0 + e.rz * u); let lx: number, ly: number, lz: number, at = 1; if (moon) { lx = -D[0]; ly = -D[1]; lz = -D[2]; } else { lx = q.at[0] - e.px + w * vx; ly = q.at[1] - e.py + w * vy; lz = q.at[2] - e.pz + w * vz; const d2 = lx * lx + ly * ly + lz * lz; if (d2 > r2) continue; const d = Math.sqrt(d2); lx /= d; ly /= d; lz /= d; const f = 1 - (d2 / r2) * (d2 / r2); at = f * f / (d2 + soft2); if (spot) { const c = -(lx * D[0] + ly * D[1] + lz * D[2]); if (c < out0) continue; const g = c > in0 ? 1 : (c - out0) / (in0 - out0); at *= g * g * (3 - 2 * g) * (0.75 + 0.25 * g); } }
-      const nx = N[k3], ny = N[k3 + 1], nz = N[k3 + 2], nl = nx * lx + ny * ly + nz * lz; let d = nl > 0 ? nl * s : 0, red = 0; if (wr > 0) { const t = (nl + wr) / (1 + wr); if (t > 0) { const st = s * 0.85 + 0.15 * (nl > 0 ? s : 0), f = t * t * st; red = Math.max(0, f - d) * 0.9; d = Math.max(d, f * 0.8 + d * 0.2); } } if (d <= 0 && red <= 0) continue; d *= at * (0.55 + 0.45 * ao[k]); red *= at;
+      const nx = N[k3], ny = N[k3 + 1], nz = N[k3 + 2], nl = nx * lx + ny * ly + nz * lz;
+      if (tn[m]) { // two flat tones with a clean edge between light and shadow, as in a drawn film. Metal gets a clean bright spot
+        const v = smooth((nl + 0.03) / 0.17) * smooth((s - 0.22) / 0.5); if (v <= 0) continue; const f = v * at * (0.5 + 0.24 * Math.max(0, nl)); let gl = 0; if (sp[m] > 0.4) { const il = 1 / Math.sqrt(vx * vx + vy * vy + vz * vz), hx = lx + vx * il, hy = ly + vy * il, hz = lz + vz * il, c = (nx * hx + ny * hy + nz * hz) / Math.sqrt(hx * hx + hy * hy + hz * hz); gl = smooth((c - 0.955) / 0.025) * 0.7 * v * at; }
+        L[k3] += R * (C[k3] * f + gl); L[k3 + 1] += G * (C[k3 + 1] * f + gl); L[k3 + 2] += B * (C[k3 + 2] * f + gl); continue;
+      }
+      let d = nl > 0 ? nl * s : 0, red = 0; if (wr > 0) { const t = (nl + wr) / (1 + wr); if (t > 0) { const st = s * 0.85 + 0.15 * (nl > 0 ? s : 0), f = t * t * st; red = Math.max(0, f - d) * 0.9; d = Math.max(d, f * 0.8 + d * 0.2); } } if (d <= 0 && red <= 0) continue; d *= at * (0.55 + 0.45 * ao[k]); red *= at;
       // shine
       let shine = 0; if (nl > 0 && sp[m] > 0 && s > 0) { const il = 1 / Math.sqrt(vx * vx + vy * vy + vz * vz); let hx = lx + vx * il, hy = ly + vy * il, hz = lz + vz * il; const h = 1 / Math.sqrt(hx * hx + hy * hy + hz * hz); let c = (nx * hx + ny * hy + nz * hz) * h; if (c > 0) { const n = ex[m]; for (let i = 0; i < n; i++) c *= c; const f = 1 - Math.max(0, (vx * hx + vy * hy + vz * hz) * il * h); shine = c * sp[m] * (1 + 4 * f * f * f) * s * at * Math.min(1, nl * 4); } }
       if (fz[m] > 0 && s > 0) { const il = 1 / Math.sqrt(vx * vx + vy * vy + vz * vz), c = 1 - Math.abs((vx * nx + vy * ny + vz * nz) * il); d += fz[m] * c * c * c * at * s * Math.max(0, nl * 0.5 + 0.5); }
@@ -312,7 +325,8 @@ function skyAt(q: Sky, x: number, y: number, z: number, E: Float32Array, o: numb
   E[o] = r; E[o + 1] = g; E[o + 2] = b;
 }
 /** The number of a material in this picture. */
-function own2(q: { list: Mat[]; at: Map<Mat, number>; w: Float32Array; sp: Float32Array; ex: Uint8Array; fz: Float32Array }, m: Mat): number { let i = q.at.get(m); if (i === undefined) { i = q.list.length; if (i > 250) throw new Error('too many materials'); q.list.push(m); q.at.set(m, i); q.w[i] = m.wrap ?? 0.08; const r = m.rough ?? 0.7; q.ex[i] = Math.round(lerp(9.5, 2.2, Math.pow(r, 0.7))); q.sp[i] = (m.spec ?? 0.04) * lerp(9, 1, Math.pow(r, 0.5)); q.fz[i] = m.fuzz ?? 0; } return i; }
+interface Mats { list: Mat[]; at: Map<Mat, number>; w: Float32Array; sp: Float32Array; ex: Uint8Array; fz: Float32Array; tn: Uint8Array }
+function own2(q: Mats, m: Mat): number { let i = q.at.get(m); if (i === undefined) { i = q.list.length; if (i > 250) throw new Error('too many materials'); q.list.push(m); q.at.set(m, i); q.w[i] = m.wrap ?? 0.08; const r = m.rough ?? 0.7; q.ex[i] = Math.round(lerp(9.5, 2.2, Math.pow(r, 0.7))); q.sp[i] = (m.spec ?? 0.04) * lerp(9, 1, Math.pow(r, 0.5)); q.fz[i] = m.fuzz ?? 0; q.tn[i] = m.toon ? 1 : 0; } return i; }
 /** A quick soft blur of a small picture with three colours: three box passes. */
 export function blur3(a: Float32Array, w: number, h: number, r: number) {
   if (r < 1) return; const b = new Float32Array(a.length), q = 1 / (2 * r + 1);

@@ -26,6 +26,8 @@ export interface IdeaFile { from: 'you' | 'claude'; genre: string; text: string;
 export const readIdea = (id: string) => get<IdeaFile>(id, 'story', 'idea.json');
 export const writeIdea = (id: string, from: IdeaFile['from'], genre: string, text: string) => writeJson(at(id, 'story', 'idea.json'), { from, genre, text, made: new Date().toISOString() } satisfies IdeaFile);
 type IdeasFile = { best: string[]; chosen?: string; ideas: TaleIdea[] };
+/** story/state.json: which steps are done. */
+export const stateOf = async (id: string) => (await get<{ steps?: Partial<Record<TaleStep, StepState>> }>(id, 'story', 'state.json'))?.steps ?? {};
 /** Where the story stands. Null when the story engine was never used here. */
 export async function taleInfo(id: string): Promise<TaleInfo | null> {
   if (!(await isTale(id))) return null; const ideas = await get<IdeasFile>(id, 'story', 'ideas.json'), given = !!(await readIdea(id))?.text, card = await exists(at(id, 'story', 'card.json')), script = await textOf(id, 'story', 'script.md'), state = await get<{ round?: number; ready?: string | null }>(id, 'story', 'state.json'), rep = await get<TaleReport>(id, 'check', 'report.json'), yes = await readYes(id), shorts = ((await textOf(id, 'story', 'shorts.md')).match(/^##\s/gm) ?? []).length;

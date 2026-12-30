@@ -32,6 +32,7 @@ import { makeBus, type Bus } from '../src/audio/synth.ts';
 import { putInPlace } from '../src/render.ts';
 import { sha, writeJson } from '../src/util.ts';
 import type { FilmSpec } from '../src/types.ts';
+import { cleanFilm } from './clean.ts';
 
 const NAME = '_test', quiet = () => ({ open: 0.4, wide: 0.5, round: 0 });
 const base = (): FilmSpec => ({
@@ -41,7 +42,7 @@ const base = (): FilmSpec => ({
     { id: 'a2', camera: { framing: 'close', focus: 'raju' }, actors: [{ who: 'raju' }], seconds: 2 }] }],
 });
 const load = (change: (s: FilmSpec) => void = () => {}) => { const s = base(); change(s); writeJson(path.join(filmDir(NAME), 'film.json'), s); return loadFilm(NAME); };
-const clean = () => fs.rmSync(filmDir(NAME), { recursive: true, force: true });
+const clean = () => cleanFilm(NAME);
 before(clean); after(clean);
 /** Node gives back the memory of old pictures only between two tasks. Without this pause a loop over all places needs more than 9 GB. */
 const breathe = () => new Promise<void>(ok => setImmediate(ok));
@@ -79,7 +80,7 @@ test('copyright guard stops protected names and files without a licence', () => 
   fs.rmSync(path.join(filmDir(NAME), 'assets'), { recursive: true });
 });
 test('originality: a copy is caught, different films are not', () => {
-  const a = load(), copy = { ...load(), name: 'copy' }; assert.ok(compareFilms(a, copy).score > 0.8); const x = loadFilm('aadhi-chhatri'), y = loadFilm('aakhri-diya'), d = compareFilms(x, y); assert.ok(d.score < 0.25, `score ${d.score}`);
+  const a = load(), copy = { ...load(), name: 'copy' }; assert.ok(compareFilms(a, copy).score > 0.8); const x = loadFilm('500-gawah'), y = loadFilm('kori-mitti'), d = compareFilms(x, y); assert.ok(d.score < 0.25, `score ${d.score}`);
 });
 test('captions keep every word and never need more than two rows', () => {
   for (const f of ['wide', 'short'] as const) for (const l of buildTimeline(load(), null, false).lines) { const p = captionPages(l, f, 50); assert.equal(p.flatMap(q => q.lines.flat().map(w => w.w)).join(' '), l.text); assert.ok(p.every(q => q.lines.length <= 2)); for (let i = 1; i < p.length; i++) assert.ok(p[i].start >= p[i - 1].start); }

@@ -1,6 +1,6 @@
 # Research and development: how to make our videos good
 
-25 December 2026, home laptop. The user asked to research everything that can improve the engine and our way of working. This file has the results. The rules for daily work that came out of it are in the skill `../../.claude/skills/hindi-story-video/`.
+25 December 2026, home laptop. The user asked to research everything that can improve the engine and our way of working. This file has the results. The rules for daily work that came out of it were in the skill `hindi-story-video` (deleted on 30 December 2026, still in the Git history).
 
 **Words used here:** *tested* = done on this laptop. *Read* = from the page that is linked. *Opinion* = Claude's view.
 

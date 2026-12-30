@@ -60,7 +60,7 @@
       "fan": { "id": "laughs", "name": "Comedy fan, laughs rarely", "is": "You are Bittu, 27, from Jaipur. Your friends call you the funny one. You have heard every joke, and you laugh aloud only when you did not see it coming. You like it when serious people make their own problem bigger. Old jokes, shouting, and laughing at fat, poor or village people bore you." }
     },
     "facts": {
-      "name": "Facts, what if", "question": "Why is it like this?", "strong": ["promise", "next", "flip"],
+      "name": "Facts and science", "question": "Why is it like this?", "strong": ["promise", "next", "flip"],
       "special": "Every fact has a source that was opened.", "needs": { "clues": 1, "turns": 2 }, "secret": true, "sources": 3, "old": true,
       "boxes": { "belief": "what almost everybody believes, and what is true", "home": "how the viewer can see it in the own life" },
       "asks": ["Does every number and every surprising sentence come from a source that is named on the card?", "Is a guess called a guess, and does the story say it when nobody knows for sure?", "Is every big number put next to something from daily life in India?", "Does one question pull through the whole video, and is it answered at the end?", "Is it free of health advice, money advice and made-up fear?"],
@@ -68,6 +68,15 @@
       "hit": "the line that you would tell a friend tomorrow",
       "ear": "A number is said the way a friend says it: \"लगभग चार करोड़\", never with three digits after the point.",
       "fan": { "id": "curious", "name": "Curious one, checks everything", "is": "You are Nikhil, 34, an engineer from Bengaluru. You love to learn one thing that you can tell at dinner. After every number you ask: says who? You open the browser and check. You leave when a video says that scientists were shocked and shows no reason, or when it holds back the answer too long." }
+    },
+    "whatif": {
+      "name": "What if, one new rule", "question": "What does this rule do to them, and should it stay?", "strong": ["yesbut", "flip", "heart"],
+      "special": "One impossible rule that is never broken. First we laugh, then it has a price, then it touches us.", "needs": { "clues": 1, "turns": 2 }, "secret": true,
+      "boxes": { "rule": "the new rule in one sentence, with its limits: for whom, when, and what it cannot do (the story keeps this rule until the end)", "finally": "because of this rule, ___ can finally ___: one person, and one thing that was impossible until yesterday" },
+      "asks": ["Does a viewer know the rule in the first minute, and can they say it in one sentence?", "Is the rule the same for everybody until the end, without a new exception that helps the story?", "Do the effects grow, first funny, then a problem, then a price, and does each one come from the rule and from what the people want?", "Can one person do something because of this rule that was never possible before, and is that the heart of the story?", "Are most steps a surprise, so that nobody can guess them from the title?", "Is there a good reason to keep the rule and a good reason to end it?"],
+      "hit": "the line where you thought of somebody from your own life",
+      "ear": "The rule is said once, in words that a child would use. People talk about their tea, their keys and being late, and nobody says what the rule means.",
+      "fan": { "id": "whatif", "name": "Loves \"what if\" videos, lives far from home", "is": "You are Meera, 26, from Indore, and you work in Pune. In the evening you watch \"what if\" videos with your dinner. You think at once what you would do with the new rule. You leave when the rule changes in the middle, when it is only a list of funny effects, or when you can guess every step from the title. You stay when it suddenly reminds you of somebody at home." }
     }
   },
   "repairs": {

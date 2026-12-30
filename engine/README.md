@@ -6,7 +6,7 @@ An engine that turns a **script file** into a **finished Hindi animated video** 
 - Every picture and tune is made by the code in this repo. No AI pictures.
 - Makes wide videos (1920x1080, 24 fps) and Shorts (1080x1920, 30 fps).
 - One engine for several channels: every channel is a [Claude skill](../.claude/skills/) with its own box of people, places, things, voices and colours.
-- Four drawing styles: `map` (a small lit model on a detective's desk), `clay` (a handmade town at eye level, real 3D light), `ink` (printed comic) and `soft`.
+- Five drawing styles: `map` (a small lit model on a detective's desk), `clay` (a handmade town at eye level, real 3D light), `toon` (cartoon people with outlines in bright 3D rooms), `ink` (printed comic) and `soft`.
 
 ```
 idea -> film.json (script) -> voice -> timeline -> pictures + sound -> video -> you approve -> upload folder
@@ -91,19 +91,19 @@ Every line should have a ✓. A line with `!` is only a warning, for example whe
 ### 6. Make your first video
 
 ```powershell
-.\studio preview aakhri-diya
-.\studio review aakhri-diya
+.\studio preview 500-gawah --draft
+.\studio review 500-gawah
 ```
 
 The first run is slow, because it downloads the model that finds the time of every word (about 460 MB, only once). `preview` makes a small, quick video. `review` opens it in your browser, where you can write notes. Press `Ctrl+C` in the terminal to close the review page.
 
-For the full 1080p video:
+`--draft` means without a voice. For the full 1080p video every line needs a chosen voice first (page "Voices" of the website):
 
 ```powershell
-.\studio final aakhri-diya
+.\studio final 500-gawah
 ```
 
-The video is saved in `..\videos\stories\aakhri-diya\renders\`.
+The video is saved in `..\videos\raaz-ka-naksha\500-gawah\renders\`.
 
 ---
 
@@ -168,7 +168,7 @@ npm run typecheck
 | Folder or file | What is inside |
 |---|---|
 | `src/` | the engine code |
-| `library/` | drawing: characters, props, places, looks, story shapes, the ink style, the map style, the clay style |
+| `library/` | drawing: characters, props, places, looks, story shapes, the ink style, the map style, the clay style with the cartoon style |
 | `../videos/` | one folder per film, sorted by channel. Three sample story films are included |
 | `../.claude/skills/` | one skill per channel, with its box |
 | `settings/` | style, the three voice tools and their feelings, how names are spoken, rights |

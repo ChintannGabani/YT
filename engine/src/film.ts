@@ -78,7 +78,8 @@ export function loadFilm(name: string, opts: { format?: Format; drawing?: Drawin
   const channel = spec.channel ? loadChannel(spec.channel) : undefined, common = loadSettings(), settings: Settings = channel?.style ? { ...common, ...channel.style, captions: { ...common.captions, ...channel.style.captions }, fps: { ...common.fps, ...channel.style.fps } } : common;
   const format: Format = opts.format ?? spec.format ?? channel?.format ?? 'wide';
   const own = spec.drawing ?? channel?.drawing ?? settings.drawing ?? 'soft', drawing = opts.drawing ?? own, tag = format + (drawing === 'ink' ? '-ink' : '');
-  if (!['soft', 'ink', 'map', 'clay'].includes(drawing)) throw new StudioError(`"drawing" must be "soft", "ink", "map" or "clay", not "${drawing}".`);
+  if (!['soft', 'ink', 'map', 'clay', 'toon'].includes(drawing)) throw new StudioError(`"drawing" must be "soft", "ink", "map", "clay" or "toon", not "${drawing}".`);
+  if (channel?.drawing && channel.drawing !== drawing && (usesBox(drawing) || usesBox(channel.drawing))) throw new StudioError(`The box of the channel "${spec.channel}" is made for the "${channel.drawing}" drawing, not for "${drawing}". Take "drawing" out of film.json.`);
   if (drawing !== own && (usesBox(drawing) || usesBox(own))) throw new StudioError(`"${name}" is written for the "${own}" drawing. Its people and places do not exist in "${drawing}".`);
   const fps = spec.fps ?? settings.fps[format];
 

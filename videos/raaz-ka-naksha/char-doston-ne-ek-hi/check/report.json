@@ -1,0 +1,1059 @@
+{
+  "time": "2026-12-29T19:24:43.433Z",
+  "mark": "c043f49cecadd69c",
+  "scale": 2,
+  "genre": "suspense",
+  "own": true,
+  "title": "चार दोस्तों ने एक ही बस पकड़ी, फिर तीन शहरों में कैसे पहुँचे?",
+  "minutes": 14.1,
+  "words": 1675,
+  "ready": true,
+  "goal": 80,
+  "points": 84,
+  "before": 87,
+  "groups": [
+    {
+      "id": "start",
+      "name": "The start",
+      "of": 18,
+      "counted": 100,
+      "seen": 66,
+      "got": 15
+    },
+    {
+      "id": "questions",
+      "name": "Open questions",
+      "of": 18,
+      "counted": 86,
+      "seen": 76,
+      "got": 15
+    },
+    {
+      "id": "care",
+      "name": "We care",
+      "of": 14,
+      "counted": 81,
+      "seen": 100,
+      "got": 13
+    },
+    {
+      "id": "turns",
+      "name": "Turns",
+      "of": 13,
+      "counted": 100,
+      "seen": 60,
+      "got": 10
+    },
+    {
+      "id": "clear",
+      "name": "Clear and possible",
+      "of": 13,
+      "counted": 91,
+      "seen": 54,
+      "got": 9
+    },
+    {
+      "id": "end",
+      "name": "The end",
+      "of": 14,
+      "counted": 100,
+      "seen": 75,
+      "got": 12
+    },
+    {
+      "id": "voice",
+      "name": "Good for the voice",
+      "of": 10,
+      "counted": 100,
+      "seen": null,
+      "got": 10
+    }
+  ],
+  "stops": [],
+  "weakest": [
+    {
+      "id": "kind-6",
+      "group": "clear",
+      "part": "phatak",
+      "level": "weak",
+      "text": "Not yet: Does the answer come without a coincidence and without a new person? The third town happens only because Bunty takes the wrong bus in the fog by chance.",
+      "repair": "Read the guide of this kind again (write help-me) and change what happens, not the words around it."
+    },
+    {
+      "id": "hole-7",
+      "group": "clear",
+      "part": "phatak",
+      "level": "weak",
+      "text": "Bunty's yellow ticket is from 2:58 and says 'फाटक से कमलपुर'. So he knew right away he was on the wrong bus, maybe before the bridge. But the story says he found out only when the conductor called Kamalpur after the तिराहा.",
+      "repair": "Change the ticket time to after the तिराहा (for example 3:20), or show that Bunty fell asleep and the conductor gave the ticket later."
+    },
+    {
+      "id": "hole-8",
+      "group": "clear",
+      "part": "phatak",
+      "level": "weak",
+      "text": "Tara planned the 40-minute stop at the फाटक, and she knows bus routes well. Then she would know her old bus will arrive late. So her 6:10 'we reached Ratangarh' lie does not fit her.",
+      "repair": "Let Tara say only 'हम पहुँचने वाले हैं, फ़ोन बंद कर रही हूँ', and let the lie be caught by the horn, not the time. Or say the voice note was recorded earlier by mistake."
+    }
+  ],
+  "all": [
+    {
+      "id": "kind-6",
+      "group": "clear",
+      "part": "phatak",
+      "level": "weak",
+      "text": "Not yet: Does the answer come without a coincidence and without a new person? The third town happens only because Bunty takes the wrong bus in the fog by chance.",
+      "repair": "Read the guide of this kind again (write help-me) and change what happens, not the words around it."
+    },
+    {
+      "id": "hole-7",
+      "group": "clear",
+      "part": "phatak",
+      "level": "weak",
+      "text": "Bunty's yellow ticket is from 2:58 and says 'फाटक से कमलपुर'. So he knew right away he was on the wrong bus, maybe before the bridge. But the story says he found out only when the conductor called Kamalpur after the तिराहा.",
+      "repair": "Change the ticket time to after the तिराहा (for example 3:20), or show that Bunty fell asleep and the conductor gave the ticket later."
+    },
+    {
+      "id": "hole-8",
+      "group": "clear",
+      "part": "phatak",
+      "level": "weak",
+      "text": "Tara planned the 40-minute stop at the फाटक, and she knows bus routes well. Then she would know her old bus will arrive late. So her 6:10 'we reached Ratangarh' lie does not fit her.",
+      "repair": "Let Tara say only 'हम पहुँचने वाले हैं, फ़ोन बंद कर रही हूँ', and let the lie be caught by the horn, not the time. Or say the voice note was recorded earlier by mistake."
+    },
+    {
+      "id": "hole-9",
+      "group": "clear",
+      "part": "subah",
+      "level": "weak",
+      "text": "At 6:05 Bunty's phone works. He sends a kachori photo but does not tell Mummy he is in the wrong town, even though he sends her everything. Why stay quiet?",
+      "repair": "Add one line: Raghu had told him on the phone not to tell anyone before nine."
+    },
+    {
+      "id": "hole-10",
+      "group": "clear",
+      "part": "pathar",
+      "level": "weak",
+      "text": "Mummy keeps count of every photo, but she does not see the 2:58 ticket until Pihu looks at the stone.",
+      "repair": "Let the 2:58 photo come in late, when Bunty's network comes back near Kamalpur."
+    },
+    {
+      "id": "hole-11",
+      "group": "clear",
+      "part": "maa",
+      "level": "weak",
+      "text": "For a bus driver test in India you usually need a heavy vehicle licence first. A small car licence is not enough.",
+      "repair": "Say Maa paid for a heavy vehicle learner licence, or say the poster asks for a car licence plus training."
+    },
+    {
+      "id": "hole-12",
+      "group": "clear",
+      "part": "sach",
+      "level": "weak",
+      "text": "The full poster is shown only after the answer. The reason for the trip comes a little late.",
+      "repair": "Before the stop, show one more piece of the poster, for example the word 'महिला'."
+    },
+    {
+      "id": "lost-0",
+      "group": "clear",
+      "part": "hook",
+      "level": "weak",
+      "text": "2 of 4 viewers did not understand: कथावाचक: सारे सुराग इसी नक्शे पर हैं।",
+      "repair": "Say it again in other words, and show it on the picture."
+    },
+    {
+      "id": "lost-3",
+      "group": "clear",
+      "part": "raat",
+      "level": "weak",
+      "text": "2 of 4 viewers did not understand: कथावाचक: पीछे दीवार पर कोई नया पोस्टर लगा था।",
+      "repair": "Say it again in other words, and show it on the picture."
+    },
+    {
+      "id": "lost-5",
+      "group": "clear",
+      "part": "dhaba",
+      "level": "weak",
+      "text": "3 of 4 viewers did not understand: मास्टर जी: फ़ोटो में सिर्फ़ वही पल है, बेटा। उसके बाद का नहीं।",
+      "repair": "Say it again in other words, and show it on the picture."
+    },
+    {
+      "id": "guessed",
+      "group": "turns",
+      "part": "",
+      "level": "weak",
+      "text": "4 of 4 viewers knew the answer before it came.",
+      "repair": "A stronger false track, or one more turn after the answer."
+    },
+    {
+      "id": "dull-1",
+      "group": "questions",
+      "part": "naksha",
+      "level": "weak",
+      "text": "3 of 4 viewers were bored: \"मास्टर जी: नदी पर दो पुल। एक नया… और एक पुराना, रेल के फाटक वाला।\"",
+      "repair": "A new question, a turn, or a cut."
+    },
+    {
+      "id": "dull-2",
+      "group": "questions",
+      "part": "thana",
+      "level": "weak",
+      "text": "3 of 4 viewers were bored: \"बंटी की मम्मी: थाने? मेरे बेटों का नाम पुलिस में चढ़ जाएगा!\"",
+      "repair": "A new question, a turn, or a cut."
+    },
+    {
+      "id": "dull-3",
+      "group": "questions",
+      "part": "raat",
+      "level": "weak",
+      "text": "3 of 4 viewers were bored: \"बंटी की मम्मी: साढ़े दस बजे बच्चों के पापा की बस भी गुज़री। नीमघाट वाली।\"",
+      "repair": "A new question, a turn, or a cut."
+    },
+    {
+      "id": "dull-9",
+      "group": "questions",
+      "part": "chabi",
+      "level": "weak",
+      "text": "4 of 4 viewers were bored: \"कथावाचक: बंटी पर हँसी आई हो, तो एक लाइक उसकी कचौड़ी के नाम।\"",
+      "repair": "A new question, a turn, or a cut."
+    },
+    {
+      "id": "dull-13",
+      "group": "questions",
+      "part": "sach",
+      "level": "weak",
+      "text": "2 of 4 viewers were bored: \"पीहू: पर इतना बड़ा झूठ… किसलिए, मास्टर जी?\"",
+      "repair": "A new question, a turn, or a cut."
+    },
+    {
+      "id": "leave-16",
+      "group": "questions",
+      "part": "kohra",
+      "level": "weak",
+      "text": "1 of 4 viewers would leave here. Boring: \"मास्टर जी: अगला नक्शा एक मेले का है। तीन हज़ार लोग, और एक ख़ाली झूला।\".",
+      "repair": "A new question, a turn, or a cut."
+    },
+    {
+      "id": "care-10",
+      "group": "care",
+      "part": "",
+      "level": "weak",
+      "text": "A listener must remember 9 names. About five is good.",
+      "repair": "At most five names. Two small roles become one."
+    },
+    {
+      "id": "questions-7",
+      "group": "questions",
+      "part": "raat",
+      "level": "tip",
+      "text": "85 seconds pass after 1:50 without something new.",
+      "repair": "A new question, a turn, or a cut."
+    },
+    {
+      "id": "twice-3",
+      "group": "questions",
+      "part": "hook",
+      "level": "tip",
+      "text": "Two lines say the same: \"और सुबह सात बजे… वो तीन अलग शहरों में थे।\" (0:04) and \"एक बस से… तीन शहर? ये कैसे?\" (0:09).",
+      "repair": "Take one of them out, or let the second one say something new."
+    },
+    {
+      "id": "twice-63",
+      "group": "questions",
+      "part": "pathar",
+      "level": "tip",
+      "text": "Two lines say the same: \"रुकिए! बंटी भैया के पीछे का पत्थर… रतनगढ़, बानवे किलोमीटर!\" (4:02) and \"वो रतनगढ़ में है, तो रतनगढ़ बानवे किलोमीटर दूर कैसे?\" (4:07).",
+      "repair": "Take one of them out, or let the second one say something new."
+    },
+    {
+      "id": "twice-71",
+      "group": "questions",
+      "part": "phatak",
+      "level": "tip",
+      "text": "Two lines say the same: \"रोज़ रात सवा दो बजे वहाँ लंबी मालगाड़ी निकलती है। चालीस मिनट…\" (4:37) and \"चालीस मिनट फाटक बंद। और जग्गी के पापा की बस, आधा घंटा पीछे।\" (9:08).",
+      "repair": "Take one of them out, or let the second one say something new."
+    },
+    {
+      "id": "twice-126",
+      "group": "questions",
+      "part": "baari",
+      "level": "tip",
+      "text": "Two lines say the same: \"अब आपकी बारी।\" (8:16) and \"वीडियो रोकिए, और सोचिए… एक बस से तीन शहर कैसे बने?\" (8:40).",
+      "repair": "Take one of them out, or let the second one say something new."
+    },
+    {
+      "id": "names",
+      "group": "voice",
+      "part": "",
+      "level": "tip",
+      "text": "These names begin with the same sound: तारा and तारा के पापा and तारा की माँ; बंटी and बंटी की मम्मी; जग्गी and मास्टर जी. Somebody who only listens mixes them up.",
+      "repair": "Give one of them another name."
+    }
+  ],
+  "curve": [
+    {
+      "at": 0,
+      "open": 1,
+      "part": "hook",
+      "kind": "question"
+    },
+    {
+      "at": 45,
+      "open": 2,
+      "part": "naksha",
+      "kind": "clue"
+    },
+    {
+      "at": 78,
+      "open": 4,
+      "part": "thana",
+      "kind": "danger"
+    },
+    {
+      "at": 107,
+      "open": 4,
+      "part": "raat",
+      "kind": "clue"
+    },
+    {
+      "at": 164,
+      "open": 5,
+      "part": "subah",
+      "kind": "danger"
+    },
+    {
+      "at": 198,
+      "open": 6,
+      "part": "dhaba",
+      "kind": "question"
+    },
+    {
+      "at": 242,
+      "open": 7,
+      "part": "pathar",
+      "kind": "clue"
+    },
+    {
+      "at": 316,
+      "open": 8,
+      "part": "horn",
+      "kind": "clue"
+    },
+    {
+      "at": 363,
+      "open": 9,
+      "part": "jaggi",
+      "kind": "danger"
+    },
+    {
+      "at": 396,
+      "open": 9,
+      "part": "chabi",
+      "kind": "heart"
+    },
+    {
+      "at": 414,
+      "open": 9,
+      "part": "bunty",
+      "kind": "breath"
+    },
+    {
+      "at": 460,
+      "open": 10,
+      "part": "raghu",
+      "kind": "clue"
+    },
+    {
+      "at": 496,
+      "open": 10,
+      "part": "baari",
+      "kind": "question"
+    },
+    {
+      "at": 526,
+      "open": 6,
+      "part": "phatak",
+      "kind": "answer"
+    },
+    {
+      "at": 616,
+      "open": 3,
+      "part": "sach",
+      "kind": "heart"
+    },
+    {
+      "at": 672,
+      "open": 2,
+      "part": "maa",
+      "kind": "turn"
+    },
+    {
+      "at": 710,
+      "open": 2,
+      "part": "nau",
+      "kind": "danger"
+    },
+    {
+      "at": 758,
+      "open": 0,
+      "part": "kohra",
+      "kind": "heart"
+    }
+  ],
+  "stay": [
+    {
+      "at": 0,
+      "to": 45,
+      "part": "hook",
+      "answer": false,
+      "yes": 3,
+      "maybe": 1,
+      "no": 0
+    },
+    {
+      "at": 45,
+      "to": 78,
+      "part": "naksha",
+      "answer": false,
+      "yes": 3,
+      "maybe": 1,
+      "no": 0
+    },
+    {
+      "at": 78,
+      "to": 107,
+      "part": "thana",
+      "answer": false,
+      "yes": 2,
+      "maybe": 2,
+      "no": 0
+    },
+    {
+      "at": 107,
+      "to": 164,
+      "part": "raat",
+      "answer": false,
+      "yes": 3,
+      "maybe": 1,
+      "no": 0
+    },
+    {
+      "at": 164,
+      "to": 198,
+      "part": "subah",
+      "answer": false,
+      "yes": 4,
+      "maybe": 0,
+      "no": 0
+    },
+    {
+      "at": 198,
+      "to": 242,
+      "part": "dhaba",
+      "answer": false,
+      "yes": 4,
+      "maybe": 0,
+      "no": 0
+    },
+    {
+      "at": 242,
+      "to": 316,
+      "part": "pathar",
+      "answer": false,
+      "yes": 4,
+      "maybe": 0,
+      "no": 0
+    },
+    {
+      "at": 316,
+      "to": 363,
+      "part": "horn",
+      "answer": false,
+      "yes": 4,
+      "maybe": 0,
+      "no": 0
+    },
+    {
+      "at": 363,
+      "to": 396,
+      "part": "jaggi",
+      "answer": false,
+      "yes": 4,
+      "maybe": 0,
+      "no": 0
+    },
+    {
+      "at": 396,
+      "to": 460,
+      "part": "chabi",
+      "answer": false,
+      "yes": 4,
+      "maybe": 0,
+      "no": 0
+    },
+    {
+      "at": 460,
+      "to": 496,
+      "part": "raghu",
+      "answer": false,
+      "yes": 4,
+      "maybe": 0,
+      "no": 0
+    },
+    {
+      "at": 496,
+      "to": 526,
+      "part": "baari",
+      "answer": false,
+      "yes": 4,
+      "maybe": 0,
+      "no": 0
+    },
+    {
+      "at": 526,
+      "to": 616,
+      "part": "phatak",
+      "answer": true,
+      "yes": 4,
+      "maybe": 0,
+      "no": 0
+    },
+    {
+      "at": 616,
+      "to": 672,
+      "part": "sach",
+      "answer": true,
+      "yes": 4,
+      "maybe": 0,
+      "no": 0
+    },
+    {
+      "at": 672,
+      "to": 710,
+      "part": "maa",
+      "answer": true,
+      "yes": 4,
+      "maybe": 0,
+      "no": 0
+    },
+    {
+      "at": 710,
+      "to": 758,
+      "part": "nau",
+      "answer": true,
+      "yes": 4,
+      "maybe": 0,
+      "no": 0
+    },
+    {
+      "at": 758,
+      "to": 846,
+      "part": "kohra",
+      "answer": true,
+      "yes": 0,
+      "maybe": 3,
+      "no": 1
+    }
+  ],
+  "parts": [
+    {
+      "id": "hook",
+      "name": "एक बस, तीन शहर",
+      "at": 0,
+      "dur": 45
+    },
+    {
+      "id": "naksha",
+      "name": "सड़क का नक्शा",
+      "at": 45,
+      "dur": 33
+    },
+    {
+      "id": "thana",
+      "name": "नौ बजे थाना",
+      "at": 78,
+      "dur": 29
+    },
+    {
+      "id": "raat",
+      "name": "वो रात, जैसी सबने बताई",
+      "at": 107,
+      "dur": 57
+    },
+    {
+      "id": "subah",
+      "name": "सुबह के संदेश",
+      "at": 164,
+      "dur": 34
+    },
+    {
+      "id": "dhaba",
+      "name": "पीहू का अंदाज़ा",
+      "at": 198,
+      "dur": 44
+    },
+    {
+      "id": "pathar",
+      "name": "बानवे किलोमीटर",
+      "at": 242,
+      "dur": 74
+    },
+    {
+      "id": "horn",
+      "name": "तीन सुर",
+      "at": 316,
+      "dur": 48
+    },
+    {
+      "id": "jaggi",
+      "name": "डिपो की रातें",
+      "at": 363,
+      "dur": 33
+    },
+    {
+      "id": "chabi",
+      "name": "गिरी हुई चाबी",
+      "at": 396,
+      "dur": 17
+    },
+    {
+      "id": "bunty",
+      "name": "कमलपुर से फ़ोन",
+      "at": 414,
+      "dur": 46
+    },
+    {
+      "id": "raghu",
+      "name": "रघु का वादा",
+      "at": 460,
+      "dur": 36
+    },
+    {
+      "id": "baari",
+      "name": "अब आपकी बारी",
+      "at": 496,
+      "dur": 30
+    },
+    {
+      "id": "phatak",
+      "name": "फाटक पर तीन बसें",
+      "at": 526,
+      "dur": 91
+    },
+    {
+      "id": "sach",
+      "name": "पोस्टर",
+      "at": 616,
+      "dur": 55
+    },
+    {
+      "id": "maa",
+      "name": "पता था",
+      "at": 672,
+      "dur": 39
+    },
+    {
+      "id": "nau",
+      "name": "ड्राइवर की सीट",
+      "at": 710,
+      "dur": 48
+    },
+    {
+      "id": "kohra",
+      "name": "बीस साल पुराना कोहरा",
+      "at": 758,
+      "dur": 88
+    }
+  ],
+  "viewers": [
+    {
+      "id": "mother",
+      "name": "Mother, listens while cooking",
+      "right": true,
+      "guess": "नीमघाट में बस चलाने का टेस्ट है, तारा की माँ को सब पता था",
+      "happy": "yes",
+      "share": "yes",
+      "fair": "yes",
+      "best": "पापा बोले, काँपे तो मेरे हाथ थे, और तारा ने बस बिना छुए पीछे ली।",
+      "worst": "मास्टर जी का नक्शा, पुल और समय समझाना, बहुत नाम और हिसाब थे, हाथ गीला था।",
+      "left": 758,
+      "feels": "भावुक, हल्का, संतोष",
+      "felt": true,
+      "cut": "सड़क का नक्शा"
+    },
+    {
+      "id": "student",
+      "name": "Student, scrolls fast",
+      "right": true,
+      "guess": "पोस्टर नीमघाट डिपो में सुबह 9 बजे बस ड्राइवर भर्ती टेस्ट का है, तारा वही देने गई",
+      "happy": "yes",
+      "share": "yes",
+      "fair": "yes",
+      "best": "जब तारा ने झंडियों के बीच बस पीछे ली और पापा ने कहा 'काँपे तो मेरे थे'।",
+      "worst": "बीच में बार-बार 'नौ बजे' और थाने की बातें दोहराई गईं, और आख़िर में कमेंट वाली बात।",
+      "left": null,
+      "feels": "खुश, थोड़ा भावुक",
+      "felt": true,
+      "cut": "डिपो की रातें"
+    },
+    {
+      "id": "detective",
+      "name": "Detective fan, guesses early",
+      "right": true,
+      "guess": "फाटक पर बस खड़ी थी, कोहरे में तीनों उतरे और दूसरी नीली बसों में चढ़े; तारा बस-ड्राइवर भर्ती देने गई",
+      "happy": "yes",
+      "share": "yes",
+      "fair": "yes",
+      "best": "पत्थर पर रतनगढ़ बानवे किलोमीटर, और आख़िरी झंडी पर बस का एक उँगली दूर रुकना।",
+      "worst": "बंटी की मम्मी के बार-बार वही शिकायत वाले डायलॉग, और 'कमेंट में बताइए' वाली लाइनें।",
+      "left": null,
+      "feels": "संतोष, हल्का भावुक",
+      "felt": true,
+      "cut": "नौ बजे थाना"
+    },
+    {
+      "id": "doubter",
+      "name": "Doubter, believes nothing",
+      "right": true,
+      "guess": "तारा बस चलाने का टेस्ट देने गई; जग्गी और माँ ने साथ दिया",
+      "happy": "yes",
+      "share": "yes",
+      "fair": "yes",
+      "best": "तारा बस पीछे लाई, पापा के हाथ काँपे, उसके नहीं।",
+      "worst": "पीहू का कमेंट माँगना और बार-बार नौ बजे का इंतज़ार दोहराना।",
+      "left": null,
+      "feels": "नरमी, संतोष",
+      "felt": true,
+      "cut": "रघु का वादा"
+    }
+  ],
+  "guessed": 4,
+  "reader": {
+    "question": "चार दोस्त एक ही बस में बैठे, तो सुबह तीन अलग शहरों में कैसे पहुँचे?",
+    "loses": "तारा: उसका बस ड्राइवर बनने का सपना, और पापा के थाने जाने पर घर से निकलना भी",
+    "until": "नौ बजे",
+    "reason": "तारा बस ड्राइवर बनना चाहती थी, पर पापा ने मना कर दिया था। इसलिए दोस्तों ने झूठ बोलकर उसे नौ बजे के ड्राइविंग टेस्ट तक पहुँचाया।",
+    "turns": [
+      {
+        "at": 210,
+        "was": "तारा ने ढाबे पर बस बदल ली",
+        "is": "बस ढाबे के बाद रुकी ही नहीं, इसलिए बस बदलना कहीं और हुआ"
+      },
+      {
+        "at": 267,
+        "was": "सारी बसें सीधे रतनगढ़ वाले रास्ते से गईं",
+        "is": "नया पुल बंद था, इसलिए बसें पुराने पुल और रेल के फाटक से गईं"
+      },
+      {
+        "at": 433,
+        "was": "बंटी जान-बूझकर कमलपुर गया",
+        "is": "कोहरे में उसने गलत नीली बस पकड़ ली"
+      },
+      {
+        "at": 641,
+        "was": "जग्गी तारा को भगा ले गया",
+        "is": "तारा बस ड्राइवर की भर्ती के टेस्ट के लिए गई थी"
+      },
+      {
+        "at": 677,
+        "was": "घर में किसी को कुछ पता नहीं था",
+        "is": "तारा की माँ को सब पता था और उन्होंने मदद की थी"
+      },
+      {
+        "at": 788,
+        "was": "लड़कियों के हाथ काँपते हैं",
+        "is": "काँपे तो पापा के हाथ थे"
+      }
+    ],
+    "names": [
+      "पीहू",
+      "बंटी",
+      "तारा",
+      "जग्गी",
+      "रघु",
+      "रतनगढ़",
+      "कमलपुर",
+      "नीमघाट",
+      "लालगंज"
+    ]
+  },
+  "kind": [
+    {
+      "ask": "Could a careful viewer find the answer from what was shown before it?",
+      "ok": true,
+      "part": "",
+      "why": "The closed bridge, the फाटक ticket, the horn, the stone and the depot nights are all shown before the stop."
+    },
+    {
+      "ask": "Is everything possible in the time and at the place that the story gives?",
+      "ok": true,
+      "part": "",
+      "why": "The times fit: dhaba at 12:30, फाटक closed from 2:15 for 40 minutes, Neemghat by 6:10."
+    },
+    {
+      "ask": "Does everybody who looks guilty have an honest reason for it, and do we hear that reason?",
+      "ok": true,
+      "part": "",
+      "why": "Jaggi, Maa, Raghu and Papa all get their reason on screen."
+    },
+    {
+      "ask": "Does the answer come without a coincidence and without a new person?",
+      "ok": false,
+      "part": "phatak",
+      "why": "The third town happens only because Bunty takes the wrong bus in the fog by chance."
+    }
+  ],
+  "ear": {
+    "lines": [],
+    "note": "Line 145 is the only numbered line, and it sounds like a natural narrator line with one clear feeling and easy sounds, so it can stay as it is."
+  },
+  "sources": null,
+  "breaker": {
+    "time": "2026-12-29T19:24:03.528Z",
+    "mark": "c043f49cecadd69c",
+    "holes": [
+      {
+        "part": "phatak",
+        "level": "soft",
+        "text": "Bunty's yellow ticket is from 2:58 and says 'फाटक से कमलपुर'. So he knew right away he was on the wrong bus, maybe before the bridge. But the story says he found out only when the conductor called Kamalpur after the तिराहा.",
+        "repair": "Change the ticket time to after the तिराहा (for example 3:20), or show that Bunty fell asleep and the conductor gave the ticket later."
+      },
+      {
+        "part": "phatak",
+        "level": "soft",
+        "text": "Tara planned the 40-minute stop at the फाटक, and she knows bus routes well. Then she would know her old bus will arrive late. So her 6:10 'we reached Ratangarh' lie does not fit her.",
+        "repair": "Let Tara say only 'हम पहुँचने वाले हैं, फ़ोन बंद कर रही हूँ', and let the lie be caught by the horn, not the time. Or say the voice note was recorded earlier by mistake."
+      },
+      {
+        "part": "subah",
+        "level": "soft",
+        "text": "At 6:05 Bunty's phone works. He sends a kachori photo but does not tell Mummy he is in the wrong town, even though he sends her everything. Why stay quiet?",
+        "repair": "Add one line: Raghu had told him on the phone not to tell anyone before nine."
+      },
+      {
+        "part": "pathar",
+        "level": "soft",
+        "text": "Mummy keeps count of every photo, but she does not see the 2:58 ticket until Pihu looks at the stone.",
+        "repair": "Let the 2:58 photo come in late, when Bunty's network comes back near Kamalpur."
+      },
+      {
+        "part": "maa",
+        "level": "soft",
+        "text": "For a bus driver test in India you usually need a heavy vehicle licence first. A small car licence is not enough.",
+        "repair": "Say Maa paid for a heavy vehicle learner licence, or say the poster asks for a car licence plus training."
+      },
+      {
+        "part": "sach",
+        "level": "soft",
+        "text": "The full poster is shown only after the answer. The reason for the trip comes a little late.",
+        "repair": "Before the stop, show one more piece of the poster, for example the word 'महिला'."
+      }
+    ],
+    "simpler": [
+      {
+        "answer": "ढाबे पर ही बसें बदल लीं",
+        "closed": "ढाबे के बाद वाली सेल्फ़ी देखो, पीहू। चारों अपनी सीटों पर हैं।"
+      },
+      {
+        "answer": "लालगंज से ही अलग-अलग बसों में बैठे",
+        "closed": "दस बजकर पाँच पर तारा ने चारों टिकटों की फ़ोटो भेजी।"
+      },
+      {
+        "answer": "चारों साथ रतनगढ़ में हैं, फ़ोटो पुरानी हैं",
+        "closed": "वो रतनगढ़ में है, तो रतनगढ़ बानवे किलोमीटर दूर कैसे?"
+      },
+      {
+        "answer": "रास्ते में कुछ बुरा हुआ",
+        "closed": "बंटी: कमलपुर में, मम्मी! चाय वाले ने फ़ोन चार्ज करने दिया।"
+      },
+      {
+        "answer": "तारा जग्गी के साथ भाग गई",
+        "closed": "ड्राइवर की सीट पर तारा, नौ बजे का टेस्ट।"
+      }
+    ],
+    "real": "",
+    "ads": "",
+    "respect": "",
+    "kind": [
+      {
+        "ask": "Could a careful viewer find the answer from what was shown before it?",
+        "ok": true,
+        "part": "",
+        "why": "The closed bridge, the फाटक ticket, the horn, the stone and the depot nights are all shown before the stop."
+      },
+      {
+        "ask": "Is everything possible in the time and at the place that the story gives?",
+        "ok": true,
+        "part": "",
+        "why": "The times fit: dhaba at 12:30, फाटक closed from 2:15 for 40 minutes, Neemghat by 6:10."
+      },
+      {
+        "ask": "Does everybody who looks guilty have an honest reason for it, and do we hear that reason?",
+        "ok": true,
+        "part": "",
+        "why": "Jaggi, Maa, Raghu and Papa all get their reason on screen."
+      },
+      {
+        "ask": "Does the answer come without a coincidence and without a new person?",
+        "ok": false,
+        "part": "phatak",
+        "why": "The third town happens only because Bunty takes the wrong bus in the fog by chance."
+      }
+    ]
+  },
+  "known": null,
+  "compare": {
+    "time": "2026-12-29T19:19:29.353Z",
+    "mark": "4b96a6c79fd0dd25",
+    "against": "script-03.md",
+    "votes": [
+      {
+        "pick": "new",
+        "why": "पत्थर पर 'कमलपुर 8' और 'रतनगढ़ 92' दिखता है, तो सुराग पकड़ में आता है। आख़िर में तारा की माँ का राज़ और पापा का 'काँपे तो मेरे थे' दिल छू गया।"
+      },
+      {
+        "pick": "new",
+        "why": "B में सब सुराग दिखते हैं: पत्थर पर कमलपुर 8, फाटक चालीस मिनट बंद, तो तीसरी बस का पहुँचना सही बैठता है।"
+      },
+      {
+        "pick": "new",
+        "why": "पत्थर पर कमलपुर 8 लिखा था और फाटक चालीस मिनट बंद रहा, इसलिए बात सही बैठती है।"
+      }
+    ],
+    "better": "new"
+  },
+  "shorts": {
+    "time": "2026-12-29T19:24:29.735Z",
+    "mark": "da830fc5ba87b50e",
+    "shorts": [
+      {
+        "id": "short-1",
+        "name": "बानवे किलोमीटर",
+        "seconds": 47,
+        "ok": true,
+        "problems": [],
+        "look": {
+          "id": "short-1",
+          "stay": "yes",
+          "wantLong": "yes",
+          "tells": "no",
+          "why": "पत्थर पर कमलपुर 8 किमी है, रतनगढ़ 92 किमी, और बस पौने सात बजे पहुँचेगी, तो वे अभी रास्ते में हैं।"
+        }
+      },
+      {
+        "id": "short-2",
+        "name": "तीन सुर",
+        "seconds": 47,
+        "ok": true,
+        "problems": [],
+        "look": {
+          "id": "short-2",
+          "stay": "maybe",
+          "wantLong": "yes",
+          "tells": "no",
+          "why": "हॉर्न वाली बस नीमघाट जाती है, रतनगढ़ नहीं, और फ़ोन बंद हैं, तो कुछ गड़बड़ है, इसलिए पूरा वीडियो देखना है।"
+        }
+      },
+      {
+        "id": "short-3",
+        "name": "चालीस सिर",
+        "seconds": 45,
+        "ok": true,
+        "problems": [],
+        "look": {
+          "id": "short-3",
+          "stay": "maybe",
+          "wantLong": "yes",
+          "tells": "no",
+          "why": "रहस्य अच्छा है, पर मुझे अभी भी समझ नहीं आया कि तीनों कहाँ गए।"
+        }
+      }
+    ]
+  },
+  "people": [],
+  "titles": [
+    {
+      "text": "चार दोस्तों ने एक ही बस पकड़ी, फिर तीन शहरों में कैसे पहुँचे?",
+      "votes": 1,
+      "chosen": true
+    },
+    {
+      "text": "एक बस, चार दोस्त, तीन शहर",
+      "votes": 0,
+      "chosen": false
+    },
+    {
+      "text": "बस रास्ते में रुकी ही नहीं… फिर तीन दोस्त उतरे कैसे?",
+      "votes": 2,
+      "chosen": false
+    },
+    {
+      "text": "वो बोली: हम पहुँच गए… पर बस अभी रास्ते में थी",
+      "votes": 0,
+      "chosen": false
+    },
+    {
+      "text": "रतनगढ़ में नाश्ता… पर पत्थर पर लिखा था रतनगढ़ 92",
+      "votes": 2,
+      "chosen": false
+    },
+    {
+      "text": "चालीस सवारी गिनीं, सुबह तीन सीटें ख़ाली",
+      "votes": 0,
+      "chosen": false
+    },
+    {
+      "text": "एक वॉइस नोट, और पीछे बजा एक हॉर्न",
+      "votes": 2,
+      "chosen": false
+    },
+    {
+      "text": "नौ बजे तक सच नहीं मिला, तो पापा थाने जाएँगे",
+      "votes": 1,
+      "chosen": false
+    },
+    {
+      "text": "चारों ने झूठ बोला, पर अपने लिए किसी ने नहीं",
+      "votes": 0,
+      "chosen": false
+    },
+    {
+      "text": "रात तीन बजे का एक टिकट, जिसने पूरी कहानी बदल दी",
+      "votes": 0,
+      "chosen": false
+    }
+  ],
+  "tools": [
+    "clock",
+    "plain",
+    "next",
+    "yesbut",
+    "silence",
+    "wrong",
+    "heart"
+  ],
+  "missing": [],
+  "old": [],
+  "notAsked": [
+    {
+      "name": "Right by the sources",
+      "why": "this kind of story needs no source"
+    },
+    {
+      "name": "Is it new?",
+      "why": "it is your own idea"
+    }
+  ],
+  "changes": "# What changed and why\n\nThree repair rounds. Each round was kept in story/old first, and each new version was judged better.\n\n1. The answer comes in a better order: first how (the rail gate), then why (the test). The hook says seven o'clock, because Raghu was still on the bus at six.\n2. The goods train at the gate runs every night at a quarter past two, and the gate stays shut for forty minutes. Every driver knows it, and Jaggi's papa's bus runs half an hour behind. So the three buses meeting is a plan, not luck.\n3. Master ji says why they did not switch at the dhaba: the conductor would count two people less and call home.\n4. The poster in the first photo is half hidden by Bunty's head. Only \"...depot, 9 in the morning\" shows. The full poster comes in a second photo that Bunty's mummy took because he was making a face. Viewers no longer guess too early from it.\n5. The selfie shows Bunty holding Tara's big bag. That is why he got off at the gate, and the clue is there before the answer.\n6. The milestone now shows Kamalpur 8 above Ratangarh 92. In the answer, Bunty notices only when the conductor calls \"Kamalpur\".\n7. The father drove buses before he came to Lalganj. Jaggi's papa was his conductor and kept quiet for twenty years because the father asked him to. A new early line hints at this: Jaggi's papa goes quiet when the father's name comes up.\n8. The father says early that Tara had a dream he ended. The mother says she also paid for Tara's small-car licence two years ago.\n9. \"The bus stopped only once\" is now what the conductor says, not a fact from the narrator. At night \"everyone in Lalganj went to sleep\", so nobody saw the ticket photo.\n10. The \"like\" ask moved to Bunty's funny phone call, out of the emotional test scene. Stiff lines and lines that said the same thing twice were changed.",
+  "used": {
+    "helpers": 75,
+    "seconds": 2061,
+    "limit": {
+      "five": 41,
+      "fiveEnds": 1798576800,
+      "week": 4,
+      "weekEnds": 1798848000,
+      "status": "allowed"
+    }
+  }
+}

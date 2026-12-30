@@ -1,254 +1,492 @@
 {
-  "time": "2026-12-27T20:27:23.915Z",
-  "seconds": 772,
-  "words": 1505,
+  "time": "2026-12-29T20:14:41.309Z",
+  "seconds": 885,
+  "words": 1713,
   "ok": true,
   "items": [
     {
       "group": "start",
       "name": "First line is short",
+      "of": 4,
       "got": 4,
-      "of": 4
+      "by": "text"
     },
     {
       "group": "start",
       "name": "No greeting, no introduction",
+      "of": 4,
       "got": 4,
-      "of": 4
+      "by": "text"
     },
     {
       "group": "start",
       "name": "A question in the first 15 seconds",
+      "of": 6,
       "got": 6,
-      "of": 6
+      "by": "text"
     },
     {
       "group": "start",
       "name": "We know what can be lost, and until when",
+      "of": 6,
       "got": 6,
-      "of": 6
+      "by": "reader"
     },
     {
       "group": "questions",
       "name": "One question is always open",
-      "got": 8,
-      "of": 8
+      "of": 8,
+      "got": 7.1,
+      "by": "reader"
     },
     {
       "group": "questions",
       "name": "The big question is answered late",
+      "of": 5,
       "got": 5,
-      "of": 5
+      "by": "reader"
     },
     {
       "group": "questions",
       "name": "Something new at least every minute",
+      "of": 7,
       "got": 7,
-      "of": 7
+      "by": "reader"
     },
     {
       "group": "care",
       "name": "People speak themselves",
+      "of": 6,
       "got": 6,
-      "of": 6
+      "by": "text"
     },
     {
       "group": "care",
       "name": "A human reason",
+      "of": 5,
       "got": 5,
-      "of": 5
+      "by": "reader"
     },
     {
       "group": "care",
-      "name": "Not too many names",
-      "got": 4,
-      "of": 4
+      "name": "Not too many people",
+      "of": 4,
+      "got": 0.8,
+      "by": "text"
     },
     {
       "group": "turns",
       "name": "Big turns (about 3)",
-      "got": 6,
-      "of": 6
+      "of": 6,
+      "got": 4.2,
+      "by": "reader"
     },
     {
       "group": "turns",
       "name": "Not the same step again and again",
+      "of": 4,
       "got": 4,
-      "of": 4
+      "by": "reader"
     },
     {
       "group": "turns",
-      "name": "4 to 7 tools for tension",
-      "got": 3,
-      "of": 3
+      "name": "The planned turns are felt",
+      "of": 3,
+      "got": 2.4,
+      "by": "reader"
     },
     {
       "group": "turns",
       "name": "A calm moment",
+      "of": 2,
       "got": 2,
-      "of": 2
-    },
-    {
-      "group": "clear",
-      "name": "Lines are short enough to speak",
-      "got": 5,
-      "of": 5
+      "by": "reader"
     },
     {
       "group": "clear",
       "name": "The clues are seen before the answer",
+      "of": 6,
       "got": 6,
-      "of": 6
+      "by": "reader"
     },
     {
       "group": "clear",
       "name": "Easy answers are closed",
-      "got": 4,
-      "of": 4
+      "of": 4,
+      "got": 2,
+      "by": "breaker"
+    },
+    {
+      "group": "clear",
+      "name": "It does what its kind promises",
+      "of": 6,
+      "got": 4.5,
+      "by": "breaker"
     },
     {
       "group": "end",
       "name": "One question stays open for the last minutes",
+      "of": 7,
       "got": 7,
-      "of": 7
+      "by": "reader"
     },
     {
       "group": "end",
       "name": "One time \"like\", after a strong moment",
+      "of": 2,
       "got": 2,
-      "of": 2
+      "by": "text"
     },
     {
       "group": "end",
       "name": "A question for the comments",
+      "of": 2,
       "got": 2,
-      "of": 2
+      "by": "text"
     },
     {
       "group": "end",
       "name": "A bridge to the next video",
+      "of": 1,
       "got": 1,
-      "of": 1
+      "by": "text"
     },
     {
       "group": "end",
       "name": "The title keeps its promise",
+      "of": 3,
       "got": 3,
-      "of": 3
+      "by": "reader"
+    },
+    {
+      "group": "voice",
+      "name": "Lines are short enough to speak",
+      "of": 4,
+      "got": 4,
+      "by": "text"
+    },
+    {
+      "group": "voice",
+      "name": "One thought in one line",
+      "of": 3,
+      "got": 2.4,
+      "by": "text"
+    },
+    {
+      "group": "voice",
+      "name": "The narrator does not talk too long alone",
+      "of": 2,
+      "got": 2,
+      "by": "text"
+    },
+    {
+      "group": "voice",
+      "name": "No digits and no English letters",
+      "of": 2,
+      "got": 2,
+      "by": "text"
+    },
+    {
+      "group": "voice",
+      "name": "It sounds like people talk",
+      "of": 5,
+      "got": 4.5,
+      "by": "ear"
     }
   ],
-  "found": [],
+  "found": [
+    {
+      "id": "care-10",
+      "group": "care",
+      "part": "",
+      "level": "weak",
+      "text": "14 people speak. That is hard to follow, and every one needs an own voice.",
+      "repair": "Two small roles become one. The narrator can say what a person with one single line says."
+    },
+    {
+      "id": "simpler-9",
+      "group": "clear",
+      "part": "",
+      "level": "weak",
+      "text": "A simpler answer is still open: Dadi gave shagun at 9:20, so she should have seen it was not Kavya's palm",
+      "repair": "Close it with one short line or picture before the answer, or change the truth. Never explain it away later."
+    },
+    {
+      "id": "simpler-10",
+      "group": "clear",
+      "part": "",
+      "level": "weak",
+      "text": "A simpler answer is still open: Someone should pick up the buzzing purse during the search",
+      "repair": "Close it with one short line or picture before the answer, or change the truth. Never explain it away later."
+    },
+    {
+      "id": "kind-11",
+      "group": "clear",
+      "part": "line",
+      "level": "weak",
+      "text": "Not yet: Is everything possible in the time and at the place that the story gives? A night heart operation in a tiny one-landline hospital, and a line busy for an hour, feel unlikely.",
+      "repair": "Read the guide of this kind again (write help-me) and change what happens, not the words around it."
+    },
+    {
+      "id": "hole-12",
+      "group": "clear",
+      "part": "sandook",
+      "level": "weak",
+      "text": "The mother's purse buzzes while the whole family is searching for a lost bride. Pihu says 'not now' and nobody checks it. A viewer will say: anyone would check a ringing phone in that moment.",
+      "repair": "Make the buzz drown in the dhol noise so nobody hears it, or have the mother check later and see a number she does not know, and cut it as spam."
+    },
+    {
+      "id": "hole-13",
+      "group": "clear",
+      "part": "haath",
+      "level": "weak",
+      "text": "At 9:20 dadi puts a coin on the bride's palm and sees only a small flower. Bridal mehndi covers the full palm. Dadi notices nothing, but mama spots it at once at 9:36.",
+      "repair": "Let dadi notice it and say 'mehndi halki lag rahi hai, raat bhar rang chadhega'. Then she brushes it off."
+    },
+    {
+      "id": "hole-14",
+      "group": "clear",
+      "part": "line",
+      "level": "weak",
+      "text": "A heart operation at night in a tiny town hospital with only one landline is hard to believe. Kavya also calls just 20 times. The line would be free between calls, so 'busy' for more than an hour is weak.",
+      "repair": "Make it a district hospital where the night nurse desk has one line. Also say the nurse's own calls and Kavya's calls kept the line busy almost all the time."
+    },
+    {
+      "id": "hole-15",
+      "group": "clear",
+      "part": "sach",
+      "level": "weak",
+      "text": "The nurse called Kavya at 8:35, but nani only said her name. How did the nurse get Kavya's number?",
+      "repair": "Nani adds: 'mere phone mein uska number sabse upar tha', or the nurse takes it from nani's phone."
+    },
+    {
+      "id": "hole-16",
+      "group": "clear",
+      "part": "sach",
+      "level": "weak",
+      "text": "At 8:50 Kavya walks out of the back gate in a full red bridal joda, minutes before the baraat. Nobody, not even mama, who locks that gate at 9, sees her.",
+      "repair": "Kavya puts a plain shawl or chunni over the joda. Add a line that mama was at the front for the baraat until 8:59."
+    },
+    {
+      "id": "lost",
+      "group": "clear",
+      "part": "",
+      "level": "weak",
+      "text": "You planned it, but it is not in the lines: The line that the police will not be called is not in the lines. Line 16 says only that if police come, the baraat will leave, so the loss is clear but the 'no police' part is weak. Also, the generator on a separate wire is not in the lines. Line 66 says its box sits right under the main switch, so it starts when the switch falls. The viewer is not told that the switch was dropped by a person until line 201, and the bijli turn shows only that the light was put out, not who did it. The mother's phone is also put in the purse at line 31, but no line says it is ringing before line 109, so the 'nobody answers the phone' clue is late. Also, line 190 gives the reason (nobody of hers outside), but the 'she held my hand till the door' part is in the same line group, so the human reason is clear but comes only at 188-191.",
+      "repair": "Do not explain it. Let it happen: in a picture, or in a line that a person says."
+    },
+    {
+      "id": "questions-5",
+      "group": "questions",
+      "part": "line",
+      "level": "tip",
+      "text": "For a reader no question is open from 13:06 to 13:12. Viewers can leave there.",
+      "repair": "A new question, a turn, or a cut."
+    },
+    {
+      "id": "twice-19",
+      "group": "questions",
+      "part": "bhola",
+      "level": "tip",
+      "text": "Two lines say the same: \"आगे का गेट। वहाँ भोला है, और एक कैमरा।\" (0:58) and \"मैं गेट से एक क़दम नहीं हिला, साहब।\" (2:45).",
+      "repair": "Take one of them out, or let the second one say something new."
+    },
+    {
+      "id": "twice-56",
+      "group": "questions",
+      "part": "bhola",
+      "level": "tip",
+      "text": "Two lines say the same: \"नौ बजे बारात के साथ कैमरा चालू हुआ था।\" (3:11) and \"तब से लोग अंदर आए। बाहर… एक भी नहीं गया।\" (3:15).",
+      "repair": "Take one of them out, or let the second one say something new."
+    },
+    {
+      "id": "twice-43",
+      "group": "questions",
+      "part": "pihu",
+      "level": "tip",
+      "text": "Two lines say the same: \"मंच पर काव्या। घूँघट ऊपर। चेहरा बिल्कुल साफ़।\" (2:21) and \"और कोने में समय… नौ बजकर बीस मिनट।\" (2:25).",
+      "repair": "Take one of them out, or let the second one say something new."
+    },
+    {
+      "id": "twice-124",
+      "group": "questions",
+      "part": "haath",
+      "level": "tip",
+      "text": "Two lines say the same: \"फ़ोटो में समय नौ बीस। वीडियो में भी… नौ बीस।\" (7:15) and \"कुर्सी वही, मिनट वही… पर हाथ दो अलग।\" (7:20).",
+      "repair": "Take one of them out, or let the second one say something new."
+    },
+    {
+      "id": "turns-11",
+      "group": "turns",
+      "part": "",
+      "level": "tip",
+      "text": "For a reader the story turns 8 times. About 3 big turns are best.",
+      "repair": "Keep the strongest turns."
+    },
+    {
+      "id": "turn-bijli",
+      "group": "turns",
+      "part": "bijli",
+      "level": "tip",
+      "text": "This turn was planned, but a reader felt it only a little: यह हादसा नहीं था: गलियारे में मेन स्विच गिरा मिला। उसके नीचे लगा जेनरेटर चालीस सेकंड बाद अ…",
+      "repair": "Do not explain it. Let it happen: in a picture, or in a line that a person says."
+    },
+    {
+      "id": "turn-vachan",
+      "group": "turns",
+      "part": "vachan",
+      "level": "tip",
+      "text": "This turn was planned, but a reader felt it only a little: दूल्हा सब जानता था, पर उसे लगा कि दुल्हन उससे भाग गई। अब वो बारात अस्पताल मोड़ देता है।",
+      "repair": "Do not explain it. Let it happen: in a picture, or in a line that a person says."
+    },
+    {
+      "id": "voice-24",
+      "group": "voice",
+      "part": "naksha",
+      "level": "tip",
+      "text": "15 of 194 lines hold more than one thought, for example: \"ये मंच। ये पाँच कमरे। और बाहर जाने के बस दो रास्ते।\"",
+      "repair": "Make two lines. A voice can speak one line only with one feeling."
+    },
+    {
+      "id": "ear-19",
+      "group": "voice",
+      "part": "naani",
+      "level": "tip",
+      "text": "\"नानी के लिए… एक लाइक।\": The like request is aimed at the viewer and breaks the soft moment about Naani.",
+      "repair": "Better: नानी के लिए… एक लाइक तो बनता है।"
+    },
+    {
+      "id": "ear-20",
+      "group": "voice",
+      "part": "lauti",
+      "level": "tip",
+      "text": "\"हर मिनट लगा, अब आ जाएगी।\": The waiting went on, so the verb should be continuous, not a single past act.",
+      "repair": "Better: हर मिनट लगता रहा, अब आ जाएगी।"
+    }
+  ],
   "curve": [
     {
       "at": 0,
-      "open": 1,
+      "open": 3,
       "part": "hook",
       "kind": "question"
     },
     {
-      "at": 27,
-      "open": 2,
+      "at": 35,
+      "open": 4,
       "part": "naksha",
+      "kind": "danger"
+    },
+    {
+      "at": 84,
+      "open": 5,
+      "part": "shaam",
       "kind": "clue"
     },
     {
-      "at": 69,
-      "open": 3,
-      "part": "shaam",
-      "kind": "danger"
-    },
-    {
-      "at": 123,
-      "open": 4,
-      "part": "pihu",
-      "kind": "question"
-    },
-    {
-      "at": 157,
-      "open": 4,
-      "part": "bhola",
-      "kind": "danger"
-    },
-    {
-      "at": 206,
+      "at": 129,
       "open": 5,
-      "part": "bijli",
+      "part": "pihu",
       "kind": "turn"
     },
     {
-      "at": 235,
-      "open": 6,
+      "at": 165,
+      "open": 5,
+      "part": "bhola",
+      "kind": "clue"
+    },
+    {
+      "at": 215,
+      "open": 5,
+      "part": "bijli",
+      "kind": "clue"
+    },
+    {
+      "at": 252,
+      "open": 7,
       "part": "aarav",
       "kind": "question"
     },
     {
-      "at": 266,
-      "open": 6,
+      "at": 285,
+      "open": 7,
       "part": "saans",
-      "kind": "breath"
+      "kind": "heart"
     },
     {
-      "at": 291,
-      "open": 7,
+      "at": 306,
+      "open": 8,
       "part": "mama",
       "kind": "danger"
     },
     {
-      "at": 333,
-      "open": 7,
+      "at": 363,
+      "open": 9,
       "part": "sandook",
       "kind": "turn"
     },
     {
-      "at": 389,
-      "open": 8,
+      "at": 422,
+      "open": 10,
       "part": "haath",
-      "kind": "clue"
+      "kind": "danger"
     },
     {
-      "at": 419,
-      "open": 8,
+      "at": 450,
+      "open": 10,
       "part": "baari",
       "kind": "question"
     },
     {
-      "at": 442,
-      "open": 6,
+      "at": 481,
+      "open": 8,
       "part": "camera",
       "kind": "turn"
     },
     {
-      "at": 494,
-      "open": 6,
+      "at": 536,
+      "open": 4,
       "part": "sach",
       "kind": "answer"
     },
     {
-      "at": 554,
+      "at": 598,
       "open": 4,
       "part": "lauti",
       "kind": "danger"
     },
     {
-      "at": 605,
+      "at": 635,
+      "open": 3,
+      "part": "vachan",
+      "kind": "answer"
+    },
+    {
+      "at": 670,
       "open": 3,
       "part": "baraat",
       "kind": "heart"
     },
     {
-      "at": 643,
-      "open": 1,
+      "at": 704,
+      "open": 2,
       "part": "switch",
       "kind": "answer"
     },
     {
-      "at": 704,
+      "at": 749,
       "open": 1,
-      "part": "subah",
-      "kind": "heart"
+      "part": "line",
+      "kind": "question"
     },
     {
-      "at": 729,
+      "at": 804,
+      "open": 1,
+      "part": "subah",
+      "kind": "breath"
+    },
+    {
+      "at": 841,
       "open": 0,
       "part": "naani",
       "kind": "heart"
@@ -256,13 +494,14 @@
   ],
   "mix": [
     "exits",
-    "plain",
     "clock",
+    "plain",
     "wrong",
     "flip",
     "breath",
     "heart"
   ],
   "mistakes": [],
-  "mark": "c8b238ebfe1281f5"
+  "by": "reader",
+  "mark": "6e21ca47a6d8bb3d"
 }

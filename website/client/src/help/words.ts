@@ -52,11 +52,12 @@ export const HELP: Record<HelpId, PageHelp> = {
   stories: { name: 'Stories', icon: 'PenLine', tone: 'teal', line: 'Claude writes a story and tests it. You choose the idea, read the script and say yes or no.', next: 'rules', steps: [
     { icon: 'Tv', do: 'Choose the channel', how: 'The story is made for this channel.', pic: { draw: 'channels' }, at: '.stories .picks', pc: true },
     { icon: 'Lightbulb', do: 'Whose idea?', how: 'Let Claude find ten ideas, or write your own in two or three sentences.', pic: { seg: ['Claude finds 10 ideas', 'My own idea'], on: 1 }, at: '.stories form .segment', pc: true },
-    { icon: 'Drama', do: 'Choose the kind', how: 'Each kind has its own writing guide. You can also let Claude decide.', pic: { chips: [['Mystery', 'on'], ['Horror'], ['Gods'], ['Family'], ['Comedy'], ['Facts']] }, at: '.stories .kinds', pc: true },
+    { icon: 'Drama', do: 'Choose the kind', how: 'Each kind has its own writing guide. You can also let Claude decide.', pic: { chips: [['Mystery', 'on'], ['Horror'], ['Gods'], ['Family'], ['Comedy'], ['What if'], ['Facts']] }, at: '.stories .kinds', pc: true },
     { icon: 'Sparkles', do: 'Press the yellow button', how: 'Now Claude works. You can close this page and do other things.', pic: { b: [['Find ideas', 'Sparkles', 'sun'], ['Write this story', 'Sparkles', 'sun']] }, at: '.stories form .btn.sun', pc: true },
     { icon: 'BookOpen', do: 'Read and decide', how: 'Under “Your stories” a yellow mark shows what waits for you. Click on the story.', pic: { row: '500 गवाह, 0 जवाब', sub: '84 points', icon: 'BookOpen', tag: ['Waits for your yes', 'sun'] }, at: '=Your stories' },
   ], can: [
-    { sort: 'see', icon: 'ListChecks', name: 'See Claude work', text: 'Every step stands there. “Stop” keeps everything that is written.' },
+    { sort: 'see', icon: 'ListChecks', name: 'See Claude work', text: 'Every step stands there, and how much time is left. “Stop” keeps what is written.' },
+    { sort: 'see', icon: 'Copy', name: 'The copy icon beside “Stop”', text: 'Copies a command. Paste it into a terminal, and you see the chat up to that moment.', pc: true },
     { sort: 'see', icon: 'Gauge', name: '“Your Claude plan”', text: 'How much is used, of five hours and of the week.' },
     { sort: 'change', icon: 'Bot', name: '“Who writes?”', text: 'Opus is the best one. Sonnet saves your limit.', pc: true },
     { sort: 'see', icon: 'History', name: '“What Claude did”', text: 'Every work, how long it took and what it used.' },
@@ -68,7 +69,7 @@ export const HELP: Record<HelpId, PageHelp> = {
     { icon: 'ThumbsUp', do: 'Look at new rules', how: 'They stand on top and wait. “Yes, use it” switches a rule on.', pic: { row: 'Never kill the dog', icon: 'BookMarked', b: 'Yes, use it' }, at: '=Yes, use it | .rule-rows' },
     { icon: 'MonitorPlay', do: 'Learn from a video', how: 'Paste a YouTube link about storytelling. Claude finds up to three lessons.', pic: { field: 'https://youtu.be/…', b: 'Learn from it' }, at: '=Teacher video' },
     { icon: 'PencilLine', do: 'Write your own rule', how: 'One short line. Then choose for which stories it counts.', pic: { field: 'For example: never kill the dog', b: 'Add' }, at: '=Your own rule' },
-    { icon: 'GraduationCap', do: 'Look at the exam', how: 'Ten test stories. It runs by itself after every new rule and costs nothing.', pic: { chips: [['Passed', 'good'], ['Not passed', 'bad']] }, at: '=Exam' },
+    { icon: 'GraduationCap', do: 'Look at the exam', how: 'Eleven test stories. It runs by itself after every new rule and costs nothing.', pic: { chips: [['Passed', 'good'], ['Not passed', 'bad']] }, at: '=Exam' },
     { icon: 'RotateCcw', do: 'Not better? Go back', how: '“Switch off” stops one rule. “Take back the last change” brings the older book.', pic: { b: [['Switch off'], ['Take back the last change', 'RotateCcw']] }, at: '=Take back the last change' },
   ], can: [
     { sort: 'see', icon: 'ChartColumn', name: 'Did it help?', text: 'Under a rule you see how many times it helped.' },
@@ -242,7 +243,7 @@ export const HELP: Record<HelpId, PageHelp> = {
 
   'v-story': { name: 'Story', icon: 'PenLine', tone: 'violet', line: 'From an idea to a script with your yes. Claude writes, new readers test, you decide.', next: 'v-voices', steps: [
     { icon: 'Lightbulb', do: 'Choose an idea', how: 'Claude shows the best three of ten. “Take this one”, or write your own below.', pic: { row: 'और कुर्सी… ख़ाली।', sub: 'Mystery', icon: 'Lightbulb', b: 'Take this one' }, at: '.tale-ideas' },
-    { icon: 'ListChecks', do: 'Let Claude work', how: 'The list shows what is done. This takes a while, and you can leave the page.', pic: { ticks: [['Story card', true], ['Script', true], ['Reader without notes', false]] }, at: '.tale-steps' },
+    { icon: 'ListChecks', do: 'Let Claude work', how: 'The list shows what is done, the card on top how much time is left. You can leave the page.', pic: { ticks: [['Story card', true], ['Script', true], ['Reader without notes', false]] }, at: '.tale-steps' },
     { icon: 'Gauge', do: 'Look at the points', how: '100 is the most. A red stop sign must be repaired before you can say yes.', pic: { ring: 84, text: 'of 100 points' }, at: '.decide' },
     { icon: 'BookOpen', do: 'Read the script', how: '“Read it” brings you to the text. Click on a part in the report to jump there.', pic: { line: 'पाँच सौ मेहमान। और एक दुल्हन।', who: 'कथावाचक' }, at: '#texts' },
     { icon: 'MessageCircle', do: 'Tell Claude what is wrong', how: 'In your own words, any language. It repairs only this and checks again.', pic: { say: 'The middle is boring.', then: 'I repaired two places.' }, at: '#talk' },

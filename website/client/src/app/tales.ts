@@ -24,5 +24,5 @@ const more = api.injectEndpoints({ endpoints: b => ({
   phone: b.query<Phone, void>({ query: () => '/stories/phone', providesTags: ['Settings'] }),
   setPhone: b.mutation<Phone, { on: boolean; password?: string }>({ query: body => ({ url: '/stories/phone', method: 'POST', body }), invalidatesTags: ['Settings'] }),
 }) });
-export const { useDeskQuery, useTaleQuery, useSetModelMutation, useNewStoryMutation, useChooseIdeaMutation, useGiveTaskMutation, useStopTaskMutation, useTaskAgainMutation, useDropTaskMutation, useSeenTasksMutation, usePickTitleMutation, useSavePersonMutation, useSaveCurveMutation, useStoryRulesQuery, useChangeRulesMutation, useRunExamMutation, useLearnFromMutation, usePhoneQuery, useSetPhoneMutation } = more;
+export const { useDeskQuery, useTaleQuery, useLazyTaleQuery, useSetModelMutation, useNewStoryMutation, useChooseIdeaMutation, useGiveTaskMutation, useStopTaskMutation, useTaskAgainMutation, useDropTaskMutation, useSeenTasksMutation, usePickTitleMutation, useSavePersonMutation, useSaveCurveMutation, useStoryRulesQuery, useChangeRulesMutation, useRunExamMutation, useLearnFromMutation, usePhoneQuery, useSetPhoneMutation } = more;
 export const talesApi = more;

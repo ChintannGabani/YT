@@ -21,7 +21,7 @@ export function unpack<T>(b: Buffer): T {
   if (b.length < 8 || b.readUInt32LE(0) !== 0x59414c43) throw new Error('not a clay file'); const n = b.readUInt32LE(4), base = 8 + n, buf = b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer, walk = (v: unknown): unknown => { if (v === null || typeof v !== 'object') return v; if (Array.isArray(v)) return v.map(walk); const o = v as Record<string, unknown>; if (Array.isArray(o.$)) { const [k, at, len] = o.$ as [Kind, number, number]; return new KINDS[k](buf, base + at, len); } const out: Record<string, unknown> = {}; for (const [a, c] of Object.entries(o)) out[a] = a === 'mat' ? oneMat(walk(c) as Mat) : walk(c); return out; };
   return walk(JSON.parse(b.subarray(8, base).toString('utf8'))) as T;
 }
-const CODE = ['people.ts', 'sculpt.ts', 'shape.ts', 'surface.ts']; let code = '';
+const CODE = ['people.ts', 'sculpt.ts', 'shape.ts', 'surface.ts', 'toon.ts']; let code = '';
 export class Store {
   private dir: string | null; private near = new Map<string, unknown>();
   constructor(dir: string | null) { this.dir = dir; if (dir) fs.mkdirSync(dir, { recursive: true }); code ||= CODE.map(f => fs.readFileSync(path.join(import.meta.dirname, f), 'utf8')).join(); }
