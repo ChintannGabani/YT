@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "title": "भोला का झूठ",
+  "subtitle": "हर नक्शे में छुपा है एक राज़",
+  "logline": "The guard says that nobody went out. His empty chair says something else.",
+  "_note": "20 second test of 30 December 2026: map and painted near scenes in one film.",
+  "channel": "raaz-ka-naksha",
+  "language": "hi",
+  "format": "wide",
+  "cast": { "guard": { "person": "guard" }, "pihu": { "person": "pihu" }, "maa": { "person": "maa" }, "waiter": { "person": "waiter" } },
+  "titleCard": false,
+  "scenes": [
+    {
+      "id": "upar", "title": "From above: the wedding, then down to the gate",
+      "place": { "type": "shaadi", "time": "night" },
+      "actors": [
+        { "who": "guard", "at": "gate-guard", "act": "stand", "face": "s", "mood": "worried" },
+        { "who": "maa", "at": [13.2, 10.2], "face": "w", "mood": "worried", "act": "talk" },
+        { "who": "waiter", "at": [14.6, 12.4], "hold": "tray", "act": "tray" }
+      ],
+      "crowd": [
+        { "in": "chairs", "n": 22, "act": "talk", "mood": "worried" }, { "in": "stage-front", "n": 5 }, { "in": "food", "n": 5 }, { "in": "dance", "n": 6 },
+        { "in": "tables", "n": 10 }, { "in": "stalls", "n": 3 }, { "in": "mandap", "n": 4 }
+      ],
+      "shots": [
+        { "id": "naksha", "beat": "hook", "transition": "cut", "lead": 0.2, "hold": 0.25,
+          "camera": { "at": "all", "size": "all", "move": "push-in" },
+          "lines": [{ "id": "n1", "who": "narrator", "text": "बाहर जाने का एक ही रास्ता… और वहाँ खड़ा था भोला।" }],
+          "actions": [
+            { "at": "n1:एक", "do": "flag", "to": "gate", "text": "मेन गेट" },
+            { "at": "n1:और-0.2", "do": "camera", "to": "guard", "size": 5.5, "dur": 1.9 }
+          ] }
+      ]
+    },
+    {
+      "id": "gate-par", "title": "At the gate: Pihu asks, Bhola lies",
+      "place": { "type": "gate", "time": "night" },
+      "actors": [
+        { "who": "guard", "at": "gate-guard", "face": "front-left", "act": "stand", "mood": "calm" },
+        { "who": "pihu", "at": [-2.7, 0.05], "face": "right", "mood": "calm" }
+      ],
+      "shots": [
+        { "id": "aana", "lead": 0.75, "hold": 0.3,
+          "camera": { "look": [-0.2, 0], "size": "wide", "move": "push-in" },
+          "lines": [{ "id": "p1", "who": "pihu", "text": "भोला काका, यहाँ से कोई निकला?" }],
+          "actions": [
+            { "at": 0, "do": "walk", "who": "pihu", "to": "before-guard", "dur": 2.1 },
+            { "at": 0.9, "do": "look", "who": "guard", "to": "pihu" },
+            { "at": "p1", "do": "act", "who": "pihu", "value": "talk" },
+            { "at": "p1.end", "do": "mood", "who": "guard", "value": "shock" }
+          ] },
+        { "id": "jhooth", "lead": 0.2, "hold": 0.3,
+          "camera": { "look": "guard", "size": "half", "move": "push-in" },
+          "lines": [{ "id": "g1", "who": "guard", "text": "मैं यहीं खड़ा था साहब! कोई बाहर नहीं गया।", "mood": "worried" }],
+          "actions": [
+            { "at": 0, "do": "act", "who": "pihu", "value": "hips" },
+            { "at": 0, "do": "act", "who": "guard", "value": "argue" },
+            { "at": "g1:कोई", "do": "act", "who": "guard", "value": "stop" }
+          ] },
+        { "id": "pasina", "seconds": 1.9,
+          "camera": { "look": "guard", "size": "face", "move": "push-in" },
+          "actions": [
+            { "at": 0, "do": "mood", "who": "guard", "value": "scared" },
+            { "at": 0.5, "do": "look", "who": "guard", "to": "chair" }
+          ] },
+        { "id": "shak", "lead": 0.3, "hold": 0.4,
+          "camera": { "look": "pihu", "size": "face", "move": "creep" },
+          "lines": [{ "id": "p2", "who": "pihu", "text": "तो आपकी कुर्सी ख़ाली क्यों थी?", "mood": "sly" }],
+          "actions": [{ "at": 0, "do": "look", "who": "pihu", "to": "guard" }] },
+        { "id": "kursi", "seconds": 1.8,
+          "camera": { "look": [1.2, 0], "size": "full", "move": "right" },
+          "actions": [
+            { "at": 0, "do": "act", "who": "pihu", "value": "point" },
+            { "at": 0, "do": "look", "who": "pihu", "to": "chair" },
+            { "at": 0, "do": "turn", "who": "guard", "to": "chair" },
+            { "at": 0.2, "do": "act", "who": "guard", "value": "gasp" },
+            { "at": 0.2, "do": "sfx", "name": "boom", "gain": -5 }
+          ] }
+      ]
+    },
+    {
+      "id": "nishaan", "title": "Back on the map: the gate gets a red mark",
+      "place": { "type": "shaadi", "time": "night" },
+      "actors": [{ "who": "guard", "at": "gate-guard", "act": "stand", "face": "s", "mood": "worried" }, { "who": "pihu", "at": [16.3, 20.7], "face": "w", "act": "think" }],
+      "crowd": [{ "in": "chairs", "n": 22, "act": "talk", "mood": "worried" }, { "in": "tables", "n": 8 }, { "in": "mandap", "n": 4 }],
+      "shots": [
+        { "id": "laal", "beat": "question", "lead": 0.7, "hold": 1.0,
+          "camera": { "at": "gate", "size": 11, "move": "pull-out" },
+          "lines": [{ "id": "n2", "who": "narrator", "text": "भोला झूठ बोल रहा है… पर क्यों?" }],
+          "actions": [
+            { "at": 0.6, "do": "circle", "to": "gate-guard", "size": 1 },
+            { "at": "n2:पर", "do": "question", "to": [13.6, 19.5] }
+          ] }
+      ]
+    }
+  ]
+}

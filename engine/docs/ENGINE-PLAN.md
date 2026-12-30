@@ -22,7 +22,7 @@ It must not look "AI-made". That comes from real human work, not from tricks:
 
 | Topic | Decision |
 |---|---|
-| Engine type | 2D characters + layered 2.5D scenes now. Later: a slot to import finished 3D or AI clips for rare special shots. No 3D renderer and no AI video in the first version. |
+| Engine type | 2D characters + layered 2.5D scenes now. Later: a slot to import finished 3D clips for rare special shots. No 3D renderer in the first version. **No AI video and no AI pictures, free or paid** (the user, 30 December 2026: it costs money and time). Films come only from script, skill, code and engine. |
 | Budget | Free by default. Paid tools only when a free one clearly fails a test, and only with a spending limit set first. |
 | Automation | Automatic generation, with the user approving the story, the animatic (rough cut) and the final video. Upload stays manual. |
 | Interface | Terminal commands plus a simple browser preview page first. A full dashboard only after 2 or 3 finished films. |
@@ -130,7 +130,7 @@ Built on 24 December 2026 unless it says otherwise.
 | 6 | Review page, resume after a crash, redraw only changed shots | Done |
 | 7 | Second, very different film | Done as a test: `aadhi-chhatri` (wide) and `aakhri-diya` (Short) use the same engine |
 | 8 | Better look, story and library | Done. See 12b |
-| 9 | Dashboard, YouTube numbers, imported 3D or AI clips | Later, when there is a real need |
+| 9 | Dashboard, YouTube numbers, imported 3D clips | Later, when there is a real need |
 | 10 | Check page before upload: quality, YouTube rules, thumbnail, title | Pending. Starts after the engine is fully fixed. Full plan in `PENDING.md` |
 | 11 | Engine that learns from its mistakes: fix and retry, memory, learning report, a test for every fixed bug | Pending. Starts when the user says so. Full plan in `PENDING.md` |
 
@@ -291,13 +291,40 @@ The user: "i want to add the channal what if … we have bheed lab and kal subah
 - **An old small fault is gone:** a film that was called with its channel (`channel/name`) was compared with itself in the check for originality.
 - **State:** skill with six pages, box (12 people, 75 things, 5 places), check, sample pictures, tests, website entry with eight ideas. The look sample `pehla-cup` (47 seconds, without voice) waits for the user's yes. No long film before that.
 
+## 13l. The painted drawing, first for the horror channel (30 December 2026)
+
+The user on the pictures of all channels: "third class animation … no one can see that type of the animation". On the test film that was drawn by code: "wow its look good now i like this new look for horror video  and we can do more accurate day by day right after this ?" That is the yes for Mitti Ke Putle.
+
+- **An own drawing style, `paint`** (`library/paint/`), beside `map`, `clay` and `toon`. Places are painted once in layers, people are drawn round recordings of real people, one lamp gives light and shadow.
+- **The new code is written to be read:** one function draws one thing, a sentence in simple English above it, one step on each line. The user asked for code that they can understand.
+- **23 recordings of movement** (`assets/moves/`), kept as small own files, 0.8 MB together. One recording serves many acts: arms, hands, head and eyes are led by the act.
+- **The script must say what people do.** `check` complains when nobody does anything while we hear a line, and when a picture stands still for more than 2 seconds. That was the real reason for the bad pictures: scripts that only said who speaks.
+- **The film is measured.** After every preview and final the check "living picture" says for which part of the time nearly nothing moves. Old horror sample 47%, new sample 17%, map sample 4%, what-if sample 35%.
+- **`studio preview --large`** draws a preview in the full size of the final film.
+- **The old look stays** for its sample film (`"older": ["clay"]` in the box). Nothing was deleted: the old sample pictures lie in `box/samples/clay/`.
+- **State:** skill, 2 painted places (`chaak`, `gali`, at night), 15 people, 11 things for the hand, 60 acts, 8 ways of walking, check, sounds, sample pictures, 15 tests. Sample film `videos/mitti-ke-putle/kori-mitti-paint`.
+- **Not built yet:** the other six places, paint that comes off a living person, other hours than night, Shorts were not looked at closely.
+
+## 13m. Near scenes for Raaz Ka Naksha (30 December 2026)
+
+The user: "i wnt perfetcv beautoiful look like someone make animation story not by script". The map alone cannot show a face that lies. So the map channel got a second kind of picture.
+
+- **Two kinds of pictures in one film:** the map for places, ways and clues, painted places at eye level when people talk. The camera dives between them (`src/near.ts`). The map itself stays as it was approved.
+- **First a test of 24 seconds** (`look-test`, 15:57), then the user ordered a full small story: "okay make 60 to 90 second video for raaz ka naksa and with full fix script enhance". That is `bhola-ka-jhooth`: 80 seconds, 20 shots, true to the facts of the bride case, the answer of the long case is not told.
+- **Two painted places:** `gate` (with the picture of the gate camera) and `manch`, the stage (with power cut and the sandal from very near). Flowers for all places are in `phool.ts`.
+- **Five people have a near look:** Bhola, Pihu, Master ji, Maa, the bride. The others get theirs when a story needs them.
+- **Rules for the script** are in the skill: every line has an act, a mood and a look (`references/near-scenes.md`).
+- **Test:** `tests/near.test.ts`.
+
 ## 14. Still open
 
 0. **Is the look of the map right?** The user got one picture and a sample of about 32 seconds. No full case before a yes. Also open: the public name of the channel ("Raaz Ka Naksha" is taken as a handle), the detective pair.
 
-0b. **Is the clay look right?** Sample `videos/mitti-ke-putle/kori-mitti`. Also open: the public name (`Mitti Ke Putle` is a working name), the potter as story-teller of every video, the voices.
+0b. **Mitti Ke Putle.** The look is decided (section 13l). Open: the public name (`Mitti Ke Putle` is a working name), the potter as story-teller of every video, the voices.
 
 0c. **Is the cartoon look right, and its pace?** Sample `videos/kal-subah-se/pehla-cup`. Also open: the public name (`Kal Subah Se` is a working name), who tells the stories (now a narrator who is not in the picture), the voices.
+
+0d. **The new look for the other two channels?** The user called the pictures of all three channels very bad on 30 December 2026 and said yes to the painted look for horror on the same day. Not asked yet: scenes with people in Raaz Ka Naksha (the map stays for clues), a bright version for Kal Subah Se. Reasons and numbers: [RND.md](RND.md), section 6g.
 
 1. What kind of stories does the user want first, and how long?
 2. Acted film or illustrated narration for the first real film?

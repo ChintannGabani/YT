@@ -2,8 +2,8 @@
 // so picture, captions, mouths and sound effects always line up with the audio.
 import path from 'node:path';
 import fs from 'node:fs';
-import { in3D, type ActionSpec, type Drawing, type TimedAction, type TimedLine, type TimedShot, type Timeline, type Word } from './types.ts';
-import { usesBox } from './channel.ts';
+import { in3D, ownWorld, type ActionSpec, type Drawing, type TimedAction, type TimedLine, type TimedShot, type Timeline, type Word } from './types.ts';
+import { isNear, usesBox } from './channel.ts';
 import type { Film } from './film.ts';
 import { spokenText } from './film.ts';
 import { ROOT, StudioError, hashSources, sha, writeJson } from './util.ts';
@@ -12,10 +12,13 @@ export interface VoiceResult { key: string; duration: number; words: Word[]; wav
 
 const codeHash: Record<string, string> = {};
 /** Only the code that can change a picture: editing sound, checks or commands never forces a redraw. */
-export const PICTURE_CODE = ['util', 'types', 'film', 'channel', 'timeline', 'motion', 'camera', 'frame', 'drawing', 'text', 'draw', 'letter'].map(f => path.join(ROOT, 'src', `${f}.ts`));
+export const PICTURE_CODE = ['util', 'types', 'film', 'channel', 'timeline', 'motion', 'camera', 'frame', 'drawing', 'text', 'draw', 'letter', 'near'].map(f => path.join(ROOT, 'src', `${f}.ts`));
 /** The 3D drawings (clay, toon) have their own code: a change there does not touch the films in the other drawings, and the other way round. */
-const LIB = path.join(ROOT, 'library'), CLAY = [path.join(LIB, 'clay'), path.join(LIB, 'map', 'world.ts')];
-export const engineHash = (drawing: Drawing = 'soft') => (codeHash[in3D(drawing) ? 'clay' : 'all'] ??= hashSources([...PICTURE_CODE, ...(in3D(drawing) ? CLAY : fs.readdirSync(LIB).filter(n => n !== 'clay').sort().map(n => path.join(LIB, n)))], ['.ts']));
+const LIB = path.join(ROOT, 'library'), CLAY = [path.join(LIB, 'clay'), path.join(LIB, 'map', 'world.ts')], PAINT = [path.join(LIB, 'paint'), path.join(LIB, 'clay', 'words.ts'), path.join(ROOT, 'assets', 'moves')], APART = ['clay', 'paint'];
+export function engineHash(drawing: Drawing = 'soft'): string {
+  const group = in3D(drawing) ? 'clay' : drawing === 'paint' ? 'paint' : 'all', own = group === 'clay' ? CLAY : group === 'paint' ? PAINT : fs.readdirSync(LIB).filter(n => !APART.includes(n)).sort().map(n => path.join(LIB, n));
+  return (codeHash[group] ??= hashSources([...PICTURE_CODE, ...own], group === 'paint' ? ['.ts', '.json'] : ['.ts']));
+}
 
 /** Rough speaking time for a line, used before the real voice exists ("draft" mode). */
 export function estimateLine(text: string, speed = 1): { duration: number; words: Word[] } {
@@ -60,6 +63,7 @@ export function buildTimeline(film: Film, voices: Map<string, VoiceResult> | nul
   const shots: TimedShot[] = [], lines: TimedLine[] = [], sceneStarts: number[] = [];
   let draft = false, cursor = 0, frameCursor = 0, index = 0;
   const code = engineHash(film.drawing), boxed = usesBox(film.drawing);
+  const nearScene = (si: number) => isNear(film.channel, film.drawing, spec.scenes[si].place.type);
   const allShots = spec.scenes.flatMap((sc, si) => sc.shots.map(sh => ({ sc, si, sh })));
 
   allShots.forEach(({ sc, si, sh }, k) => {
@@ -102,22 +106,24 @@ export function buildTimeline(film: Film, voices: Map<string, VoiceResult> | nul
       if (l.spec.mood) actions.push({ at: ls, who: l.who, do: 'mood', name: l.spec.mood, t: ls });
       if (l.spec.gesture) actions.push({ at: ls, who: l.who, do: l.spec.gesture, t: ls + 0.05 });
     }
-    const own = in3D(film.drawing);   // it brings its own sounds for the title and the end
+    const own = ownWorld(film.drawing);   // it brings its own sounds for the title and the end
     if (titled && !own && (cold || film.drawing === 'map')) actions.push({ at: 0.1, do: 'sfx', name: 'title', gain: -2, t: 0.1 });
     for (const a of [...actions]) if (a.do === 'card' && a.style !== 'place' && a.style !== 'letter') actions.push({ at: a.t, do: 'sfx', name: 'pop', gain: -6, t: a.t });
     if (ends && !own) actions.push({ at: dur - ends, do: 'sfx', name: 'chime', gain: -4, t: dur - ends + 0.2 });
     actions.sort((a, b) => a.t - b.t);
 
-    const fadeIn = sh.transition === 'cut' ? 0 : sh.transition === 'fade' || sh.transition === 'dissolve' ? 0.45 : first && cold ? 0 : sceneFirst ? (first ? 0.8 : 0.45) : 0;
+    // between the map and a near scene the camera dives, if the script says nothing else
+    const dives = (n: number) => n > 0 && n < allShots.length && !allShots[n].sh.transition && nearScene(allShots[n].si) !== nearScene(allShots[n - 1].si), dive = dives(k), near = nearScene(si);
+    const fadeIn = dive || sh.transition === 'cut' ? 0 : sh.transition === 'fade' || sh.transition === 'dissolve' ? 0.45 : first && cold ? 0 : sceneFirst ? (first ? 0.8 : 0.45) : 0;
     const nextT = allShots[k + 1]?.sh.transition;
-    const fadeOut = k === allShots.length - 1 ? 1.1 : nextT === 'fade' || nextT === 'dissolve' || (sceneLast && nextT !== 'cut') ? 0.4 : 0;
+    const fadeOut = k === allShots.length - 1 ? 1.1 : nextT === 'fade' || nextT === 'dissolve' || (sceneLast && nextT !== 'cut' && !dives(k + 1)) ? 0.4 : 0;
     const hash = sha(JSON.stringify({
-      code, sh, prior: shots.filter(s => s.scene === si).map(s => [s.spec.actors, s.actions]), place: sc.place, mood: sc.mood, ...(boxed ? { box: [film.channel!.hash, film.channel!.box.places[sc.place.type], film.people, sc.actors, sc.crowd, sc.lights, sc.doors, sc.locked, spec.episode], sceneShots: sc.shots.slice(0, sc.shots.indexOf(sh)).map(q => [q.actors, q.actions, q.seconds]) } : {}), look: sc.look ?? spec.look ?? settings.look, cast: film.cast, drawing: film.drawing, frames, fps, format: film.format, fadeIn, fadeOut, first,
+      code: near ? engineHash('paint') : code, dive: dive ? shots[k - 1].hash : undefined, sh, prior: shots.filter(s => s.scene === si).map(s => [s.spec.actors, s.actions]), place: sc.place, mood: sc.mood, ...(boxed ? { box: [film.channel!.hash, film.drawing === 'paint' || near ? film.channel!.box.marks[sc.place.type] : film.channel!.box.places[sc.place.type], film.people, sc.actors, sc.crowd, sc.lights, sc.doors, sc.locked, spec.episode], sceneShots: sc.shots.slice(0, sc.shots.indexOf(sh)).map(q => [q.actors, q.actions, q.seconds]) } : {}), look: sc.look ?? spec.look ?? settings.look, cast: film.cast, drawing: film.drawing, frames, fps, format: film.format, fadeIn, fadeOut, first,
       title: titled ? [spec.title, spec.subtitle, titleSec, tc.y] : 0, end: ends ? spec.endCard : 0, caps: [spec.captions, settings.captions], two: settings.animateOnTwos, handheld: settings.handheld,
       lines: shotLines.map(l => [l.id, l.text, l.start - start, l.end - start, l.words, l.mouth ? path.basename(l.mouth) : 'draft']),
       actions, inkLook: film.drawing === 'ink' ? sc.look : undefined,
     }));
-    shots.push({ id: sh.id, index: index++, scene: si, spec: sh, startFrame, frames, start, dur, lines: shotLines, actions, fadeIn, fadeOut, ...(titled ? { title: { seconds: titleSec, y: tc.y } } : {}), ...(ends ? { endCard: ends } : {}), hash });
+    shots.push({ id: sh.id, index: index++, scene: si, spec: sh, startFrame, frames, start, dur, lines: shotLines, actions, fadeIn, fadeOut, ...(dive ? { dive } : {}), ...(titled ? { title: { seconds: titleSec, y: tc.y } } : {}), ...(ends ? { endCard: ends } : {}), hash });
     frameCursor = startFrame + frames;
     cursor = frameCursor / fps;
   });

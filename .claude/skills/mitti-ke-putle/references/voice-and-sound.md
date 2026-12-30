@@ -33,11 +33,11 @@ Three equal tools for all channels: **Libra** and **Maya 2** (free, on this comp
 
 ## The sound of the channel
 
-Two things that belong only to us: the low, slow **wheel** (`wheel`, comes by itself when the thing `chaak` turns with `move`) and the **thumb in wet clay** (`clay`). Two presses are two eyes. Put them into the silence before the title: `{"at": 0.6, "do": "sfx", "name": "clay"}` and again 0.7 seconds later. In the story itself `clay` may come once, from a place where nobody works.
+Two things that belong only to us: the low, slow **wheel** (`wheel`, comes by itself with the act `shape`) and the **thumb in wet clay** (`clay`). Two presses are two eyes. Put them into the silence before the title: `{"at": 0.6, "do": "sfx", "name": "clay"}` and again 0.7 seconds later. In the story itself `clay` may come once, from a place where nobody works.
 
 ## Sounds that come by themselves
 
-Do not add them again: steps on the right floor, the stick of the watchman, doors with a creak, knocks, the match and the blow at a flame, the buzz of a bulb that flickers, the tick of a wall clock, the wheel of the potter, the fire and the kiln, rain on the roof, thunder after lightning, breath and gasp in the acts, chalk, paper, the title. They are louder when the camera is near, left or right as in the picture, and dull behind a wall. The dead get more echo.
+Do not add them again: steps on the right floor (exactly when the foot comes down), the stick of the watchman and its little bells, doors, knocks, the match and the blow at a flame, a lamp that falls and breaks, the brush of the potter and the bowl where it dips in, his wheel, the fire of the kiln, the rope of the lamp and the swing, rain, thunder after lightning, breath and gasp in the acts, cloth when somebody sits down, chalk, paper, the title. `node src/cli.ts check` does not list them; listen to the preview. They are louder when the camera is near, left or right as in the picture, and dull behind a wall. The dead get more echo.
 
 A place has its own night: `"sounds"` run all the time (wind, wind-soft, crickets, crickets-far, rain comes with the weather), `"life"` comes now and then where nobody speaks (dog, owl, howl = a jackal).
 

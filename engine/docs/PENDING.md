@@ -178,3 +178,5 @@ Looked at `500-gawah` frame by frame on 29 December: the place, the light and th
 3. Nearer shots and a second camera height for talks.
 4. The places of the bride film that are missing: hospital, its yard, the city from above.
 5. First 10 to 20 seconds of one real scene, then wait for the yes.
+
+**30 December 2026:** the painted look (`paint`, `ENGINE-PLAN.md` 13l) answers points 1 to 3: people move like recordings of real people, faces show what they feel, the camera goes near. It is built and approved for the horror channel. For Raaz Ka Naksha it is only an idea until the user says yes: the map stays for clues and routes, scenes with people get the painted look.

@@ -1,0 +1,86 @@
+{
+  "file": "bhola-ka-jhooth-wide-preview.mp4",
+  "quality": "preview",
+  "checks": [
+    {
+      "name": "size",
+      "ok": true,
+      "level": "error",
+      "text": "1920x1080"
+    },
+    {
+      "name": "frames",
+      "ok": true,
+      "level": "error",
+      "text": "1924 of 1924 frames"
+    },
+    {
+      "name": "frame rate",
+      "ok": true,
+      "level": "error",
+      "text": "23.99760522858426 per second"
+    },
+    {
+      "name": "format",
+      "ok": true,
+      "level": "error",
+      "text": "h264, yuv420p, aac"
+    },
+    {
+      "name": "sound track",
+      "ok": true,
+      "level": "error",
+      "text": "present"
+    },
+    {
+      "name": "length",
+      "ok": true,
+      "level": "error",
+      "text": "80.17 s, planned 80.17 s"
+    },
+    {
+      "name": "black picture",
+      "ok": true,
+      "level": "error",
+      "text": "none"
+    },
+    {
+      "name": "frozen picture",
+      "ok": true,
+      "level": "warn",
+      "text": "none"
+    },
+    {
+      "name": "living picture",
+      "ok": true,
+      "level": "warn",
+      "text": "something moves nearly all the time (usual moment: 4.8% of the picture moves)"
+    },
+    {
+      "name": "loudness",
+      "ok": true,
+      "level": "error",
+      "text": "-14.2 LUFS, target -14"
+    },
+    {
+      "name": "peak",
+      "ok": true,
+      "level": "error",
+      "text": "-1.1 dB"
+    },
+    {
+      "name": "silence",
+      "ok": true,
+      "level": "warn",
+      "text": "no long gaps"
+    },
+    {
+      "name": "real voice",
+      "ok": false,
+      "level": "warn",
+      "text": "draft without voice"
+    }
+  ],
+  "passed": true,
+  "time": "2026-12-30T11:08:53.392Z"
+}

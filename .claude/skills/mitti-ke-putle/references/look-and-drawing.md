@@ -1,101 +1,81 @@
 # The look, and how to build new things
 
-Contents: the look · why it looks like clay · a new place · a new thing · a new person · speed · questions for your eye
+Contents: the look · why it looks drawn by hand · a new place · a new thing for the hand · a new person · a new movement · speed · questions for your eye
+
+The user approved this look on 30 December 2026. Compare every new thing with `videos/mitti-ke-putle/kori-mitti-paint` and `test-samples/code-look/watchman.mp4`. The code lies in `engine/library/paint/` and is written so that a person can read it: one function draws one thing, with a sentence above it that says what it is. Keep it that way.
 
 ## The look in one breath
 
-A town that somebody built by hand on a table, seen from inside. Uneven walls, thick doors, finger marks, brush strokes. Night air with a little fog. One warm lamp and the blue of the moon. Real shadows. Big quiet eyes, short legs, heavy hands.
+A picture book for grown-ups, at night. Old walls with stains, white finger drawings, a lamp that swings. One warm light and the blue of the moon. Dark ink lines round people with big quiet eyes. The shadow on the wall is larger than the man.
 
 | | Colour | Use |
 |---|---|---|
-| Night | `#0b1420` to `#24384a` | sky, far houses, everything without a lamp |
-| Lamp | `#ffae4d` | lantern, fire, windows, the small words on cards |
+| Night | `#0b1420` to `#3c6470` | sky, fog, far land, everything without a lamp |
+| Lamp | `#ffb266` | lantern, fire, windows, the small words on cards |
 | Text | `#f6ead2` | captions, title |
-| Raw clay | `#8d8578` skin, `#84878a` walls | **only** the dead, what belongs to them, and the hands of the potter |
-| Red | muffler, sindoor, one door | small. One red thing in a picture pulls the eye, so give it to the right person |
+| Raw clay | grey, no colour at all | **only** the dead and what belongs to them. The engine takes the colour out by itself (`"ghost": true`) |
+| Red | muffler, saree, one door | small. One red thing in a picture pulls the eye, so give it to the right person |
 
-No pure black, no pure white, no neon. No blue "horror" light on a person without a source. Fonts: title and clock Rozha One, end card Tiro Devanagari Hindi, chalk and letters Kalam, captions Noto Sans Devanagari.
+No pure black, no pure white, no neon. Fonts: title and clock Rozha One, end card Tiro Devanagari Hindi, chalk and letters Kalam, captions Noto Sans Devanagari.
 
-## Why it looks like clay
+## Why it looks drawn by hand
 
-- Everything has uneven edges and dents (`block` does it by itself). A perfect straight line looks like a computer.
-- People move 12 times in a second, the camera moves smoothly. That is the feeling of stop motion. Do not change it.
-- Surfaces have a real grain that the lamp catches from the side. Light from the front kills it.
-- The camera has a real lens: near and far are soft. `blur` 0 to 2 if a picture needs it.
+- **People move like people**, because their joints come from recordings of real people (`engine/assets/moves/`). Never invent a walk with sine waves: it looks like a machine.
+- People move 12 times in a second, the camera 24 times. Do not change it.
+- Hair, scarf, lamp and swing come to rest later than the body. The lamp swings, and all shadows go with it.
+- Every surface has many strokes of a brush in several tones, never one flat colour. Every edge is a little uneven.
+- Light is laid over the painting afterwards. Paint everything in the colours of the day; the hour and the lamp make it dark.
+- Five to eight layers: sky, far land, fog, trees, wall, ground, people, something dark and soft very near. The camera slides, near things slide faster.
 
-## A new place: `box/places/<id>.json`
+## A new place: `box/paint/<id>.ts`
 
-Metres. x to the right, z towards the viewer, `n` is the back. Copy the idea of `dukaan.json` (one room, one street) or `ghar.json` (rooms with a yard), never the layout. A place is 12 to 20 m wide; what we see behind it may be only fronts (`ghar`), trees, fog.
+One file, one place. Metres: x to the right, y up, z towards the viewer; people walk on the line z = 0, the wall stands 80 centimetres behind it (depth 0.86). Take the idea of `chaak.ts` (a room) or `gali.ts` (outside), never the layout.
 
-```json
-{ "name": "चक्की", "note": "flour mill at the end of the lane", "size": [-6, -4, 6, 7], "indoor": true,
-  "ground": { "surface": "mud", "color": "#a8a8a6", "bumps": 0.04, "far": 14 },
-  "rooms": [{ "id": "chakki-ghar", "name": "चक्की", "rect": [-2.4, -2.2, 2.4, 1.6], "h": 2.8,
-    "floor": { "surface": "brick-floor", "color": "#a08c78" }, "wall": { "surface": "plaster-blue", "color": "#c8c4b4", "low": { "color": "#7d8a86", "h": 1.05 } }, "out": { "surface": "plaster-mud" } }],
-  "openings": [
-    { "id": "darwaza", "at": [0.6, 1.6], "kind": "double", "stuff": "boards-green" },
-    { "id": "khidki", "at": [-2.4, -0.4], "kind": "window", "w": 0.9, "h": 1.0, "sill": 1.0, "bars": true, "open": 1 }],
-  "things": [
-    { "do": "bulb", "id": "bulb", "at": [0, -0.3], "y": 2.05, "wire": 0.7 },
-    { "do": "bori", "at": [-1.9, -1.7], "repeat": { "n": 3, "step": [0.6, 0.05], "turn": 25 } },
-    { "do": "ghar", "at": [-4.6, 3.0], "face": "e", "wall": "plaster-pink" }, { "do": "khamba", "id": "khamba", "at": [3.4, 4.2], "face": "w" }],
-  "spots": { "andar": { "at": [0, -0.4], "face": "s" }, "bahar": { "at": [0.6, 3.0], "face": "n" } },
-  "sounds": ["crickets-far", "wind-soft"], "life": ["dog"] }
+```ts
+const kuan: PaintPlace = {
+  name: 'पुराना कुआँ', note: 'the old well outside of the town: neem tree, rope, no lamp',
+  camera: { x: 0.4 }, reach: [-5, 6], breath: true, floor: 'grass',
+  sounds: ['wind-soft', 'crickets-far'], life: ['owl'], noises: [{ name: 'creak', every: 4.1, gain: -22, at: 0.6 }],
+  spots: { 'kuan-par': { x: 0.9, face: 'left', note: 'at the edge of the well' } },
+  tones: { night: { ground: ['#4a6a82', '#364e64'], people: ['#587a9a', '#33485f'], rim: ['#a9d6e6', '#a9d6e6'], moon: ['#8fb4cf', '#8fb4cf'] } },
+  lamps: [], things: { rassi: 'the rope: 0 = hangs still, 1 = somebody pulls' },
+  paint() { return { sky: { c: paintSky(…), S: 1, x: 0, top: 0 }, well: { c: well(), S, x: 0.2, top: 1.1 }, ground: … }; },   // once
+  draw(s) { s.sky(); s.land('far', …); s.fog(…); s.lit('well', 0.9, g => s.painting(g, 'well', 0.9)); s.ground('ground'); s.people(); s.glow(); s.dust(); s.curtain('front', 1.7, 0.2); },   // for every picture
+  details: {},   // drawings from very near: a window, a shelf
+};
+export const places = { kuan };
 ```
 
 In this order:
 
-1. Walk through it in your head: where does one come from, where can nobody get out, **which place can one look into from another place** (a window, an open door, a mirror)? That view is worth more than ten things.
-2. Rooms (`rect` = x0, z0, x1, z1), then openings on the walls. Kinds: door, double, arch, window, gate.
-3. Lamps: one for each room, one outside. Many places that stay dark. Things like `bulb`, `lalten`, `khamba`, `diya` bring their lamp with them; their `id` is the name for `lights`.
-4. Things: 8 to 15 for a room. Something on each wall, something on the floor, something that somebody forgot. Then one thing that will be wrong later.
-5. `spots` with good names: also behind the window, at the far end, in the dark corner.
-6. `sounds` run all the time, `life` comes now and then (dog, owl, howl …). `check` tells you when a name does not exist.
-7. `node src/cli.ts samples mitti-ke-putle <id>` and look at the plan and both views. Then a still at night, in fog, and with all lamps off.
+1. Walk through it in your head: where does one come from, what is behind the wall, **which place can one look into** (a window, an open door)? That view is worth more than ten things.
+2. Paint the sheets **in the colours of the day** (`paint`). `S` = points for one metre: 400 for walls, less for far things. Tools in `kit.ts` (`part` = ink line, colour, dark side, lit edge; `strokes`, `dab`, `curve`, `poly`, `tube`, `oval`, `join`) and `walls.ts` (`plaster`, `crack`, `bareBricks`, `boards`, `windowFrame`, `tiles`, `grass`, `paintGround`, `paintSky`, `paintBanyan`, `farTree`, `pot`).
+3. `draw` puts them together from far to near. What burns, swings, opens or drips is drawn here, for every picture.
+4. `tones`: the light of the hour, one colour above, one below. `people` a little lighter than the wall. `moon` is soft light on people who stand far from every lamp, so that we still see their eyes.
+5. Lamps: one for each room. `spots` with good names, also behind the window and in the dark corner. `things`: what a film can move, with a sentence that says how.
+6. One near picture (`details`) for the moment of the fright: it is drawn large and with more care than everything else (`khidki.ts`, `taak.ts`).
+7. `node src/cli.ts samples mitti-ke-putle <id>`, look, repair, look again. Then a still with somebody in it, and one with all lamps out.
 
-Surfaces. Walls: plaster-blue, plaster-green, plaster-white, plaster-pink, plaster-mud, brick, boards. Floors: mud-floor, brick-floor, floor-tiles, floor-chess, boards, stone, mud, cobble, grass. `tiles` are for roofs, not for floors. `light.inside` 1 is normal, 1.7 lets more night into big halls.
+Sheets are kept in `engine/tmp/paint` and painted again by themselves when the code changes.
 
-## A new thing: `box/pieces/*.ts`
+## A new thing for the hand: `engine/library/paint/things.ts`
 
-```ts
-export const pieces: Record<string, Thing3> = {
-  tipai: { note: 'small round table on three legs. "kapda": colour of a cloth on it', size: 0.8, build: (k, o) => {
-    k.lathe([[0, 0.5], [0.25, 0.5], [0.26, 0.53], [0, 0.535]], 'wood', '#b08a64');                      // [radius, height] from below
-    for (let i = 0; i < 3; i++) { const a = i * 2.1; k.tube([[Math.sin(a) * 0.21, 0, Math.cos(a) * 0.21], [Math.sin(a) * 0.14, 0.5, Math.cos(a) * 0.14]], 0.018, 'wood', '#9a7450'); }
-    if (typeof o.kapda === 'string') k.lathe([[0.27, 0.36], [0.265, 0.53], [0, 0.545]], 'cloth', o.kapda, { wobble: 0.08 });
-    k.solid(0.52, 0.52, 0.55).mark('upar', 0, 0.55, 0, 0.3);                                            // nobody walks through it; a point with a name
-  } },
-};
-```
-
-Real sizes in metres, the middle on the floor at 0,0,0, the front looks to +z.
-
-| Call | Makes |
-|---|---|
-| `k.block(w, h, d, material, colour, { x, y, z, turn, tip, roll, round, dent, fine })` | block with soft uneven edges, stands on y |
-| `k.lathe([[r, y], …], …)` | round things: pots, lamps, posts |
-| `k.tube([points], r, …)` | ropes, legs, pipes; `r` may be a function |
-| `k.ball(x, y, z, r, …)`, `k.sheet(a, b, c, d, …)` (four corners), `k.net(rows, columns, (u, v) => [x, y, z], …)` | balls, paper, cloth, leaves |
-| `k.sculpt(s => { s.set({ c, k }); s.egg(…); s.sausage(…); s.box(…); }, material, 0.012)` | shapes that melt together like real clay. The last number is the fineness in metres |
-| `k.lamp({ kind, at, dir, power })` with `k.flame(x, y, z)` | a real light: flame, fire, bulb, tube, sodium, tv, torch, window |
-| `k.seat(x, h, z, face, bed)`, `k.solid(w, d, h)`, `k.mark(name, x, y, z, r)` | sit or lie here; not a way; a point for the camera |
-| `k.at(x, y, z, q => …, turn, tip, roll, scale)` | a part with its own middle and turn |
-
-Materials: clay, wood, boards, boards-blue, boards-green, iron, brass, steel, cloth, wool, checks, flowers, stripes, leaf, paper, black, glass, mud, brick, stone, bark, tiles, and the surfaces above.
-A thing for the hand has `grip: [x, y, z]` (where the fingers close). `ground: true` = it stands on the floor while it is held, like the stick.
-
-What makes it look real: the right height next to a person (a grown-up is 1.6 m), two tones of one colour, a sign of use (a rope around the leg, a dent, a cloth), nothing exactly parallel.
+`draw(p, held, at)`: `p.P([x, y, z])` gives the point on the paper, `p.k` = points for one metre, `ink(p, shape, colour, at)` draws a part with its line and light. `hand`: fist, pinch, flat. `front: false` = the fingers lie over it. `light` = it is a real lamp. `swings` = it hangs and swings. Look at it from the front **and** from the side: `samples mitti-ke-putle things`, then a still of somebody who holds it.
 
 ## A new person: `box/people/log.json`
 
-`sex`, `age` (child, young, adult, old), `build` (thin, normal, big), `skin`, `hair`, `hairColor`, `beard`, `outfit`, `colors` (main, trousers or blouse, border or veil, collar or cap, muffler or shawl, shoes), `wears`, `print` (checks, flowers, stripes), `nose` and `jaw` (0.85 to 1.4: this makes the face own), `voice`, `note` with one habit. `"ghost": true` = without paint. Names: `show outfits`.
+`sex`, `age` (child, young, adult, old), `build` (thin, normal, big), `skin`, `hair`, `hairColor`, `beard`, `outfit`, `colors` (main, trousers or blouse, border or veil, collar or cap, muffler or shawl, shoes), `wears`, `print`, `nose` and `jaw` (0.85 to 1.4: this makes the face own), `voice`, `note` with one habit. `"ghost": true` = without colour. `"paint": { "look": { … } }` changes something only for the painted look. All names: `show outfits`.
 
 In a dark picture we know people only by **outline and one colour**. Two people of one story never share both. Look at them in `people.png` side by side.
 
+## A new movement
+
+`engine/assets/moves/SOURCE.md` says where the recordings come from, what thanks they ask for and how to add one. Then an act in `acts.ts`: which recording, what each hand does, where head and eyes go. An act may be a recording with other arms (like `lift`): cheap, and it still breathes.
+
 ## Speed
 
-One picture in preview size needs 0.7 to 1.2 s, in full quality 2.3 to 2.9 s; three pictures are drawn at the same time, each process needs 0.4 GB (full quality 0.7 GB). First start after a change in the engine: a few minutes, because surfaces are made new (`engine/tmp/clay`). Long shots cost more than many cuts. A place that is ready costs nothing the second time.
+Office PC, 3 drawing processes, measured on 30 December 2026: small preview 767 pictures in 54 seconds, full size 853 pictures in about 6 minutes. The first picture of a new place needs 5 to 15 seconds, because it is painted; after that it comes from the disk.
 
 ## Questions for your eye
 
-Open the still in full size and look at the corners too. Does something float over the floor or sink into it? Is there a gap where two walls meet? Is a face cut? Is there one place where the eye goes first? Can I read each word in one second on a phone? If I cover the lamp with a finger: is the picture then nearly black? Good. Would I know this channel from this one picture, without a name?
+Open the still in full size and look at the corners too. Does somebody float over the floor? Is there a hand without a thing, or a thing without a hand? Is a face cut? Is there one place where the eye goes first? Can I read each word in one second on a phone? If I cover the lamp with a finger: is the picture then nearly black? Good. Does the place look painted, or like shapes from a computer? Would I know this channel from this one picture, without a name?

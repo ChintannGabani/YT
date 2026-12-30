@@ -10,11 +10,11 @@ YouT/
 ├── website/                         the website (admin panel) for all channels
 ├── engine/                          the video maker, the same for all channels
 ├── .claude/skills/
-│   ├── raaz-ka-naksha/              CHANNEL: map mysteries (राज़ का नक्शा)
+│   ├── raaz-ka-naksha/              CHANNEL: mysteries on a map and in near painted places (राज़ का नक्शा)
 │   │   ├── SKILL.md                 how to make one of its videos, step by step
 │   │   ├── references/              cases, shots, drawing, voice
 │   │   └── box/                     its own look: people, places, things, clues, voices, colours
-│   ├── mitti-ke-putle/              CHANNEL: horror in a town of clay (मिट्टी के पुतले, working name)
+│   ├── mitti-ke-putle/              CHANNEL: horror in a small painted town (मिट्टी के पुतले, working name)
 │   │   ├── SKILL.md                 the same parts as above, for this channel
 │   │   ├── references/              stories, shots and light, drawing, voice, research of other channels
 │   │   └── box/                     its own people, places, things, voices, colours
@@ -33,7 +33,7 @@ YouT/
 | `OPEN-WEBSITE.cmd` | **Opens the website** for everything below | **Yes, start here** |
 | `videos/` | **Your videos**, one folder for each channel | **Yes** |
 | [raaz-ka-naksha/box/samples/](.claude/skills/raaz-ka-naksha/box/samples/) | Pictures of everything the channel can draw: people, things, clues, places | **Yes, good to look at** |
-| [mitti-ke-putle/box/samples/](.claude/skills/mitti-ke-putle/box/samples/) | The same for the horror channel: people, feelings, things, eight places | **Yes, good to look at** |
+| [mitti-ke-putle/box/samples/](.claude/skills/mitti-ke-putle/box/samples/) | The same for the horror channel, in the new painted look: people, feelings, actions, things, two places. The old clay pictures are in `clay/` | **Yes, good to look at** |
 | [kal-subah-se/box/samples/](.claude/skills/kal-subah-se/box/samples/) | The same for the what-if channel: people, feelings, things, cards, five places | **Yes, good to look at** |
 | [CHANNEL-IDEAS.pdf](CHANNEL-IDEAS.pdf), [CHANNEL-IDEAS.md](CHANNEL-IDEAS.md) | 15 channel ideas, best to last, and your own ideas. "Raaz Ka Naksha" and "Kal Subah Se" come from here | To read |
 | [STORY-ENGINE-OPTIONS.pdf](STORY-ENGINE-OPTIONS.pdf) | The numbered options of the story engine and the website. You chose Pack C, it is built. How it works now: [engine/docs/STORY-ENGINE.md](engine/docs/STORY-ENGINE.md) | To read |
@@ -68,8 +68,11 @@ Deleted things are in `videos/_bin/`. Bring them back on the website under "Bin"
 | Video | What to open |
 |---|---|
 | [500-gawah](videos/raaz-ka-naksha/500-gawah/film.json) | the 35-second look sample of Raaz Ka Naksha: `500-gawah-wide-final.mp4` |
+| [bhola-ka-jhooth](videos/raaz-ka-naksha/bhola-ka-jhooth/film.json) | **new:** a full small mystery of 80 seconds, map and near scenes, without voice. Watch it on any PC: [test-samples/raaz-look/bhola-ka-jhooth.mp4](test-samples/raaz-look/bhola-ka-jhooth.mp4). Waits for your yes |
+| [look-test](videos/raaz-ka-naksha/look-test/film.json) | the first test of map and near scenes, 24 seconds: [test-samples/raaz-look/map-and-near.mp4](test-samples/raaz-look/map-and-near.mp4) |
 | [case-01-dulhan](videos/raaz-ka-naksha/case-01-dulhan/story/script.md) | the script of the first long video and [three Shorts](videos/raaz-ka-naksha/case-01-dulhan/story/shorts.md). Waits for your yes. No video yet |
-| [kori-mitti](videos/mitti-ke-putle/kori-mitti/film.json) | the 30-second look sample of the horror channel, without voice: `kori-mitti-wide-preview.mp4`, or on any PC [test-samples/horror-look/kori-mitti.mp4](test-samples/horror-look/kori-mitti.mp4). Waits for your yes |
+| [kori-mitti-paint](videos/mitti-ke-putle/kori-mitti-paint/film.json) | the 35-second look sample of the horror channel in the painted look, without voice: `kori-mitti-paint-wide-preview.mp4`, or on any PC [test-samples/horror-look/kori-mitti-painted.mp4](test-samples/horror-look/kori-mitti-painted.mp4). You said yes to this look on 30 December 2026 |
+| [kori-mitti](videos/mitti-ke-putle/kori-mitti/film.json) | the same story in the old clay look, only for comparing |
 | [pehla-cup](videos/kal-subah-se/pehla-cup/film.json) | the 47-second look sample of the what-if channel, without voice: `pehla-cup-wide-preview.mp4`, or on any PC [test-samples/what-if-look/pehla-cup.mp4](test-samples/what-if-look/pehla-cup.mp4). Waits for your yes |
 
 ## Where does a new thing go?
@@ -85,10 +88,10 @@ Deleted things are in `videos/_bin/`. Bring them back on the website under "Bin"
 | Folder | What it is |
 |---|---|
 | `src/` | the main code |
-| `library/` | drawing: `map/` (the lit model on the desk), `clay/` (the town of clay, and the bright cartoon lane), `ink/`, characters, places, props |
+| `library/` | drawing: `map/` (the lit model on the desk), `paint/` (the painted look of the horror channel and of the near scenes of Raaz Ka Naksha), `clay/` (the bright cartoon lane, and the old clay town), `ink/`, characters, places, props |
 | `voice/` | speaks with the two free voice tools, finds the time of every word and moves the lips. About 3,700 files of tools, which is normal. `voice/models/` is for Libra and Maya 2 (not on GitHub) |
 | `settings/` | normal settings, how names are spoken, rights |
-| `assets/` | fonts, sound recordings and their source lists |
+| `assets/` | fonts, sound recordings, recorded movements of real people (`moves/`), and their source lists |
 | `docs/` | [the guide](engine/docs/ENGINE-GUIDE.md), [the story engine](engine/docs/STORY-ENGINE.md), the plan, the research, work for later, [all chats](engine/docs/PROJECT-CONTEXT.md#part-1-summary) |
 | `tests/` | automatic checks of the code |
 | `node_modules/` | drawing tools that were installed |

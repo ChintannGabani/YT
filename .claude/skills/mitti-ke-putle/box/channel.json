@@ -1,7 +1,8 @@
 {
   "name": "Mitti Ke Putle",
   "about": "Horror stories from a small handmade town of clay, told by the old potter who makes the people. The living are painted. The dead are bare grey clay.",
-  "drawing": "clay",
+  "drawing": "paint",
+  "older": ["clay"],
   "language": "hi",
   "format": "wide",
   "story": "horror",

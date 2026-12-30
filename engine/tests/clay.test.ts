@@ -1,4 +1,5 @@
-// The clay drawing and its channel box. Run with: npm test
+// The clay drawing. The horror channel was drawn with it until 30 December 2026; now it is painted (paint.test.ts).
+// Its old look still opens with loadChannel(id, 'clay') or with "drawing": "clay" in a film. Run with: npm test
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -25,10 +26,10 @@ import { ROOT, readJson, writeJson } from '../src/util.ts';
 import type { FilmSpec } from '../src/types.ts';
 import { cleanFilm } from './clean.ts';
 
-const NAME = '_claytest', CHANNEL = 'mitti-ke-putle', skill = path.join(ROOT, '..', '.claude', 'skills', CHANNEL), quiet = () => ({ open: 0.4 }) as never, channel = () => loadChannel(CHANNEL), box = () => channel().box as unknown as ClayBox;
+const NAME = '_claytest', CHANNEL = 'mitti-ke-putle', skill = path.join(ROOT, '..', '.claude', 'skills', CHANNEL), quiet = () => ({ open: 0.4 }) as never, channel = () => loadChannel(CHANNEL, 'clay'), box = () => channel().box as unknown as ClayBox;
 type Spec = FilmSpec & Record<string, any>;
 const base = (): Spec => ({
-  schema: 1, title: 'परीक्षा', language: 'hi', channel: CHANNEL, titleCard: false, cast: { kumhar: { person: 'kumhar' }, koi: { person: 'koi' } },
+  schema: 1, title: 'परीक्षा', language: 'hi', channel: CHANNEL, drawing: 'clay', titleCard: false, cast: { kumhar: { person: 'kumhar' }, koi: { person: 'koi' } },
   scenes: [{ id: 's', place: { type: 'chaak', time: 'night' }, mood: 'scary', actors: [{ who: 'kumhar', at: 'chaak-par', face: 's', act: 'shape' }, { who: 'koi', at: 'darwaze-par', hidden: true }], shots: [
     { id: 'a', camera: { look: 'kumhar', size: 'half', from: 'front-left' }, lines: [{ id: 'n1', who: 'kumhar', text: 'रात को रंग उतर गया।' }], actions: [{ at: 'n1:रंग', do: 'lights', to: 'lalten', value: 'off' }, { at: 'n1.end+0.2', do: 'move', name: 'chaak', turn: 360, dur: 2 }] },
     { id: 'b', camera: { look: 'taak', size: 2, from: 's' }, seconds: 3, actions: [{ at: 0.5, who: 'koi', do: 'show' }] }] }],
@@ -71,7 +72,7 @@ test('the check explains mistakes of a clay script', () => {
   assert.equal(faults(() => {}), ''); assert.match(faults(x => { x.scenes[0].actors![0].at = 'chaak-parr'; }), /chaak-par/); assert.match(faults(x => { x.scenes[0].shots[0].actions![0].do = 'lightz'; }), /lights/); assert.match(faults(x => { (x.scenes[0].shots[0].actions![0] as any).to = 'laltenn'; }), /lalten/); assert.match(faults(x => { (x.scenes[0].actors![0] as any).act = 'shap'; }), /shape/); assert.match(faults(x => { (x.scenes[0].place as any).type = 'chak'; }), /chaak/);
 });
 test('the example with every move is a valid script and shows every place', () => {
-  const spec = readJson<Spec>(path.join(skill, 'references', 'every-move.json')); writeJson(path.join(filmDir(NAME), 'film.json'), spec); assert.deepEqual(checkFilm(loadFilm(NAME)).filter(i => i.level === 'error'), []); const used = new Set(spec.scenes.map(s => (s.place as { type: string }).type)); assert.deepEqual(Object.keys(box().places).filter(p => !used.has(p)), []);
+  const spec = readJson<Spec>(path.join(skill, 'references', 'every-move-clay.json')); writeJson(path.join(filmDir(NAME), 'film.json'), spec); assert.deepEqual(checkFilm(loadFilm(NAME)).filter(i => i.level === 'error'), []); const used = new Set(spec.scenes.map(s => (s.place as { type: string }).type)); assert.deepEqual(Object.keys(box().places).filter(p => !used.has(p)), []);
 });
 test('when the lantern goes out the picture gets darker, and it is never only black', () => {
   const f = load(x => { x.scenes[0].place = { type: 'chaak', time: 'night', without: ['bhatti'] } as never; }), tl = buildTimeline(f, null, false), r = makeRenderer(f, tl, 'preview', quiet), s = tl.shots[0], off = s.actions.find(a => a.do === 'lights')!.t, light = (t: number) => { const cv = r.render(s.startFrame + Math.round(t * tl.fps)), d = cv.getContext('2d').getImageData(0, 0, r.W, Math.round(r.H * 0.75)).data; let n = 0, k = 0; for (let i = 0; i < d.length; i += 40) { n += d[i] + d[i + 1] + d[i + 2]; k += 3; } return n / k; };

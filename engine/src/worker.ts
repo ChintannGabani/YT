@@ -2,7 +2,7 @@
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
-import { in3D, type Drawing, type Format, type Quality, type Timeline } from './types.ts';
+import { ownWorld, type Drawing, type Format, type Quality, type Timeline } from './types.ts';
 import { loadFilm } from './film.ts';
 import { makeRenderer, type Painter } from './drawing.ts';
 import { mouthSource } from './voice.ts';
@@ -28,7 +28,7 @@ async function drawShot(index: number, out: string) {
 
 process.on('message', async (m: { type: string; init?: Init; index?: number; out?: string }) => {
   try {
-    if (m.type === 'init') { init = m.init!; if (in3D(init.drawing)) try { os.setPriority(os.constants.priority.PRIORITY_BELOW_NORMAL); } catch { /* not allowed here: then it runs like the others */ } tl = readJson<Timeline>(init.timeline); r = makeRenderer(loadFilm(init.film, { format: init.format, drawing: init.drawing }), tl, init.quality, mouthSource()); process.send!({ type: 'ready' }); }
+    if (m.type === 'init') { init = m.init!; if (ownWorld(init.drawing)) try { os.setPriority(os.constants.priority.PRIORITY_BELOW_NORMAL); } catch { /* not allowed here: then it runs like the others */ } tl = readJson<Timeline>(init.timeline); r = makeRenderer(loadFilm(init.film, { format: init.format, drawing: init.drawing }), tl, init.quality, mouthSource()); process.send!({ type: 'ready' }); }
     if (m.type === 'shot') { await drawShot(m.index!, m.out!); process.send!({ type: 'done', index: m.index }); }
     if (m.type === 'end') process.exit(0);
   } catch (e) { process.send!({ type: 'error', error: (e as Error).message, stack: (e as Error).stack }); }

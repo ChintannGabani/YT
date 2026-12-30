@@ -1,0 +1,137 @@
+{
+ "schema": 1,
+ "title": "कोरी मिट्टी",
+ "subtitle": "मिट्टी के पुतले",
+ "channel": "mitti-ke-putle",
+ "language": "hi",
+ "format": "wide",
+ "logline": "Sample of the painted look, about 40 seconds. The old potter paints the living and leaves the dead grey. In the lane the watchman lifts his lamp at a window behind which nobody has lived for twenty years.",
+ "cast": {
+  "kumhar": { "person": "kumhar" },
+  "chowkidar": { "person": "chowkidar" },
+  "koi": { "person": "koi" }
+ },
+ "titleCard": { "shot": "t9", "seconds": 3 },
+ "scenes": [
+  {
+   "id": "a",
+   "title": "माधो काका का चाक",
+   "mood": "scary",
+   "place": { "type": "chaak", "time": "night" },
+   "actors": [{ "who": "kumhar", "at": "gaddi", "act": "paint", "hold": "kuchi", "left": "putla:chowkidar" }],
+   "shots": [
+    {
+     "id": "k1",
+     "beat": "hook",
+     "seconds": 6,
+     "lead": 0.9,
+     "camera": { "look": "kumhar", "size": 2.9, "move": "push-in" },
+     "lines": [{ "who": "kumhar", "text": "जो ज़िंदा है, उस पर मैं रंग करता हूँ।" }],
+     "actions": [{ "at": 1.7, "do": "camera", "look": "kumhar", "size": 1.35, "move": "push-in", "amount": 0.7 }],
+     "note": "first the whole room, then so near that we see the brush. The doll in his hand is the watchman of the next scene"
+    },
+    {
+     "id": "k2",
+     "seconds": 4.6,
+     "lead": 0.7,
+     "camera": { "look": "taak" },
+     "lines": [{ "who": "narrator", "text": "और जो नहीं है…" }],
+     "actions": [{ "at": 3.3, "do": "sfx", "name": "creak", "gain": -8 }, { "at": 3.95, "do": "sfx", "name": "boom", "gain": -6 }],
+     "note": "the camera goes along the painted dolls; the last one is bare clay and turns her head"
+    },
+    {
+     "id": "k3",
+     "seconds": 3.8,
+     "lead": 0.8,
+     "camera": { "look": "kumhar", "size": 0.62, "move": "push-in" },
+     "lines": [{ "who": "kumhar", "text": "वो… कोरी मिट्टी है।" }],
+     "actions": [{ "at": 0.45, "who": "kumhar", "do": "look", "to": "viewer" }],
+     "hold": 0.9
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "title": "गली, रात दो बजे",
+   "mood": "scary",
+   "place": { "type": "gali", "time": "night", "weather": "fog" },
+   "actors": [{ "who": "chowkidar", "at": [-1.45, 0], "face": "right", "hold": "lathi", "left": "lalten" }],
+   "shots": [
+    {
+     "id": "k4",
+     "seconds": 5.4,
+     "camera": { "look": "chowkidar", "size": "wide", "move": "follow" },
+     "actions": [
+      { "at": 0, "who": "chowkidar", "do": "walk", "to": "khidki-ke-pehle", "speed": 0.9 },
+      { "at": 0.3, "do": "time", "text": "रात 2:13", "sub": "मिट्टीपुर, पुरानी गली", "dur": 3.3 },
+      { "at": 1.95, "do": "sfx", "name": "owl", "gain": -11 },
+      { "at": 3.3, "do": "sfx", "name": "dog", "gain": -21 },
+      { "at": 4.0, "who": "chowkidar", "do": "look", "to": "khidki-ke-paas" },
+      { "at": 4.12, "do": "sfx", "name": "creak", "gain": -2 }
+     ]
+    },
+    {
+     "id": "k5",
+     "seconds": 3.4,
+     "lead": 0.6,
+     "camera": { "look": "chowkidar", "size": 1.8, "side": "left", "move": "push-in", "amount": 0.5 },
+     "lines": [{ "who": "narrator", "text": "इस घर में… बीस साल से…" }],
+     "actions": [
+      { "at": 0.25, "do": "sfx", "name": "dark-swell", "gain": -5 },
+      { "at": 0.35, "who": "chowkidar", "do": "act", "value": "lift" },
+      { "at": 0.35, "do": "sfx", "name": "cloth", "gain": -7 },
+      { "at": 1.3, "who": "chowkidar", "do": "mood", "value": "worried" },
+      { "at": 2.7, "who": "chowkidar", "do": "mood", "value": "scared" }
+     ]
+    },
+    {
+     "id": "k6",
+     "seconds": 4.2,
+     "lead": 0.5,
+     "camera": { "look": "khidki" },
+     "lines": [{ "id": "nobody", "who": "narrator", "text": "कोई नहीं रहता।" }],
+     "actors": [{ "who": "koi", "at": "khidki-ke-andar", "hidden": true }],
+     "actions": [
+      { "at": "nobody.end+0.33", "do": "sfx", "name": "switch", "gain": -16 },
+      { "at": "nobody.end+0.4", "who": "koi", "do": "show" },
+      { "at": "nobody.end+0.4", "do": "sfx", "name": "boom", "gain": 0 },
+      { "at": "nobody.end+1.0", "do": "sfx", "name": "heartbeat", "gain": 1 },
+      { "at": "nobody.end+1.2", "do": "sfx", "name": "creak", "gain": -5 }
+     ],
+     "note": "the lamp goes out for a blink, and then she stands there"
+    },
+    {
+     "id": "k7",
+     "seconds": 1.5,
+     "camera": { "look": "chowkidar", "size": "eyes", "move": "push-in" },
+     "actors": [{ "who": "koi", "hidden": true }],
+     "actions": [
+      { "at": 0, "do": "sfx", "name": "heartbeat", "gain": 3 },
+      { "at": 0.05, "who": "chowkidar", "do": "mood", "value": "shock" },
+      { "at": 0.12, "do": "sfx", "name": "gasp", "gain": 0 }
+     ]
+    },
+    {
+     "id": "k8",
+     "seconds": 3.4,
+     "camera": { "look": [0.62, 0], "size": "wide", "move": "left", "amount": 1.25 },
+     "actions": [
+      { "at": 0.05, "who": "chowkidar", "do": "drop", "dur": 2 },
+      { "at": 0.1, "do": "sfx", "name": "dark-swell", "gain": -6 },
+      { "at": 0.2, "who": "chowkidar", "do": "run", "to": "bahar-baayein" },
+      { "at": 0.9, "do": "show", "name": "saaye", "dur": 0.8 },
+      { "at": 1.7, "do": "turn", "name": "saaye", "dur": 0.45 },
+      { "at": 1.72, "do": "sfx", "name": "boom", "gain": 1 },
+      { "at": 2.28, "do": "sfx", "name": "boom", "gain": -1 },
+      { "at": 2.3, "do": "move", "name": "andhera", "value": 1, "dur": 0.12 },
+      { "at": 2.55, "do": "sfx", "name": "ghungroo", "gain": -15 }
+     ],
+     "note": "he throws everything away and runs. In the fog the row of the dead stands, and all turn to us"
+    },
+    { "id": "t9", "beat": "title", "seconds": 3 }
+   ]
+  }
+ ],
+ "thumbnail": { "shot": "k6", "text": "कोई है?" },
+ "youtube": { "title": "कोरी मिट्टी", "description": "", "tags": [] }
+}

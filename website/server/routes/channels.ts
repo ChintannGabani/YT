@@ -30,12 +30,20 @@ channels.post('/', async (q, r) => {
 channels.patch('/:id', async (q, r) => { const id = q.params.id; await need(id); await fs.mkdir(channelDir(id), { recursive: true }); await patchChannel(id, read(q.body)); await scanChannel(id); r.json(await need(id)); });
 channels.delete('/:id', async (q, r) => { const c = await need(q.params.id); if (!(await exists(channelDir(c._id)))) throw new Problem('This channel has no folder yet. It is shown because the engine has a skill for it.', 409); const item = await throwAway('channel', c._id, c.name); await scanAll(); await diary('bin', `Channel moved to the bin: ${c.name}`); r.json(item); });
 
+/** The places that the engine can draw now. In the painted look a place is a drawing in code (box/paint/<name>.ts): its id and its name stand at the beginning of it. In the other looks it is a file with settings (box/places/<name>.json). */
+async function placesOf(box: string, drawing?: string): Promise<BoxInfo['places']> {
+  const folder = path.join(box, drawing === 'paint' ? 'paint' : 'places'), files = (await fs.readdir(folder).catch(() => [] as string[])).sort(), out: BoxInfo['places'] = [];
+  for (const n of files) {
+    if (drawing === 'paint') { const found = n.endsWith('.ts') ? /(\w+): PaintPlace = \{\s*name: '([^']+)'/.exec(await fs.readFile(path.join(folder, n), 'utf8')) : null; if (found) out.push({ id: found[1], name: found[2] }); continue; }
+    if (!n.endsWith('.json')) continue; const p = await readJson<{ id?: string; name?: string; note?: string }>(path.join(folder, n)).catch(() => null), id = n.slice(0, -5); out.push({ id: p?.id ?? id, name: p?.name ?? p?.note ?? id });
+  }
+  return out;
+}
 /** What the engine knows about the channel: people, places, voices. Only read. */
 channels.get('/:id/box', async (q, r) => {
   const id = q.params.id; await need(id); const dir = path.join(SKILLS, id, 'box'), f = await readJson<{ about?: string; drawing?: string; narrator?: string; voices?: Record<string, { voice?: string; speed?: number; pitch?: number }>; skin?: Record<string, string>; style?: { captions?: { color?: string; highlight?: string } } }>(path.join(dir, 'channel.json')); if (!f) { r.json(null); return; }
-  type Who = { name?: string; note?: string; voice?: string; look?: { skin?: string; colors?: string[] } }; const people: BoxInfo['people'] = [], places: BoxInfo['places'] = [];
+  type Who = { name?: string; note?: string; voice?: string; look?: { skin?: string; colors?: string[] } }; const people: BoxInfo['people'] = [], places = await placesOf(dir, f.drawing);
   for (const n of await fs.readdir(path.join(dir, 'people')).catch(() => [] as string[])) if (n.endsWith('.json')) for (const [k, w] of Object.entries((await readJson<Record<string, Who>>(path.join(dir, 'people', n)).catch(() => null)) ?? {})) if (w && typeof w === 'object') people.push({ id: k, name: w.name ?? k, note: w.note ?? '', voice: w.voice ?? '', colors: [w.look?.skin, ...(w.look?.colors ?? [])].filter((c): c is string => !!c && /^#[0-9a-f]{3,8}$/i.test(c)).slice(0, 4) });
-  for (const n of await fs.readdir(path.join(dir, 'places')).catch(() => [] as string[])) if (n.endsWith('.json')) { const p = await readJson<{ id?: string; name?: string; note?: string }>(path.join(dir, 'places', n)).catch(() => null); places.push({ id: p?.id ?? n.slice(0, -5), name: p?.name ?? p?.note ?? n.slice(0, -5) }); }
   const out: BoxInfo = { about: f.about ?? '', drawing: f.drawing ?? '', narrator: f.narrator ?? '', captions: f.style?.captions ?? {}, skin: f.skin ?? {}, people, places, voices: Object.entries(f.voices ?? {}).map(([k, v]) => ({ id: k, voice: v.voice ?? '', speed: v.speed ?? 1, pitch: v.pitch ?? 0 })), samples: (await fs.readdir(path.join(dir, 'samples')).catch(() => [] as string[])).filter(n => /\.(png|jpe?g|webp)$/i.test(n)).map(n => `${id}/box/samples/${n}`) };
   r.json(out);
 });

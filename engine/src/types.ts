@@ -3,9 +3,11 @@
 
 export type Format = 'wide' | 'short';
 export type Quality = 'preview' | 'final';
-export type Drawing = 'soft' | 'ink' | 'map' | 'clay' | 'toon';
+export type Drawing = 'soft' | 'ink' | 'map' | 'clay' | 'toon' | 'paint';
 /** The two drawings that are filmed at eye level in 3D (library/clay): the handmade world of clay, and cartoon people with ink lines in lit rooms. */
 export const in3D = (d?: Drawing): boolean => d === 'clay' || d === 'toon';
+/** Drawings that bring their own title, end and sounds, and that need much time for a picture: both 3D ones and the painted look (library/paint). */
+export const ownWorld = (d?: Drawing): boolean => in3D(d) || d === 'paint';
 export type TimeOfDay = 'dawn' | 'morning' | 'day' | 'evening' | 'dusk' | 'night';
 export type Weather = 'clear' | 'cloudy' | 'rain' | 'storm' | 'fog';
 
@@ -222,6 +224,7 @@ export interface TimedLine {
 export interface TimedAction extends ActionSpec { t: number }   // t = seconds from shot start
 
 export interface TimedShot {
+  /** The picture changes between the map and a near scene: the camera dives (src/near.ts). */ dive?: boolean;
   id: string;
   index: number;
   scene: number;

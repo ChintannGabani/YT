@@ -9,7 +9,7 @@
 1. **The engine's base is fine. The picture is the problem.** Script, voice timing, sound, checks and fast redraw stay. People, movement, shots and captions must be made new.
 2. **A better look works on this laptop, and it is fast.** *Tested:* 7 seconds of moving ink comic, 3 shots, 1080 x 1920, needed 31 seconds to draw.
 3. **No free project solves this for us.** The best one moves people well, but then our people would look like everybody's.
-4. **We do not need Blender, a graphics card or AI video** for this.
+4. **We do not need Blender, a graphics card or AI video** for this. (Older than section 6e: on 30 December the user found the result very bad.)
 5. **Biggest wins, in this order:** drawing style, one new picture for every line, strong poses and movement, voice.
 
 ## 2. The moving test
@@ -212,6 +212,109 @@ Read on GitHub, nothing was installed. It is a list of links, updated all the ti
 Two results from others that agree with our plan: in the list's own test, Claude without any skill made a film that passed the same checks as 16 skills. And the author of [make-the-film](https://github.com/JamesDimachkie/make-the-film) saw starter code copy itself into all 10 films that used it. So we learn methods and write our own code.
 
 **Done on 26 December 2026:** we read the guides of the first three and built our own version of the ideas: acting with the whole body, prepare and settle, parts that follow later, and an automatic picture check. Details: [ENGINE-PLAN.md](ENGINE-PLAN.md), part 13d. Not taken: stretched frames in fast moves, real jumps, writing down each spoken line and trying again.
+
+## 6e. AI video for the pictures of all channels (30 December 2026)
+
+**Closed: the user wants no AI video, free or paid** (30 December, 11:57). The way with only our own code is in 6g.
+
+The user calls the drawing of all three channels "very very bad" and wants pictures that look animated by hand. *Read* today, nothing was tested, bought or connected. Prices change often: look again before paying.
+
+**The way we suggest:** shot list → one picture for each shot, made with a fixed picture sheet of every person → an AI model makes it move (3 to 8 seconds) → check, make bad ones again → our engine adds timing, voice, Hindi text, sound, music, map and cards. The engine can also show the clips with 12 pictures per second, so that they look drawn by hand ([tip from a seller](https://www.screenweaver.ai/blog/best-ai-video-model-anime), not tested by us). Hindi text never comes from the AI model.
+
+| Model on fal.ai, 720p or 768p | Price for one second | Good to know |
+|---|---|---|
+| [MiniMax H3](https://fal.ai/models/minimax/h3/image-to-video) | $0.06 | start and end picture; an own [lip sync form](https://fal.ai/models/minimax/h3-max/lip-sync/image-to-video) takes our voice file, $0.08 |
+| [Wan 3.0](https://fal.ai/models/alibaba/wan-3.0/image-to-video) | $0.10 | start and end picture |
+| [Kling 4.0](https://fal.ai/models/kling/v4/image-to-video) | $0.157 | 3 to 30 seconds |
+| [Seedance 2.5](https://fal.ai/models/bytedance/seedance-2.5/us/reference-to-video) | $0.473 | up to 30 pictures of the people as reference; often named best for anime, but by sellers |
+
+- **Connection:** fal.ai has an [official connection for Claude Code](https://github.com/fal-ai/fal-mcp): sign in once in the browser, no key, pay from credits that are bought before. It fits rule 11. It has a tool that tells the price first. The smallest amount and free credits are not on their pages.
+- **Calculated costs** (at ₹93.5 for a dollar, without tax): a 10-minute film with 6 minutes of AI clips $24 (H3, every clip good at once) to $82 (Wan, every clip made twice). With Kling twice $123, with Seedance 2.5 twice $350. A Short of 40 seconds $3 to $9. First test, 3 scenes of 10 seconds: $15.
+- **Why not the ElevenLabs credits:** they can make video too, but a template Short there takes about 85,000 credits, and ours are for the voices.
+- **Quality:** a [ranking by blind votes](https://artificialanalysis.ai/video/leaderboard/image-to-video) puts Kling 4.5, Seedance 2.6 and PixVerse V7 on top. It is not about cartoons. We found no neutral test for hand-drawn or clay looks, so our own test decides.
+- **Weak points that others name:** people change from clip to clip, the style slides from 2D to 3D, hands, small text. Nobody says how many clips must be thrown away.
+- **One real number:** a 21-minute anime episode cost its makers [about $1,850](https://www.screenweaver.ai/blog/best-ai-video-model-anime), about $88 for a minute, with expensive models.
+- **Rights:** fal.ai marks these models "Commercial use". Its terms do not say clearly who owns the clips. Read the terms of the chosen model before the first upload.
+- **YouTube:** AI video is not forbidden. [No money for videos that feel made from a pattern](https://support.google.com/youtube/answer/1311392).
+- **Not chosen:** Blender (free, but no graphics card in either PC, and Claude would have to animate every movement), Google Flow (Google AI Pro ₹1,950 a month, clips by hand on a page; the free Jio offer closed on 29 October 2026).
+
+## 6f. The free way: open AI models (30 December 2026)
+
+**Tested and rejected by the user the same day:** AI video costs money or time. See 6g.
+
+**Tested, ₹0, without an account:** three pictures and three clips for the three channels, `test-samples/free-ai-look/`. The texts of the scenes were our own, no private data was sent.
+
+| Step | Model | Licence | Tool we called | Result |
+|---|---|---|---|---|
+| Picture 1280 x 720 | [Z-Image-Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo) | Apache 2.0 | [mrfakename/Z-Image-Turbo](https://huggingface.co/spaces/mrfakename/Z-Image-Turbo) | 6 to 8 seconds, once 60 with waiting. Very good look, small mistakes ("torch" became a burning torch: write "flashlight") |
+| Movement 832 x 480, 16 pictures a second | [Wan 2.2 I2V 14B](https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B), 6 steps | Apache 2.0 | [zerogpu-aoti/wan2-2-fp8da-aoti-faster](https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster) | 4 to 5 seconds of film in 46 to 57 seconds of waiting. Faces, hands and clothes stay stable in the clip. The flame goes through the guard's head when he turns |
+| Same person in a new scene | [Qwen-Image-Edit-2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511) | Apache 2.0 | three public tools | **not tested:** all three calls were refused, probably because the free minutes were used up |
+
+- **How to call them:** a normal web request to `https://<tool>.hf.space/gradio_api/call/<name>`, [described by Hugging Face](https://huggingface.co/docs/hub/spaces-api-endpoints). No program was installed.
+- **Free minutes each day** ([ZeroGPU](https://huggingface.co/docs/hub/spaces-zerogpu)): 2 without an account, 5 with a free account, 40 with PRO ($9 a month, about ₹840). Three clips fitted into the 2 minutes, so a free account makes about 7 clips a day, PRO about 60. A free account that is older than 30 days may run two own tools there.
+- **Calculated:** a 10-minute film with 6 minutes of AI clips needs about 100 clips (every third one again): 2 weeks free, 2 days with PRO. A Short: 2 days free.
+- **Second free place, not tested:** [Modal](https://modal.com/pricing) gives $30 of computer time every month, by estimate some hundred clips. It needs a payment card, and it charges the card above $30 when no limit is set. Only with the user's yes.
+- **Not allowed for us:** Kaggle. Its terms are quoted as "personal, non-commercial use" ([forum](https://www.kaggle.com/discussions/general/272074)), and our channels shall earn. The page of the terms itself could not be read.
+- **By hand, not tested:** Google Flow gives 50 credits a day, about 5 short clips.
+- **Proof that the way works for Hindi horror:** [Arbaz Siddiqui](https://www.arbazsiddiqui.me/horror/) makes fully animated films with the same models: one picture sheet for each person, 25 shots, enlarged at the end, by the maker's own words under $1 for a film of a few minutes on rented computers.
+- **Other open models for later:** MiniMax H3 (own licence, India is allowed, "MiniMax H3" must be named, up to 9 pictures of the people, takes a sound file), HunyuanVideo 1.5, LTX 2.3.
+- **To solve, in this order:** the same person in every scene, enlarging 480p to 1080p, lips that follow our voice, a shot list that needs few clips and uses good ones again.
+- **The rights:** the licences of the two models allow commercial use. The terms of Hugging Face say nothing about videos made with its tools.
+
+## 6g. Only our own code, with recorded movement (30 December 2026)
+
+**The user, 11:57: "we dont want ai generated video … we can only video by script code and engine".** Test film: [before-and-now.mp4](../../test-samples/code-look/before-and-now.mp4), 23 seconds with sound, first the old horror scene, then the same moment in the new way. The code is beside it in `source/`. **The user said yes for the horror channel on the same day. It is built into the engine now: [ENGINE-PLAN.md](ENGINE-PLAN.md), section 13l.**
+
+**Why the old pictures look bad** (checked in the code and in the frames):
+
+1. Most actions in `library/clay/acts.ts` are one still pose with a little breathing. The person slides into it and stays there. The guard in Raaz Ka Naksha does the same.
+2. People are put together from simple shapes, with thin bodies and arms.
+3. `film.json` mostly says who speaks, and rarely what people do.
+
+**Measured with an own script** (8 pictures a second, movement of the camera taken out). Quiet = less than 3% of the picture changes:
+
+| Film | Quiet moments | Middle value of the change |
+|---|---|---|
+| Old horror sample `kori-mitti` | 77% | 1.3% |
+| Old what-if sample `pehla-cup` | 74% | 1.4% |
+| Map sample of Raaz Ka Naksha | 31% | 5.0% |
+| Free AI clips (6f) | 16 to 60% | 2.0 to 10.1% |
+| **New code test** | **16%** | **7.4%** |
+
+**How the new way works:**
+
+- **Movement:** the joints come from recordings of a real person. Our code draws body, clothes and face around these joints: ink line, flat colour, a dark side, a lit edge. People change 12 times a second and the camera 24 times, so it looks drawn by hand.
+- **Places:** painted once with thousands of brush strokes, in layers that move against each other.
+- **Light:** a small map of the light is multiplied over the picture. The lamp throws the shadow of the person on the wall. Cloth, lamp, leaves and fog have their own simple movement.
+- **Size:** six files, about 380 long lines. From the first line of code to the finished film: 25 minutes.
+
+**Speed on the office PC:** 394 pictures in full HD in 168 seconds, three processes, other programs were running. A 10-minute film (14,400 pictures) needs about 1 hour 45 minutes (calculated). The home laptop is not measured.
+
+**The recordings:** 2,435 of them in the motion database of Carnegie Mellon University, [BVH version on GitHub](https://github.com/una-dinosauria/cmu-mocap). The terms file there quotes the university: "This data is free for use in research and commercial projects worldwide", with a text of thanks (it is in `test-samples/code-look/source/README.md`). Others describe the terms with other words ([1](https://www.roboticscenter.ai/datasets/cmu-mocap/), [2](https://data.4tu.nl/datasets/0448aab2-3332-449f-a8e2-d208cb58c7df)). The page of the university did not open from the office. **Read https://mocap.cs.cmu.edu before the first upload.**
+
+**Useful numbers in the list:** old man 137_30 to 137_33, normal walk 137_29, careful walk 77_28, look around with flashlight 77_05, careful run 77_10, scared 79_73 and 142_16, crying 79_72, laughing 79_70, sad 79_71, very happy 79_69, phone 79_36, drinking 79_38 and 79_41, sweeping 79_55, buying 79_16, brushing teeth 79_81, holding a baby 79_89, driving 79_76, zombie 104_41 and 120_22.
+
+**Not tested in that film:** talking mouths, day light, two people together, a voice, a long film, Windows.
+
+**The new measure in the engine** (`src/moving.ts`, 8 small grey pictures a second, the step of the camera taken out). Still = nearly nothing moves:
+
+| Film | Still | Usual movement | Pauses of 2 seconds and more |
+|---|---|---|---|
+| Old horror sample `kori-mitti` | 47% | 1.1% | 2 |
+| What-if sample `pehla-cup` | 35% | 1.3% | 1 |
+| Map sample `500-gawah` | 4% | 5.1% | none |
+| Test film of the new look (`watchman.mp4`) | 8% | 6.7% | none |
+| **New horror sample from the engine (`kori-mitti-paint`)** | **17%** | **4.8%** | **none** |
+
+**After the user's yes, in this order** (1, 2, 4 and 5 are done for Mitti Ke Putle, 3 in a simple form, 6 only for Mitti Ke Putle, 7 is open):
+
+1. The look becomes an own drawing style in `src/drawing.ts`, beside `map`, `clay` and `toon`.
+2. A library of actions made from recordings: walk, sit, run, look around, talk, be scared, cry, laugh, phone, drink.
+3. Mouths that follow the voice.
+4. Script: every line says what each person does. `check` complains when it is missing.
+5. A check that measures the movement of every shot and names the quiet ones.
+6. Guide and sample pictures in the skill of each channel. Mitti Ke Putle first. Raaz Ka Naksha keeps its map for clues and routes and gets this look for scenes with people. Kal Subah Se gets bright morning colours.
+7. One minute with voice, then the next yes of the user.
 
 ## 7. The plan
 

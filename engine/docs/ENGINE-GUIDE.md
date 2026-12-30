@@ -19,7 +19,7 @@ Open a terminal in the `engine` folder and type:
 .\studio review 500-gawah            watch it in the browser and write notes
 ```
 
-The samples show the look of each channel: `500-gawah` (map), `kori-mitti` (clay) and `pehla-cup` (cartoon). They have no chosen voice yet, so use `--draft`.
+The samples show the look of each channel: `500-gawah` (map), `kori-mitti-paint` (painted, the look of the horror channel since 30 December 2026) and `pehla-cup` (cartoon). `kori-mitti` is the same horror sample in the old clay look. They have no chosen voice yet, so use `--draft`.
 
 **The easy way:** just tell Claude what you want in normal words. For example: *"Make a 2 minute sad story about a rickshaw driver and his daughter, night, rain, Short format."* Claude writes the script and runs the commands.
 
@@ -61,7 +61,7 @@ The samples show the look of each channel: `500-gawah` (map), `kori-mitti` (clay
 | `studio new my-film --title "नाम" --shape kindness` | the same, but with a full story skeleton: 12 shots with hints in `[ ]` to replace |
 | `studio story my-film` | does the story grab, keep moving and pay off? Gives points out of 100 and says what to fix |
 | `studio new my-case --channel raaz-ka-naksha` | a new video of a channel, with a working map script |
-| `studio samples raaz-ka-naksha` | draws pictures of everything in the box of a channel. Add a name (`people`, `things`, `clues`, `acts`, `outfits`, for a clay or toon channel also `moods` and `cards`, or a place) for only that one |
+| `studio samples raaz-ka-naksha` | draws pictures of everything in the box of a channel. Add a name (`people`, `things`, `clues`, `acts`, `outfits`, for a painted, clay or toon channel also `moods` and `cards`, or a place) for only that one |
 | `studio list` | the channels, your films and what you approved |
 | `studio show characters` | what scripts can use. Also: moods, gestures, poses, props, worn, places, sounds, music, camera, voices, looks (clothes and hair), style (picture looks), shapes, beats, cards. With `--channel <name>`: people, places, spots, things, clues, walls, acts, outfits, actions, camera, voices |
 | `studio character maa` | picture of a character in every mood |
@@ -77,7 +77,7 @@ The samples show the look of each channel: `500-gawah` (map), `kori-mitti` (clay
 | `studio export my-film` | makes the upload folder. Works only after you approve the final |
 | `studio clean my-film` | deletes old cached shots to free space |
 
-Options for `stills`, `preview` and `final`: `--format short` makes a vertical version of the same film, `--shot s3,s4` makes only those shots, `--draft` (preview only) skips the voice, and `--drawing ink` draws the film as an ink comic (see "Drawing style").
+Options for `stills`, `preview` and `final`: `--format short` makes a vertical version of the same film, `--shot s3,s4` makes only those shots, `--draft` (preview only) skips the voice, `--large` (preview only) draws the preview in the full size of the final film, and `--drawing ink` draws the film as an ink comic (see "Drawing style").
 
 ## 4. The script file
 
@@ -377,7 +377,7 @@ src/
   cli.ts        the studio command
   film.ts       loads a script, its characters and settings
   channel.ts    opens the box of a channel
-  drawing.ts    chooses the drawing style: soft, ink, map, clay or toon
+  drawing.ts    chooses the drawing style: soft, ink, map, paint, clay or toon
   timeline.ts   voice lengths → exact frames; decides which shots changed
   motion.ts     acting: walking, looking, blinking, gestures, lips
   pictures.ts   the picture check: cut faces, words on faces, jumping arms
@@ -395,9 +395,10 @@ src/
   originality.ts  compares films
   story.ts      points for the shape of the story
   qc.ts         inspects the finished video
+  moving.ts     measures if the picture lives: how long nearly nothing moves
   publish.ts    approvals, notes, subtitles, thumbnail, export
   review.ts     the review page (only on this computer)
-library/        characters, props, places, looks, story shapes, ink (the comic style), map (the lit model on the desk), clay (the handmade town at eye level, and the cartoon style toon)
+library/        characters, props, places, looks, story shapes, ink (the comic style), map (the lit model on the desk), paint (painted layers, people with the movement of real people), clay (the handmade town at eye level, and the cartoon style toon)
 voice/          speak.py speaks with Libra and Maya 2 and checks the lines, tts.py finds the word times, listen.py checks a film
 settings/       things you can edit
 ../videos/<channel>/<name>/   film.json, notes, recordings, renders, reports, export
@@ -426,7 +427,7 @@ docs/           this guide, the plan, work for later, history
 - Cows, dogs, people walking by, a train and an auto rickshaw are part of the background only. They cannot act. Fights are not built.
 - One film has not been tested above about one minute. Longer films should work, because sound is mixed scene by scene and shots are drawn one by one, but watch the first long one carefully.
 
-## 14. Channels, and the drawings map, clay and toon
+## 14. Channels, and the drawings map, paint, clay and toon
 
 ### The box of a channel
 
@@ -436,7 +437,8 @@ docs/           this guide, the plan, work for later, history
 |---|---|
 | `channel.json` | name, drawing style, usual kind of story (`story`, for example `suspense`), picture settings, story-teller, voices, how words are spoken, blocked words, music, background |
 | `people/*.json` | people of the channel: clothes, colours, hair, height, voice, job |
-| `places/*.json` | one file for a place: rooms, doors, things, lamps, spots with names, crowds, background sounds |
+| `places/*.json` | one file for a place: rooms, doors, things, lamps, spots with names, crowds, background sounds (map, clay, toon) |
+| `paint/*.ts` | the same for a painted channel: one file paints one place |
 | `pieces/*.ts` | things and clue pictures, drawn by code |
 | `samples/*.png` | pictures of all this. Made again with `studio samples <channel>` |
 
@@ -464,16 +466,53 @@ library/map/
 
 **Speed on the home laptop** (4 cores, 8 GB): light and crowds are calculated once for each shot and kept in `cache/light`, then a frame takes about 0.05 to 0.2 seconds. Memory is about 0.5 GB for each of the 3 drawing processes.
 
+### Near scenes: map and painted places in one film
+
+A film of the map channel can have both kinds of pictures. A scene whose `place.type` is a painted place of the box (`box/paint/<place>.ts`) is drawn near, at eye level, by the painted drawing. Every other scene is the map. The script says nothing else.
+
+- `src/near.ts` cuts the film into two smaller films, one for each drawing, and puts the pictures together again. The camera dives for half a second when the drawing changes. Write `"transition": "cut"` in a shot if you do not want the dive.
+- Captions and the end card always look like those of the map.
+- A person needs a second look for near scenes: `"paint": { "look": { … } }` in `box/people/*.json`.
+- A painted place can say how dark its edges are (`gloom`, 1 = horror, 0.45 = a feast) and that it has its own seats (`seats: true`).
+- How to write them: `../.claude/skills/raaz-ka-naksha/references/near-scenes.md`. Example: `videos/raaz-ka-naksha/bhola-ka-jhooth`.
+
+### The painted drawing
+
+Pictures as from a picture book: every place is painted in five to eight layers, people are drawn with ink lines and colour, and one lamp gives the light. The horror channel `mitti-ke-putle` uses it since the user's yes of 30 December 2026. No AI, no graphics card, no outside pictures.
+
+- **People move like people.** Their joints come from recordings of real people (`engine/assets/moves/`, with `SOURCE.md` for origin and thanks). The code draws head, clothes, hands and faces round these joints, so one recording fits every person. Hands reach for what they hold, feet stand still on the ground while the body goes on, hair, scarf and lamp come to rest later.
+- **Light.** Everything is painted in the colours of the day. A small picture of light (the hour, the lamps, the moon on people without a lamp) is laid over it. The lamp throws the shadow of a person on the wall.
+- **Depth.** Far layers slide slowly, near ones fast. Fog, dust, rain and leaves lie between them.
+- **A scene goes on** from shot to shot: people stay where they walked to, doors stay open, what fell lies there.
+- **Two special rules in `studio check`:** somebody does something while we hear a line, and no picture stands still for more than 2 seconds. After `preview` and `final` the check "living picture" measures the finished film.
+- **How to write it:** `../.claude/skills/mitti-ke-putle/references/shots-and-light.md`. **How to paint a new place, thing, person or movement:** `look-and-drawing.md` next to it. All actions with help: `studio show actions --channel mitti-ke-putle`. All of them in one script: `references/every-move.json` there.
+
+```
+library/paint/
+  kit.ts        shapes, ink lines, brush strokes     walls.ts   plaster, boards, tiles, sky, trees, ground
+  moves.ts      reads the recordings, steps          import-move.ts  brings a new recording into the engine
+  acts.ts       what people do: recording and hands  swing.ts   what hangs and swings
+  people.ts     bodies, clothes, hands, shoes        head.ts    heads, hair, beards, faces
+  pen.ts        the pen, moods, colours of skin      doll.ts    a person as a small clay doll
+  things.ts     lamp, stick, cup, letter, brush ...  place.ts   what a painted place is; keeps its sheets
+  scene.ts      who does what and when, the camera   view.ts    from metres to the picture
+  stage.ts      layers, light, shadows, fog, dust    title.ts   the title that a brush paints
+  sound.ts      sounds that come from the scene      check.ts   looks for mistakes
+  samples.ts    the sample pictures                  help.ts    the lists of "studio show"
+```
+
+**Speed on the office PC** (i5-6500, 4 cores, 24 GB, no graphics card), measured on 30 December 2026 with 3 drawing processes: a small preview needs about 2 minutes for one minute of film, the full size (`--large` or `final`) 10 to 11 minutes. A 10-minute film in full size is about 1 hour 50 minutes (calculated). `engine/tmp/paint` holds the painted sheets and may be deleted at any time.
+
 ### The clay drawing
 
-A small town made by hand, seen from inside at the height of our own eyes, by the light of one lamp. It is real 3D, calculated by our own code: no Blender, no graphics card, no AI picture. The horror channel `mitti-ke-putle` uses it.
+A small town made by hand, seen from inside at the height of our own eyes, by the light of one lamp. It is real 3D, calculated by our own code: no Blender, no graphics card, no AI picture. **The first look of the horror channel. The user chose the painted look instead (30 December 2026).** The old sample `kori-mitti` still opens in it (`"drawing": "clay"`, and `"older": ["clay"]` in the box), and the toon drawing stands on the same code.
 
 - **Light.** Lamps throw real shadows, corners are darker, fog hangs in the air, near and far are soft as through a lens. A lantern in a hand is a real lamp. The camera finds the right brightness by itself, so that a face is never lost.
 - **People** are one piece of clay with bones inside. They move twelve times a second, as in a stop-motion film, and the camera moves smoothly. They walk around things, open doors, sit, talk with moving lips and show their feeling in the face.
 - **Paint.** A hand or a whole person can lose the paint (`bare`, `become`). The dead are bare grey clay.
 - **A scene goes on** from shot to shot, as on the map. `studio check` finds names that do not exist, a way that is blocked, a speaker whose face is outside of the picture, walks and cards that need more time than the shot has.
 - **A draft without voice is 6 dB lower** than a film with voice, or the quiet parts would come out much too loud.
-- **How to write it:** `../.claude/skills/mitti-ke-putle/references/shots-and-light.md`. All actions with help: `studio show actions --channel mitti-ke-putle`. All of them in one script: `references/every-move.json` there.
+- All actions in one script: `../.claude/skills/mitti-ke-putle/references/every-move-clay.json`.
 
 ```
 library/clay/

@@ -35,6 +35,11 @@ test('it finds the channels and videos in the folders', async () => {
   const { data } = await ask('GET', '/api/videos'); assert.deepEqual(data.map((v: any) => v._id).sort(), ['my-stories/first-film', 'other-channel/second']); const v = data.find((x: any) => x._id === 'my-stories/first-film'); assert.equal(v.title, 'पहली कहानी'); assert.equal(v.has.script, true);
   assert.equal((await ask('GET', '/api/channels')).data.length, 2);
 });
+test('it shows the places that the engine can draw now: painted ones, not the old ones', async () => {
+  const box = '.claude/skills/my-stories/box', ask1 = async () => (await ask('GET', '/api/channels/my-stories/box')).data.places; put(`${box}/places/well.json`, JSON.stringify({ id: 'well', name: 'Old well' })); put(`${box}/paint/lane.ts`, "import x from 'y';\nconst lane: PaintPlace = {\n  name: 'पुरानी गली', note: 'a lane',\n};\n"); put(`${box}/paint/window.ts`, 'export const window = 1;');
+  put(`${box}/channel.json`, JSON.stringify({ name: 'My stories', drawing: 'paint' })); assert.deepEqual(await ask1(), [{ id: 'lane', name: 'पुरानी गली' }]);
+  put(`${box}/channel.json`, JSON.stringify({ name: 'My stories', drawing: 'clay' })); assert.deepEqual(await ask1(), [{ id: 'well', name: 'Old well' }]); fs.rmSync(path.join(DIR, '.claude'), { recursive: true });
+});
 test('other websites and other computers cannot use it', async () => {
   assert.equal((await fetch(`${AT}/api/ideas`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{"title":"x","channel":"my-stories"}' })).status, 403);
   assert.equal((await ask('GET', '/api/videos', undefined, { origin: 'https://example.com' })).status, 403);

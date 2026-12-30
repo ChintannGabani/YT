@@ -7,6 +7,8 @@ description: Makes videos for the user's Hindi mystery channel "Raaz Ka Naksha" 
 
 Every video is one case. The place stands as a small lit model on the desk of a detective. We see who was where, the lamps go out, somebody is gone. The viewer gets every clue, then Master ji shows on the map what really happened.
 
+Since 30 December 2026 a film has two kinds of pictures: the **map** (where was everybody?) and **near scenes** (faces, hands, lies, in painted places). The camera dives from one to the other. Every new film uses both.
+
 The promise to the viewer: **हर नक्शे में छुपा है एक राज़।** The answer is always on the map, and it was always possible to find it.
 
 The engine (`engine/`) is common for all channels. Everything that makes this channel look and sound like itself is in `box/` next to this file. Nothing is an AI picture: people, things and light are drawn by code.
@@ -20,7 +22,8 @@ The engine (`engine/`) is common for all channels. Everything that makes this ch
 | Job | Read |
 |---|---|
 | New case, hook, clues, the answer, titles | [references/case-writing.md](references/case-writing.md) |
-| `film.json`, camera, walking, cards, marks | [references/map-and-shots.md](references/map-and-shots.md) |
+| **Near scenes: people at eye level in painted places, and when to use them** | [references/near-scenes.md](references/near-scenes.md) |
+| `film.json`, camera, walking, cards, marks on the map | [references/map-and-shots.md](references/map-and-shots.md) |
 | Every action once, spelled right | [references/every-move.json](references/every-move.json) |
 | New place, person, thing, clue picture; light; "looks bad" | [references/look-and-drawing.md](references/look-and-drawing.md) |
 | Narration, voices, a new voice tool, sounds, music | [references/voice-and-sound.md](references/voice-and-sound.md) |
@@ -47,7 +50,8 @@ Look at real frames and ask, shot by shot:
 - Do I know in one second **where** I am and **whom** to look at? If not: nearer, or a tag, a spot, less crowd.
 - Is there a **light idea**? Night with warm windows, a power cut with only the fire, one lamp in a dark room. Flat light everywhere is the boring version.
 - Does something **move for a reason** in every shot: a person, a door, a trail, a card, the camera?
-- Is the speaker near enough that we see the mouth? Size `person` or `group`.
+- Is the speaker near enough that we see the mouth? On the map size `person` or `group`, better a near scene.
+- Has every line an act, a mood and a look?
 - Does a card or the caption lie on the thing that matters? Move the card to the other side.
 - Three shots with the same camera size in a row? Change one: wide, then close.
 - Would a stranger stop scrolling at the first picture?

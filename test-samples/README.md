@@ -25,17 +25,54 @@ Everything in this folder goes to GitHub, and the repo is public. A single file 
 
 The results are in [engine/docs/RND.md](../engine/docs/RND.md), section 4b.
 
-## Look of the horror channel, 29 December 2026
+## Look of Raaz Ka Naksha with near scenes, 30 December 2026
+
+**It waits for the user's yes.** Pictures, light and music are made by our own code, some sounds are public domain recordings (`engine/assets/sounds/`). No voice yet: the words stand below.
 
 | What | How to use it |
 |---|---|
-| `horror-look/kori-mitti.mp4` | 30 seconds of the clay look for the second channel (`mitti-ke-putle`), in small preview size and **without voice**. Pictures, light and music are made by our own code, some sounds are public domain recordings (`engine/assets/sounds/`). It waits for the user's yes. To make it again: `studio preview kori-mitti --draft` |
+| `raaz-look/bhola-ka-jhooth.mp4` | 1 minute 20 seconds, a full small mystery: stage, power cut, map, gate, camera picture, sandal. No voice yet, only words. To make it again: `studio preview raaz-ka-naksha/bhola-ka-jhooth --draft --large` |
+| `raaz-look/map-and-near.mp4` | 24 seconds: the wedding map, the camera dives to the gate, Pihu and Bhola talk at eye level, back to the map. To make it again: `studio preview raaz-ka-naksha/look-test --draft --large` |
+
+## Look of the horror channel, 30 December 2026
+
+**The user said yes to the painted look on 30 December 2026.** Pictures, light and music are made by our own code, some sounds are public domain recordings (`engine/assets/sounds/`). No voice yet: the words stand below.
+
+| What | How to use it |
+|---|---|
+| `horror-look/kori-mitti-painted.mp4` | **Watch this one.** 35 seconds of the painted look for the channel `mitti-ke-putle`, made by the engine itself in full size. To make it again: `studio preview mitti-ke-putle/kori-mitti-paint --draft --large` |
+| `horror-look/kori-mitti.mp4` | The first look of 29 December (clay, small size), the same story. Only for comparing. To make it again: `studio preview mitti-ke-putle/kori-mitti --draft` |
 
 ## Look of the what-if channel, 29 December 2026
 
 | What | How to use it |
 |---|---|
 | `what-if-look/pehla-cup.mp4` | 47 seconds of the cartoon look for the third channel (`kal-subah-se`), in small preview size and **without voice**. Pictures, light and music are made by our own code, some sounds are public domain recordings (`engine/assets/sounds/`). It waits for the user's yes. To make it again: `studio preview pehla-cup --draft` |
+
+## Code look, 30 December 2026
+
+**Every picture is drawn by our own code: no AI video, no AI pictures, ₹0.** The people move like real people, because the code follows recordings of a real person.
+
+| What | How to use it |
+|---|---|
+| `code-look/before-and-now.mp4` | 23 seconds with sound: first the old horror scene, then the same moment in the new way. **The user said yes to this look for the horror channel** (30 December 2026). The engine draws it now: see `horror-look/` |
+| `code-look/watchman.mp4` | The new scene alone, 16 seconds |
+| `code-look/source/` | The code of the test and the three recordings, with its own README |
+
+Why the old pictures look bad, numbers and next steps: [engine/docs/RND.md](../engine/docs/RND.md), section 6g.
+
+## Free AI look, 30 December 2026: rejected
+
+**The user said no on 30 December: no AI video, free or paid.** The clips stay only because the chat of that day links to them.
+
+**The new pictures and movements are made by AI models** (Z-Image-Turbo and Wan 2.2, both Apache 2.0), free on Hugging Face. No sound.
+
+| What | How to use it |
+|---|---|
+| `free-ai-look/before-and-now.mp4` | 13 seconds: left our old drawing, right the free AI test, for all three channels. Rejected |
+| `free-ai-look/mitti-potter.mp4`, `raaz-guard.mp4`, `subah-girl.mp4` | The three new clips alone |
+
+How it was made, and what it costs in time: [engine/docs/RND.md](../engine/docs/RND.md), section 6f.
 
 ## Older clips
 

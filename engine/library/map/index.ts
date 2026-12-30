@@ -40,9 +40,20 @@ export class MapRenderer {
   private words(M: Ctx, p: ShotPlan, t: number) {
     const { film, tl, hud } = this, { shot } = p, T = shot.start + t; hud.draw(M, p.huds, t);
     if (shot.title && t < shot.title.seconds) { M.save(); resetCtx(M); const k = 0.5 * smooth(t / 0.4) * smooth((shot.title.seconds - t) / 0.4); M.fillStyle = `rgba(7,6,14,${k})`; M.fillRect(0, 0, this.W, this.H); hud.title(M, film.spec.title, film.spec.subtitle, t, shot.title.seconds, film.spec.episode, shot.title.y !== undefined ? shot.title.y * (tl.format === 'short' ? 1920 : 1080) : undefined); M.restore(); }
-    if (shot.endCard && film.spec.endCard && t > shot.dur - shot.endCard) hud.end(M, film.spec.endCard.text, film.spec.endCard.sub, t - (shot.dur - shot.endCard), shot.endCard);
+    this.end(M, shot, t);
     // somebody who speaks but does not stand on the map is seen in a round window
     for (const l of shot.lines) { const q = film.people[l.who], on = p.people.some(z => z.id === l.who); if (!q || on || l.spec.portrait === false || (l.who === 'narrator' && !l.spec.portrait) || T < l.start - 0.25 || T > l.end + 0.35) continue; const m = this.mouth(l, T - l.start); hud.portrait(M, q.look, q.name, T - l.start + 0.25, l.end + 0.35 - T, T, T >= l.start && T < l.end ? m.open : 0, (l.spec.mood ?? 'calm') as 'calm'); }
-    const caps = { ...film.settings.captions, ...(film.spec.captions ?? {}) }; if (caps.burn && shot.spec.captions !== false) for (const l of shot.lines) if (T >= l.start && T < l.end + 0.25) { const next = shot.lines[shot.lines.indexOf(l) + 1]; if (!next || T < next.start) hud.caption(M, tl.format, caps, l, T - l.start); }
+    this.captions(M, shot, T);
+  }
+  /** The card at the end of the film. Near scenes use it too (src/near.ts). */
+  end(M: Ctx, shot: TimedShot, t: number) {
+    const card = this.film.spec.endCard,
+      from = shot.dur - (shot.endCard ?? 0);
+    if (card && shot.endCard && t > from) this.hud.end(M, card.text, card.sub, t - from, shot.endCard);
+  }
+  /** The words of the line that is spoken at second T of the film. Near scenes use them too (src/near.ts). */
+  captions(M: Ctx, shot: TimedShot, T: number) {
+    const { film, tl, hud } = this, caps = { ...film.settings.captions, ...(film.spec.captions ?? {}) }; if (!caps.burn || shot.spec.captions === false) return;
+    for (const l of shot.lines) if (T >= l.start && T < l.end + 0.25) { const next = shot.lines[shot.lines.indexOf(l) + 1]; if (!next || T < next.start) hud.caption(M, tl.format, caps, l, T - l.start); }
   }
 }

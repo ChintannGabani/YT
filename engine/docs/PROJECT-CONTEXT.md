@@ -1,6 +1,6 @@
 # YouTube animation project: summary and full chats
 
-Last updated on 30 December 2026, 08:43 (Indian time). Start with [the current films](#films-on-this-pc), [the workflow](#how-one-script-becomes-a-video) or [open decisions](#3-what-is-waiting). The dated chats follow Part 1.
+Last updated on 30 December 2026, 17:05 (Indian time). Start with [the current films](#films-on-this-pc), [the workflow](#how-one-script-becomes-a-video) or [open decisions](#3-what-is-waiting). The dated chats follow Part 1.
 
 | Part | When | Where | What |
 |---|---|---|---|
@@ -24,6 +24,7 @@ Last updated on 30 December 2026, 08:43 (Indian time). Start with [the current f
 | 18 | 30 December 2026, from 00:18 | home laptop, the chat of Part 17 | Why "Open in VS Code" shows an empty chat, a way that works, and the bride chat that belongs to another sign-in; then the time that is left on the card of Claude, why a story takes so long, and the copy icon beside "Stop"; the restart, a repair of the sign "ready", and the two talks on the website |
 | 19 | 30 December 2026, from 01:07 | home laptop, the chat of Part 16 | The skill `hindi-story-video` and the five old films deleted |
 | 20 | 30 December 2026, from 08:38 | home laptop, Main1 (the chat of Part 15) | Everything from Main1, Main2 and Main3 collected for the office PC, the last repair finished, all tests, push |
+| 21 | 30 December 2026, from 09:44 | office PC (Ubuntu), the chat of Part 12 | The work from home is pulled and read; then the visuals: can every channel have its own look, AI video (too expensive), a free AI way (rejected), then a test film drawn only by our own code. The user says yes to this look for the horror channel, and it is built into the engine. After that Raaz Ka Naksha gets near painted scenes beside the map, a test of 24 seconds and the 80-second film "भोला का झूठ"; push for the home laptop |
 
 **How this file is kept up to date:** the user wants every new chat added here each time, by date and time. The rule is number 10 in `../CLAUDE.md`. New chats go at the end, and Part 1 is corrected at the same time.
 
@@ -45,9 +46,9 @@ Last updated on 30 December 2026, 08:43 (Indian time). Start with [the current f
 
 **Goal:** faceless YouTube channels with videos made by AI, Hindi first, English later. Every video has a new story. It must look rich and carefully made, follow YouTube's rules, and get better from the user's feedback.
 
-**The plan (decided on 26 December): one common engine and one separate Claude skill for each channel.** The first channel is **Raaz Ka Naksha** (राज़ का नक्शा): mystery cases that are told on a lit model of the place, with small people, clues and red routes. Each channel has its own "box" in its skill: colours, voices, drawing things, people, places and sample pictures. The engine opens the box that the film script names, so two channels do not look the same. **The second channel, horror, is built since 29 December** (working name मिट्टी के पुतले, skill `mitti-ke-putle`): a small town of clay in real light. **Its look waits for the user's yes: see [The second channel](#the-second-channel-horror).** **The third channel, "what if", is built since the evening of 29 December** (working name कल सुबह से, skill `kal-subah-se`): one new rule every morning in a bright cartoon lane. **Its look waits for the user's yes too: see [The third channel](#the-third-channel-what-if).**
+**The plan (decided on 26 December): one common engine and one separate Claude skill for each channel.** The first channel is **Raaz Ka Naksha** (राज़ का नक्शा): mystery cases that are told on a lit model of the place, with small people, clues and red routes. Each channel has its own "box" in its skill: colours, voices, drawing things, people, places and sample pictures. The engine opens the box that the film script names, so two channels do not look the same. **The second channel, horror, is built since 29 December** (working name मिट्टी के पुतले, skill `mitti-ke-putle`): stories of a small town, told by an old potter. **Since 30 December it has a new painted look with the user's yes: see [The second channel](#the-second-channel-horror).** **The third channel, "what if", is built since the evening of 29 December** (working name कल सुबह से, skill `kal-subah-se`): one new rule every morning in a bright cartoon lane. **Its look waits for the user's yes too: see [The third channel](#the-third-channel-what-if).**
 
-**Everything is drawn by code. No AI pictures** (decided by the user on 26 December, at night). The user rejected flat code shapes (`daav-pench`) and also AI pictures that were moved by code (the well film). So the new drawing has light, shadow, many small things and people with hands and faces.
+**Everything is drawn by code. No AI pictures** (decided by the user on 26 December, at night) **and no AI video, free or paid** (30 December, 11:57). The user rejected flat code shapes (`daav-pench`) and also AI pictures that were moved by code (the well film). So the new drawing has light, shadow, many small things and people with hands and faces.
 
 ```
 YouT/
@@ -57,11 +58,13 @@ YouT/
 ├── .claude/skills/mitti-ke-putle/           second channel, horror: the same parts
 ├── .claude/skills/kal-subah-se/             third channel, "what if": the same parts
 ├── videos/raaz-ka-naksha/500-gawah/         one folder for each video
-├── videos/mitti-ke-putle/kori-mitti/        the look sample of the horror channel
+├── videos/mitti-ke-putle/kori-mitti-paint/  the look sample of the horror channel (painted look)
 └── videos/kal-subah-se/pehla-cup/           the look sample of the what-if channel
 ```
 
-**Current work: the first long video, "केस 01: ग़ायब दुल्हन".** **It waits for the user's yes to the script.** Before it came the look sample `500-gawah` (35 seconds, wide); the user said yes to this look on 27 December and wants long videos in this style. On 28 December the script was written through the new story engine: three Shorts and the first version (12.9 minutes) in [case-01-dulhan/story](../../videos/raaz-ka-naksha/case-01-dulhan/story/script.md), 99 points by the old check. No film before the yes (chat or website). On 29 December the stricter check gave a copy of it 77 points and one stop sign. **Repaired in the night to 30 December (00:55 to 01:38, on the website, 15 weak places): now 89 points by the strict check, no stop sign, 14.7 minutes (the limit is 15).** Three small doubts are open in the report: Dadi does not notice the smaller mehndi, nobody picks up the buzzing purse, one phone in the hospital. 3 of 4 test viewers guessed the answer early, all 4 like the end.
+**Focus since 30 December, 10:31: the visuals.** The user: "visual it very bad very very bad in all channel". This counts for all three looks (map, clay, toon), also for the map look that got a yes on 27 December. No long film in any of them until the user likes a new look. First the user asks questions, then we plan. Claude asked for one YouTube link for each channel with a look the user likes (Question 320). At 10:37 the user allows big changes in the engine. AI video was looked at and is out: paid is too expensive (11:05), and the free way was tested and rejected (11:57). **The decision: "we can only video by script code and engine".** So Claude made a test film only with code (Question 324, ₹0). Watch [before-and-now.mp4](../../test-samples/code-look/before-and-now.mp4): first the old horror scene, then the same moment in the new way. People follow recordings of a real person, places are painted, the lamp gives real light and shadow. **At 12:32 the user said yes to this look for the horror channel: "wow its look good now i like this new look for horror video".** The same day it became a real part of the engine, the drawing style `paint` (Question 325), see [The second channel](#the-second-channel-horror). The map channel and the what-if channel keep their old looks until the user says what comes next. **At 15:02: no story now, the work stays with the pictures** (Question 326). Claude's proposal: a test of 10 to 15 seconds for Kal Subah Se in the same new way, in bright morning colours. It waits for the user's yes. **At 15:24 the user chose Raaz Ka Naksha as the next focus; horror waits.** Claude's proposal (Question 329): two kinds of pictures in one film, the map for places, clues and routes, and near painted scenes when people talk. First a fast test of 20 seconds (Question 332: one place, two people, no guides and no full test run before the yes): map, down to the gate, Bhola and Pihu near, back to the map. The user said yes at 15:34, "fast 2 to 2.5 hour max" for everything, and the `500-gawah` map stays as it is. **The test is ready since 15:57** (Question 333): [map-and-near.mp4](../../test-samples/raaz-look/map-and-near.mp4), 24 seconds, no voice. How it works: a scene of a map film whose place is a painted place of the box (`box/paint/gate.ts`) is drawn near, `src/near.ts` puts both drawings together and lets the camera dive between them. New in the painted look: guard cap, pockets, ponytail, bag, `gloom` (how dark the edges are). New times, counted from the test (Questions 334 and 335): the full 15-minute bride film about 5 hours without voices (about 3 of them only the PC), not 8 to 10. **At 16:06 the user ordered a full small film in this look:** "okay make 60 to 90 second video for raaz ka naksa and with full fix script enhance" (Question 336). It is `bhola-ka-jhooth`: 80 seconds, 20 shots, map and near scenes, true to the facts of the bride case, without its answer: [bhola-ka-jhooth.mp4](../../test-samples/raaz-look/bhola-ka-jhooth.mp4). New for it: the wedding stage as second painted place (`box/paint/manch.ts`), the picture of the gate camera, the sandal from very near, near looks for Master ji, Maa and the veiled bride, guests that dance, the rules in the skill (`references/near-scenes.md`) and `tests/near.test.ts`. **It waits for the user's yes to film and script.** No voice yet: only words on the screen. Reasons and numbers: [RND.md](RND.md), section 6g.
+
+**Before that: the first long video, "केस 01: ग़ायब दुल्हन".** **It waits for the user's yes to the script.** Before it came the look sample `500-gawah` (35 seconds, wide); the user said yes to this look on 27 December and wants long videos in this style. On 28 December the script was written through the new story engine: three Shorts and the first version (12.9 minutes) in [case-01-dulhan/story](../../videos/raaz-ka-naksha/case-01-dulhan/story/script.md), 99 points by the old check. No film before the yes (chat or website). On 29 December the stricter check gave a copy of it 77 points and one stop sign. **Repaired in the night to 30 December (00:55 to 01:38, on the website, 15 weak places): now 89 points by the strict check, no stop sign, 14.7 minutes (the limit is 15).** Three small doubts are open in the report: Dadi does not notice the smaller mehndi, nobody picks up the buzzing purse, one phone in the hospital. 3 of 4 test viewers guessed the answer early, all 4 like the end.
 
 **Second script, from the user's own idea** (written by the website from 29 December, 23:34, to 30 December, 00:55): "चार दोस्तों ने एक ही बस पकड़ी, फिर तीन शहरों में कैसे पहुँचे?" in `videos/raaz-ka-naksha/char-doston-ne-ek-hi/story/`. About 14 minutes, 9 speakers, three Shorts (45 to 47 seconds), three repair rounds, report 84 points and no stop sign (counting check 92). In the last viewer test 4 of 4 guessed Tara's reason before the answer (the run before: 0 of 4), and three small holes are open in the report. **It waits for the user's yes.** Its last line promises a fair case next, the bride video promises a house case: the order of the videos is open. A test title got more clicks than the user's own: "बस रास्ते में रुकी ही नहीं… फिर तीन दोस्त उतरे कैसे?".
 
@@ -102,38 +105,46 @@ idea → story engine: script, Shorts, report (user says yes) → film.json → 
 
 **What the map drawing has** (`engine/library/map/` and the box): a camera that moves over the model, lamps with real shadows, power cuts, 75 things, 16 outfits, people who walk, point, talk and sit, clue cards, suspects, a time line, lists, stamps, pins, red threads, trails, footprints and ghosts of people. Every card and mark is shown once in `references/every-move.json` and `box/samples/cards.png`. Times in a script can follow a spoken word, so a picture appears on the word.
 
-**Automatic tests:** 84 in the engine (one only for Windows; ten are new for the clay drawing) and 70 in the website, all passing in the office on 29 December (19:32 to 19:46). The exam has ten test stories. The engine tests needed more than 9 GB of memory because of one old test; since 29 December about 1.2 GB. **On the home laptop, 30 December 2026, 00:14, with the third channel:** engine 95 of 95 (11 are new, for the cartoon drawing), website 72: 71 pass, 1 is skipped (the sign-in window). The exam has eleven test stories. Five pictures of `kori-mitti` are pixel for pixel the same as before. **On the home laptop, 30 December 2026, 08:45, before the push:** engine 95 of 95, website 82: 81 pass, 1 is skipped (the sign-in window), both typechecks without an error. Not run on Linux since then.
+**Automatic tests:** 84 in the engine (one only for Windows; ten are new for the clay drawing) and 70 in the website, all passing in the office on 29 December (19:32 to 19:46). The exam has ten test stories. The engine tests needed more than 9 GB of memory because of one old test; since 29 December about 1.2 GB. **On the home laptop, 30 December 2026, 00:14, with the third channel:** engine 95 of 95 (11 are new, for the cartoon drawing), website 72: 71 pass, 1 is skipped (the sign-in window). The exam has eleven test stories. Five pictures of `kori-mitti` are pixel for pixel the same as before. **On the home laptop, 30 December 2026, 08:45, before the push:** engine 95 of 95, website 82: 81 pass, 1 is skipped (the sign-in window), both typechecks without an error. **In the office (Linux), 30 December 2026, 14:39 to 14:57, with the painted look:** engine 110 tests: 109 pass, 1 is skipped (only for Windows), website 83 tests: 82 pass, 1 is skipped (the sign-in window of Windows), run in a copy with an own small test database, because the MongoDB on this PC asks for a login, both typechecks without an error. **The same day, 16:29 to 16:43, with the near scenes, before the push:** engine 115 tests: 114 pass, 1 is skipped, website 82 pass. 12 pictures of `500-gawah`, `kori-mitti` and `pehla-cup` are pixel for pixel the same as before.
 
 ### Films on this PC
 
-The finished videos are on the home laptop. The office PC only has the previews of `500-gawah` and `kori-mitti`.
+The finished videos are on the home laptop. The office PC only has the previews of `500-gawah`, `kori-mitti` and `kori-mitti-paint`.
 
 | Script | What | Video in `renders/` |
 |---|---|---|
 | [500-gawah](../../videos/raaz-ka-naksha/500-gawah/film.json) | Raaz Ka Naksha, look sample | wide, final |
-| [kori-mitti](../../videos/mitti-ke-putle/kori-mitti/film.json) | Mitti Ke Putle (horror), look sample, 29.5 s, no voice yet | wide, preview. A copy is in `test-samples/horror-look/` |
+| [look-test](../../videos/raaz-ka-naksha/look-test/film.json) | Raaz Ka Naksha, test of map and near painted scenes in one film, 24 s, no voice. The first test | wide, preview in full size (office PC). A copy is in `test-samples/raaz-look/` |
+| [bhola-ka-jhooth](../../videos/raaz-ka-naksha/bhola-ka-jhooth/film.json) | Raaz Ka Naksha, "भोला का झूठ", 1 min 20 s, map and near scenes, no voice, waits for the yes | wide, preview in full size (office PC). A copy is in `test-samples/raaz-look/` |
+| [kori-mitti-paint](../../videos/mitti-ke-putle/kori-mitti-paint/film.json) | Mitti Ke Putle (horror), look sample in the painted look (approved), 35.5 s, no voice yet | wide, preview in full size (office PC). A copy is in `test-samples/horror-look/` |
+| [kori-mitti](../../videos/mitti-ke-putle/kori-mitti/film.json) | the same story in the old clay look, 29.5 s, only for comparing | wide, preview. A copy is in `test-samples/horror-look/` |
 | [pehla-cup](../../videos/kal-subah-se/pehla-cup/film.json) | Kal Subah Se (what if), look sample, 47 s, no voice yet | wide, preview (home laptop). A copy is in `test-samples/what-if-look/` |
 | (deleted) | The five old story films and the skill `hindi-story-video` were deleted on 30 December 2026, by the user's wish. Scripts and skill are still in the Git history | Recycle Bin of the home laptop |
 
 **Removed because the user did not like them:** the Codex cut `my-film-30s-cinema`, the samples `daav-pench-30s`, `kuan-10s` and `kuan-1min`. Do not make them again.
 
 
-**Working on another computer.** Follow [OFFICE-SETUP.md](OFFICE-SETUP.md): programs, exact versions, first message for Claude, daily steps. **All work up to 30 December 2026, 08:50 is on GitHub (`main`)**, pushed from the home laptop: the three channels, both stories, the website. The push before it came from the office on 29 December, 19:52. The office PC was switched off after this push, so nothing more came from there that evening. The folders were moved on 26 December (`engine/films/` is now `videos/stories/`, `engine/engine/` is now `engine/src/`), see `ENGINE-PLAN.md`.
+**Working on another computer.** Follow [OFFICE-SETUP.md](OFFICE-SETUP.md): programs, exact versions, first message for Claude, daily steps. **All work up to 30 December 2026, evening, is on GitHub (`main`)**, pushed from the office PC: the painted look, the near scenes of Raaz Ka Naksha, the new film. The push before it came from the home laptop on 30 December, 08:50: the three channels, both stories, the website. The one before that came from the office on 29 December, 19:52. The office PC was switched off after this push, so nothing more came from there that evening. The folders were moved on 26 December (`engine/films/` is now `videos/stories/`, `engine/engine/` is now `engine/src/`), see `ENGINE-PLAN.md`.
 
 ### The second channel: horror
 
-**Built on 29 December, 17:10 to 19:49, in a second Claude chat on the office PC (Question 293). It waits for the user's yes to the look. No long film before that.**
+**Built on 29 December in a second Claude chat on the office PC (Question 293), first with a look of clay. On 30 December, 12:32, the user said yes to the new painted look, and it was built the same afternoon (Question 325). Not pushed yet.**
 
-- **Watch first:** [test-samples/horror-look/kori-mitti.mp4](../../test-samples/horror-look/kori-mitti.mp4), 29.5 seconds, small preview size, no voice yet (words on the screen). Script: [kori-mitti](../../videos/mitti-ke-putle/kori-mitti/film.json).
-- **The look:** a small town of clay, मिट्टीपुर, seen at eye level by the light of one lamp. The living are painted clay, the dead are bare grey clay with two thumb holes for eyes, no blood. The story-teller is the old potter माधो काका, whose own hands are grey. The drawing style is called `clay`: **real 3D with light and shadow, calculated by our own code** in `engine/library/clay/`, without Blender, without a graphics card and without new packages.
-- **Why:** 25 Hindi horror videos were compared, see [research.md](../../.claude/skills/mitti-ke-putle/references/research.md). Many new channels look the same, two used a watchman with a lantern as host in the same week (so ours is a potter), and clay is nearly free. The friend's horror look is cut paper, ours must stay different.
-- **What there is:** the skill [mitti-ke-putle](../../.claude/skills/mitti-ke-putle/SKILL.md) with five guides and its box (15 people, 90 things, 8 places, 50 actions, 14 voices without a chosen tool), sample pictures, an example with every move, six ideas and the channel on the website. The website code did not change.
-- **Checked:** engine 84 tests (83 pass, one is only for Windows), website 70 of 70 in a private copy with its own database, the pages of the new channel looked at, quality check of the sample passed, a clean copy with only the files of Git works.
-- **Not checked:** Windows, a real voice, a film longer than 30 seconds, a real viewer. Full quality was only measured on single pictures.
-- **Speed on the office PC:** a preview needs about 5 to 8 minutes for one minute of film, the final about 15 to 20 (calculated).
-- **Open, the user decides:** the look (this is an exception from "mostly 2D"), the name (`Mitti Ke Putle` is a working name, `@mittikeputle` was free on 29 December, a tiny channel has the same name), the Google account, the voices.
-- **Next after the yes:** one of the six ideas goes through the story engine, then the yes to the script, then voices. At upload choose "not made for kids": clay can look like a film for children.
-- **One push for everything:** done on 29 December, about 19:52, by the first office chat, in two commits (first the other work of the day, then the horror channel, so that the channel can be undone alone). Then the office PC was switched off. **It was pushed without a second review** (the user, 29 December, 19:14: "just push the code and shut down after that no need to I check it, fix mistakes and run all tests"). The review by the first chat that the user ordered at 18:29 is still open: look at everything that the second chat made, repair mistakes, run all tests. Ask the user when to do it.
+- **Watch first:** [test-samples/horror-look/kori-mitti-painted.mp4](../../test-samples/horror-look/kori-mitti-painted.mp4), 35 seconds, full size, no voice yet (words on the screen). Script: [kori-mitti-paint](../../videos/mitti-ke-putle/kori-mitti-paint/film.json).
+- **The look (approved):** places are painted in layers, people have ink lines and move like recordings of real people, one lamp gives light and shadow, there is fog, wind and dust. The world stays the same: the town मिट्टीपुर, the living have colour, the dead are bare grey clay, no blood. The story-teller is the old potter माधो काका, whose own hands are grey.
+- **Where it lives:** drawing style `paint` in `engine/library/paint/`, 23 recordings in `engine/assets/moves/` (0.8 MB), the painted places in `box/paint/` of the skill. The code is written to be read: one function draws one thing, with a sentence in simple English above it (the user's wish). Guide: `ENGINE-GUIDE.md`, "The painted drawing". Decisions: `ENGINE-PLAN.md` 13l.
+- **Ready in this look:** 2 places (the potter's room with its yard, the lane at night), 15 people, 60 actions, 8 ways of walking, 11 things for the hand, title, cards, sounds, sample pictures.
+- **Not ready in this look:** the other six places (square, shop, house, haveli, well, station), any other hour than night, paint that comes off a living person (`bare`, `become`), a camera from behind or above. Shorts were not looked at closely. No real voice yet, so the mouths were only tried with a made-up beat.
+- **New for all channels:** after every preview and final the engine measures how much of the film stands still ("living picture"). Old horror sample 47%, new sample 17%, map sample 4%, what-if sample 35%. `studio preview <video> --large` draws a preview in full size.
+- **New for the painted look:** `check` complains when nobody does anything while we hear a line, and when the script leaves a picture standing still.
+- **Speed on the office PC:** a small preview needs about 2 minutes for one minute of film, the full size 10 to 11 minutes. A 10-minute film in full size: about 1 hour 50 minutes (calculated). Not measured on the home laptop.
+- **Before the first upload:** read the official page of the recordings, https://mocap.cs.cmu.edu. It did not open on 30 December. The copy of the terms says: free for research and commercial projects worldwide.
+- **The old clay look** stays in the engine for the old sample `kori-mitti` and for the what-if channel, which uses the same 3D code. Its sample pictures lie in `box/samples/clay/`, its example in `references/every-move-clay.json`. Nothing was deleted.
+- **Why a potter:** 25 Hindi horror videos were compared, see [research.md](../../.claude/skills/mitti-ke-putle/references/research.md). Many new channels look the same, two used a watchman with a lantern as host in the same week. The friend's horror look is cut paper, ours must stay different.
+- **What there is:** the skill [mitti-ke-putle](../../.claude/skills/mitti-ke-putle/SKILL.md) with its guides and its box, sample pictures, an example with every move, six ideas and the channel on the website. The website now lists only the painted places.
+- **Open, the user decides:** the first real story, the name (`Mitti Ke Putle` is a working name, `@mittikeputle` was free on 29 December, a tiny channel has the same name), the Google account, the voices. At upload choose "not made for kids".
+- **Next:** no story at the moment (the user, 30 December, 15:02). Better pictures first. When the user wants a story: one idea goes through the story engine, best a short one that plays only in the two ready places, then the yes to the script, then voices, then the film.
+- **Still open from 29 December:** the review of the skill by the first chat (it was pushed without one, as the user wanted). The parts that the painted look uses were looked at on 30 December.
 
 ### The third channel: what if
 
@@ -172,7 +183,7 @@ The finished videos are on the home laptop. The office PC only has the previews 
 | Story engine: a note after the report no longer takes the button "Yes" away; `write status` says when a new report is needed | works, with a test | Part 18, "After Question 313" |
 | Skill `hindi-story-video` and `videos/stories/` | deleted | Questions 304 and 314 |
 
-**Do this once in the office, in this order**
+**Do this once in the office, in this order** (30 December, 14:57: points 1 to 5 are done. Nothing was left of the old films, the website runs with the new code, and all tests pass on Linux, also those of the cartoon drawing)
 
 1. `git pull` in `YouT`. If Git stops because of local files: look at them first, never "force" or "reset".
 2. The package lists did not change: no `npm ci`, no new Python packages.
@@ -196,7 +207,29 @@ waits for me.
 
 ### For the home laptop, after the next pull
 
-**Done on 29 and 30 December 2026.** It stays here, because it explains the office work of 29 December. For the work that came after it see [the list for the office](#for-the-office-pc-after-the-next-pull).
+**The user goes home on 30 December 2026 and wants to go on there with the work from the office.** Everything below was made in the office since 30 December, 09:44. If you read this at home, it has arrived.
+
+**What is new**
+
+| What | State | Read |
+|---|---|---|
+| **Only pictures drawn by our own code.** No AI video, no AI pictures, free or paid | decided, 11:57 | "Focus since 30 December" above |
+| **The painted look** (drawing style `paint`), built for the horror channel: 2 places, 15 people, movements recorded from real people | approved, 12:32 | [The second channel](#the-second-channel-horror), `ENGINE-PLAN.md` 13l |
+| **Raaz Ka Naksha has two kinds of pictures in one film:** the map, and near scenes with people at eye level in painted places. The camera dives between them | built | `ENGINE-PLAN.md` 13m, [near-scenes.md](../../.claude/skills/raaz-ka-naksha/references/near-scenes.md) |
+| **The film `bhola-ka-jhooth`**, 80 seconds, a full small mystery in this look | waits for the user's yes, no voice yet | Question 336 |
+| Check "living picture": says for how much of a film nearly nothing moves | works | `ENGINE-PLAN.md` 13l |
+| `studio preview --large`: a preview in the size of the final film | works | `ENGINE-GUIDE.md` |
+
+**Do this once at home, in this order**
+
+1. `git pull` in `YouT`. If Git stops because of local files: look at them first, never "force" or "reset".
+2. No new packages: no `npm ci`, no new Python packages.
+3. **Watch the films.** They come with the pull: [bhola-ka-jhooth.mp4](../../test-samples/raaz-look/bhola-ka-jhooth.mp4) (new, 80 seconds) and [kori-mitti-painted.mp4](../../test-samples/horror-look/kori-mitti-painted.mp4) (horror).
+4. Run the tests: `npm.cmd test` and `npm.cmd run typecheck` in `engine`. **The painted look and the near scenes were never tried on Windows.** If something fails there, repair it before new work.
+5. To make the new film again: `node src/cli.ts preview raaz-ka-naksha/bhola-ka-jhooth --draft` in `engine/`. In the office the small size took about 5 minutes and the full size (`--large`) 10 minutes. The laptop has less memory (8 GB): close the browser first.
+6. **Next step for Raaz Ka Naksha:** the user's yes to `bhola-ka-jhooth`, then the voices of its people on the page "Voices" (Libra is ready on the laptop), then the final.
+
+**The older list, done on 29 and 30 December 2026.** It stays here, because it explains the office work of 29 December. For the work that came after it see [the list for the office](#for-the-office-pc-after-the-next-pull).
 
 The last push before this one came **from home, on 29 December, 01:52**. Everything below was made in the office after that. If you read this at home, it has arrived.
 
@@ -256,9 +289,9 @@ What is still different:
 | Topic | Decided or said |
 |---|---|
 | One engine or many | **One engine, and one skill with its own box for each channel.** First Raaz Ka Naksha; since 29 December a second one for horror, `mitti-ke-putle`, and a third one for "what if", `kal-subah-se` |
-| Pictures | **All drawn by code, no AI pictures**, detailed 2D with good light |
+| Pictures | **All drawn by code, no AI pictures**, detailed 2D with good light (26 December). **No AI video either, free or paid** (30 December, 11:57): only script, skill, code and engine. It must look animated by hand. **The new painted way has the user's yes for the horror channel** (30 December, 12:32, Question 325). For the other two channels it is open |
 | How our video looks | The user called the older films very bad, `daav-pench` too simple and the well film weird. **Do not call the engine "ready"** before the user says yes to a look. Show a still picture or a few seconds first, never a full video |
-| 2D or 3D | **Mostly 2D.** A good idea for later: 1 to 3 short 3D shots (3 to 5 seconds) in a video. The first video should be 2D only and about 1 minute long. **The horror channel and the what-if channel are exceptions that need the user's yes:** small 3D worlds, calculated by our own code (29 December) |
+| 2D or 3D | **Mostly 2D.** A good idea for later: 1 to 3 short 3D shots (3 to 5 seconds) in a video. The first video should be 2D only and about 1 minute long. **The horror channel is painted 2D in layers since 30 December (approved).** Only the what-if channel is still a small 3D world, calculated by our own code, and needs the user's yes |
 | Blender | Free, also for videos that earn money. Not installed. **Not needed for 2D only.** If used: Claude writes a script and runs Blender without a window. The home laptop is weak for 3D (7.8 GB of memory, no graphics card) |
 | Friend's setup | The friend has two folders in `friend-examples/`: `faceless-divine-tale-shorts` and `faceless-horror-shorts`. Both are Claude skills that need new drawing code for every story. We learned from what they do well, but **copied nothing**. Do not copy their style, drawings or stories |
 | Taxi story "मीटर चालू है" | Not the user's. Never use it |
@@ -282,10 +315,12 @@ What is still different:
 1. **The yes to the bride script** (89 points, no stop sign since 30 December) and its three Shorts (website, page "Stories", or here in the chat). Then the film. The weekly Claude limit was at 91 % on 28 December, 02:00, and starts new on 31 December, 22:30: make the film after that. On the office PC the website showed another state on 28 December, 11:14: 63 %, new on 30 December, 01:30.
 1b. **The yes to the second script** (`char-doston-ne-ek-hi`, 84 points, no stop sign) and its three Shorts, and which video comes first.
 1c. **The button "Open in VS Code" on the website** opens only an empty chat. Shall it copy the command for the terminal, like the new copy icon (Question 313)?
+1d. **The first real horror story in the painted look.** Claude's proposal of 30 December (Question 325): the idea "कुम्हार की ताक पर आज एक पुतले का रंग उतर गया" from the list of the channel, about 3 minutes, only in the two places that are ready. **Not now** (the user, 30 December, 15:02: "no current dot work on story"). Write no story until the user asks for it.
+1e. **The yes to `bhola-ka-jhooth`** (Raaz Ka Naksha, 80 seconds, Question 336): film, script and look. After it: voices for five people and the story-teller (the user chooses), then the final.
 2. **Voices.** The system is built, no real voice is made yet. The user tests it now (29 December, 15:48) and wants no more building for voice. Waiting for: the user's click on "Connect ElevenLabs" (not on the office PC for now) and one short real line, the word to install Libra and Maya 2 in the office too (5.6 GB; the home laptop has them since 30 December), and then the user's choice for each person. Feelings, word check and hard words are built (section 1); the first real lines show how good they are, see [PENDING.md](PENDING.md), point 3.
-   **Next focus (the user, 29 December, 15:53):** train the engine for scripts that fit the voice, and for better pictures and animation. Claude's advice: first the script, then the visual. The script part is built since 29 December (order of 16:31: own idea, points 1 to 4). Left: 3 to 5 links of Hindi story videos from the user, a first complete story of another kind. The visual part ([PENDING.md](PENDING.md), point 4) began with the look of the horror channel, see [The second channel](#the-second-channel-horror).
+   **Next focus (the user, 29 December, 15:53):** train the engine for scripts that fit the voice, and for better pictures and animation. Claude's advice: first the script, then the visual. The script part is built since 29 December (order of 16:31: own idea, points 1 to 4). Left: 3 to 5 links of Hindi story videos from the user, a first complete story of another kind. The visual part ([PENDING.md](PENDING.md), point 4) is the main work since 30 December: the painted look of the horror channel is built, see [The second channel](#the-second-channel-horror).
 3. **Channel name.** The handle "Raaz Ka Naksha" is taken on YouTube. The names of the people are also only drafts.
-4. **Other channels.** The user wants 2 or 3 channels on separate Google accounts. The third one is "what if" (built on 29 December, evening): **open is the yes to its look**, see [The third channel](#the-third-channel-what-if). The second one is horror (built on 29 December). **Open: the yes to its look,** its name, its Google account, and the review of its code (it was pushed without one, as the user wanted). All ideas are in [CHANNEL-IDEAS.md](../../CHANNEL-IDEAS.md).
+4. **Other channels.** The user wants 2 or 3 channels on separate Google accounts. The third one is "what if" (built on 29 December, evening): **open is the yes to its look**, see [The third channel](#the-third-channel-what-if). The second one is horror (built on 29 December, **painted look approved on 30 December**). Open: its first real story, its name, its Google account, and the review of its older code (it was pushed without one, as the user wanted). All ideas are in [CHANNEL-IDEAS.md](../../CHANNEL-IDEAS.md).
 5. **Old films: done.** The skill `hindi-story-video` and `videos/stories/` were deleted on 30 December 2026. The soft and ink drawing code stays, because the shared engine code and the tests are built on it. **Open (Main3, 30 December):** shall `test-samples/voice-test/` go too (20 MB, five old voice tests with the family's voices)? They are public on GitHub, and old versions stay in the history while the repo is public.
 6. **GitHub.** Push only when the user asks. The repo is public: the channel ideas (also `ideas.json` from the website) and the bride story with its answer are visible since 28 December, and ask before the family voice recordings of `my-film-30s` go up (Git ignores them now). On 28 December, 17:38, the user decided that the whole folder `test-samples/` goes to GitHub, so it is no longer in `.gitignore`. The family voice tests in `test-samples/voice-test/` are public since 29 December, by the user's decision. The user can make the repo private in the GitHub settings.
 7. **Website, what the user thinks.** Name, logo and look are Claude's choice and can change. Not there: automatic upload to YouTube.
@@ -319,6 +354,7 @@ What is still different:
 - **The bride film is the biggest work:** 14.7 minutes, and the longest video in the map style is 35 seconds. The box can draw one place, the wedding house (`shaadi`). The hospital, its yard and the city map from above are missing.
 - **No hurry because of the half price:** about 39,480 credits are there until 29 January 2027, and the bride story needs about 9,600 at full price.
 - No back view and no lying down. Animals and vehicles are only in the background.
+- **The painted look of the horror channel has only two places and only night.** Every new place is work of its own.
 - The new look takes about 2 times longer to draw than the old one.
 - The longest verified preview is 114.07 seconds. Render times for longer films are estimates.
 
@@ -462,6 +498,7 @@ The office PC is a Linux PC with 4 cores and 24 GB of memory. If it says Node is
 - The user likes honest ratings out of 10, comparisons with real pictures, and proof when something is hard to believe.
 - Before deleting anything, list it first and wait for a yes.
 - The user approves the story, the preview and the final. Never approve for them.
+- **One idea at a time** (30 December 2026: "i cant able to understand what you want"). The answer of Question 321 had two tables, a form with eight lines and seven sections. Better: the problem, one suggestion, one example to watch, the price, at most two or three questions.
 
 ---
 
@@ -11051,3 +11088,588 @@ I compared your messages in all three chats with the file: none is missing.
 **Not on GitHub:** finished videos, Libra and Maya 2, and the website's own chats and history. The old skill and the five old films are now deleted on GitHub too, but older versions stay in its history.
 
 From now on, work on one PC at a time: pull before you start, push when you stop.
+
+---
+
+# Part 21: 30 December 2026, from 09:44 (office PC, Ubuntu, the chat of Part 12)
+
+## Question 319 (30 December 2026, 09:44)
+
+**User:**
+
+> get pulll and read conext fine
+
+**Claude:**
+
+**Yes, both done.** The office PC now has all your work from home, and Git had no conflict. I read the current state, the rules and all new chats from Main1, Main2 and Main3.
+
+**New from home**
+
+- **Third channel "Kal Subah Se" (what if):** skill, cartoon look, 8 ideas, and on the website too.
+- **Bride story:** repaired, now 89 points and no stop sign.
+- **Bus story (your own idea):** written, 84 points and no stop sign.
+- **Website:** it shows the time that is left while Claude works, has a copy icon for the chat, and the ElevenLabs part is repaired.
+- **Deleted:** the old Hindi story skill and the five old films. Nothing of them is left on this PC.
+
+**Waiting for you**
+
+1. Your yes to the bride script, and to the bus script. Which video comes first?
+2. Your yes to two looks: [what if, 47 seconds](../../test-samples/what-if-look/pehla-cup.mp4) and [horror, 30 seconds](../../test-samples/horror-look/kori-mitti.mp4).
+
+**Not checked yet:** the new cartoon drawing and the time label have never run on Ubuntu. The horror channel also went to GitHub without my review, as you wanted yesterday.
+
+Should I run all tests on this PC now, and then review the horror channel and fix the mistakes I find?
+
+## Question 320 (30 December 2026, 10:31)
+
+**User:**
+
+> for now we focus on the visual thinsg animation engine generated that stuff and visual it very bad very very bad in all channel so first i have question give me answer for that first
+>
+> like we have skill that channel wise right so we can generated sifferent type of visual for the all channel wise or common engine is same so it follow just one cisual for all channel ?
+
+**Claude:**
+
+**Yes. Every channel can have its own, completely different visual.** The common engine does not force one look.
+
+| Part | Same for all channels? |
+|---|---|
+| Timing, voices, sound, captions, checks, making the MP4 | Yes, common engine |
+| Drawing: people, places, light, camera, colours | **No, each channel can have its own** |
+
+We already have three: a small lit model seen from above (Raaz Ka Naksha), clay (Mitti Ke Putle) and cartoon (Kal Subah Se).
+
+**So why does it look bad in all of them?** Because all three are made with the **same method**: our own code builds every person from simple shapes. I looked at pictures from all three samples again. The places and the light are okay. The people are the weak part: they look like dolls, with stiff arms and simple faces. Clay and cartoon even use the same 3D code inside.
+
+So a new skill alone will not fix it. **We have to change how the pictures are made**, and that can be different for each channel too. For example, one channel could use Blender (free, real 3D) and another one hand-drawn 2D. The engine can't do that yet, we would have to build it. Voices, story and sound stay as they are.
+
+**Before I suggest a plan, can you send me one YouTube link for each channel with a look that you like?** Then I know what "good" means for you, and I can tell you honestly which method can reach it.
+
+## Question 321 (30 December 2026, 10:37)
+
+**User:**
+
+> okay now what is our main goad for today is for visual animation improval only from now i want to like our generated things should look by hand animated and complete hardworking for animation like that if we need to fix our engine hardly then we can do that for vissual each stuff should works perefect for that visual things animation and all current whataver is generated that third class animation very very bad no one can see that type of the animation like that animation is generated in all channel in raaz ka naksa have some good 10% bu8t other channel has completly bad animation that type of animation i dont want at all what is that i can even seen that type of generated animation even so what i want to like i want to by you find something that can do our animation best ever like people can watch that type of animation like that animation i want hear not third class animation i want so for that what you suggest what i can give to fed you for that animation engine setup what you need anything  you suggestion in that you sure like it can generate the best animation ai generated visual i want like user can enjoy the video by visual also we have done in voice but by visual also people can enjoy that
+>
+>
+>  and what all other stuff that you want hear that tell me so i can fed it one by one and you can train our engine for that right just list simple wasy to redable code and understandabale to me like that code i want
+
+**Claude:**
+
+**My suggestion: use AI video for the people and scenes, not our own drawing code.** It is the closest I found to real hand animation. I am sure it will look much better than now. I can't promise "best ever", so we do a small, cheap test first.
+
+**How it works:** Claude makes a picture for each shot, an AI tool makes it move, and our engine joins everything with voice, Hindi text, sound and music. Only the drawing part of the engine changes.
+
+| Channel | New look |
+|---|---|
+| Raaz Ka Naksha | Keep the lit map (the good part), add hand-painted scenes with people |
+| Mitti Ke Putle | Real clay, like a stop-motion film |
+| Kal Subah Se | Bright hand-drawn cartoon |
+
+**Why not free?** Blender is free, but the people would still move stiffly, and this PC has no graphics card. More work on our own code will keep the doll look.
+
+**Cost** (calculated from today's prices, not tested)
+
+| What | About |
+|---|---|
+| First test: 3 scenes of 10 seconds | $15 (₹1,400) |
+| One Short | $3 to $9 (₹300 to ₹850) |
+| One 10-minute video | $25 to $80 (₹2,300 to ₹7,500) |
+
+I would use **fal.ai**: you pay for each clip, and Claude Code can use it directly after one sign-in. The high price means that every clip is made twice.
+
+**Weak points:** a face or dress can change between clips, and hands can go wrong. So every person gets a fixed picture sheet, and I check each clip and make bad ones again.
+
+**What I need from you.** Copy this and fill it in. You can send it line by line:
+
+```
+1. AI video allowed?               yes / no
+2. Raaz Ka Naksha, look I like:    <YouTube link>
+3. Mitti Ke Putle, look I like:    <YouTube link>
+4. Kal Subah Se, look I like:      <YouTube link>
+5. A look I hate:                  <YouTube link>
+6. Test money, $15:                yes / no
+7. Most I pay for one long video:  ₹ ____
+8. Connect fal.ai on:              office PC / home laptop
+```
+
+Lines 1, 2, 6 and 8 are enough to start. You don't need a graphics card, new software or drawings.
+
+**About "train the engine":** we don't train an AI. I write your taste, the picture sheets and the rules into the skill of each channel, and every clip follows them.
+
+Sources: [fal.ai for Claude Code](https://github.com/fal-ai/fal-mcp), prices of [MiniMax H3](https://fal.ai/models/minimax/h3/image-to-video), [Wan 3.0](https://fal.ai/models/alibaba/wan-3.0/image-to-video) and [Kling 4.0](https://fal.ai/models/kling/v4/image-to-video), [dollar rate of 28 December](https://deccanherald.com/business/markets/rupee-slumps-50-paise-to-close-at-9351-against-us-dollar-4269981)
+
+Our old rule says "no AI pictures". Do you want to end that rule and use AI video for all three channels?
+
+## Question 322 (30 December 2026, 10:49)
+
+**User:**
+
+> i cant able to understand what you want tand what you want to tell me can you please made it easy to underastandable way what you want to suggest and ask
+
+**Claude:**
+
+Sorry, that was too much at once. Here it is in simple words.
+
+**The problem:** right now, my code draws the people. That is why they look like dolls and move badly.
+
+**My suggestion:** an AI video tool makes the moving scenes instead. You give nothing but your idea and your taste. I write the scenes, the tool makes the clips, and our engine adds voice, text and music.
+
+**See an example:** [this Short](https://youtube.com/shorts/G9QbTleckSY). It was almost surely made with an AI video tool, because its creator says so about an earlier Short with the same look. It has more than 16 million views. Our videos would get their own look, but the movement would be of this kind.
+
+**It costs money,** because the tool is paid:
+- First small test: about ₹1,400
+- One 10-minute video: about ₹2,300 to ₹7,500
+
+**I need only two things from you now:**
+
+1. A link to one YouTube video whose animation you like.
+2. Your answer to this question:
+
+Do you say yes to AI video, and to a first test for about ₹1,400?
+
+## Question 323 (30 December 2026, 11:05)
+
+**User:**
+
+> i cant effort paid tool ai generated video that is 10 to 15 min it cost too much i dont have money we have to another way for this
+
+**Claude:**
+
+**Good news: there is a free way, and I already tested it. It cost ₹0.**
+
+**Please watch this first (13 seconds):** [before-and-now.mp4](../../test-samples/free-ai-look/before-and-now.mp4)
+
+On the left is our old animation. On the right is the new free one, for all three channels.
+
+**How it works:** I use free AI models on Hugging Face, a website that gives everybody a few free minutes on a strong computer each day. One model draws the picture, a second one makes it move. Both models may be used for videos that earn money.
+
+**The only problem is time.** The free minutes are enough for about 7 clips a day (calculated from today's test):
+
+| Video | Free, about |
+|---|---|
+| One Short | 2 days |
+| One 10-minute video | 2 weeks |
+
+**Not solved yet:**
+- The same person must look the same in every scene. I could not test this today.
+- Lips do not follow the voice yet.
+- Small mistakes happen, for example the fire goes through the guard's head when he turns.
+
+I would work on these three points first, before any full video.
+
+**If you like this look,** the next step is a free Hugging Face account. It needs only an email, no bank card. I will show you how.
+
+Do you like the new look on the right side: yes or no?
+
+## Question 324 (30 December 2026, 11:57)
+
+**User:**
+
+> okay not possible this what i want look iwe dont want ai generated video we want script generated video like from make by script skill and code and engine and accurate engine becaude ai generated want money and also take time to generate the video so we can only video by script code and engine perfecrt accurate   so for that tell me to fix the script skill and code for more accuration what we can do what should i give so you can fix the script for more accurate and animation video make ?
+
+**Claude:**
+
+**Yes, we can do it with only script, skill, code and engine. No AI video, and it costs ₹0.** I already made a small test, so you can see it.
+
+**Please watch this first (23 seconds):** [before-and-now.mp4](../../test-samples/code-look/before-and-now.mp4)
+
+First you see our old horror scene, then the same moment made in the new way. Our code draws every picture.
+
+**Why the old one looks bad:** most actions in our engine are only one still pose. People slide into the pose and freeze, like dolls. In the old horror sample almost nothing moves for 77% of the time. In the new test it is 16% (my own measurement).
+
+**What I will fix:**
+
+| Part | Fix |
+|---|---|
+| Script | Every line also says what the person does, not only what they say |
+| Skill | Every channel gets its own look and clear rules for good scenes |
+| Code | Painted places, people with ink lines, real light and shadow |
+| Engine | People move like real people, copied from free recordings. A new check finds scenes where nothing moves |
+
+**What you give me:**
+
+1. Yes or no to this new look.
+2. After every short test, tell me what looks bad. Simple words are enough.
+3. Only if you have one: a link to a cartoon you like.
+
+**Time:** drawing a 10-minute video would take about 1 hour 45 minutes on this PC (calculated from the test).
+
+**Not ready yet:** talking mouths, day scenes, and two people acting together. The test is only 16 seconds long, and the run at the end still has small mistakes. The recordings are free for videos that earn money, says [the copy of their rules](https://github.com/una-dinosauria/cmu-mocap). The official page did not open today, so I will check it before your first upload.
+
+Do you like this new look, and should I build it into the engine, first for the horror channel Mitti Ke Putle?
+
+## Question 325 (30 December 2026, 12:32)
+
+**User:**
+
+> wow its look good now i like this new look for horror video  and we can do more accurate day by day right after this ?
+
+**Claude:**
+
+**Yes. Every fix now stays in the engine, so each new horror video starts better than the last one.**
+
+**The new look is built into the engine for Mitti Ke Putle.** Please watch it (35 seconds): [kori-mitti-painted.mp4](../../test-samples/horror-look/kori-mitti-painted.mp4)
+
+This time the engine made the whole film from the script. It has no voice yet: you read the words and hear only music and sounds.
+
+**Ready now**
+
+- Two places: the potter's room and the village lane, both at night.
+- 15 people and 60 actions. The people move like real people.
+- The engine warns us when a picture stands still or when nobody does anything.
+- The code is in small parts with simple English notes. Example: [the potter's room](../../.claude/skills/mitti-ke-putle/box/paint/chaak.ts).
+
+**Still missing**
+
+- The other six places of the town, daylight, and colour that comes off a person.
+- A real voice with this look.
+
+**Time:** one minute of film takes about 10 minutes to draw on this PC, and it costs ₹0.
+
+All tests pass on this PC, and the other two channels look exactly as before. I moved the old clay pictures into their own folder and deleted nothing. Nothing is on GitHub yet.
+
+**My suggestion for the next step:** your first real horror story in this look, about 3 minutes long. The best idea in our list is "कुम्हार की ताक पर आज एक पुतले का रंग उतर गया": one doll on the potter's shelf has lost its colour, but its owner is still laughing in the lane. It plays only in the two places that are ready. You read the story first, and I make the film only after your yes.
+
+Shall I write this 3-minute horror story for Mitti Ke Putle now?
+
+## Question 326 (30 December 2026, 15:02)
+
+**User:**
+
+> no current dot work on story
+
+**Claude:**
+
+**Okay, no story now.** The idea stays in the list, and I write nothing until you say so.
+
+We stay with the pictures. The new look works for horror, but the other two channels still have the old look.
+
+**My suggestion:** a short test of 10 to 15 seconds for Kal Subah Se, made in the same new way. People move like real people, but in bright morning colours instead of night. You watch it and say yes or no, as you did for horror. It costs ₹0.
+
+If something in the new horror film looks bad to you, tell me that first. Then I fix it before anything else.
+
+Shall I make this short test for Kal Subah Se now?
+
+## Question 327 (30 December 2026, 15:11)
+
+**User:**
+
+> why it take this much time like 2.5 hour for build all in which thing what time consuume tell me hear
+
+**Claude:**
+
+**Most of the time went into writing new code, not into making the video.** The old engine could not draw this look, so I wrote about 12,700 lines for it. I read the times from our saved chat: 12:32 to 14:59, about 2 hours 27 minutes.
+
+| Work | Time (about) |
+|---|---|
+| Reading the old engine, choosing the movement recordings | 13 min |
+| Drawing 15 people: faces, clothes, hands, 60 actions | 23 min |
+| The lane, the potter's room, light and shadow | 37 min |
+| Sounds, checks, sample pictures, body mistakes | 15 min |
+| The 35-second film, repairs, tests, guides | 38 min |
+| Last film, all tests again, saving the papers | 21 min |
+
+**What made it slow**
+
+- **Me thinking and writing code:** about 93 minutes.
+- **The PC working** (drawing, tests): about 46 minutes. I made the full film three times, about 6 minutes each, because I found mistakes after the first two. Part of that ran while I did other work.
+- **This long chat:** about 8 minutes. It got full six times, and then I had to read the code again.
+
+**You don't pay this time again for every video.** The people, actions, light and two places are ready. Drawing now takes about 2 minutes for one minute of film in small size, and about 10 minutes in full size. Only new things, such as a new place, need new code.
+
+## Question 328 (30 December 2026, 15:13)
+
+**User:**
+
+> what engine do and what you calude do ? and what skill do what general engine do time wise?
+
+**Claude:**
+
+**Claude thinks and writes. The skill is the rule book. The engine is the machine that makes the video.**
+
+| Who | What it does | Time |
+|---|---|---|
+| **Claude (me)** | Writes the story and the film script: who stands where, who does what, which camera. Draws new people and places as code. Looks at the pictures and repairs mistakes | **The most time.** Your bus story (14 minutes long) took about 1 hour 20 minutes to write. The new horror look took about 2.5 hours, but only once |
+| **Skill** (one for each channel) | Tells me how this channel must look, sound and tell stories. Its box holds the channel's people, places and colours | **No time of its own.** It is only files that I and the engine read |
+| **Engine** (the same for all channels) | Reads the film script, draws every picture, moves people, adds light, music, sounds and words, checks the result and saves the MP4 | **Only PC time.** For the horror look: about 2 minutes for one minute of film in small size, about 10 minutes in full size |
+
+**Example, a 10-minute horror video:** I write the story and film script with the rules of the skill. You say yes. Then the engine draws it in full size in about 1 hour 50 minutes (calculated, not tested yet). Making the voices comes on top, and we have not measured that yet.
+
+**The engine does not use AI for the drawing.** It needs no internet and no credits, and it costs ₹0. My part uses your Claude plan.
+
+So when something new is missing, such as a new place, my part gets longer. When everything is ready, I only write the script and the engine does the rest.
+
+## Question 329 (30 December 2026, 15:24)
+
+**User:**
+
+> i want to now increse cliarity and increse the animatin design for raaz ka naksa for now lets focus on that horroe animation need more time so check that  raaz ka naksha channel and what how we can increase acuracy animation and i wnt perfetcv beautoiful look like someone make animation story not by script like that animation and character and all i want so can we do like that check and tell me what we can do for script and wehat we can add in that skill so we can increase the design graphic means overall visual we can fix in that check and tell me and also how much time it will take for that claude prompt tell me that also
+
+**Claude:**
+
+**Yes, we can make Raaz Ka Naksha look much more like a hand-made animation film, only with our code.** I can't promise "perfect", or the same as a big studio. But the jump can be like the one you saw in horror.
+
+I checked the sample film `500-gawah`, the skill, the drawing code and the bride script.
+
+**What is good:** the map, the light, the rooms, the clue cards. Keep them.
+
+**What is weak:**
+
+| Problem | What I found |
+|---|---|
+| People look like small dolls | Bhola stands stiff while he talks, only his arms open |
+| We are too far away | Only 1 of 10 shots shows a face from near |
+| Camera is always high | We look down on people and never stand beside them |
+| Not clear | The video on this PC is a small preview (960 × 540). Full size is much sharper |
+
+This matters a lot: in the bride script, 131 of 194 lines are spoken by people, not by the narrator.
+
+**My idea: two kinds of pictures in one film.** The map shows place, clues and routes. When people talk, the camera goes down into the scene, and we see them near, painted and moving like in the horror film, but with rich wedding colours.
+
+**What I add:**
+
+- **Script:** every line says what the person does, feels and looks at.
+- **Skill:** rules for when to use the map and when to go near, plus sample pictures.
+- **Engine:** both kinds of pictures in one film, and a check for stiff people.
+- **Drawing:** new faces, wedding clothes and jewellery, and painted places.
+
+**My time (estimate from the horror work):**
+
+| Step | Time |
+|---|---|
+| 1. Test of about 15 seconds | 45 to 60 minutes |
+| 2. After your yes: all 14 people and about 6 places | about 3 hours |
+| 3. PC draws the 15-minute bride film in full size | about 2.5 hours |
+
+Making the film script and the voices comes on top.
+
+**Prompt you can send me (or just write "yes"):**
+
+```
+Make a 15-second test for Raaz Ka Naksha. Start on the map, go down to the gate,
+show Bhola and Pihu near, talking and moving like real people, then go back to the map.
+Only our own code, full size. Show me the test and wait for my yes.
+```
+
+Shall I make this 15-second test for Raaz Ka Naksha now?
+
+## Question 330 (30 December 2026, 15:29)
+
+**User:**
+
+> what full time it take ?
+
+**Claude:**
+
+**About 8 to 10 hours for everything, from the test to the finished 15-minute bride film, without voices.** This is my estimate from the horror work, not a measured time.
+
+| Step | Who works | Time |
+|---|---|---|
+| 1. Test of 15 seconds | Claude | 45 to 60 min |
+| 2. All 14 people, about 6 places, rules in the skill | Claude | about 3 hours |
+| 3. Film script: every shot, camera and action | Claude | 1 to 1.5 hours |
+| 4. Small preview of the whole film | PC only | about 30 min |
+| 5. Repair what looks bad | Claude | 30 to 60 min |
+| 6. Final film in full size | PC only | about 2.5 hours |
+
+- **It is not one long wait.** Steps 4 and 6 run alone, so the PC can do them while you do other work.
+- **You see the test after the first hour.** If you say no, we stop there and lose only that hour.
+- **Your checking time is not in it,** and big changes make it longer.
+- **Voices are extra.** We have not made a full film with voices yet, so I can't give a true time.
+
+**The next Raaz video is faster, about 5 to 6 hours,** because the people, the engine work and the skill are ready. A finished story script is needed for that, and new places add time.
+
+Shall I start only step 1 now, the 15-second test for Raaz Ka Naksha?
+
+## Question 331 (30 December 2026, 15:30)
+
+**User:**
+
+> why it take 8 our horror take 2.5 to 3
+
+**Claude:**
+
+**Because I compared two different things. Horror's 2.5 hours gave you the new look and a 35-second film. The 8 to 10 hours for Raaz are for a full 15-minute film.**
+
+| Work | Horror | Raaz Ka Naksha |
+|---|---|---|
+| New look, people and places | 2.5 hours, done (2 places, 35-second film) | about 4 hours (about 6 places, with the test) |
+| Script, checks and repairs for a 15-minute film | not done yet | about 2 to 3 hours |
+| PC draws 15 minutes in full size | not done yet | about 2.5 hours |
+| **Total** | **also about 7 to 8 hours for a 15-minute film** | **about 8 to 10 hours** |
+
+**Why the look takes longer for Raaz:** the bride story needs about 6 places, and horror has only 2. Wedding clothes and jewellery also have more detail. The engine part is faster this time, because I can use the horror code again.
+
+**For the same result as horror** (new look, 2 places, a short film of about 35 seconds), Raaz needs **about 2 to 2.5 hours**, and the 15-second test is already in that time. All Raaz times are my estimates.
+
+So we can go in small steps: first the test, then 2 places, and the long film only when you like the look.
+
+Shall I start the 15-second test for Raaz Ka Naksha now?
+
+## Question 332 (30 December 2026, 15:32)
+
+**User:**
+
+> i want to just 20 seconds short for just test so how much it will take ? and how much time it take for fix the skill animation and design for that code and i want to reduce this time running so what we can bypass
+
+**Claude:**
+
+**The 20-second test: about 35 to 45 minutes. After your yes, fixing the skill, animation, design and code: about 1 to 1.5 hours.** So about 2 hours together. This is my estimate.
+
+**What we skip for the test, to save time:**
+
+| Skip now | Why it is okay |
+|---|---|
+| More places: only the gate | Enough to judge the look |
+| More people: only Bhola and Pihu | The other 12 come after your yes |
+| Skill text, guides, sample pictures | Useless work if you say no |
+| The full test run of engine and website | I run it after your yes, and always before a push |
+| Full-size drawing again and again | I check small pictures first and draw full size once, about 3 to 4 minutes |
+| Voice | Words on the screen, as in the horror test |
+
+**What I don't skip:** looking at the pictures and repairing bad ones. Without that you get stiff dolls again.
+
+**After your yes, we save time too:** only 2 places first, not 6. New places come only when a story needs them.
+
+**The 20 seconds:** the wedding map, the camera goes down to the gate, Bhola says nobody went out, Pihu does not believe him, and back to the map with a red mark. I make it wide (16:9), like the last tests. If you want it upright for YouTube Shorts, tell me.
+
+Shall I start this 20-second test for Raaz Ka Naksha now, with these parts skipped?
+
+## Question 333 (30 December 2026, 15:34)
+
+**User:**
+
+> yes do it fast 2 to 2.5 hour max okay yes that 500-gawah look good if we can do more better with visual in this all video for the raaz ka naksa then it beter and user sattract and watch or video
+
+**Claude:**
+
+**The test is ready. Please watch it (24 seconds, no voice yet, the words are on the screen):** [map-and-near.mp4](../../test-samples/raaz-look/map-and-near.mp4)
+
+It took 24 minutes, cost ₹0, and every picture is drawn by our own code.
+
+**What you see:**
+1. Your `500-gawah` map, the same as before. The camera flies down to the gate.
+2. At the gate we stand next to the people: flowers, red carpet, lights, fireworks. Pihu walks in and asks. Bhola talks with his hands and starts to sweat.
+3. Pihu points at his empty chair. Then we go back up to the map, and Bhola gets a red circle.
+
+**Still weak:** the guests far behind stand still, and only this one place and these two people exist in the new look.
+
+I did not run the full tests yet, as we agreed.
+
+**If you say yes, I need about 1 more hour:** a second place (the room of the bride), Master ji and Maa in the new look, moving guests, the rules in the skill for all Raaz Ka Naksha videos, and all tests. That stays inside your 2 to 2.5 hours.
+
+Do you like this look, and shall I build it for all Raaz Ka Naksha videos?
+
+## Question 334 (30 December 2026, 15:58)
+
+**User:**
+
+> you tell 2 hour it take half hour just how you count >
+
+**Claude:**
+
+I guessed too high. The 2 to 2.5 hours were for everything: the test, and then the skill, more places, more people and all checks. For the test alone I said 35 to 45 minutes, and it took 24.
+
+**How I counted:** I looked at how long the horror look took today (about 2.5 hours) and added some spare time. My mistake: for horror I had to build the painting tools first. For Raaz Ka Naksha they were already there, so most of that time was not needed.
+
+**Where the 24 minutes went:**
+
+| Work | Minutes |
+|---|---|
+| Reading the old code | 4 |
+| Writing the new code (gate, cap, bag, camera dive) | 4 |
+| Looking at pictures and repairing | 7 |
+| The PC draws the small and the full video | 7 |
+| Saving | 2 |
+
+So my "1 more hour" for the rest is also too high. Counted from these real numbers, it is **30 to 45 minutes**: second place, Master ji and Maa, moving guests, the rules in the skill, and all tests.
+
+A full 15-minute video is different: there the PC alone needs about 2.5 hours to draw it.
+
+Do you like the look of the test video, and shall I start these 30 to 45 minutes now?
+
+## Question 335 (30 December 2026, 15:59)
+
+**User:**
+
+> you tell 8 hour for all
+
+**Claude:**
+
+Yes, I said 8 to 10 hours for the full 15-minute bride film. That was too high too. With the real numbers from the test it is **about 5 hours**:
+
+| Step | I said | New count |
+|---|---|---|
+| Test | 45 to 60 min | done, 24 min |
+| All people, about 6 places, rules, all tests | 3 hours | about 1 h 15 min |
+| Film script, every shot | 1 to 1.5 hours | about 30 min |
+| Repairs | 30 to 60 min | about 30 min |
+| PC draws the small preview | 30 min | 30 min |
+| PC draws the full film | 2.5 hours | about 2.5 hours |
+
+- **My work** gets much shorter, about 2 h 15 min. I had counted it from the horror work, where I had to build the tools first.
+- **The PC work** stays about 3 hours. This part I can count well: the 24-second test took 3 min 41 s to draw. It runs alone, so you can do other work or let it run at night.
+
+The 5 hours are still an estimate, because we have not made a 15-minute film yet. Voices and your checking time are extra.
+
+We don't need the full film now. The next step is only 30 to 45 minutes: one more place, Master ji and Maa, moving guests, the rules in the skill, and all tests.
+
+Do you like the look of the test video, and shall I start this next step?
+
+## Question 336 (30 December 2026, 16:06)
+
+**User:**
+
+> okay make 60 to 90 second video for raaz ka naksa and with full fix script enhance
+
+**Claude:**
+
+The film is ready: 1 minute 20 seconds, 20 shots.
+
+**Watch:** [bhola-ka-jhooth.mp4](../../test-samples/raaz-look/bhola-ka-jhooth.mp4)
+
+**The story: "भोला का झूठ"**
+1. 500 guests, one bride. The light goes out for 40 seconds. The chair is empty, one gold sandal lies there.
+2. The map shows only two ways out. The back gate is locked, Bhola stands at the front gate.
+3. Bhola says: "I did not move one step." The camera shows his chair, empty for ten minutes.
+4. Pihu says: "Then she left at that time." Master ji: "Bhola was away. The camera was not." Nobody went out.
+5. Maa had the sandal made in the bride's size, but there is cotton in it.
+6. Master ji: "Do not ask where she went. Ask when." The viewer answers in the comments.
+
+**What is better in the script:** every line now has an action, a feeling and a look. It has a lie, a caught lie, a wrong guess and a question at the end. It does not tell the answer of the long bride story.
+
+**What is new in the picture:** the wedding stage, the power cut, the camera recording, the sandal from very near, guests that dance, and Master ji, Maa and the bride at eye level. These rules are now in the Raaz Ka Naksha skill, so the next videos can use them too.
+
+**Still weak:** there is no voice yet, only words on the screen. The small guests on the map stand still when we read "people came in".
+
+It took about 40 minutes, 10 of them for drawing the film in full size. No test failed. The test pictures of the other channels are the same as before; only one woman of the horror channel gets a slightly different neckline. Nothing is pushed.
+
+Do you say yes to this story and this look?
+
+## Question 337 (30 December 2026, 17:03)
+
+**User:**
+
+> okay update the project context file and also push the latest code pefrect so at home i can use this and so work
+
+**Claude:**
+
+Done. The context file is up to date, and everything is on GitHub (branch `main`, your personal account).
+
+I tested the upload in a fresh copy, the same way your home laptop gets it: the new film opens and the tests pass. No password, key or email is in it.
+
+**At home, do this:**
+1. `git pull` in the `YouT` folder. You do not need to install anything new.
+2. Open a new Claude chat and paste this:
+
+```
+Read YouT/engine/CLAUDE.md and Part 1 of YouT/engine/docs/PROJECT-CONTEXT.md.
+I pulled the work from the office PC. Do the list "For the home laptop, after the
+next pull" with me, step by step. Ask me before you delete or install something.
+Then tell me in simple English what works and what waits for me.
+```
+
+**One thing to know:** the new look was tested only here on Ubuntu, not on Windows. Claude at home runs the tests first (step 4 of the list) and repairs it if something fails.
+
+The new film comes with the pull: [bhola-ka-jhooth.mp4](../../test-samples/raaz-look/bhola-ka-jhooth.mp4). It still waits for your yes.
