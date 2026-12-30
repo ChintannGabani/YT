@@ -1,6 +1,6 @@
 # YouTube animation project: summary and full chats
 
-Last updated on 30 December 2026, 17:05 (Indian time). Start with [the current films](#films-on-this-pc), [the workflow](#how-one-script-becomes-a-video) or [open decisions](#3-what-is-waiting). The dated chats follow Part 1.
+Last updated on 30 December 2026, 18:19 (Indian time). Start with [the current films](#films-on-this-pc), [the workflow](#how-one-script-becomes-a-video) or [open decisions](#3-what-is-waiting). The dated chats follow Part 1.
 
 | Part | When | Where | What |
 |---|---|---|---|
@@ -324,7 +324,7 @@ What is still different:
 5. **Old films: done.** The skill `hindi-story-video` and `videos/stories/` were deleted on 30 December 2026. The soft and ink drawing code stays, because the shared engine code and the tests are built on it. **Open (Main3, 30 December):** shall `test-samples/voice-test/` go too (20 MB, five old voice tests with the family's voices)? They are public on GitHub, and old versions stay in the history while the repo is public.
 6. **GitHub.** Push only when the user asks. The repo is public: the channel ideas (also `ideas.json` from the website) and the bride story with its answer are visible since 28 December, and ask before the family voice recordings of `my-film-30s` go up (Git ignores them now). On 28 December, 17:38, the user decided that the whole folder `test-samples/` goes to GitHub, so it is no longer in `.gitignore`. The family voice tests in `test-samples/voice-test/` are public since 29 December, by the user's decision. The user can make the repo private in the GitHub settings.
 7. **Website, what the user thinks.** Name, logo and look are Claude's choice and can change. Not there: automatic upload to YouTube.
-8. **Later work:** a check page before upload and an engine that learns, in [PENDING.md](PENDING.md).
+8. **Later work:** a check page before upload, an engine that learns, and (new, 30 December) more accurate stories, camera and voice, in [PENDING.md](PENDING.md).
 9. **Database on the office PC.** The website there uses the user's own MongoDB Atlas (cloud). **On 29 December, 12:20, Atlas refused the connection. At 12:31 it worked again,** after the user added one address. The office uses two internet lines, so this PC goes out with two different addresses, and both must be on the list in Atlas. The second one was still refused at 12:35, so the connection can fail sometimes. Only the user can add them: "Database & Network Access", "IP Access List", "Add IP Address", "Confirm". Not in this file: the two addresses (Claude finds them again when it asks an address service about ten times). The address with the password is only in `website/.env` on that PC, never in Git. The home laptop keeps its local MongoDB. Do not use the same address on both computers: each has its own files, and the lists would mix. Videos stay in the folders; lists, script texts, notes and old versions are in Atlas.
 
 **Feedback on the older films, in order of priority**
@@ -11673,3 +11673,227 @@ Then tell me in simple English what works and what waits for me.
 **One thing to know:** the new look was tested only here on Ubuntu, not on Windows. Claude at home runs the tests first (step 4 of the list) and repairs it if something fails.
 
 The new film comes with the pull: [bhola-ka-jhooth.mp4](../../test-samples/raaz-look/bhola-ka-jhooth.mp4). It still waits for your yes.
+
+## Question 338 (30 December 2026, 17:14)
+
+**User:**
+
+> i have question why all thinsg take this much time for generation of video script and all this is normal ?
+
+**Claude:**
+
+Yes, this is normal. Most of the time is your PC drawing pictures, not me writing.
+
+**Why drawing is slow:** a video is many single pictures. This film has 1,924 pictures, 24 for each second. The PC draws every picture new: people, light, shadow, flowers. It has no strong graphics card, so the processor does everything. In full size that is about 3 pictures in one second.
+
+**Where the 38 minutes of the last film went:**
+
+| Work | Who | Time |
+|---|---|---|
+| Script, new stage, new clothes | me | about 7 min |
+| Test pictures and repairs | both | about 5 min |
+| Small preview | PC | 5 min |
+| Full-size film | PC | 10 min |
+| Looking at it, tests, saving | both | about 11 min |
+
+**A long script also takes time.** The bus story (14 minutes long) took 81 minutes. Test viewers read it, find mistakes, I repair, and they read again. That makes the story better.
+
+**What gets faster:** a place or a person is built only once. The stage, the gate and five people are ready now. When you change one shot in the script, the PC draws only that shot again, not the full film.
+
+**What stays slow:** the drawing. One minute of film needs about 7 to 8 minutes in full size, so a 15-minute film needs about 2 hours. You can do other things in that time.
+
+## Question 339 (30 December 2026, 17:16)
+
+**User:**
+
+> and in last generated video in that some camera angle shows whoio generate that angles?
+
+**Claude:**
+
+I choose the angles, and the engine draws them. No AI video tool is used.
+
+1. **Me (Claude):** for every shot I write one camera line in the script. I follow the camera rules in the Raaz Ka Naksha skill, for example "change the size with every cut".
+2. **The engine:** it reads that line, works out what the camera sees, and draws every picture from there.
+
+**Example:** the shot where Pihu says "अच्छा? तो ये क्या है, भोला काका?"
+
+```
+"camera": { "look": "pihu", "size": "face", "move": "creep" }
+```
+
+- `look`: whom the camera shows (Pihu)
+- `size`: how near it is (only the face)
+- `move`: how it moves (slowly nearer)
+
+One thing the engine does by itself: the fast dive from the map down to the gate, and back up.
+
+**You can change any angle.** Just tell me in simple words, for example "show Bhola nearer when he lies". I change that line, and the PC draws only that shot again. All camera lines are in [film.json](../../videos/raaz-ka-naksha/bhola-ka-jhooth/film.json).
+
+## Question 340 (30 December 2026, 17:39)
+
+**User:**
+
+> what if i want to angle from engine not from you then we can do that?
+
+**Claude:**
+
+Yes, we can do that. The engine needs a small new part for it: an **automatic camera**.
+
+**Today:** if I leave the camera line empty, the engine makes only a simple choice. It shows the whole place and moves slowly. That gets boring.
+
+**With the automatic camera:** the engine picks the angle by fixed rules, for example:
+
+| What happens in the shot | Angle the engine picks |
+|---|---|
+| New place starts | wide |
+| Two people talk | both people, half body |
+| Shock, fear or a lie | only the face |
+| Somebody walks or runs | wide, camera goes along |
+| Clue in the hand | very near |
+
+It also never uses the same size two times in a row.
+
+**Good:** it is the same quality in every video, I write less, and it costs nothing.
+**Not so good:** rules do not understand the story. The engine does not know that Bhola's empty chair is the big clue.
+
+**My suggestion: use both.** The engine picks all normal angles. I write only the few important ones, like the empty chair or the sandal. You can still change any angle.
+
+Building and testing it takes me about 20 to 30 minutes.
+
+Should I build the automatic camera this way, engine for normal shots and me for the important ones?
+
+## Question 341 (30 December 2026, 17:41)
+
+**User:**
+
+> it do same like you do camera angle or some differnet bad or best do in comapre to you ??
+
+**Claude:**
+
+Not the same. For normal shots it will be about as good as me. For the important story moments, I am better.
+
+| Shot | Engine alone | Me |
+|---|---|---|
+| Two people talk | good | good |
+| New place, somebody walks | good | good |
+| Never the same size twice | **better**, it never forgets a rule | good, but I can miss one |
+| Empty chair in the camera picture | weak, it does not know this is the clue | **better** |
+| Bhola is silent and sweats after the lie | weak, nobody speaks, so it sees no reason for a face | **better** |
+| Last question of Master ji | normal | **better**, slowly nearer to his face |
+
+**Why:** I read the story and know what the viewer must feel. The engine only sees simple things: who speaks, who walks, which feeling is written.
+
+**So the best is both together:** the engine makes the normal shots, I make the important ones. Only the engine alone would be a step back from the film you saw.
+
+This is my judgement, not a test, because the automatic camera is not built yet. After building it, I can make the same scene two times, once with the engine's angles and once with mine. Then you see it yourself and choose.
+
+Should I build the automatic camera and make this comparison for you?
+
+## Question 342 (30 December 2026, 18:13)
+
+**User:**
+
+> what first make from voice and script from that video we can make from full story or from the video we set after video ready after that voice on it ?
+
+**Claude:**
+
+**Voice first, then the video.** The right order is:
+
+1. **Script:** the full story, and you say yes to it.
+2. **Voice:** every line is spoken, and you listen and choose.
+3. **Video:** the engine draws the pictures to fit the voice.
+
+**Why voice before video:**
+- **Time:** the voice decides how long each shot is. If Bhola speaks for 4 seconds, his shot must be about 4 seconds.
+- **Lips:** the mouth moves with the real sound.
+- **Actions:** Bhola lifts his hand exactly on the word "नहीं".
+
+If we make the video first and put the voice on it later, the lips and the hands do not fit the words.
+
+**Then why has "भोला का झूठ" no voice?** It was a test to show you the new look. The engine only guessed how long each line takes. When we add voices, the engine sets the times again by itself and draws the film again, about 10 minutes. The script, places and people stay, so no work is lost.
+
+**For a long video it is the same:** full script, all voices, then the pictures. A quick small preview without voice is still good before that, to check the angles.
+
+For this film the next step is step 1: is the script of "भोला का झूठ" okay for you, so that we can go on to its voices?
+
+## Question 343 (30 December 2026, 18:15)
+
+**User:**
+
+> so who decide in our system where to paush in video and vocie and where to do something action and all over oter stuff background music and all thinsg who decide that ? means in our system all thinsg cehck and working right all thisg thinsg consider in voice story script and video make time in website rule or writing in that right
+
+**Claude:**
+
+Yes, all of these things are part of our system. I (Claude) decide what the story needs, the engine does it and checks it, and you say the final yes.
+
+| Thing | Who decides |
+|---|---|
+| Story, words, who speaks | me, with the story rules |
+| Pause in the voice | me: I write "…" in the line. The voice tool speaks it |
+| Pause in the video (silent face) | me: I write how many seconds |
+| Feeling of each line | me, and you can change it on the website |
+| Action (hand, walk, look) | me: I write which action on which word |
+| Mouth, blinking, breathing | engine, by itself |
+| Background music | the skill gives the mood (mystery), the engine makes the music |
+| Music softer when somebody speaks | engine, by itself |
+| Sounds (steps, crowd, dhol) | engine, by itself. Special sounds: me |
+
+**What is checked by itself:**
+- **Script:** wrong names, somebody outside the picture, a line where nobody does anything
+- **Voice:** wrong words
+- **Video:** 13 points, for example loudness, black or frozen pictures
+
+**On the website** it is the same system. It starts Claude with the same rules and uses the same engine.
+
+**What is not proven yet:** no film in this new system has a real voice. So nobody has heard yet if the pauses and feelings sound right. The checks also cannot say if a video is interesting. That is your part, when you watch it.
+
+So the best next test is a real voice on "भोला का झूठ". Your laptop at home already has the free tool Libra. Do you want to do this test at home?
+
+## Question 344 (30 December 2026, 18:16)
+
+**User:**
+
+> measn our story make check and system best rith how you rate out of 10 ?
+
+**Claude:**
+
+My rating: **7.5 out of 10** for the story system. It is good, but I can't call it "best" yet, because no real viewer has tested it.
+
+| Part | Rating | Why |
+|---|---|---|
+| Writing the story | 8 | clear steps: idea, card, map of the story, script, repairs |
+| Checking the story | 8.5 | test viewers read it, clues must be fair, weak places are repaired |
+| Story to film | 7 | works for 80 seconds, a 15-minute film is not made yet |
+| Proof with real people | 2 | nobody outside has read or watched a story |
+
+These numbers are my own opinion, not a measurement.
+
+**Two honest points:**
+- The points of our stories (bride 89, bus 84 of 100) come from our own system. The test viewers are also Claude. Real people can think differently.
+- "भोला का झूठ" did not go through the full story check. I wrote it directly, because you wanted it fast. Only its timing and shape were checked.
+
+**How it gets to 9:** publish videos and look where real people stop watching. YouTube shows that. Then we change our story rules to fit.
+
+**A small first step, free and today:** show "भोला का झूठ" to 3 friends and ask only two things: "Where did you get bored?" and "When do you think the bride left?" Tell me their answers, and I repair the script. Can you do that?
+
+## Question 345 (30 December 2026, 18:19)
+
+**User:**
+
+> okay keep it in mind we can accurate more it
+>
+> and push again the file project context
+
+**Claude:**
+
+Okay, I wrote it down in our list for later work, so Claude at home will know it too. Nothing is started yet.
+
+**The 4 points to make it more accurate:**
+1. Three real people watch "भोला का झूठ" and say where they got bored.
+2. Put a real voice on it and listen to the pauses and feelings.
+3. Run the full story check on its script.
+4. Build the automatic camera for normal shots.
+
+The list is in [PENDING.md](../../engine/docs/PENDING.md), section 5. When you want to start, tell me the number.
+
+The context file with today's whole chat is pushed too. At home, `git pull` brings everything.

@@ -180,3 +180,12 @@ Looked at `500-gawah` frame by frame on 29 December: the place, the light and th
 5. First 10 to 20 seconds of one real scene, then wait for the yes.
 
 **30 December 2026:** the painted look (`paint`, `ENGINE-PLAN.md` 13l) answers points 1 to 3: people move like recordings of real people, faces show what they feel, the camera goes near. It is built and approved for the horror channel. For Raaz Ka Naksha it is only an idea until the user says yes: the map stays for clues and routes, scenes with people get the painted look.
+
+## 5. Make stories, camera and voice more accurate
+
+The user, 30 December 2026, 18:17, after the rating 7.5 of 10 for the story system: "okay keep it in mind we can accurate more it" (Questions 339 to 345). Kept for later. Start only when the user says so.
+
+1. **Real people watch.** Three friends see `bhola-ka-jhooth` and answer: "Where did you get bored?" and "When do you think the bride left?" Then the script is repaired. Later the same with the numbers of YouTube: where do people stop watching?
+2. **A real voice on `bhola-ka-jhooth`.** First the user's yes to its script. Libra is ready on the home laptop. Then listen: are the pauses and feelings right? Order for every film: script, voice, pictures.
+3. **The full story check for `bhola-ka-jhooth`.** It was written directly, only its timing and shape were checked.
+4. **An automatic camera in the engine.** It picks the angle for normal shots by rules (new place: wide, talk: half, shock: face, never the same size twice). Claude still writes the important angles. About 20 to 30 minutes, then the same scene with both kinds of angles to compare.
