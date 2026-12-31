@@ -1,7 +1,7 @@
 {
-  "time": "2026-12-29T19:24:43.403Z",
-  "seconds": 846,
-  "words": 1675,
+  "time": "2026-12-30T15:37:22.400Z",
+  "seconds": 899,
+  "words": 1785,
   "ok": true,
   "items": [
     {
@@ -50,7 +50,7 @@
       "group": "questions",
       "name": "Something new at least every minute",
       "of": 7,
-      "got": 4.2,
+      "got": 0.7,
       "by": "reader"
     },
     {
@@ -78,7 +78,7 @@
       "group": "turns",
       "name": "Big turns (about 3)",
       "of": 6,
-      "got": 6,
+      "got": 4.2,
       "by": "reader"
     },
     {
@@ -120,7 +120,7 @@
       "group": "clear",
       "name": "It does what its kind promises",
       "of": 6,
-      "got": 4.5,
+      "got": 6,
       "by": "breaker"
     },
     {
@@ -196,6 +196,14 @@
   ],
   "found": [
     {
+      "id": "questions-7",
+      "group": "questions",
+      "part": "raat",
+      "level": "weak",
+      "text": "90 seconds pass after 1:47 without something new.",
+      "repair": "A new question, a turn, or a cut."
+    },
+    {
       "id": "care-10",
       "group": "care",
       "part": "",
@@ -204,100 +212,52 @@
       "repair": "At most five names. Two small roles become one."
     },
     {
-      "id": "kind-6",
-      "group": "clear",
-      "part": "phatak",
-      "level": "weak",
-      "text": "Not yet: Does the answer come without a coincidence and without a new person? The third town happens only because Bunty takes the wrong bus in the fog by chance.",
-      "repair": "Read the guide of this kind again (write help-me) and change what happens, not the words around it."
-    },
-    {
-      "id": "hole-7",
-      "group": "clear",
-      "part": "phatak",
-      "level": "weak",
-      "text": "Bunty's yellow ticket is from 2:58 and says 'फाटक से कमलपुर'. So he knew right away he was on the wrong bus, maybe before the bridge. But the story says he found out only when the conductor called Kamalpur after the तिराहा.",
-      "repair": "Change the ticket time to after the तिराहा (for example 3:20), or show that Bunty fell asleep and the conductor gave the ticket later."
-    },
-    {
-      "id": "hole-8",
-      "group": "clear",
-      "part": "phatak",
-      "level": "weak",
-      "text": "Tara planned the 40-minute stop at the फाटक, and she knows bus routes well. Then she would know her old bus will arrive late. So her 6:10 'we reached Ratangarh' lie does not fit her.",
-      "repair": "Let Tara say only 'हम पहुँचने वाले हैं, फ़ोन बंद कर रही हूँ', and let the lie be caught by the horn, not the time. Or say the voice note was recorded earlier by mistake."
-    },
-    {
-      "id": "hole-9",
-      "group": "clear",
-      "part": "subah",
-      "level": "weak",
-      "text": "At 6:05 Bunty's phone works. He sends a kachori photo but does not tell Mummy he is in the wrong town, even though he sends her everything. Why stay quiet?",
-      "repair": "Add one line: Raghu had told him on the phone not to tell anyone before nine."
-    },
-    {
-      "id": "hole-10",
-      "group": "clear",
-      "part": "pathar",
-      "level": "weak",
-      "text": "Mummy keeps count of every photo, but she does not see the 2:58 ticket until Pihu looks at the stone.",
-      "repair": "Let the 2:58 photo come in late, when Bunty's network comes back near Kamalpur."
-    },
-    {
-      "id": "hole-11",
-      "group": "clear",
-      "part": "maa",
-      "level": "weak",
-      "text": "For a bus driver test in India you usually need a heavy vehicle licence first. A small car licence is not enough.",
-      "repair": "Say Maa paid for a heavy vehicle learner licence, or say the poster asks for a car licence plus training."
-    },
-    {
-      "id": "hole-12",
+      "id": "hole-3",
       "group": "clear",
       "part": "sach",
       "level": "weak",
-      "text": "The full poster is shown only after the answer. The reason for the trip comes a little late.",
-      "repair": "Before the stop, show one more piece of the poster, for example the word 'महिला'."
+      "text": "The full poster photo appears only after the answer. Bunty's mummy looked at her photos all morning but 'remembers' the second photo only at the end. It feels like a late clue.",
+      "repair": "In raat, let mummy swipe past the second photo for one second, with the poster half seen behind Bunty."
     },
     {
-      "id": "questions-7",
-      "group": "questions",
-      "part": "raat",
-      "level": "tip",
-      "text": "85 seconds pass after 1:50 without something new.",
-      "repair": "A new question, a turn, or a cut."
-    },
-    {
-      "id": "twice-3",
-      "group": "questions",
-      "part": "hook",
-      "level": "tip",
-      "text": "Two lines say the same: \"और सुबह सात बजे… वो तीन अलग शहरों में थे।\" (0:04) and \"एक बस से… तीन शहर? ये कैसे?\" (0:09).",
-      "repair": "Take one of them out, or let the second one say something new."
-    },
-    {
-      "id": "twice-63",
-      "group": "questions",
+      "id": "hole-4",
+      "group": "clear",
       "part": "pathar",
-      "level": "tip",
-      "text": "Two lines say the same: \"रुकिए! बंटी भैया के पीछे का पत्थर… रतनगढ़, बानवे किलोमीटर!\" (4:02) and \"वो रतनगढ़ में है, तो रतनगढ़ बानवे किलोमीटर दूर कैसे?\" (4:07).",
-      "repair": "Take one of them out, or let the second one say something new."
+      "level": "weak",
+      "text": "Papa left this route 20 years ago and never rides buses. Yet he speaks of the 2:15 goods train 'every night' as a fact for today.",
+      "repair": "Add one line: 'Twenty years have passed and that train still has not changed its time.'"
     },
     {
-      "id": "twice-71",
-      "group": "questions",
+      "id": "hole-5",
+      "group": "clear",
+      "part": "subah",
+      "level": "weak",
+      "text": "Papa calls the conductor of a night bus, but we never learn how he has the conductor's number.",
+      "repair": "Show the conductor's number printed on the ticket photo, or say 'Raghu gave me the number'."
+    },
+    {
+      "id": "hole-6",
+      "group": "clear",
+      "part": "hook",
+      "level": "weak",
+      "text": "Pihu is never introduced. Viewers will ask who this girl is and why she is with the family.",
+      "repair": "Add one line, e.g. 'Pihu, the master ji's granddaughter.'"
+    },
+    {
+      "id": "turns-11",
+      "group": "turns",
+      "part": "",
+      "level": "tip",
+      "text": "For a reader the story turns 8 times. About 3 big turns are best.",
+      "repair": "Keep the strongest turns."
+    },
+    {
+      "id": "voice-24",
+      "group": "voice",
       "part": "phatak",
       "level": "tip",
-      "text": "Two lines say the same: \"रोज़ रात सवा दो बजे वहाँ लंबी मालगाड़ी निकलती है। चालीस मिनट…\" (4:37) and \"चालीस मिनट फाटक बंद। और जग्गी के पापा की बस, आधा घंटा पीछे।\" (9:08).",
-      "repair": "Take one of them out, or let the second one say something new."
-    },
-    {
-      "id": "twice-126",
-      "group": "questions",
-      "part": "baari",
-      "level": "tip",
-      "text": "Two lines say the same: \"अब आपकी बारी।\" (8:16) and \"वीडियो रोकिए, और सोचिए… एक बस से तीन शहर कैसे बने?\" (8:40).",
-      "repair": "Take one of them out, or let the second one say something new."
+      "text": "1 of 184 lines hold more than one thought, for example: \"बंटी भैया जानबूझकर कमलपुर। और रघु भैया अपनी सीट पर, रतनगढ़!\"",
+      "repair": "Make two lines. A voice can speak one line only with one feeling."
     },
     {
       "id": "names",
@@ -311,25 +271,25 @@
   "curve": [
     {
       "at": 0,
-      "open": 1,
+      "open": 2,
       "part": "hook",
       "kind": "question"
     },
     {
-      "at": 45,
+      "at": 46,
       "open": 2,
       "part": "naksha",
       "kind": "clue"
     },
     {
-      "at": 78,
+      "at": 75,
       "open": 4,
       "part": "thana",
-      "kind": "danger"
+      "kind": "question"
     },
     {
-      "at": 107,
-      "open": 4,
+      "at": 105,
+      "open": 5,
       "part": "raat",
       "kind": "clue"
     },
@@ -337,82 +297,82 @@
       "at": 164,
       "open": 5,
       "part": "subah",
-      "kind": "danger"
+      "kind": "turn"
     },
     {
-      "at": 198,
+      "at": 208,
       "open": 6,
       "part": "dhaba",
       "kind": "question"
     },
     {
-      "at": 242,
-      "open": 7,
+      "at": 246,
+      "open": 8,
       "part": "pathar",
       "kind": "clue"
     },
     {
-      "at": 316,
-      "open": 8,
+      "at": 322,
+      "open": 9,
       "part": "horn",
       "kind": "clue"
     },
     {
-      "at": 363,
+      "at": 372,
       "open": 9,
       "part": "jaggi",
       "kind": "danger"
     },
     {
-      "at": 396,
+      "at": 413,
       "open": 9,
       "part": "chabi",
-      "kind": "heart"
+      "kind": "danger"
     },
     {
-      "at": 414,
+      "at": 431,
       "open": 9,
       "part": "bunty",
       "kind": "breath"
     },
     {
-      "at": 460,
+      "at": 478,
       "open": 10,
       "part": "raghu",
       "kind": "clue"
     },
     {
-      "at": 496,
+      "at": 505,
       "open": 10,
       "part": "baari",
-      "kind": "question"
+      "kind": "breath"
     },
     {
-      "at": 526,
+      "at": 533,
       "open": 6,
       "part": "phatak",
       "kind": "answer"
     },
     {
-      "at": 616,
+      "at": 662,
       "open": 3,
       "part": "sach",
+      "kind": "answer"
+    },
+    {
+      "at": 727,
+      "open": 2,
+      "part": "maa",
       "kind": "heart"
     },
     {
-      "at": 672,
-      "open": 2,
-      "part": "maa",
-      "kind": "turn"
-    },
-    {
-      "at": 710,
+      "at": 764,
       "open": 2,
       "part": "nau",
-      "kind": "danger"
+      "kind": "answer"
     },
     {
-      "at": 758,
+      "at": 812,
       "open": 0,
       "part": "kohra",
       "kind": "heart"
@@ -429,5 +389,5 @@
   ],
   "mistakes": [],
   "by": "reader",
-  "mark": "c043f49cecadd69c"
+  "mark": "038564c478c53671"
 }

@@ -1,6 +1,262 @@
 {
  "_help": "Written by the page \"Voices\". people: one tool and one voice for each person. lines: the feeling and your choice for a line. \"studio voice <video>\" shows which line has which name.",
- "people": {},
+ "people": {
+  "कथावाचक": {
+   "voices": {
+    "libra": {
+     "id": "omar",
+     "name": "Omar"
+    },
+    "maya": {
+     "id": "Anirban",
+     "name": "Anirban"
+    },
+    "elevenlabs": {
+     "id": "6XBdUAQn2RQHMTDCLoZ7",
+     "name": "Karna"
+    }
+   },
+   "use": "elevenlabs"
+  },
+  "पीहू": {
+   "voices": {
+    "libra": {
+     "id": "maya",
+     "name": "Maya"
+    },
+    "maya": {
+     "id": "Ahana",
+     "name": "Ahana"
+    },
+    "elevenlabs": {
+     "id": "2lLgWMtK52t50e2eLKAk",
+     "name": "Geet - talkative girl next door"
+    }
+   },
+   "use": "elevenlabs"
+  },
+  "माँ": {
+   "voices": {
+    "libra": {
+     "id": "nina",
+     "name": "Nina"
+    },
+    "maya": {
+     "id": "Vaidehi",
+     "name": "Vaidehi"
+    },
+    "elevenlabs": {
+     "id": "OwA6IqdLakQOd19pSLOn",
+     "name": "Mahi – Conversational Lady Voice for Voice Bots & AI Agents"
+    }
+   },
+   "use": "elevenlabs"
+  },
+  "मामा": {
+   "voices": {
+    "libra": {
+     "id": "jon",
+     "name": "Jon"
+    },
+    "maya": {
+     "id": "Siddhant",
+     "name": "Siddhant"
+    },
+    "elevenlabs": {
+     "id": "CpNnySMkmwruhz4pkGpo",
+     "name": "Danish Khan - Scared, Anxious Man"
+    }
+   },
+   "use": "elevenlabs"
+  },
+  "मास्टर जी": {
+   "voices": {
+    "libra": {
+     "id": "bob",
+     "name": "Bob"
+    },
+    "maya": {
+     "id": "Vasant",
+     "name": "Vasant"
+    },
+    "elevenlabs": {
+     "id": "lRA0HBlvO0zSmGHFWKsd",
+     "name": "Yatin – Husky Elderly Character"
+    }
+   },
+   "use": "elevenlabs"
+  },
+  "रिया": {
+   "voices": {
+    "libra": {
+     "id": "sofia",
+     "name": "Sofia"
+    },
+    "maya": {
+     "id": "Jahnavi",
+     "name": "Jahnavi"
+    },
+    "elevenlabs": {
+     "id": "BPijbfGdXu3TnEziCDbE",
+     "name": "Kanya – Sad & Dramatic Character"
+    }
+   },
+   "use": "elevenlabs"
+  },
+  "आरव": {
+   "voices": {
+    "libra": {
+     "id": "sam",
+     "name": "Sam"
+    },
+    "maya": {
+     "id": "Abhay",
+     "name": "Abhay"
+    },
+    "elevenlabs": {
+     "id": "JvXnN4vCCagzhSTjMMjl",
+     "name": "Shivank S – Very Expressive Human Agent"
+    }
+   },
+   "use": "elevenlabs"
+  },
+  "दादी": {
+   "voices": {
+    "libra": {
+     "id": "aliya",
+     "name": "Aliya"
+    },
+    "maya": {
+     "id": "Malini",
+     "name": "Malini"
+    },
+    "elevenlabs": {
+     "id": "wSMP2ehaozb5I36yi8vg",
+     "name": "Dulari Didi – Gentle Old Aunty Character"
+    }
+   },
+   "use": "elevenlabs"
+  },
+  "फ़ोटोग्राफ़र": {
+   "voices": {
+    "libra": {
+     "id": "jon",
+     "name": "Jon"
+    },
+    "maya": {
+     "id": "Ritvik",
+     "name": "Ritvik"
+    },
+    "elevenlabs": {
+     "id": "eoAeRjxrTsfkXy3dYz4H",
+     "name": "Kapil Raghav"
+    }
+   },
+   "use": "elevenlabs"
+  },
+  "भोला": {
+   "voices": {
+    "libra": {
+     "id": "omar",
+     "name": "Omar"
+    },
+    "maya": {
+     "id": "Sreekar",
+     "name": "Sreekar"
+    },
+    "elevenlabs": {
+     "id": "BvX59mLs4GpuKSyN8qUJ",
+     "name": "Paramjeet M - Deep Relatable Storyteller"
+    }
+   },
+   "use": "elevenlabs"
+  },
+  "काव्या": {
+   "voices": {
+    "libra": {
+     "id": "nina",
+     "name": "Nina"
+    },
+    "maya": {
+     "id": "Nivedita",
+     "name": "Nivedita"
+    },
+    "elevenlabs": {
+     "id": "U4ba8U8x7A75yESxUUIi",
+     "name": "Rhea - Sad & Heartbroken Character"
+    }
+   },
+   "use": "elevenlabs"
+  },
+  "समधी जी": {
+   "voices": {
+    "libra": {
+     "id": "bob",
+     "name": "Bob"
+    },
+    "maya": {
+     "id": "Akshat",
+     "name": "Akshat"
+    },
+    "elevenlabs": {
+     "id": "x3I60lc1eeBSTsQ7sT6I",
+     "name": "Danish Khan – Gripping & Suspenseful Narrator for Dramatic Content"
+    }
+   },
+   "use": "elevenlabs"
+  },
+  "नर्स": {
+   "voices": {
+    "libra": {
+     "id": "sofia",
+     "name": "Sofia"
+    },
+    "maya": {
+     "id": "Ishwari",
+     "name": "Ishwari"
+    },
+    "elevenlabs": {
+     "id": "J2axBIP70qJQvqJeBz51",
+     "name": "Reva - Calm, Patient Customer Care"
+    }
+   },
+   "use": "elevenlabs"
+  },
+  "नानी": {
+   "voices": {
+    "libra": {
+     "id": "aliya",
+     "name": "Aliya"
+    },
+    "maya": {
+     "id": "Tanushree",
+     "name": "Tanushree"
+    },
+    "elevenlabs": {
+     "id": "NU0iY2ULYR4TzJYPOm31",
+     "name": "Manoj Kumari Voice Sample"
+    }
+   },
+   "use": "elevenlabs"
+  },
+  "ड्राइवर": {
+   "voices": {
+    "libra": {
+     "id": "sam",
+     "name": "Sam"
+    },
+    "maya": {
+     "id": "Nakul",
+     "name": "Nakul"
+    },
+    "elevenlabs": {
+     "id": "JVhzPATrLdaBD3LCfknW",
+     "name": "Rakesh - Grounded and Chatty"
+    }
+   },
+   "use": "elevenlabs"
+  }
+ },
  "lines": {
   "1199677199": {
    "auto": "serious"

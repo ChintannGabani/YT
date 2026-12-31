@@ -1,64 +1,56 @@
 {
-  "time": "2026-12-29T19:24:03.528Z",
-  "mark": "c043f49cecadd69c",
+  "time": "2026-12-30T15:36:44.677Z",
+  "mark": "038564c478c53671",
   "holes": [
     {
-      "part": "phatak",
+      "part": "sach",
       "level": "soft",
-      "text": "Bunty's yellow ticket is from 2:58 and says 'फाटक से कमलपुर'. So he knew right away he was on the wrong bus, maybe before the bridge. But the story says he found out only when the conductor called Kamalpur after the तिराहा.",
-      "repair": "Change the ticket time to after the तिराहा (for example 3:20), or show that Bunty fell asleep and the conductor gave the ticket later."
-    },
-    {
-      "part": "phatak",
-      "level": "soft",
-      "text": "Tara planned the 40-minute stop at the फाटक, and she knows bus routes well. Then she would know her old bus will arrive late. So her 6:10 'we reached Ratangarh' lie does not fit her.",
-      "repair": "Let Tara say only 'हम पहुँचने वाले हैं, फ़ोन बंद कर रही हूँ', and let the lie be caught by the horn, not the time. Or say the voice note was recorded earlier by mistake."
-    },
-    {
-      "part": "subah",
-      "level": "soft",
-      "text": "At 6:05 Bunty's phone works. He sends a kachori photo but does not tell Mummy he is in the wrong town, even though he sends her everything. Why stay quiet?",
-      "repair": "Add one line: Raghu had told him on the phone not to tell anyone before nine."
+      "text": "The full poster photo appears only after the answer. Bunty's mummy looked at her photos all morning but 'remembers' the second photo only at the end. It feels like a late clue.",
+      "repair": "In raat, let mummy swipe past the second photo for one second, with the poster half seen behind Bunty."
     },
     {
       "part": "pathar",
       "level": "soft",
-      "text": "Mummy keeps count of every photo, but she does not see the 2:58 ticket until Pihu looks at the stone.",
-      "repair": "Let the 2:58 photo come in late, when Bunty's network comes back near Kamalpur."
+      "text": "Papa left this route 20 years ago and never rides buses. Yet he speaks of the 2:15 goods train 'every night' as a fact for today.",
+      "repair": "Add one line: 'Twenty years have passed and that train still has not changed its time.'"
     },
     {
-      "part": "maa",
+      "part": "subah",
       "level": "soft",
-      "text": "For a bus driver test in India you usually need a heavy vehicle licence first. A small car licence is not enough.",
-      "repair": "Say Maa paid for a heavy vehicle learner licence, or say the poster asks for a car licence plus training."
+      "text": "Papa calls the conductor of a night bus, but we never learn how he has the conductor's number.",
+      "repair": "Show the conductor's number printed on the ticket photo, or say 'Raghu gave me the number'."
     },
     {
-      "part": "sach",
+      "part": "hook",
       "level": "soft",
-      "text": "The full poster is shown only after the answer. The reason for the trip comes a little late.",
-      "repair": "Before the stop, show one more piece of the poster, for example the word 'महिला'."
+      "text": "Pihu is never introduced. Viewers will ask who this girl is and why she is with the family.",
+      "repair": "Add one line, e.g. 'Pihu, the master ji's granddaughter.'"
     }
   ],
   "simpler": [
     {
-      "answer": "ढाबे पर ही बसें बदल लीं",
-      "closed": "ढाबे के बाद वाली सेल्फ़ी देखो, पीहू। चारों अपनी सीटों पर हैं।"
+      "answer": "They changed buses at the dhaba",
+      "closed": "The 12:52 selfie shows all four on the bus. The conductor counted 40 heads. Jaggi's papa's bus comes half an hour later."
     },
     {
-      "answer": "लालगंज से ही अलग-अलग बसों में बैठे",
-      "closed": "दस बजकर पाँच पर तारा ने चारों टिकटों की फ़ोटो भेजी।"
+      "answer": "They sat in different buses from Lalganj",
+      "closed": "The families saw all four get on one bus, and Tara sent a photo of all four tickets."
     },
     {
-      "answer": "चारों साथ रतनगढ़ में हैं, फ़ोटो पुरानी हैं",
-      "closed": "वो रतनगढ़ में है, तो रतनगढ़ बानवे किलोमीटर दूर कैसे?"
+      "answer": "All four are together in Ratangarh and the photos are old",
+      "closed": "Three seats were empty, the stone says Kamalpur 8, the ticket is from that night, and Raghu says he is alone."
     },
     {
-      "answer": "रास्ते में कुछ बुरा हुआ",
-      "closed": "बंटी: कमलपुर में, मम्मी! चाय वाले ने फ़ोन चार्ज करने दिया।"
+      "answer": "Tara went to Ratangarh and took a bus to Neemghat from there",
+      "closed": "From Ratangarh she would never reach Neemghat by nine. The phatak was the only place where the Neemghat bus stood next to hers."
     },
     {
-      "answer": "तारा जग्गी के साथ भाग गई",
-      "closed": "ड्राइवर की सीट पर तारा, नौ बजे का टेस्ट।"
+      "answer": "Bunty got on the wrong bus by mistake in the fog",
+      "closed": "He bought a Kamalpur ticket within three minutes, and Kamalpur is in the opposite direction from Neemghat."
+    },
+    {
+      "answer": "Jaggi ran away with Tara",
+      "closed": "The poster shows a 9 o'clock test, and on the 9 o'clock video call Tara is in the driver's seat."
     }
   ],
   "real": "",
@@ -69,25 +61,25 @@
       "ask": "Could a careful viewer find the answer from what was shown before it?",
       "ok": true,
       "part": "",
-      "why": "The closed bridge, the फाटक ticket, the horn, the stone and the depot nights are all shown before the stop."
+      "why": "The closed bridge, the 40-minute phatak, the half-hour gap, the Kamalpur ticket and the horn are all shown before the stop."
     },
     {
       "ask": "Is everything possible in the time and at the place that the story gives?",
       "ok": true,
       "part": "",
-      "why": "The times fit: dhaba at 12:30, फाटक closed from 2:15 for 40 minutes, Neemghat by 6:10."
+      "why": "The times fit: dhaba 12:52, phatak 2:20 to 2:55, ticket 2:58, Ratangarh 6:45, test at 9."
     },
     {
       "ask": "Does everybody who looks guilty have an honest reason for it, and do we hear that reason?",
       "ok": true,
       "part": "",
-      "why": "Jaggi, Maa, Raghu and Papa all get their reason on screen."
+      "why": "Jaggi, maa, Raghu, Bunty and papa all get their honest reasons on screen."
     },
     {
       "ask": "Does the answer come without a coincidence and without a new person?",
-      "ok": false,
-      "part": "phatak",
-      "why": "The third town happens only because Bunty takes the wrong bus in the fog by chance."
+      "ok": true,
+      "part": "",
+      "why": "The plan was made after the bridge news, Jaggi's papa planned it, and no new person solves it."
     }
   ]
 }

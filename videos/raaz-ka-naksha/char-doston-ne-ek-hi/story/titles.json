@@ -3,8 +3,8 @@
     { "text": "चार दोस्तों ने एक ही बस पकड़ी, फिर तीन शहरों में कैसे पहुँचे?", "why": "The user's own title. A clear impossible fact and the open question how." },
     { "text": "एक बस, चार दोस्त, तीन शहर", "why": "Very short. Three numbers that do not fit together." },
     { "text": "बस रास्ते में रुकी ही नहीं… फिर तीन दोस्त उतरे कैसे?", "why": "A closed exit, like a locked room, but on a moving bus." },
-    { "text": "वो बोली: हम पहुँच गए… पर बस अभी रास्ते में थी", "why": "One small lie that everybody can check. True: Tara said it 35 minutes before the bus came." },
-    { "text": "रतनगढ़ में नाश्ता… पर पत्थर पर लिखा था रतनगढ़ 92", "why": "A funny clue in plain sight. The eye wants to see the photo." },
+    { "text": "वो बोली: हम चारों ठीक हैं… पर बस में सिर्फ़ एक बचा था", "why": "One small lie that everybody can check. True: Tara said all four were fine, and in the morning the conductor found three empty seats." },
+    { "text": "रतनगढ़ की बस… पर नाश्ते के पीछे पत्थर पर लिखा था कमलपुर 8", "why": "A funny clue in plain sight. The eye wants to see the photo." },
     { "text": "चालीस सवारी गिनीं, सुबह तीन सीटें ख़ाली", "why": "A count that cannot be wrong, and still something is missing." },
     { "text": "एक वॉइस नोट, और पीछे बजा एक हॉर्न", "why": "A sound clue. Makes curious what the horn tells." },
     { "text": "नौ बजे तक सच नहीं मिला, तो पापा थाने जाएँगे", "why": "Clock and stake in one line." },
@@ -14,7 +14,7 @@
   "chosen": 0,
   "thumbs": [
     { "picture": "The lit road map on the desk at night. One blue bus at the start, four tiny faces at its windows. Its glowing trail splits into three lines that end in three small cities in the fog.", "words": "एक बस, तीन शहर?", "why": "The whole idea in one look, and it shows the map of the channel." },
-    { "picture": "A smiling boy with a kachori at a roadside tea stall in the morning. Behind him a white and yellow milestone: रतनगढ़ 92. A red circle around the stone.", "words": "रतनगढ़ में?", "why": "The eye finds the joke alone. Good for people who like to spot things." },
+    { "picture": "A smiling boy with a kachori at a roadside tea stall in the morning. Behind him a white and yellow milestone: कमलपुर 8. A red circle around the stone.", "words": "रतनगढ़ में?", "why": "The eye finds the joke alone. Good for people who like to spot things." },
     { "picture": "Night, thick fog, a railway gate with the red and white pole down. Three blue buses stand side by side. Small dark figures walk between them, one carries a bag.", "words": "कौन सी बस?", "why": "Shows the place of the answer without telling it. Fog and light look strong." }
   ],
   "chosenThumb": 0,

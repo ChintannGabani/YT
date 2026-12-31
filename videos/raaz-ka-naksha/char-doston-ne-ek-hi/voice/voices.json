@@ -2,6 +2,9 @@
  "_help": "Written by the page \"Voices\". people: one tool and one voice for each person. lines: the feeling and your choice for a line. \"studio voice <video>\" shows which line has which name.",
  "people": {},
  "lines": {
+  "4098870578": {
+   "auto": "suspense"
+  },
   "ad03b657db": {
    "auto": "suspense"
   },
@@ -637,6 +640,162 @@
   },
   "e72acc5c46": {
    "auto": "suspense"
+  },
+  "4136441cdc": {
+   "auto": "suspense"
+  },
+  "354db80911": {
+   "auto": "normal"
+  },
+  "bbb274feed": {
+   "auto": "warm"
+  },
+  "6110cb6e80": {
+   "auto": "sad"
+  },
+  "c5e07700b6": {
+   "auto": "normal"
+  },
+  "7d29efeacf": {
+   "auto": "normal"
+  },
+  "13f2fb69d8": {
+   "auto": "serious"
+  },
+  "c9e92b5441": {
+   "auto": "serious"
+  },
+  "0ca8735a1f": {
+   "auto": "suspense"
+  },
+  "4bb4108781": {
+   "auto": "excited"
+  },
+  "953e993254": {
+   "auto": "suspense"
+  },
+  "afb15ddc6e": {
+   "auto": "excited"
+  },
+  "c5e07700b6-2": {
+   "auto": "normal"
+  },
+  "b1f6805c7f": {
+   "auto": "normal"
+  },
+  "63bfeb27b9": {
+   "auto": "angry"
+  },
+  "a05e95adcb": {
+   "auto": "angry"
+  },
+  "5a82392755": {
+   "auto": "normal"
+  },
+  "a7d9a64ca9": {
+   "auto": "excited"
+  },
+  "7eac8ab60f": {
+   "auto": "story"
+  },
+  "a7fe2f26e3": {
+   "auto": "suspense"
+  },
+  "685f08a8d2": {
+   "auto": "suspense"
+  },
+  "94866506c1": {
+   "auto": "suspense"
+  },
+  "40bbb56440": {
+   "auto": "suspense"
+  },
+  "83591995d3": {
+   "auto": "suspense"
+  },
+  "0a9035da6c": {
+   "auto": "story"
+  },
+  "7b1eb7d177": {
+   "auto": "story"
+  },
+  "338a4e2335": {
+   "auto": "story"
+  },
+  "e996db6df6": {
+   "auto": "story"
+  },
+  "6e65e163ec": {
+   "auto": "story"
+  },
+  "30ec6bf5d3": {
+   "auto": "story"
+  },
+  "110e006254": {
+   "auto": "suspense"
+  },
+  "61cf048045": {
+   "auto": "serious"
+  },
+  "624788920d": {
+   "auto": "suspense"
+  },
+  "6cf4aff02f": {
+   "auto": "story"
+  },
+  "b44fa07a3e": {
+   "auto": "story"
+  },
+  "527e3992f1": {
+   "auto": "serious"
+  },
+  "37420bb6dd": {
+   "auto": "serious"
+  },
+  "a329735544": {
+   "auto": "laughing"
+  },
+  "c5d7e1d1ab": {
+   "auto": "warm"
+  },
+  "e7be8a21ba": {
+   "auto": "calm"
+  },
+  "c6dcf82642": {
+   "auto": "story"
+  },
+  "2cbe5f1bb6": {
+   "auto": "story"
+  },
+  "a1f69ba196": {
+   "auto": "shock"
+  },
+  "52d8f78cd9": {
+   "auto": "sad"
+  },
+  "ff862bb686": {
+   "auto": "warm"
+  },
+  "992942c31a": {
+   "auto": "laughing"
+  },
+  "f12c13fe56": {
+   "auto": "suspense"
+  },
+  "2e69e39009": {
+   "auto": "suspense"
+  },
+  "43afc59ad0": {
+   "auto": "suspense"
+  },
+  "bc14dead57": {
+   "auto": "suspense"
+  },
+  "bee2457d3f": {
+   "auto": "excited"
+  },
+  "3535beb9e6": {
+   "auto": "excited"
   }
  }
 }
