@@ -5,6 +5,7 @@ import type { ActionSpec, Timeline } from '../../src/types.ts';
 import { AMBIENCE, SFX } from '../../src/audio/sfx.ts';
 import { didYouMean } from '../../src/util.ts';
 import { ACTS, NOT_YET, WALKS } from './acts.ts';
+import { POSES, hasPose } from './comic/index.ts';
 import { BEARDS, HAIR, OUTFITS, PRINTS, WEARS } from './people.ts';
 import { MOODS, type Look } from './pen.ts';
 import { timesOf } from './place.ts';
@@ -122,7 +123,8 @@ export function checkPaint(film: Film, tl: Timeline | null, err: Say, warn: Say)
     return;
   }
   const box = ch.box as unknown as PaintBox,
-    cast = Object.keys(film.people);
+    cast = Object.keys(film.people),
+    comic = Object.values(film.people as unknown as Record<string, Person>).some(q => q.look.comic);
   const known = (w: string, what: string, v: unknown, list: readonly string[]) => {
     if (v !== undefined && v !== null && !list.includes(String(v)))
       err(w, `${what} "${v}" does not exist.${didYouMean(String(v), [...list])} Choices: ${list.join(', ')}`);
@@ -132,11 +134,13 @@ export function checkPaint(film: Film, tl: Timeline | null, err: Say, warn: Say)
       if (!KEYS[kind].includes(k) && !k.startsWith('_')) err(w, `"${k}" is not a known setting here.${didYouMean(k, KEYS[kind])}`);
   };
   const act = (w: string, v: unknown) => {
-    if (v !== undefined && !ACTS[String(v)])
+    if (v !== undefined && !ACTS[String(v)] && !(comic && POSES[String(v)]))
       err(
         w,
         `Act "${v}" does not exist in the painted look.${NOT_YET[String(v)] ? ` Take "${NOT_YET[String(v)]}".` : didYouMean(String(v), Object.keys(ACTS))} Choices: ${Object.keys(ACTS).join(', ')}`,
       );
+    else if (comic && v !== undefined && !hasPose(String(v)))
+      warn(w, `The people of this channel have no pose for the act "${v}": they only stand. Take one of: ${Object.keys(POSES).join(', ')}.`);
   };
   const thing = (w: string, v: unknown) => {
     if (v === undefined || v === null || v === 'none' || v === false) return;
@@ -308,7 +312,7 @@ function inPicture(s: Scenes, tl: Timeline, warn: Say) {
       if (!tr || !['act', 'mood', 'look', 'hold', 'turn'].includes(a.do) || told.has(tr.id) || a.t > D || !visible(tr, t)) continue;
       const { spec } = s.camera(p, t),
         kind = s.kind(p, t),
-        hidden = kind === 'stage' ? outside(tr, t) : kind === 'face' ? spec.look !== tr.id : !tr.look.ghost;
+        hidden = kind === 'stage' ? outside(tr, t) : kind === 'face' ? !(tr.look.comic && s.metres(spec, p.place) > 1) && ![spec.look].flat().includes(tr.id) : !tr.look.ghost;
       if (hidden) {
         told.add(tr.id);
         warn(

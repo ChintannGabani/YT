@@ -21,6 +21,7 @@ export interface Look {
   /** Size of the nose and width of the jaw, 1 = normal. */ nose?: number;
   jaw?: number;
   /** The dead: raw grey clay with cracks, no paint. */ ghost?: boolean;
+  /** Drawn by comic/index.ts: real proportions, calm poses set by hand ("people": "comic" in box/channel.json). */ comic?: boolean;
 }
 
 export const MOODS = [

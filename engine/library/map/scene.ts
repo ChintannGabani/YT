@@ -172,15 +172,19 @@ export class Scenes {
     for (const q of p.yaws) if (t >= q.t) marks.push({ t: q.t, f: () => { yaw += turnTo(yaw, q.v) * (q.dur > 0 ? smooth((t - q.t) / q.dur) : 1); } });
     marks.sort((a, b) => a.t - b.t).forEach(q => q.f()); return { x, y, z, yaw, walk, dist };
   }
-  actor(p: Plan, t: number, talk: { line: TimedLine; open: number } | null): Actor | null {
+  actor(p: Plan, t: number, talk: { line: TimedLine; open: number; say?: number } | null): Actor | null {
     let vis = p.start.vis; for (const q of p.vis) if (t >= q.t) vis = lerp(vis, q.v, q.dur > 0 ? smooth((t - q.t) / q.dur) : 1); if (vis <= 0.01) return null;
     const q = this.at(p, t), seed = hashStr(p.id) % 50; let act = p.start.act, mood = p.start.mood, hold = p.start.hold, seat = p.start.seat, seatK = 1, seat0: number | null = p.start.seat; for (const a of p.acts) if (t >= a.t && t < a.end) act = a.v; for (const m of p.moods) if (t >= m.t) mood = m.v; for (const h of p.holds) if (t >= h.t) hold = h.v;
     for (const s of p.seats) if (t >= s.t) { seat0 = seatK >= 1 ? seat : seat0; seat = s.v; seatK = s.dur > 0 ? smooth((t - s.t) / s.dur) : 1; }
     const H = tall(p.look), hip = 0.3 * H, h1 = seat === null ? hip : seat * V, h0 = seat0 === null ? hip : seat0 * V, down = seat !== null || seatK < 1, sitting = down ? lerp(h0, h1, seatK) : undefined;
-    let head = 0; for (const h of p.heads) if (t >= h.t && t < h.end + 0.3) head = h.v * smooth((t - h.t) / 0.3) * (1 - smooth((t - h.end) / 0.3)); if (talk && act === 'stand' && !q.walk) act = 'talk';
+    let head = 0; for (const h of p.heads) if (t >= h.t && t < h.end + 0.3) head = h.v * smooth((t - h.t) / 0.3) * (1 - smooth((t - h.end) / 0.3)); const base = act; if (talk && act === 'stand' && !q.walk) act = 'talk';
     const v = q.walk?.v ?? 0, stride = strideOf(v), step = q.walk && !q.walk.back ? q.dist / (4 * stride * H) : null; if (step !== null && !HANDS_BUSY.has(act)) act = 'stand';
     const bt = (t * 0.31 + seed * 0.37) % 1, blink = mood === 'sleep' ? 1 : bt > 0.955 ? Math.sin((bt - 0.955) / 0.045 * Math.PI) : 0;
     const pose: Pose = { yaw: q.yaw, act, mood, mouth: talk?.open ?? 0, blink, hold: hold ?? (act === 'phone' || act === 'text' ? 'phone' : act === 'search' ? 'lens' : undefined), t, seed, head, ...(step !== null ? { step, stride } : {}), ...(sitting !== undefined ? { seat: sitting } : {}) };
+    if (p.look.near) {   // a comic person goes softly from one pose to the next
+      const actAt = (u: number) => { let v = p.start.act; for (const a of p.acts) if (u >= a.t && u < a.end) v = a.v; return v; }, last = Math.max(-1, ...p.acts.flatMap(a => [a.t, a.end]).filter(u => u <= t)), w = q.walk;
+      Object.assign(pose, { base, say: talk?.say ?? (talk ? 1 : 0), sits: seat !== null ? (seat0 === null ? seatK : 1) : seat0 !== null ? 1 - seatK : 0, walks: w && step !== null ? smooth(clamp(Math.min(t - w.t0, w.t1 - t) / 0.3)) : 0, ...(last >= 0 ? { was: actAt(last - 0.001), since: t - last } : {}) });
+    }
     return { id: p.id, look: p.look, x: q.x, y: q.y, z: q.z, pose, alpha: vis * (p.start.ghost ? 0.82 + 0.06 * Math.sin(t * 5) : 1), main: true, ghost: p.start.ghost };
   }
   private endOf(p: Plan, t: number, _w: World): State { const q = this.at(p, t + 5), a = p.start; let act = a.act, mood = a.mood, hold = a.hold, seat = a.seat, vis = a.vis; for (const k of p.acts) if (k.end > t) act = k.v; for (const k of p.moods) mood = k.v; for (const k of p.holds) hold = k.v; for (const k of p.seats) seat = k.v; for (const k of p.vis) vis = k.v; return { x: q.x, y: q.y, z: q.z, yaw: q.yaw, act, mood, hold, seat, vis, ghost: a.ghost }; }
@@ -207,7 +211,7 @@ export class Scenes {
   }
 
   // ------------------------------------------------------------------ what the stage needs
-  view(i: number, talking: (id: string, t: number) => { line: TimedLine; open: number } | null, shift: (t: number) => number, extra: Partial<View> = {}): View {
+  view(i: number, talking: (id: string, t: number) => { line: TimedLine; open: number; say?: number } | null, shift: (t: number) => number, extra: Partial<View> = {}): View {
     const p = this.plans[i], moving = [...p.doors].filter(([, k]) => k.some(q => q.t < p.shot.dur && q.t + q.dur > 0)).map(([id]) => id), froze = p.fx.find(a => a.do === 'freeze'), T = (t: number) => (froze && t > froze.t ? Math.min(t, froze.t) + Math.max(0, t - froze.t - (froze.dur ?? 2)) : t);
     // a crowd that changes in the shot is two crowds: before and after
     const inShot = p.crowdPhases.filter(q => q.t > 0 && q.t < p.shot.dur), before = p.crowdPhases.filter(q => q.t <= 0), apply = (g: Guest, list: typeof p.crowdPhases): Guest | null => { let q: Guest | null = g; for (const f of list) { if (f.in && f.in !== (g as Guest & { in?: string }).in) continue; if (f.hide !== undefined) q = f.hide ? null : q ?? g; if (q && (f.act || f.mood)) q = { ...q, pose: { ...q.pose, ...(f.act ? { act: f.act, hold: undefined, ...(f.act === 'dance' ? { seat: undefined } : {}) } : {}), ...(f.mood ? { mood: f.mood as Mood } : {}) } }; } return q; };

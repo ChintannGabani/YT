@@ -4,7 +4,7 @@
   "subtitle": "500 गवाह, 0 जवाब",
   "episode": "केस 01",
   "logline": "The guard swears that he never left the gate. The camera says something else. But the real clue lies in a gold sandal.",
-  "_note": "80 seconds, map and near painted scenes in one film. All facts come from case-01-dulhan: power cut 9:42, gate camera and back lock since 9:00, chair of Bhola empty for ten minutes, cotton in the sandal. The answer of the long case is not told.",
+  "_note": "80 seconds, map and near painted scenes in one film, with the comic people (30 December 2026: calm poses, one working hand, half pictures). All facts come from case-01-dulhan: power cut 9:42, gate camera and back lock since 9:00, chair of Bhola empty for ten minutes, cotton in the sandal. The answer of the long case is not told.",
   "channel": "raaz-ka-naksha",
   "language": "hi",
   "format": "wide",
@@ -18,7 +18,7 @@
       "place": {"type": "manch", "time": "night"},
       "actors": [
         {"who": "dulhan", "at": "bride-seat", "face": "viewer", "act": "sit", "mood": "calm"},
-        {"who": "maa", "at": [-0.98, 0.05], "face": "right", "act": "comfort", "mood": "happy"}
+        {"who": "maa", "at": [-1.15, 0.05], "face": "front-right", "act": "wait", "mood": "happy"}
       ],
       "shots": [
         {
@@ -29,11 +29,7 @@
           "hold": 0.25,
           "camera": {"look": "dulhan", "size": "wide", "move": "push-in", "amount": 1.2},
           "lines": [{"id": "n1", "who": "narrator", "text": "पाँच सौ मेहमान। और एक दुल्हन।"}],
-          "actions": [
-            {"at": 0, "do": "look", "who": "dulhan", "to": "maa"},
-            {"at": 1.0, "do": "act", "who": "maa", "value": "wait"},
-            {"at": 1.15, "do": "walk", "who": "maa", "to": [-3.9, 0.05], "dur": 2.6}
-          ]
+          "actions": [{"at": 0, "do": "look", "who": "maa", "to": "dulhan"}, {"at": 1.5, "do": "walk", "who": "maa", "to": [-4.2, 0.05], "dur": 2.9}]
         },
         {
           "id": "andhera",
@@ -59,7 +55,7 @@
           "beat": "twist",
           "lead": 1.35,
           "hold": 0.35,
-          "camera": {"look": [0, 0], "size": "full", "move": "push-in", "amount": 1.2},
+          "camera": {"look": [0, 0], "size": "full", "move": "push-in", "amount": 0.8},
           "lines": [{"id": "a1", "who": "maa", "text": "काव्या?… मेरी काव्या कहाँ है?", "mood": "shock"}],
           "actions": [
             {"at": 0, "do": "hide", "who": "dulhan", "dur": 0},
@@ -68,9 +64,12 @@
             {"at": 0.24, "do": "move", "name": "andhera", "value": 0.8, "dur": 0.06},
             {"at": 0.42, "do": "move", "name": "andhera", "value": 0, "dur": 0.2},
             {"at": 0.42, "do": "sfx", "name": "boom", "gain": -3},
-            {"at": 0.3, "do": "run", "who": "maa", "to": [-1.05, 0.05], "speed": 3.4},
-            {"at": "a1", "do": "act", "who": "maa", "value": "gasp"},
-            {"at": "a1:मेरी", "do": "act", "who": "maa", "value": "look"}
+            {"at": 0.3, "do": "walk", "who": "maa", "to": [-1.2, 0.05], "dur": 1.15},
+            {"at": 1.3, "do": "act", "who": "maa", "value": "gasp"},
+            {"at": 1.3, "do": "look", "who": "maa", "to": "bride-seat"},
+            {"at": "a1-0.1", "do": "camera", "look": "maa", "size": "half", "move": "push-in"},
+            {"at": "a1:मेरी", "do": "look", "who": "maa", "to": "right"},
+            {"at": "a1:मेरी", "do": "act", "who": "maa", "value": "afraid"}
           ]
         }
       ]
@@ -119,7 +118,7 @@
           "hold": 0.35,
           "camera": {"at": [15, 17.5], "size": 13, "move": "push-in"},
           "lines": [{"id": "n5", "who": "narrator", "text": "और आगे के गेट पर… भोला।"}],
-          "actions": [{"at": 0, "do": "clear"}, {"at": "n5:आगे", "do": "camera", "to": "guard", "size": 4.6, "dur": 1.5}]
+          "actions": [{"at": 0, "do": "clear"}, {"at": "n5:आगे", "do": "camera", "to": "guard", "size": 5.2, "dur": 1.5}]
         }
       ]
     },
@@ -129,23 +128,23 @@
       "place": {"type": "gate", "time": "night"},
       "actors": [
         {"who": "guard", "at": "gate-guard", "face": "front-left", "act": "stand", "mood": "calm"},
-        {"who": "pihu", "at": [-2.0, 0.08], "face": "right", "mood": "calm"},
-        {"who": "master", "at": [-3.2, -0.1], "face": "right", "mood": "calm"}
+        {"who": "pihu", "at": [-2.1, 0.08], "face": "right", "mood": "calm"},
+        {"who": "master", "at": [-3.1, -0.1], "face": "right", "mood": "calm"}
       ],
       "shots": [
         {
           "id": "kasam",
           "beat": "rehook",
-          "lead": 0.95,
+          "lead": 1.25,
           "hold": 0.25,
           "camera": {"look": [-0.1, 0], "size": "wide", "move": "push-in"},
           "lines": [{"id": "b1", "who": "guard", "text": "मैं गेट से एक क़दम नहीं हिला, साहब!", "mood": "worried"}],
           "actions": [
-            {"at": 0, "do": "walk", "who": "pihu", "to": "before-guard", "dur": 1.7},
-            {"at": 0, "do": "walk", "who": "master", "to": [-1.25, -0.1], "dur": 1.9},
-            {"at": 0.2, "do": "act", "who": "guard", "value": "salute"},
-            {"at": "b1", "do": "act", "who": "guard", "value": "argue"},
-            {"at": 1.8, "do": "look", "who": "master", "to": "guard"}
+            {"at": 0, "do": "walk", "who": "pihu", "to": [-0.7, 0.05], "dur": 1.8},
+            {"at": 0, "do": "walk", "who": "master", "to": [-1.7, -0.1], "dur": 1.9},
+            {"at": 0, "do": "look", "who": "guard", "to": "pihu"},
+            {"at": "b1-0.15", "do": "camera", "look": ["guard", "pihu"], "size": "half", "move": "creep"},
+            {"at": "b1-0.1", "do": "act", "who": "guard", "value": "swear"}
           ]
         },
         {
@@ -154,7 +153,8 @@
           "hold": 0.25,
           "camera": {"look": "guard", "size": "half", "move": "push-in"},
           "lines": [{"id": "b2", "who": "guard", "text": "एक मक्खी भी बाहर नहीं गई!", "mood": "angry"}],
-          "actions": [{"at": 0, "do": "act", "who": "guard", "value": "stop"}, {"at": "b2:बाहर", "do": "act", "who": "guard", "value": "shrug"}]
+          "actions": [{"at": 0, "do": "act", "who": "guard", "value": "stop"}, {"at": 0, "do": "look", "who": "guard", "to": "pihu"}],
+          "actors": [{"who": "pihu", "at": [0.36, 1.35], "face": "away"}]
         },
         {
           "id": "achha",
@@ -162,7 +162,8 @@
           "hold": 0.3,
           "camera": {"look": "pihu", "size": "face", "move": "creep"},
           "lines": [{"id": "p1", "who": "pihu", "text": "अच्छा? तो ये क्या है, भोला काका?", "mood": "happy"}],
-          "actions": [{"at": 0, "do": "look", "who": "pihu", "to": "guard"}]
+          "actions": [{"at": 0, "do": "look", "who": "pihu", "to": "guard"}],
+          "actors": [{"who": "pihu", "at": [-0.2, 0.05], "face": "right"}]
         },
         {
           "id": "recording",
@@ -181,7 +182,8 @@
             {"at": 0, "do": "mood", "who": "guard", "value": "scared"},
             {"at": 0, "do": "look", "who": "guard", "to": "pihu"},
             {"at": 0.7, "do": "look", "who": "guard", "to": "chair"}
-          ]
+          ],
+          "actors": [{"who": "guard", "act": "stand"}]
         },
         {
           "id": "gaane",
@@ -190,23 +192,27 @@
           "camera": {"look": "guard", "size": "half", "move": "creep"},
           "lines": [{"id": "b3", "who": "guard", "text": "वो… बैंड वाले मेरे गाँव के हैं। बस दो गाने सुने।", "mood": "worried"}],
           "actions": [
-            {"at": 0, "do": "act", "who": "guard", "value": "shrug"},
+            {"at": 0, "do": "act", "who": "guard", "value": "wait"},
+            {"at": 0.1, "do": "look", "who": "guard", "to": "down"},
             {"at": "b3:बस", "do": "act", "who": "guard", "value": "pray"},
-            {"at": 0, "do": "act", "who": "pihu", "value": "hips"}
-          ]
+            {"at": "b3:बस", "do": "look", "who": "guard", "to": "pihu"}
+          ],
+          "actors": [{"who": "pihu", "at": [-0.7, 0.05], "face": "right"}]
         },
         {
           "id": "nikal-gai",
           "lead": 0.15,
           "hold": 0.25,
-          "camera": {"look": [-0.1, 0], "size": "full", "move": "right"},
+          "camera": {"look": ["pihu", "guard"], "size": "half", "move": "push-in"},
           "lines": [{"id": "p2", "who": "pihu", "text": "मतलब दुल्हन उसी वक़्त निकल गई!", "mood": "shock"}],
           "actions": [
-            {"at": 0, "do": "act", "who": "pihu", "value": "point"},
+            {"at": 0, "do": "act", "who": "pihu", "value": "explain"},
+            {"at": 0, "do": "act", "who": "guard", "value": "wait"},
+            {"at": 0, "do": "look", "who": "pihu", "to": "guard"},
             {"at": "p2:उसी", "do": "act", "who": "guard", "value": "gasp"},
-            {"at": "p2", "do": "turn", "who": "master", "to": "viewer"},
-            {"at": "p2", "do": "act", "who": "master", "value": "think"}
-          ]
+            {"at": "p2:उसी", "do": "mood", "who": "guard", "value": "shock"}
+          ],
+          "actors": [{"who": "pihu", "at": [-0.05, 0.05], "face": "right"}]
         },
         {
           "id": "camera-nahi",
@@ -215,12 +221,8 @@
           "hold": 0.4,
           "camera": {"look": "master", "size": "half", "move": "push-in"},
           "lines": [{"id": "m1", "who": "master", "text": "भोला हटा था, पीहू… कैमरा नहीं।", "mood": "calm"}],
-          "actions": [
-            {"at": 0, "do": "turn", "who": "master", "to": "right"},
-            {"at": "m1:कैमरा", "do": "act", "who": "master", "value": "stop"},
-            {"at": 0.1, "do": "turn", "who": "pihu", "to": "left"},
-            {"at": 0.1, "do": "act", "who": "pihu", "value": "stand"}
-          ]
+          "actions": [{"at": 0, "do": "look", "who": "master", "to": "pihu"}, {"at": "m1:कैमरा", "do": "act", "who": "master", "value": "explain"}],
+          "actors": [{"who": "master", "at": [-1.2, -0.1], "face": "front-right", "act": "behind"}, {"who": "pihu", "at": [-0.45, 1.3], "face": "away", "act": "stand"}]
         }
       ]
     },
@@ -250,24 +252,22 @@
       "title": "The stage again: the sandal",
       "place": {"type": "manch", "time": "night"},
       "actors": [
-        {"who": "maa", "at": [-1.12, 0.05], "face": "right", "mood": "sad", "act": "stand"},
-        {"who": "pihu", "at": "at-sandal", "face": "left", "mood": "calm"},
-        {"who": "master", "at": [2.12, -0.05], "face": "left", "mood": "calm"}
+        {"who": "maa", "at": [0.0, 0.05], "face": "right", "mood": "sad", "act": "stand"},
+        {"who": "pihu", "at": [1.05, 0.05], "face": "left", "mood": "calm", "hold": "sandal", "act": "show"},
+        {"who": "master", "at": [2.3, -0.05], "face": "left", "mood": "calm", "act": "behind"}
       ],
       "shots": [
         {
           "id": "uthai",
           "lead": 0.7,
           "hold": 0.35,
-          "camera": {"look": [0.48, 0], "size": "full", "move": "creep"},
+          "camera": {"look": ["maa", "pihu"], "size": "half", "move": "creep"},
           "lines": [{"id": "a2", "who": "maa", "text": "ये सैंडल मैंने उसके नाप की बनवाई थी।", "mood": "cry"}],
           "actions": [
-            {"at": 0, "do": "show", "name": "sandal", "dur": 0},
-            {"at": 0.1, "do": "act", "who": "pihu", "value": "pick"},
-            {"at": 1.15, "do": "hide", "name": "sandal", "dur": 0},
-            {"at": 1.15, "do": "hold", "who": "pihu", "value": "sandal"},
+            {"at": 0, "do": "look", "who": "maa", "to": "pihu"},
+            {"at": 0, "do": "look", "who": "pihu", "to": "down"},
             {"at": "a2:नाप", "do": "act", "who": "maa", "value": "cry"},
-            {"at": 1.9, "do": "act", "who": "pihu", "value": "read"}
+            {"at": "a2:बनवाई", "do": "look", "who": "pihu", "to": "maa"}
           ]
         },
         {
@@ -283,25 +283,29 @@
           "id": "dheeli",
           "lead": 0.25,
           "hold": 0.35,
-          "camera": {"look": "pihu", "size": "face", "move": "push-in"},
+          "camera": {"look": "pihu", "size": "half", "move": "push-in"},
           "lines": [{"id": "p3", "who": "pihu", "text": "नाप की सैंडल… और ढीली?", "mood": "worried"}],
-          "actions": [{"at": "p3:और", "do": "look", "who": "pihu", "to": "master"}]
+          "actions": [{"at": 0, "do": "look", "who": "pihu", "to": "down"}, {"at": "p3:और", "do": "look", "who": "pihu", "to": "viewer"}],
+          "actors": [{"who": "maa", "at": [-0.7, 0.05]}]
         },
         {
           "id": "kab",
           "beat": "payoff",
           "lead": 0.35,
           "hold": 0.7,
-          "camera": {"look": "master", "size": "face", "move": "push-in", "amount": 1.3},
+          "camera": {"look": "master", "size": "half", "move": "creep"},
           "lines": [
             {"id": "m2", "who": "master", "text": "ये मत पूछो कि वो कहाँ गई।", "mood": "calm", "pause": 0.55},
             {"id": "m3", "who": "master", "text": "ये पूछो… कि वो गई कब।", "mood": "sly"}
           ],
           "actions": [
             {"at": 0, "do": "look", "who": "master", "to": "pihu"},
-            {"at": "m3", "do": "look", "who": "master", "to": "viewer"},
+            {"at": "m2", "do": "act", "who": "master", "value": "explain"},
+            {"at": "m3-0.15", "do": "camera", "look": "master", "size": "face", "move": "push-in", "amount": 1.2},
+            {"at": "m3-0.1", "do": "look", "who": "master", "to": "viewer"},
             {"at": "m3:गई", "do": "sfx", "name": "boom", "gain": -2}
-          ]
+          ],
+          "actors": [{"who": "pihu", "at": [0.6, 0.05]}]
         },
         {
           "id": "sawaal",
@@ -311,11 +315,14 @@
           "camera": {"look": [0, 0], "size": "wide", "move": "pull-out"},
           "lines": [{"id": "n9", "who": "narrator", "text": "सारे सुराग आपके सामने हैं।"}],
           "actions": [
-            {"at": 0, "do": "act", "who": "master", "value": "fold"},
-            {"at": 0, "do": "mood", "who": "pihu", "value": "calm"},
-            {"at": 0, "do": "act", "who": "pihu", "value": "read"},
-            {"at": 0, "do": "look", "who": "maa", "to": "viewer"},
+            {"at": 0, "do": "look", "who": "maa", "to": "bride-seat"},
+            {"at": 0, "do": "look", "who": "pihu", "to": "down"},
             {"at": "n9.end", "do": "move", "name": "andhera", "value": 0.4, "dur": 1.2}
+          ],
+          "actors": [
+            {"who": "maa", "at": [-1.35, 0.05], "face": "front-right", "act": "wait"},
+            {"who": "pihu", "at": [1.2, 0.05], "face": "front-left", "act": "show", "mood": "calm"},
+            {"who": "master", "at": [2.15, -0.05], "face": "front-left", "act": "behind"}
           ]
         }
       ]

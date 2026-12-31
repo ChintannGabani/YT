@@ -9,6 +9,7 @@ import { StudioError, prog, smooth } from '../../src/util.ts';
 import { loadFonts } from '../../src/text.ts';
 import { SIZE } from '../../src/camera.ts';
 import { V } from './iso.ts';
+import { sameOnMap, sayAt } from './comic.ts';
 import { tall } from './dolls.ts';
 import { Stage, type Cam } from './stage.ts';
 import { Scenes, type ShotPlan } from './scene.ts';
@@ -19,15 +20,15 @@ export class MapRenderer {
   readonly W: number; readonly H: number; readonly scenes: Scenes; private film: Film; private tl: Timeline; private mouth: MouthSource; private stage: Stage; private hud: HudLayer; private cv: Canvas; private M: Ctx; private now = -1; private skin: typeof SKIN;
 
   constructor(film: Film, tl: Timeline, quality: Quality, mouth: MouthSource) {
-    if (!film.channel) throw new StudioError('The "map" drawing needs a channel. Write "channel": "<name of the channel skill>" in film.json.'); loadFonts(); this.film = film; this.tl = tl; this.mouth = mouth; [this.W, this.H] = SIZE[tl.format][quality]; const { box } = film.channel; this.skin = { ...SKIN, ...film.channel.skin };
-    this.scenes = new Scenes(box, film.spec.scenes, tl, film.people); this.stage = new Stage(this.W, this.H, quality === 'final', path.join(film.paths.cache, 'light')); this.hud = new HudLayer(this.W, this.H, tl.format, { pieces: box.pieces, clues: box.clues, people: film.people, skin: this.skin, words: film.channel.words ?? {} }); this.cv = newCanvas(this.W, this.H); this.M = this.cv.getContext('2d');
+    if (!film.channel) throw new StudioError('The "map" drawing needs a channel. Write "channel": "<name of the channel skill>" in film.json.'); loadFonts(); film = { ...film, people: sameOnMap(film.people, film.channel.people) }; this.film = film; this.tl = tl; this.mouth = mouth; [this.W, this.H] = SIZE[tl.format][quality]; const { box } = film.channel!; this.skin = { ...SKIN, ...film.channel!.skin };
+    this.scenes = new Scenes(box, film.spec.scenes, tl, film.people); this.stage = new Stage(this.W, this.H, quality === 'final', path.join(film.paths.cache, 'light')); this.hud = new HudLayer(this.W, this.H, tl.format, { pieces: box.pieces, clues: box.clues, people: film.people, skin: this.skin, words: film.channel!.words ?? {} }); this.cv = newCanvas(this.W, this.H); this.M = this.cv.getContext('2d');
   }
 
   private line(shot: TimedShot, t: number, who?: string): TimedLine | undefined { const T = shot.start + t; return shot.lines.find(l => (who === undefined || l.who === who) && T >= l.start && T < l.end); }
   private enter(i: number) {
     if (this.now === i) return; this.now = i; const p = this.scenes.plans[i], { shot } = p, short = this.tl.format === 'short', near = Math.min(this.W, this.H) / 1080;
     const look = (cam: Cam, t: number): MarkView => ({ t, cam, u: near * cam.w / this.W, big: (short ? 1.4 : 1.24) * Math.min(1.12, Math.max(1, Math.pow(15 / cam.w, 0.16))), skin: this.skin, who: id => { const q = p.people.find(z => z.id === id); if (!q) return null; const a = this.scenes.actor(q, t, null); if (!a || (a.alpha ?? 1) < 0.3) return null; const sit = a.pose.seat; return { x: a.x, y: a.y, z: a.z, top: a.z + (sit !== undefined ? sit / V + tall(q.look) * 0.56 / V : tall(q.look) * 0.98 / V) }; } });
-    this.stage.prepare(this.scenes.view(i, (id, t) => { const l = this.line(shot, t, id); return l ? { line: l, open: this.mouth(l, shot.start + t - l.start).open } : null; }, t => HudLayer.shift(p.huds, t, this.tl.format), {
+    this.stage.prepare(this.scenes.view(i, (id, t) => { const l = this.line(shot, t, id); return l ? { line: l, open: this.mouth(l, shot.start + t - l.start).open, say: sayAt(shot.start + t - l.start, l.end - shot.start - t) } : null; }, t => HudLayer.shift(p.huds, t, this.tl.format), {
       floor: (c, D, t, cam) => floorMarks(c, D, p.marks, look(cam, t)), above: (c, D, t, cam) => aboveMarks(c, D, p.marks, look(cam, t)), air: { ...this.film.channel!.air, ...(p.scene.place.air as Record<string, number> | undefined) } }));
   }
 

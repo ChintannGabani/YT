@@ -4,7 +4,8 @@ import type { Canvas, Ctx } from '../../src/draw.ts';
 import { TAU, clamp, css, hex, lerp, mixc, noise1, rnd, rng, shade, smooth } from '../../src/util.ts';
 import { INK, curve, dab, fogTile, glowAt, oval, part, poly, sheet, type P2, type Sheet, type V3 } from './kit.ts';
 import { JOINTS, type Side } from './moves.ts';
-import { drawPerson, type Drawn } from './people.ts';
+import { drawComic } from './comic/index.ts';
+import { drawPerson, type Doing, type Drawn } from './people.ts';
 import type { Look, Pen } from './pen.ts';
 import type { PaintPlace, Painting, Tone } from './place.ts';
 import type { Actor, FallenNow } from './scene.ts';
@@ -55,6 +56,9 @@ const REACH: Record<string, Reach> = {
   face: [[0.9, 1.55]],
   far: [[2.5, 0.4]],
 };
+
+/** The comic people have their own drawing. */
+const draw = (p: Pen, doing: Doing): Drawn => (p.look.comic ? drawComic(p, doing) : drawPerson(p, doing));
 
 interface Figure {
   key: string;
@@ -342,7 +346,7 @@ export class Stage {
             return [this.x(l.at[0] + (X - l.at[0]) * m, depth) / 2, this.y(l.at[1] + (p[1] - l.at[1]) * m, depth) / 2];
           };
         const pen: Pen = { ...this.pen(a, q), P, k: (v.k * depth * m0) / 2, flat: '#0a0812', light: [0, 0] };
-        drawPerson(pen, { ...a.doing, lampLater: true });
+        draw(pen, { ...a.doing, lampLater: true });
         s = { key, c, v };
         this.shadows.set(a.id, s);
       }
@@ -555,7 +559,7 @@ export class Stage {
     const s = sheet(w, h);
     s.g.imageSmoothingQuality = 'high';
     s.g.translate(-x0, -y0);
-    const drawn = drawPerson({ ...pen, g: s.g }, { ...a.doing, bust: o.bust, lampLater: true });
+    const drawn = draw({ ...pen, g: s.g }, { ...a.doing, bust: o.bust, lampLater: true });
     s.g.setTransform(1, 0, 0, 1, 0, 0);
     const shape = this.blank('fig-mask', w, h);
     shape.g.drawImage(s.c, 0, 0);
@@ -713,12 +717,13 @@ export class Stage {
     const n = this.now,
       g = this.g,
       v = n.view,
-      a = n.actors.find(q => q.id === n.look)!,
+      ids = n.look.split(','), // comic people: two of them can stand in one near picture
+      a = n.actors.find(q => q.id === ids[0])!,
       key = `${n.shot}|${n.look}`;
     if (this.soft?.key !== key) {
       const wide = { ...v, k: v.k * 0.4, horizon: this.H * 0.5 + (v.horizon - this.H * 0.5) * 0.4 },
         all = n.actors;
-      this.now = { ...n, view: wide, actors: all.filter(q => q.id !== n.look && q.z < a.z - 0.3), kind: 'stage' };
+      this.now = { ...n, view: wide, actors: all.filter(q => !ids.includes(q.id) && q.z < a.z - 0.3), kind: 'stage' };
       g.save();
       n.place.draw(this);
       g.restore();
@@ -737,9 +742,31 @@ export class Stage {
     g.drawImage(this.soft.c, (this.W - w) / 2, (this.H - h) / 2, w, h);
     g.fillStyle = `rgba(4,7,14,${0.5 * (n.place.gloom ?? 1)})`;
     g.fillRect(0, 0, this.W, this.H);
+    if (a.look.comic) {
+      this.company(a);
+      return;
+    }
     const d = this.person(a, { bust: v.k * 0.9 > this.H });
     if (d && ['scared', 'shock'].includes(a.face.mood) && v.k > 1500 * this.u) this.sweat(d);
     this.glow(0.8, true);
+  }
+
+  /** Comic people near the camera: who stands next to this person is sharp too, and somebody before them is a dark soft shape at the edge. */
+  private company(a: Actor) {
+    const g = this.g,
+      v = this.v,
+      only = v.k * 0.9 > this.H; // only this face
+    let d: Drawn | null = null;
+    for (const q of this.now.actors.filter(b => b.shown > 0.01 && (b === a || (!only && b.z >= a.z - 0.3))).sort((x, y) => x.z - y.z)) {
+      const before = q.z > a.z + 0.6;
+      g.save();
+      if (before) g.filter = `blur(${11 * this.u}px) brightness(62%)`;
+      const drawn = this.person(q);
+      g.restore();
+      if (q === a) d = drawn;
+    }
+    if (d && ['scared', 'shock'].includes(a.face.mood) && v.k > 1500 * this.u) this.sweat(d);
+    this.glow(0.5, true);
   }
 
   /** Drops of fear run down over the skin. */

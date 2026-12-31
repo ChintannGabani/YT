@@ -28,7 +28,7 @@ The engine (`engine/`) is common for all channels. Everything that makes this ch
 | New place, person, thing, clue picture; light; "looks bad" | [references/look-and-drawing.md](references/look-and-drawing.md) |
 | Narration, voices, a new voice tool, sounds, music | [references/voice-and-sound.md](references/voice-and-sound.md) |
 
-**Look at the sample pictures before you write a shot**: `box/samples/people.png`, `things.png`, `clues.png`, `acts.png`, `outfits.png`, `cards.png`, and `place-<id>.png` (a plan in metres with every spot, door and crowd area). They save guessing. After a change in the box, draw them again: `node src/cli.ts samples raaz-ka-naksha`.
+**Look at the sample pictures before you write a shot**: `box/samples/people.png`, `things.png`, `clues.png`, `acts.png`, `outfits.png`, `cards.png`, `near-poses.png`, and `place-<id>.png` (a plan in metres with every spot, door and crowd area). They save guessing. After a change in the box, draw them again: `node src/cli.ts samples raaz-ka-naksha`.
 
 ## Make a video
 
@@ -51,7 +51,9 @@ Look at real frames and ask, shot by shot:
 - Is there a **light idea**? Night with warm windows, a power cut with only the fire, one lamp in a dark room. Flat light everywhere is the boring version.
 - Does something **move for a reason** in every shot: a person, a door, a trail, a card, the camera?
 - Is the speaker near enough that we see the mouth? On the map size `person` or `group`, better a near scene.
-- Has every line an act, a mood and a look?
+- Has every line an act, a mood and a look? **Near scene: one hand works, the other rests, head and chest look the same way, nothing shakes** (rules in near-scenes.md).
+- Does every arm grow out of the body, with one line from the neck over the shoulder to the elbow? Is every person the same on the map and near? The user rejected both mistakes on 31 December 2026.
+- Does every collar go round the neck, with a shadow under the chin and no edge across the skin? Are folded hands one clear pair? Does anything in the background hop, or is there a thing that nobody can name? (Marked in red by the user on 31 December 2026; rules in near-scenes.md, "Neck, collar, folded hands" and "Guests in the background".)
 - Does a card or the caption lie on the thing that matters? Move the card to the other side.
 - Three shots with the same camera size in a row? Change one: wide, then close.
 - Would a stranger stop scrolling at the first picture?
@@ -72,5 +74,5 @@ And for the sound: does the first word come in the first second, is there a sile
 
 ## Decided, and still open
 
-Decided: name of the skill, **map look and pace (the user approved the sample `500-gawah` on 27 December 2026)**, night light, no AI pictures, one case per video, three voice tools (Libra, Maya 2, ElevenLabs) with one tool and one voice for each person, chosen by the user on the page "Voices".
-Open, ask before you treat it as fixed: the channel's public name (the handle "Raaz Ka Naksha" was already taken when checked on 26 December 2026), Master ji and Pihu as the regular pair, which tool and voice each person gets.
+Decided: name of the skill, **map look and pace (the user approved the sample `500-gawah` on 27 December 2026)**, **the comic people of near scenes ("okay new version look good", 31 December 2026, wanted in every next video)**, the first painted people of near scenes are rejected (30 December 2026: hands, heads, rubber bodies, shaking), night light, no AI pictures, one case per video, three voice tools (Libra, Maya 2, ElevenLabs) with one tool and one voice for each person, chosen by the user on the page "Voices".
+Open, ask before you treat it as fixed: **the repaired necks, collars, folded hands and guests (31 December 2026, shown as a clip of six shots; make the full film `bhola-ka-jhooth` only when the user says so, and no long film before it)**, the channel's public name (the handle "Raaz Ka Naksha" was already taken when checked on 26 December 2026), Master ji and Pihu as the regular pair, which tool and voice each person gets.

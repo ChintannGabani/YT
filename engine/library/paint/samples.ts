@@ -2,11 +2,12 @@
 // Look here before a shot is written or something new is made. They are drawn with the same code as the films.
 import fs from 'node:fs';
 import path from 'node:path';
-import type { Channel } from '../../src/channel.ts';
+import { paintedLooks, type Channel } from '../../src/channel.ts';
 import type { Ctx } from '../../src/draw.ts';
 import { loadFonts } from '../../src/text.ts';
 import { ensureDir, hashStr } from '../../src/util.ts';
 import { ACTS, WALKS, bendOf, poseOf, sizeOf, type Pose } from './acts.ts';
+import { POSES, comicBody, drawComic } from './comic/index.ts';
 import { sheet, type P2, type V3 } from './kit.ts';
 import { loadMove, openBody, stepAt, type Side } from './moves.ts';
 import { drawPerson, type Held } from './people.ts';
@@ -126,6 +127,36 @@ function person(g: Ctx, look: Look, act: string, x: number, y: number, k: number
     held: { Left: o.held?.Left ?? null, Right: o.held?.Right ?? null },
     lag: 0,
   });
+}
+
+/** The comic people of a channel (near scenes): every pose, each time another person. */
+export function drawComicSamples(ch: Channel): string[] {
+  loadFonts();
+  const people = Object.entries(paintedLooks(Object.fromEntries(Object.entries(ch.box.people).filter(([, p]) => (p as { paint?: unknown }).paint)), 'comic')).map(
+      ([id, p]) => ({ id, look: p.look as unknown as Look }),
+    ),
+    open = people.filter(p => !p.look.wears?.includes('ghunghat')),
+    bride = people.find(p => p.look.wears?.includes('ghunghat')),
+    names = Object.keys(POSES),
+    k = 215;
+  if (!open.length) return [];
+  return [
+    cells(path.join(ch.dir, 'samples', 'near-poses.png'), 'near scenes: poses  ("act") of the comic people', names, 7, 300, 440, (g, i, x, y) => {
+      const act = names[i],
+        { look } = act === 'sit' && bride ? bride : act === 'salute' ? (open.find(p => p.look.outfit === 'uniform') ?? open[0]) : open[i % open.length],
+        pose = POSES[act],
+        size = look.sex === 'f' ? 0.94 : 1,
+        t = 1.3,
+        P = (q: V3): P2 => [x + 140 + q[0] * k, y + 398 - q[1] * k],
+        b = comicBody(pose, { look, size, turn: 34, T: t, seed: 3, talk: 0, metres: 0, walks: 0, seat: 0.46 });
+      g.fillStyle = 'rgba(24,20,30,.35)';
+      g.beginPath();
+      g.ellipse(x + 140, y + 398, 0.32 * k, 0.05 * k, 0, 0, 7);
+      g.fill();
+      const face = { mood: pose.mood ?? 'calm', yaw: 0, pitch: pose.pitch ?? 0, tilt: pose.tilt ?? 0, eye: [0.2, 0] as [number, number], lids: 1, open: 0, round: 0 };
+      drawComic({ g, P, k, line: 1.3, light: [x + 900, y - 300], b, look, face, t, dir: 1, size }, { hands: { Left: 'rest', Right: 'rest' }, held: { Left: null, Right: null }, lag: 0 });
+    }),
+  ];
 }
 
 /** Draws the sheets that were asked for (or all of them) into box/samples. */

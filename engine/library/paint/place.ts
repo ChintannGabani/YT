@@ -59,6 +59,7 @@ export interface PaintPlace {
   /** Names that a film can use with show, hide, turn and move, and what they do. */ things?: Record<string, string>;
   /** The bowl with colour on the ground, in metres: there the brush of the act "paint" dips in. */ bowl?: V3;
   /** People sit on painted furniture of the place, so no stool is drawn under them. */ seats?: boolean;
+  /** How high this furniture is, in metres. */ seat?: number;
   /** How dark the edges of the picture are and the place behind a near face: 1 = horror (the usual), 0.4 = a bright, friendly place. */ gloom?: number;
   /** Cold air: one sees the breath of people. */ breath?: boolean;
   /** The painted sheets show people of the box, for example as dolls: then they are painted again when a person gets another look. */ dolls?: boolean;

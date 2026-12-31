@@ -34,6 +34,13 @@ export function captionPages(line: TimedLine, format: Format, size: number): Cap
     if (/[।?!]$/.test(w.w) || (/[,;…—]$/.test(w.w) && width(cur) > max * 0.6)) { pages.push(cur); cur = []; }
   }
   if (cur.length) pages.push(cur);
+  // nobody reads a page with one lonely word: it goes to its neighbour, or both pages share their words
+  for (let i = pages.length - 1; i >= 0; i--) {
+    const lone = pages[i].length === 1 || width(pages[i]) < max * 0.22 || pages[i][pages[i].length - 1].end - pages[i][0].start < 0.55; if (!lone || pages.length < 2) continue;
+    const j = i > 0 && !(/[।?!]$/.test(pages[i - 1][pages[i - 1].length - 1].w) && i + 1 < pages.length) ? i - 1 : i + 1 < pages.length ? i + 1 : i - 1, a = Math.min(i, j), both = [...pages[a], ...pages[a + 1]];
+    if (width(both) <= max * (format === 'short' ? 1.9 : 1.75)) pages.splice(a, 2, both);
+    else { let best = 1, bd = Infinity; for (let k = 1; k < both.length; k++) { const d = Math.abs(width(both.slice(0, k)) - width(both.slice(k))); if (d < bd) { bd = d; best = k; } } pages.splice(a, 2, both.slice(0, best), both.slice(best)); }
+  }
   const out = pages.map((ws, i) => {
     let rows = [ws];
     if (width(ws) > max) { let best = 1, bd = Infinity; for (let k = 1; k < ws.length; k++) { const d = Math.max(width(ws.slice(0, k)), width(ws.slice(k))); if (d < bd) { bd = d; best = k; } } rows = [ws.slice(0, best), ws.slice(best)].filter(r => r.length); }

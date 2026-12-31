@@ -42,8 +42,8 @@ export function partOf(film: Film, tl: Timeline, near: boolean): Part {
         .flatMap(sc => [sc, ...sc.shots])
         .flatMap(q => [...(q.actors ?? []), ...('lines' in q ? (q.lines ?? []) : [])].map(a => a.who)),
     );
-    small.people = paintedLooks(Object.fromEntries(Object.entries(film.people).filter(([id]) => seen.has(id)))); // the others need no painted look
-    small.channel = { ...film.channel!, box: { ...film.channel!.box, people: paintedLooks(film.channel!.box.people) } };
+    small.people = paintedLooks(Object.fromEntries(Object.entries(film.people).filter(([id]) => seen.has(id))), film.channel!.people); // the others need no painted look
+    small.channel = { ...film.channel!, box: { ...film.channel!.box, people: paintedLooks(film.channel!.box.people, film.channel!.people) } };
   }
   return { film: small, tl: { ...tl, shots }, scene, shot: s => shots.find(q => q.id === s.id)! };
 }

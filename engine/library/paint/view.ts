@@ -40,6 +40,11 @@ export const SIZES: Record<string, { metres: number; note: string }> = {
   feet: { metres: 0.95, note: 'the feet: steps, mud, somebody who stands there' },
 };
 
+/** The comic people have a head of the right size, so a face needs a nearer camera. */
+export const COMIC_SIZES: Record<string, number> = { full: 2.15, half: 1.04, face: 0.52, eyes: 0.3, hand: 0.5 };
+/** Up to this size the place behind a comic person is out of focus, like in a film. */
+export const COMIC_NEAR = 1.4;
+
 /** What the camera does during a shot. */
 export const CAMERA_MOVES: Record<string, string> = {
   static: 'stands still',

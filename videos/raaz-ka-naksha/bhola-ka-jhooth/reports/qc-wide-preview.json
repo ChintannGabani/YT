@@ -12,13 +12,13 @@
       "name": "frames",
       "ok": true,
       "level": "error",
-      "text": "1924 of 1924 frames"
+      "text": "1932 of 1932 frames"
     },
     {
       "name": "frame rate",
       "ok": true,
       "level": "error",
-      "text": "23.99760522858426 per second"
+      "text": "24.00089444327118 per second"
     },
     {
       "name": "format",
@@ -36,7 +36,7 @@
       "name": "length",
       "ok": true,
       "level": "error",
-      "text": "80.17 s, planned 80.17 s"
+      "text": "80.50 s, planned 80.50 s"
     },
     {
       "name": "black picture",
@@ -52,9 +52,9 @@
     },
     {
       "name": "living picture",
-      "ok": true,
+      "ok": false,
       "level": "warn",
-      "text": "something moves nearly all the time (usual moment: 4.8% of the picture moves)"
+      "text": "something moves nearly all the time; the picture stands still from 1:18.4 to 1:20.4 (usual moment: 4.1% of the picture moves)"
     },
     {
       "name": "loudness",
@@ -66,7 +66,7 @@
       "name": "peak",
       "ok": true,
       "level": "error",
-      "text": "-1.1 dB"
+      "text": "-1.7 dB"
     },
     {
       "name": "silence",
@@ -82,5 +82,5 @@
     }
   ],
   "passed": true,
-  "time": "2026-12-30T11:08:53.392Z"
+  "time": "2026-12-30T22:19:59.657Z"
 }

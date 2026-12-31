@@ -13,11 +13,11 @@ export interface VoiceResult { key: string; duration: number; words: Word[]; wav
 const codeHash: Record<string, string> = {};
 /** Only the code that can change a picture: editing sound, checks or commands never forces a redraw. */
 export const PICTURE_CODE = ['util', 'types', 'film', 'channel', 'timeline', 'motion', 'camera', 'frame', 'drawing', 'text', 'draw', 'letter', 'near'].map(f => path.join(ROOT, 'src', `${f}.ts`));
-/** The 3D drawings (clay, toon) have their own code: a change there does not touch the films in the other drawings, and the other way round. */
+/** The 3D drawings (clay, toon) have their own code: a change there does not touch the films in the other drawings, and the other way round. The map has near scenes and people of the painted look, so it watches both. */
 const LIB = path.join(ROOT, 'library'), CLAY = [path.join(LIB, 'clay'), path.join(LIB, 'map', 'world.ts')], PAINT = [path.join(LIB, 'paint'), path.join(LIB, 'clay', 'words.ts'), path.join(ROOT, 'assets', 'moves')], APART = ['clay', 'paint'];
 export function engineHash(drawing: Drawing = 'soft'): string {
-  const group = in3D(drawing) ? 'clay' : drawing === 'paint' ? 'paint' : 'all', own = group === 'clay' ? CLAY : group === 'paint' ? PAINT : fs.readdirSync(LIB).filter(n => !APART.includes(n)).sort().map(n => path.join(LIB, n));
-  return (codeHash[group] ??= hashSources([...PICTURE_CODE, ...own], group === 'paint' ? ['.ts', '.json'] : ['.ts']));
+  const group = in3D(drawing) ? 'clay' : drawing === 'paint' ? 'paint' : drawing === 'map' ? 'map' : 'all', flat = () => fs.readdirSync(LIB).filter(n => !APART.includes(n)).sort().map(n => path.join(LIB, n)), own = group === 'clay' ? CLAY : group === 'paint' ? PAINT : group === 'map' ? [...flat(), ...PAINT] : flat();
+  return (codeHash[group] ??= hashSources([...PICTURE_CODE, ...own], group === 'paint' || group === 'map' ? ['.ts', '.json'] : ['.ts']));
 }
 
 /** Rough speaking time for a line, used before the real voice exists ("draft" mode). */

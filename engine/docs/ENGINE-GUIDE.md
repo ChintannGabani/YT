@@ -472,7 +472,8 @@ A film of the map channel can have both kinds of pictures. A scene whose `place.
 
 - `src/near.ts` cuts the film into two smaller films, one for each drawing, and puts the pictures together again. The camera dives for half a second when the drawing changes. Write `"transition": "cut"` in a shot if you do not want the dive.
 - Captions and the end card always look like those of the map.
-- A person needs a second look for near scenes: `"paint": { "look": { … } }` in `box/people/*.json`.
+- A person needs a second look for near scenes: `"paint": { "look": { … } }` in `box/people/*.json`. In a channel with `"people": "comic"` it is made from the map look by itself (`library/map/near-look.ts`); then `paint.look` only changes single things.
+- Guests in the background: `paintGuests` and `showGuests` in `library/paint/comic/crowd.ts` (pattern: `gate.ts` of Raaz Ka Naksha).
 - A painted place can say how dark its edges are (`gloom`, 1 = horror, 0.45 = a feast) and that it has its own seats (`seats: true`).
 - How to write them: `../.claude/skills/raaz-ka-naksha/references/near-scenes.md`. Example: `videos/raaz-ka-naksha/bhola-ka-jhooth`.
 
@@ -499,6 +500,11 @@ library/paint/
   stage.ts      layers, light, shadows, fog, dust    title.ts   the title that a brush paints
   sound.ts      sounds that come from the scene      check.ts   looks for mistakes
   samples.ts    the sample pictures                  help.ts    the lists of "studio show"
+  comic/        a second kind of people, calm and drawn as in a printed comic: poses set by hand, no recordings.
+                A channel asks for them with "people": "comic" in its channel.json (now only raaz-ka-naksha).
+                clothes.ts: body and sleeve have one line round them (shoulderOf, armUnder), the lower arm lies before scarf, sari and waistcoat.
+                The same people stand on the map: library/map/comic.ts draws everybody of the cast (look: library/map/near-look.ts)
+                face.ts: neck with the shadow of the jaw. clothes.ts: collar, band, opening, nape. hands.ts: drawJoined = folded hands. crowd.ts: guests in the background.
 ```
 
 **Speed on the office PC** (i5-6500, 4 cores, 24 GB, no graphics card), measured on 30 December 2026 with 3 drawing processes: a small preview needs about 2 minutes for one minute of film, the full size (`--large` or `final`) 10 to 11 minutes. A 10-minute film in full size is about 1 hour 50 minutes (calculated). `engine/tmp/paint` holds the painted sheets and may be deleted at any time.

@@ -3,6 +3,7 @@
 import type { Canvas, Ctx } from '../../../../../engine/src/draw.ts';
 import { TAU, clamp, css, lerp, mixc, noise1, rnd, rng, shade } from '../../../../../engine/src/util.ts';
 import { type P2, curve, dab, glowAt, oval, part, poly, sheet, strokes, tube } from '../../../../../engine/library/paint/kit.ts';
+import { paintGuests, showGuests, type Guest } from '../../../../../engine/library/paint/comic/crowd.ts';
 import { crack, farTree, leaf, paintGround, paintSky, plaster, pot } from '../../../../../engine/library/paint/walls.ts';
 import type { Detail, PaintPlace, Painting } from '../../../../../engine/library/paint/place.ts';
 import type { Stage } from '../../../../../engine/library/paint/stage.ts';
@@ -193,57 +194,30 @@ function tent(g: Ctx, x: number, base: number, wide: number, r: Chance) {
   garland(g, hanging([x, base - high * 0.52], [x + w, base - high * 0.52], 26), 15, Math.floor(r() * 90));
 }
 
-/** Guests, far away: only their dark shapes with an edge of light, and turbans and saris as spots of colour. They stand on three sheets, and each sheet moves in its own beat. */
-function guests(w: number, group: number): Canvas {
-  const { c, g } = sheet(w, GUESTS.high),
-    base = GUESTS.foot,
-    r = rng(70 + group * 9);
-  for (let i = 0; i < 17; i++) {
-    const x = r() < 0.75 ? lerp(w * 0.1, w * 0.9, r()) : lerp(w * 0.36, w * 0.64, r()),
-      q = 76 + r() * 16,
-      y = base + r() * 22,
-      col = ['#7d2436', '#2f4668', '#8a5a24', '#5a2c58', '#2f5a4c', '#8c3a28'][Math.floor(r() * 6)],
-      sari = r() < 0.5;
-    if (Math.abs(x - w / 2) < 46) continue; // the carpet stays free
-    const body = curve(
-      [
-        [x - q * 0.13, y - q * 0.78],
-        [x + q * 0.13, y - q * 0.78],
-        [x + q * (sari ? 0.2 : 0.13), y],
-        [x - q * (sari ? 0.2 : 0.13), y],
-      ],
-      true,
-      0.5,
-    );
-    part(g, body, col, { line: 1, soft: 9, dark: 0.7, rim: 3, lit: 0.8, light: [x < w / 2 ? 0.8 : -0.8, -0.4] });
-    part(g, oval(x, y - q * 0.88, q * 0.085, q * 0.1), '#8a5a3e', { line: 1, soft: 4, rim: 2 });
-    g.fillStyle = sari ? '#1c1216' : ['#d8892a', '#a8242c', '#2a1a18'][Math.floor(r() * 3)];
-    g.beginPath();
-    g.ellipse(x, y - q * 0.94, q * 0.1, q * 0.065, 0, 0, TAU);
-    g.fill();
-    if (sari || r() < 0.4) continue;
-    // some dance with their arms in the air
-    for (const s of [-1, 1])
-      part(
-        g,
-        tube(
-          [
-            [x + s * q * 0.11, y - q * 0.72],
-            [x + s * q * 0.25, y - q * 0.84],
-            [x + s * q * 0.2, y - q * 1.06],
-          ],
-          [q * 0.045, q * 0.036, q * 0.03],
-        ),
-        col,
-        { line: 1, soft: 3 },
-      );
-  }
-  const soft = sheet(w, GUESTS.high);
-  soft.g.filter = 'blur(1.2px)';
-  soft.g.drawImage(c, 0, 0);
-  return soft.c;
-}
-const GUESTS = { high: 170, foot: 124 };
+/** The guests of the party. They stand in small groups and talk, and some dance left of the carpet. The carpet stays free. */
+let people: Guest[] | undefined;
+const guests = () =>
+  (people ??= paintGuests({
+    seed: 23,
+    tone: '#3b2140',
+    strong: 0.2,
+    groups: [
+      { x: -1120, y: 6, n: 3, tall: 84 },
+      { x: -900, y: 26, n: 3, tall: 102 },
+      { x: -745, y: 2, n: 2, tall: 80 },
+      { x: -590, y: 20, n: 3, tall: 97 },
+      { x: -455, y: -2, n: 2, tall: 78 },
+      { x: -330, y: 8, n: 4, tall: 86, does: 'dance' },
+      { x: -205, y: 30, n: 3, tall: 104, does: 'dance' },
+      { x: -105, y: -3, n: 2, tall: 77 },
+      { x: 118, y: 0, n: 2, tall: 79 },
+      { x: 230, y: 24, n: 3, tall: 99 },
+      { x: 385, y: 4, n: 3, tall: 83 },
+      { x: 560, y: 22, n: 2, tall: 98 },
+      { x: 760, y: 3, n: 3, tall: 82 },
+      { x: 980, y: 20, n: 3, tall: 97 },
+    ],
+  }));
 
 // ------------------------------------------------------------------ painted once: wall, pillars, arch
 function wallSheet(): Canvas {
@@ -690,15 +664,36 @@ function chair(g: Ctx, at: number) {
   leg(-0.25, 0.42, -0.29);
   leg(0.25, 0.42, 0.29);
   part(g, curve([P(-0.27, 0.48), P(0.27, 0.48), P(0.31, 0.4), P(-0.31, 0.4)], true, 0.4), shade(red, 1.15), { line: 4, soft: 12 });
-  // the radio
-  part(g, poly([P(-0.13, 0.66), P(0.12, 0.66), P(0.12, 0.485), P(-0.13, 0.485)]), '#2f4f5c', { line: 3, soft: 10 });
-  part(g, oval(...P(-0.06, 0.575), 0.05 * S, 0.05 * S), '#c9b98a', { line: 2, soft: 5 });
+  // the radio: handle, loudspeaker with its cloth, a window with the numbers, two knobs, the aerial
+  part(g, tube([P(-0.1, 0.665), P(-0.085, 0.715), P(0.085, 0.715), P(0.1, 0.665)], [0.008 * S, 0.008 * S, 0.008 * S, 0.008 * S]), '#2a2f36', { line: 2.5, soft: 3 });
   g.strokeStyle = '#c8ccd2';
-  g.lineWidth = 3;
+  g.lineWidth = 3.4;
   g.beginPath();
-  g.moveTo(...P(0.1, 0.66));
-  g.lineTo(...P(0.25, 0.94));
+  g.moveTo(...P(0.12, 0.665));
+  g.lineTo(...P(0.24, 0.95));
   g.stroke();
+  part(g, oval(...P(0.24, 0.95), 5, 5), '#e8ecf0', { line: 2, soft: 2 });
+  part(g, curve([P(-0.155, 0.668), P(0.155, 0.668), P(0.155, 0.482), P(-0.155, 0.482)], true, 0.12), '#7a3f24', { line: 3.2, soft: 10 });
+  part(g, poly([P(-0.14, 0.655), P(0.14, 0.655), P(0.14, 0.495), P(-0.14, 0.495)]), '#d9c69a', { line: 1.6, soft: 6 });
+  part(g, oval(...P(-0.063, 0.574), 0.062 * S, 0.062 * S), '#3a3330', { line: 2.4, soft: 6 });
+  g.fillStyle = 'rgba(214,190,140,.85)';
+  for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) if (i * i + j * j < 11) g.fillRect(P(-0.063 + i * 0.015, 0)[0] - 1.4, P(0, 0.574 + j * 0.015)[1] - 1.4, 2.8, 2.8);
+  part(g, poly([P(0.02, 0.64), P(0.125, 0.64), P(0.125, 0.592), P(0.02, 0.592)]), '#ffe9a8', { line: 1.8, soft: 3 });
+  g.strokeStyle = '#5a3020';
+  g.lineWidth = 1.6;
+  for (let i = 0; i < 8; i++) {
+    g.beginPath();
+    g.moveTo(...P(0.03 + i * 0.0125, 0.635));
+    g.lineTo(...P(0.03 + i * 0.0125, i % 2 ? 0.622 : 0.612));
+    g.stroke();
+  }
+  g.strokeStyle = '#c2352b';
+  g.lineWidth = 2.6;
+  g.beginPath();
+  g.moveTo(...P(0.082, 0.638));
+  g.lineTo(...P(0.082, 0.594));
+  g.stroke();
+  for (const x of [0.045, 0.1]) part(g, oval(...P(x, 0.54), 0.02 * S, 0.02 * S), '#4a3a34', { line: 2, soft: 3 });
 }
 
 // ------------------------------------------------------------------ painted once: the ground, and flowers before the camera
@@ -1047,7 +1042,7 @@ const cctv: Detail = {
     const { g, W, H, u, t, now } = s,
       k = 360 * u,
       run = clamp((t - 0.4) / 3.4); // ten minutes go by in some seconds
-    s.now = { ...now, view: { ...now.view, x: 1.95, k, horizon: H * 0.5 }, actors: [], fallen: [], T: now.T + run * 9 };
+    s.now = { ...now, view: { ...now.view, x: 1.95, k, horizon: H * 0.5 }, actors: [], fallen: [], T: now.T }; // the clock runs fast, but people move as people do
     gate.draw(s);
     const chairAt: P2 = [s.x(2.72, WALL), s.y(0.55, WALL)],
       ring = 0.62 * s.v.k * WALL;
@@ -1150,7 +1145,6 @@ const gate: PaintPlace = {
         top: 0,
       },
       far: { c: party(2600, 800), S: 1, x: 0, top: 0 },
-      ...Object.fromEntries([0, 1, 2].map(n => [`guests${n}`, { c: guests(2600, n), S: 1, x: 0, top: 0 }])),
       wall: { c: wallSheet(), S, x: LEFT, top: TOP },
       ground: { c: road(), S: GROUND, x: LEFT, top: 0 },
       front: { c: nearFlowers(), S: 1, x: 0, top: 0 },
@@ -1162,13 +1156,7 @@ const gate: PaintPlace = {
     farLights(s);
     s.land('far', { slide: 60, foot: 720, drop: 72 });
     wayIn(s);
-    for (const n of [0, 1, 2])
-      s.land(`guests${n}`, {
-        slide: 60,
-        foot: GUESTS.foot,
-        drop: 92 - 5 * Math.abs(Math.sin(s.T * 4.6 + n * 1.1)),
-        shift: 5 * Math.sin(s.T * 2.3 + n * 2),
-      });
+    showGuests(s, guests(), { slide: 60, drop: 92 });
     s.fog(1, 60, 300, 12, 0.16, ['#c98a5a', '#d89a6a', '#a06a5a']);
     s.lit('wall', WALL, g => s.painting(g, 'wall', WALL));
     flowerStrings(s);

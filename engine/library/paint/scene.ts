@@ -3,6 +3,7 @@
 import type { ActionSpec, SceneSpec, TimedLine, TimedShot, Timeline } from '../../src/types.ts';
 import { StudioError, clamp, didYouMean, hashStr, lerp, noise1, smooth } from '../../src/util.ts';
 import { ACTS, NOT_YET, bendOf, carry, dips, goalAt, other, poseOf, sizeOf, walkOf } from './acts.ts';
+import { CHANGE, POSES, changing, comicBody, mixPose, poseName, type Pose } from './comic/index.ts';
 import { add, ease, mid, sub, type P2, type V3 } from './kit.ts';
 import { UPPER, blend, contacts, copy, hand, loadMove, openBody, reach, stepAt, type Body, type Side } from './moves.ts';
 import type { Doing, HandKind, Held } from './people.ts';
@@ -10,7 +11,7 @@ import { MOODS, type Face, type Look, type Mood } from './pen.ts';
 import { placeOf, type PaintPlace, type Spot } from './place.ts';
 import { followAll, type Follow, type Pull } from './swing.ts';
 import { BRUSH, DOLL, THINGS } from './things.ts';
-import { EYE, SIZES, depthOf, type View } from './view.ts';
+import { COMIC_NEAR, COMIC_SIZES, EYE, SIZES, depthOf, type View } from './view.ts';
 
 // ------------------------------------------------------------------ what a film can write
 export type Where = string | [number, number];
@@ -217,12 +218,29 @@ function recorded(w: Walk, metres: number, size: number): number {
 const STICK = 0.92,
   STICK_FLIES = 0.36;
 
+/** The body of a person at one moment, and what its hands and its head do. */
+interface Bodily {
+  b: Body;
+  hands: Record<Side, HandKind>;
+  head: { yaw?: number; pitch?: number; tilt?: number };
+  eyes?: [number, number];
+  mood?: Mood;
+  act: string;
+  moving: number;
+  foot: V3 | null;
+  x: number;
+  z: number;
+  raise: number;
+}
+
 export class Scenes {
   readonly plans: ShotPlan[] = [];
   private box: PaintBox;
   private tl: Timeline;
+  /** This film has the comic people. */ private comic: boolean;
   constructor(box: PaintBox, scenes: SceneSpec[], tl: Timeline, people: Record<string, Person>) {
     this.box = box;
+    this.comic = Object.values(people).some(q => q.look.comic);
     this.tl = tl;
     scenes.forEach((sc, i) => {
       let last: Track[] = [],
@@ -303,7 +321,7 @@ export class Scenes {
     if (a.face !== undefined) tr.turns = [{ t: -1, v: this.facing(p, tr, a.face, -1) }];
     if (a.act) {
       const v = this.actName(p, a.act);
-      tr.acts = [{ t: ACTS[v].fresh ? 0 : -9, v }];
+      tr.acts = [{ t: ACTS[v]?.fresh ? 0 : -9, v }];
     }
     if (a.mood) tr.moods = [{ t: -1, v: this.moodName(p, a.mood) }];
     if (a.hold !== undefined) tr.right = [{ t: -1, v: this.thing(p, a.hold) }];
@@ -352,7 +370,7 @@ export class Scenes {
 
   private actName(p: ShotPlan, v: unknown) {
     const n = String(v);
-    if (ACTS[n]) return n;
+    if (ACTS[n] || (this.comic && POSES[n])) return n;
     throw new StudioError(
       `Shot "${p.shot.id}": there is no act "${n}" in the painted look.${NOT_YET[n] ? ` Take "${NOT_YET[n]}".` : didYouMean(n, Object.keys(ACTS))} Acts: ${Object.keys(ACTS).join(', ')}`,
     );
@@ -632,25 +650,37 @@ export class Scenes {
     return v;
   }
 
+  /** A comic person: from one calm pose softly to the next one. */
+  private comicOf(p: ShotPlan, tr: Track, t: number, talk: number): Bodily {
+    const [x, z, moving, metres] = this.stands(tr, t),
+      key = now(tr.acts, t)!,
+      old = before(tr.acts, t),
+      ends = ACTS[key.v]?.ends;
+    // who stands and speaks opens one hand
+    const pose = (act: string): Pose => {
+      const n = poseName(act),
+        own = POSES[n];
+      if (talk < 0.01 || !['stand', 'wait', 'behind'].includes(n)) return own;
+      return mixPose(own, POSES[n === 'behind' ? 'explain' : 'talk'], talk);
+    };
+    let q = pose(key.v);
+    if (ends !== undefined && t - key.t > ends) q = mixPose(q, pose('stand'), changing(t - key.t - ends));
+    else if (old && key.t >= 0 && t - key.t < CHANGE) q = mixPose(pose(old.v), q, changing(t - key.t));
+    if (moving > 0.001) q = mixPose(q, { ...POSES.stand, holds: q.holds }, moving);
+    const held = now(tr.right, t)!.v || now(tr.left, t)!.v;
+    if (held && !q.holds) q = { ...q, holds: 'near', near: { ...q.near, hand: 'hold' } };
+    const b = comicBody(q, { look: tr.look, size: tr.size, turn: this.turnAt(tr, t), T: p.shot.start + t, seed: tr.seed, talk, metres, walks: moving, seat: p.place.seat });
+    return { b, hands: { Left: 'rest', Right: 'rest' }, head: { pitch: q.pitch, tilt: q.tilt }, mood: q.mood, act: moving > 0.5 ? 'walk' : key.v, moving, foot: null, x, z, raise: 0 };
+  }
+
   /** The body with its hands. "talk" = how much the person speaks with the hands now. */
   private bodyOf(
     p: ShotPlan,
     tr: Track,
     t: number,
     talk: number,
-  ): {
-    b: Body;
-    hands: Record<Side, HandKind>;
-    head: { yaw?: number; pitch?: number; tilt?: number };
-    eyes?: [number, number];
-    mood?: Mood;
-    act: string;
-    moving: number;
-    foot: V3 | null;
-    x: number;
-    z: number;
-    raise: number;
-  } {
+  ): Bodily {
+    if (tr.look.comic) return this.comicOf(p, tr, t, talk);
     const T = p.shot.start + t,
       [x, z, moving, metres, w] = this.stands(tr, t),
       turn = this.turned(p, tr, t),
@@ -834,7 +864,8 @@ export class Scenes {
       said = talk?.(tr.id, t) ?? null,
       line = tr.lines.find(l => t >= l.start - p.shot.start - 0.12 && t <= l.end - p.shot.start + 0.3),
       key = now(tr.acts, t)!,
-      quiet = ['stand', 'wait', 'sit', 'floor'].includes(key.v);
+      comic = !!tr.look.comic,
+      quiet = comic || ['stand', 'wait', 'sit', 'floor'].includes(key.v);
     const speak =
         line && quiet
           ? ease(t, line.start - p.shot.start - 0.12, line.start - p.shot.start + 0.3) *
@@ -852,14 +883,24 @@ export class Scenes {
     const look = this.gaze(p, tr, t, q, turn, dir),
       nod = said ? this.nod(said.line, T) : 0;
     // who walks looks where the way goes, also when the body is turned to us
-    if (look.free && q.moving > 0) look.yaw = lerp(look.yaw, clamp(this.turned(p, tr, t) - turn, -58, 58), q.moving);
+    if (!comic && look.free && q.moving > 0) look.yaw = lerp(look.yaw, clamp(this.turned(p, tr, t) - turn, -58, 58), q.moving);
+    // a comic head follows its chest: it turns less than that of a doll, and it does not shake
+    const own = comic
+      ? {
+          yaw: clamp(look.yaw * 0.9 + noise1(T * 0.35, tr.seed), -44, 44),
+          pitch: clamp(look.pitch * 0.45, -9, 11) + (q.head.pitch ?? 0) + nod * 0.32 + 0.7 * noise1(T * 0.4, tr.seed + 3),
+          tilt: (q.head.tilt ?? 0) + noise1(T * 0.3, tr.seed + 5) + (said ? noise1(T * 0.7, tr.seed + 6) : 0),
+        }
+      : {
+          yaw: this.faceTo(p, tr, t, turn, clamp(look.yaw + (q.head.yaw ?? 0) + 3 * noise1(T * 0.6, tr.seed), -64, 64)),
+          pitch: look.pitch + (q.head.pitch ?? 0) * (look.free ? 1 : 0.35) + nod + 1.6 * noise1(T * 0.5, tr.seed + 3),
+          tilt: (q.head.tilt ?? 0) + 2 * noise1(T * 0.4, tr.seed + 5) + (said ? 1.6 * noise1(T * 1.3, tr.seed + 6) : 0),
+        };
     const face: Face = {
       mood: feel,
       was: mood.t >= 0 && was && !fromAct ? was.v : undefined,
       come: clamp((t - mood.t) / 0.25),
-      yaw: this.faceTo(p, tr, t, turn, clamp(look.yaw + (q.head.yaw ?? 0) + 3 * noise1(T * 0.6, tr.seed), -64, 64)),
-      pitch: look.pitch + (q.head.pitch ?? 0) * (look.free ? 1 : 0.35) + nod + 1.6 * noise1(T * 0.5, tr.seed + 3),
-      tilt: (q.head.tilt ?? 0) + 2 * noise1(T * 0.4, tr.seed + 5) + (said ? 1.6 * noise1(T * 1.3, tr.seed + 6) : 0),
+      ...own,
       eye: look.free && q.eyes ? [q.eyes[0] * dir, q.eyes[1]] : look.eye,
       lids: this.lids(T, tr.seed, fear),
       open: said?.open ?? 0,
@@ -980,6 +1021,7 @@ export class Scenes {
 
   /** Swinging lamp and loose cloth, worked out once for the whole shot. */
   private followOf(p: ShotPlan, tr: Track, t: number): Follow | null {
+    if (tr.look.comic) return null;
     const scarf = !!tr.look.wears?.includes('muffler'),
       hangs = [...tr.left, ...tr.right].some(k => k.v && THINGS[k.v.split(':')[0]].swings);
     if (!scarf && !hangs && !tr.walks.length) return null;
@@ -1015,15 +1057,24 @@ export class Scenes {
   metres(c: PaintCamera, place: PaintPlace) {
     return typeof c.size === 'number'
       ? c.size
-      : (SIZES[c.size ?? '']?.metres ??
+      : this.comic && COMIC_SIZES[c.size ?? '']
+        ? COMIC_SIZES[c.size!]
+        : (SIZES[c.size ?? '']?.metres ??
           (Array.isArray(c.look) && typeof c.look[0] === 'string' ? SIZES.full.metres : (place.camera.size ?? SIZES.wide.metres)));
+  }
+
+  /** Two or more persons that the camera looks at. */
+  private group(p: ShotPlan, c: PaintCamera): Track[] {
+    if (!Array.isArray(c.look) || typeof c.look[0] !== 'string') return [];
+    return (c.look as string[]).map(n => p.tracks.find(q => q.id === n)).filter((q): q is Track => !!q);
   }
 
   /** What kind of picture this is: the place, one face, or a near drawing of the place. */
   kind(p: ShotPlan, t: number): 'stage' | 'face' | 'detail' {
     const { spec } = this.camera(p, t);
     if (typeof spec.look === 'string' && p.place.details?.[spec.look]) return 'detail';
-    return this.metres(spec, p.place) <= 1 && typeof spec.look === 'string' && p.tracks.some(q => q.id === spec.look) ? 'face' : 'stage';
+    if (this.comic && spec.size === 'half' && this.group(p, spec).length > 1) return 'face';
+    return this.metres(spec, p.place) <= (this.comic ? COMIC_NEAR : 1) && typeof spec.look === 'string' && p.tracks.some(q => q.id === spec.look) ? 'face' : 'stage';
   }
 
   /** The middle of a joint during this camera, so that the picture is calm while the person breathes. */
@@ -1055,7 +1106,7 @@ export class Scenes {
       move === 'push-in'
         ? 1 + 0.16 * a * soft
         : move === 'creep'
-          ? 1 + 0.055 * a * soft
+          ? 1 + (this.comic ? 0.085 : 0.055) * a * soft
           : move === 'pull-out'
             ? 1 + 0.16 * a * (1 - soft)
             : move === 'follow'
@@ -1063,10 +1114,7 @@ export class Scenes {
               : 1;
     let k = (H / M) * near;
     const who = typeof spec.look === 'string' ? p.tracks.find(q => q.id === spec.look) : undefined,
-      group =
-        Array.isArray(spec.look) && typeof spec.look[0] === 'string'
-          ? (spec.look as string[]).map(n => p.tracks.find(q => q.id === n)).filter((q): q is Track => !!q)
-          : [];
+      group = this.group(p, spec);
     let x = p.place.camera.x,
       horizon: number,
       d = 1;
@@ -1099,8 +1147,15 @@ export class Scenes {
       const xs = group.map(q => this.stands(q, (t0 + t1) / 2)[0]),
         wide = Math.max(...xs) - Math.min(...xs);
       x = (Math.max(...xs) + Math.min(...xs)) / 2;
-      k = Math.min(k, (W / (wide + 1.5)) * near);
-      horizon = H / k < 3 ? H * 0.92 - EYE * k : H * 0.515;
+      if (this.comic && spec.size === 'half') {
+        // two people from the head to the belt
+        k = Math.min(k, (W / (wide + 1.1)) * near);
+        const eyes = group.map(q => this.steady(p, q, 'Head', t0, t1)[1]);
+        horizon = H * 0.38 + (eyes.reduce((s, y) => s + y, 0) / eyes.length - EYE) * k;
+      } else {
+        k = Math.min(k, (W / (wide + 1.5)) * near);
+        horizon = H / k < 3 ? H * 0.92 - EYE * k : H * 0.515;
+      }
     } else {
       if (Array.isArray(spec.look)) x = (spec.look as [number, number])[0];
       else if (spec.look && !p.place.details?.[spec.look as string]) x = this.spot(p, spec.look, `Shot "${p.shot.id}": camera`)[0];
@@ -1110,6 +1165,9 @@ export class Scenes {
     if (move === 'left' || move === 'right') x += (move === 'left' ? -1 : 1) * 0.45 * a * (soft - 0.5);
     if (move === 'up' || move === 'down') horizon += (move === 'up' ? 1 : -1) * 0.12 * H * a * (soft - 0.5);
     if (move === 'drift') x += 0.1 * a * Math.sin(go * Math.PI * 2);
+    // calm people need a camera that lives: it slides slowly, each time to the other side, and near and far move against each other
+    if (this.comic && (move === 'push-in' || move === 'creep') && M < 3)
+      x += ((this.plans.indexOf(p) + p.cams.findIndex(q => q.spec === spec)) % 2 ? -1 : 1) * 0.12 * M * clamp((t1 - t0) / 3, 0.4, 1.3) * (soft - 0.5);
     const [x0, x1] = p.place.reach,
       w = W / 2 / k;
     if (M > 1) x = x1 - x0 > 2 * w ? clamp(x, x0 + w, x1 - w) : (x0 + x1) / 2;
