@@ -133,7 +133,7 @@ It cannot know by itself if a story is boring or a face looks strange. That need
 ### Still to do
 
 1. **Install Libra and Maya 2** when the user says so (5.6 GB, part 3 of [OFFICE-SETUP.md](OFFICE-SETUP.md)). Then make one real line with each tool and check it before the whole script: until now only stand-in sounds were used.
-2. **Connect ElevenLabs and make the first real line.** The way through Claude Code is built (29 December 2026) but never met the real ElevenLabs. When the user wants it: "Connect ElevenLabs" on the page "Voices" (not on the office PC for now), one short line, then compare: did the sound come, was the price right (half until 31 December 2026), did ElevenLabs send two sounds? If something is missing, the answers are in `website/.cache/claude/run-….jsonl`. On Windows also look if the sign-in window opens.
+2. **Connect ElevenLabs and make the first real line. Done on the home laptop on 30 December 2026, 23:07:** all 221 lines of the bride story. The office PC is not connected, by the user's wish. The old text, for another PC: "Connect ElevenLabs" on the page "Voices" (not on the office PC for now), one short line, then compare: did the sound come, was the price right (half until 31 December 2026), did ElevenLabs send two sounds? If something is missing, the answers are in `website/.cache/claude/run-….jsonl`. On Windows also look if the sign-in window opens.
 3. The user listens and gives every person a tool and a voice.
 4. 10 to 20 seconds of a real scene. Only after a yes: the whole video.
 
