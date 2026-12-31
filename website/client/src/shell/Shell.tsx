@@ -15,6 +15,7 @@ import { useMenu } from '../ui/menu.tsx';
 import { Btn, ChannelMark, Logo, Ring, colorOf } from '../ui/parts.tsx';
 import { Palette } from './Palette.tsx';
 import { Tour } from './Tour.tsx';
+import { ClaudePill } from './Works.tsx';
 
 /** The channel that is chosen on the left. "" means all channels. */
 export const useScope = () => { const id = useApp(s => s.ui.channel), { data } = useChannelsQuery(); return { id: data && !data.some(c => c._id === id) ? '' : id, channel: data?.find(c => c._id === id) ?? null, all: data ?? [] }; };
@@ -39,7 +40,7 @@ function EnginePill() {
 }
 function Top() {
   const { theme, drawer } = useApp(s => s.ui), send = useSend(), go = useNavigate(), { data: st } = useStatusQuery(), m = useMenu(() => newItems(send, undefined, () => { void go('/stories'); }), 'New');
-  return <header className="top"><button type="button" className="icon-btn burger" aria-label="Menu" onClick={() => send(set({ drawer: !drawer }))}>{drawer ? <X size={21} /> : <MenuIcon size={21} />}</button><button type="button" className="find" onClick={() => send(set({ palette: true }))}><Search size={17} /><span className="grow cut">Find a video, a line, a file or an idea</span><kbd>Ctrl K</kbd></button><span className="grow" /><button type="button" className="explain-btn" aria-label="Explain this page" title="What can I do here? Step by step (H)" onClick={() => send(open({ name: 'help' }))}><CircleHelp size={18} /><span>Explain this page</span></button>{st?.phone ? null : <EnginePill />}
+  return <header className="top"><button type="button" className="icon-btn burger" aria-label="Menu" onClick={() => send(set({ drawer: !drawer }))}>{drawer ? <X size={21} /> : <MenuIcon size={21} />}</button><button type="button" className="find" onClick={() => send(set({ palette: true }))}><Search size={17} /><span className="grow cut">Find a video, a line, a file or an idea</span><kbd>Ctrl K</kbd></button><span className="grow" /><button type="button" className="explain-btn" aria-label="Explain this page" title="What can I do here? Step by step (H)" onClick={() => send(open({ name: 'help' }))}><CircleHelp size={18} /><span>Explain this page</span></button>{st?.phone ? null : <><ClaudePill /><EnginePill /></>}
     <button type="button" className="icon-btn" aria-label={theme === 'dark' ? 'Light colours' : 'Dark colours'} title={theme === 'dark' ? 'Light colours' : 'Dark colours'} onClick={() => send(set({ theme: theme === 'dark' ? 'light' : 'dark' }))}>{theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}</button>{st?.phone ? null : <button type="button" className="btn sun" {...m.button}><Plus size={18} />New</button>}{m.menu}</header>;
 }
 function Message({ t }: { t: Toast }) {

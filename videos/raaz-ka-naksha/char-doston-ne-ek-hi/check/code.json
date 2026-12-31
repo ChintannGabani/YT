@@ -1,7 +1,7 @@
 {
-  "time": "2026-12-30T15:37:22.400Z",
-  "seconds": 899,
-  "words": 1785,
+  "time": "2026-12-31T07:46:11.313Z",
+  "seconds": 851,
+  "words": 1648,
   "ok": true,
   "items": [
     {
@@ -50,7 +50,7 @@
       "group": "questions",
       "name": "Something new at least every minute",
       "of": 7,
-      "got": 0.7,
+      "got": 7,
       "by": "reader"
     },
     {
@@ -99,7 +99,7 @@
       "group": "turns",
       "name": "A calm moment",
       "of": 2,
-      "got": 2,
+      "got": 0,
       "by": "reader"
     },
     {
@@ -162,7 +162,7 @@
       "group": "voice",
       "name": "Lines are short enough to speak",
       "of": 4,
-      "got": 4,
+      "got": 3.8,
       "by": "text"
     },
     {
@@ -196,14 +196,6 @@
   ],
   "found": [
     {
-      "id": "questions-7",
-      "group": "questions",
-      "part": "raat",
-      "level": "weak",
-      "text": "90 seconds pass after 1:47 without something new.",
-      "repair": "A new question, a turn, or a cut."
-    },
-    {
       "id": "care-10",
       "group": "care",
       "part": "",
@@ -212,36 +204,36 @@
       "repair": "At most five names. Two small roles become one."
     },
     {
+      "id": "turns-14",
+      "group": "turns",
+      "part": "",
+      "level": "weak",
+      "text": "The story never lets the viewer breathe.",
+      "repair": "A calm moment or a small laugh, then higher."
+    },
+    {
       "id": "hole-3",
       "group": "clear",
-      "part": "sach",
+      "part": "phatak",
       "level": "weak",
-      "text": "The full poster photo appears only after the answer. Bunty's mummy looked at her photos all morning but 'remembers' the second photo only at the end. It feels like a late clue.",
-      "repair": "In raat, let mummy swipe past the second photo for one second, with the poster half seen behind Bunty."
+      "text": "बंटी का झूठा निशान सिर्फ़ तब काम आना था जब झूठ जल्दी खुले। पर उसने कमलपुर का टिकट और पत्थर वाली फ़ोटो मम्मी को पहले ही भेज दी। उसी से 'सब रतनगढ़ में साथ हैं' वाला झूठ टूटता है। दर्शक पूछेगा: ये फ़ोटो भेजी ही क्यों?",
+      "repair": "मास्टर जी की एक लाइन जोड़ें: 'फ़ोटो न आती, तो मम्मी रात को ही फ़ोन घुमा देतीं। इसलिए भेजी, पर ऐसी कि कोई नीमघाट न सोचे।'"
     },
     {
       "id": "hole-4",
       "group": "clear",
-      "part": "pathar",
+      "part": "phatak",
       "level": "weak",
-      "text": "Papa left this route 20 years ago and never rides buses. Yet he speaks of the 2:15 goods train 'every night' as a fact for today.",
-      "repair": "Add one line: 'Twenty years have passed and that train still has not changed its time.'"
+      "text": "कोहरा इतना है कि बोनट नहीं दिखता, फिर भी जग्गी के पापा की बस फाटक खुलने से सिर्फ़ दस मिनट पहले पहुँच जाती है। थोड़ी भी देर होती तो पूरी योजना टूट जाती। कोई नहीं बताता कि तब तारा क्या करती।",
+      "repair": "मास्टर जी की एक लाइन जोड़ें: 'बस न आती, तो तारा अपनी सीट से उठती ही नहीं। तीसरा हॉर्न सुनकर ही उतरी।'"
     },
     {
-      "id": "hole-5",
+      "id": "lost",
       "group": "clear",
-      "part": "subah",
+      "part": "",
       "level": "weak",
-      "text": "Papa calls the conductor of a night bus, but we never learn how he has the conductor's number.",
-      "repair": "Show the conductor's number printed on the ticket photo, or say 'Raghu gave me the number'."
-    },
-    {
-      "id": "hole-6",
-      "group": "clear",
-      "part": "hook",
-      "level": "weak",
-      "text": "Pihu is never introduced. Viewers will ask who this girl is and why she is with the family.",
-      "repair": "Add one line, e.g. 'Pihu, the master ji's granddaughter.'"
+      "text": "You planned it, but it is not in the lines: The lines never say that only Jaggi's father and Tara's mother knew about the father's shaking hands. It is clear for the mother, but not that Jaggi's father knew.",
+      "repair": "Do not explain it. Let it happen: in a picture, or in a line that a person says."
     },
     {
       "id": "turns-11",
@@ -252,12 +244,20 @@
       "repair": "Keep the strongest turns."
     },
     {
-      "id": "voice-24",
+      "id": "voice-23",
       "group": "voice",
-      "part": "phatak",
+      "part": "pathar",
       "level": "tip",
-      "text": "1 of 184 lines hold more than one thought, for example: \"बंटी भैया जानबूझकर कमलपुर। और रघु भैया अपनी सीट पर, रतनगढ़!\"",
-      "repair": "Make two lines. A voice can speak one line only with one feeling."
+      "text": "2 of 186 lines have more than 14 words, for example: \"रोज़ रात सवा दो बजे वहाँ से दो ट्रेनें निकलती हैं।…\"",
+      "repair": "One thought in one line, 4 to 14 words. Cut the rest."
+    },
+    {
+      "id": "ear-7",
+      "group": "voice",
+      "part": "sach",
+      "level": "tip",
+      "text": "\"और बस रतनगढ़ पहुँची पौने सात बजे। वहाँ से नीमघाट तीन घंटे है।\": \"नीमघाट तीन घंटे है\" sounds broken; people say \"तीन घंटे का रास्ता है\".",
+      "repair": "Better: और बस रतनगढ़ पहुँची ही पौने सात बजे। वहाँ से नीमघाट तीन घंटे का रास्ता है।"
     },
     {
       "id": "names",
@@ -271,108 +271,108 @@
   "curve": [
     {
       "at": 0,
-      "open": 2,
+      "open": 1,
       "part": "hook",
       "kind": "question"
     },
     {
-      "at": 46,
-      "open": 2,
+      "at": 49,
+      "open": 1,
       "part": "naksha",
+      "kind": "danger"
+    },
+    {
+      "at": 69,
+      "open": 2,
+      "part": "thana",
       "kind": "clue"
     },
     {
-      "at": 75,
-      "open": 4,
-      "part": "thana",
-      "kind": "question"
-    },
-    {
-      "at": 105,
-      "open": 5,
+      "at": 80,
+      "open": 3,
       "part": "raat",
       "kind": "clue"
     },
     {
-      "at": 164,
-      "open": 5,
+      "at": 144,
+      "open": 3,
       "part": "subah",
-      "kind": "turn"
+      "kind": "danger"
     },
     {
-      "at": 208,
-      "open": 6,
+      "at": 197,
+      "open": 3,
       "part": "dhaba",
       "kind": "question"
     },
     {
-      "at": 246,
-      "open": 8,
+      "at": 225,
+      "open": 5,
       "part": "pathar",
       "kind": "clue"
     },
     {
-      "at": 322,
-      "open": 9,
+      "at": 302,
+      "open": 6,
       "part": "horn",
       "kind": "clue"
     },
     {
-      "at": 372,
-      "open": 9,
+      "at": 350,
+      "open": 7,
       "part": "jaggi",
       "kind": "danger"
     },
     {
-      "at": 413,
-      "open": 9,
+      "at": 377,
+      "open": 8,
       "part": "chabi",
       "kind": "danger"
     },
     {
-      "at": 431,
-      "open": 9,
+      "at": 394,
+      "open": 8,
       "part": "bunty",
-      "kind": "breath"
-    },
-    {
-      "at": 478,
-      "open": 10,
-      "part": "raghu",
       "kind": "clue"
     },
     {
-      "at": 505,
-      "open": 10,
-      "part": "baari",
-      "kind": "breath"
+      "at": 429,
+      "open": 9,
+      "part": "raghu",
+      "kind": "turn"
     },
     {
-      "at": 533,
-      "open": 6,
+      "at": 464,
+      "open": 10,
+      "part": "baari",
+      "kind": "clue"
+    },
+    {
+      "at": 482,
+      "open": 8,
       "part": "phatak",
       "kind": "answer"
     },
     {
-      "at": 662,
-      "open": 3,
+      "at": 580,
+      "open": 5,
       "part": "sach",
-      "kind": "answer"
+      "kind": "turn"
     },
     {
-      "at": 727,
-      "open": 2,
+      "at": 629,
+      "open": 3,
       "part": "maa",
       "kind": "heart"
     },
     {
-      "at": 764,
-      "open": 2,
+      "at": 691,
+      "open": 3,
       "part": "nau",
       "kind": "answer"
     },
     {
-      "at": 812,
+      "at": 734,
       "open": 0,
       "part": "kohra",
       "kind": "heart"
@@ -385,9 +385,10 @@
     "yesbut",
     "silence",
     "wrong",
+    "breath",
     "heart"
   ],
   "mistakes": [],
   "by": "reader",
-  "mark": "038564c478c53671"
+  "mark": "bf64109069f17aee"
 }

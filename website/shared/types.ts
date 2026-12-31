@@ -202,8 +202,11 @@ export const isMute = (r?: Pick<Render, 'what' | 'quality'> | null) => r?.what =
 export type TaskState = 'waiting' | 'working' | 'paused' | 'done' | 'failed' | 'stopped';
 /** How much of the plan of Claude is used, in percent. The times are seconds since 1970. */
 export interface Limit { five: number | null; fiveEnds: number | null; week: number | null; weekEnds: number | null; status: string }
-export interface Task { _id: string; kind: TaskKind; video: string; channel: string; title: string; ask: string; state: TaskState; step: string; log: string[]; answer: string; made: string; started: string | null; ended: string | null; until: string | null; words: number; weekFrom: number | null; weekTo: number | null; seen: boolean; /** For the time that is left (shared/pace.ts). */ model?: string; marks?: Mark[]; plan?: Plan | null }
-export interface Desk { program: boolean; model: 'opus' | 'sonnet'; limit: (Limit & { at: string }) | null; tasks: Task[] }
+export interface Task { _id: string; kind: TaskKind; video: string; channel: string; title: string; ask: string; state: TaskState; step: string; log: string[]; answer: string; made: string; started: string | null; ended: string | null; until: string | null; words: number; weekFrom: number | null; weekTo: number | null; seen: boolean; /** Its chat: "claude --resume" with this shows it in a terminal. */ session?: string; /** The website or you started it again after an error. Then it does not start again by itself. */ second?: boolean; /** For the time that is left (shared/pace.ts). */ model?: string; marks?: Mark[]; plan?: Plan | null }
+export interface Desk { program: boolean; model: 'opus' | 'sonnet'; limit: (Limit & { at: string }) | null; tasks: Task[]; /** How many videos Claude works on at the same time. */ atOnce: number; helpers: Helper[] }
+/** Short works of Claude outside of the list, all of them for the voices (server/chats.ts). */
+export const HELPERS = { feelings: 'Set the feelings', lines: 'Voice lines with ElevenLabs', voices: 'Look for voices', best: 'Choose the best voices' } as const;
+export interface Helper { /** Also the number of its chat. */ id: string; kind: keyof typeof HELPERS; video: string; title: string; room: string; state: 'working' | 'done' | 'failed'; step: string; started: string; ended: string | null }
 export interface StoryRule { id: string; text: string; genre: string; source: string; link?: string; since: string; state: 'new' | 'on' | 'off'; helped: number; hurt: number; note?: string }
 export interface RuleBook { version: number; rules: StoryRule[]; older: number; last: string }
 export interface Exam { ok: boolean; at: string; lines: string[] }
@@ -217,7 +220,7 @@ export interface Home { needs: Need[]; latest: FileInfo[]; activity: Activity[];
 /** toured: the short tour was seen or closed once. */
 export interface Settings { name: string; tagline: string; you: string; toured: boolean }
 /** phone: this page is open on a phone, where only looking, yes and no, notes and messages to Claude are allowed. */
-export interface Status { phone: boolean; db: boolean; dbText: string; engine: { found: boolean; ffmpeg: boolean; busy: boolean; waiting: number }; /** The folders are being read for the first time after the start, so videos can still be missing. */ reading: boolean; settings: Settings; home: string; dbUrl: string; port: number; version: string; started: string; node: string }
+export interface Status { phone: boolean; db: boolean; dbText: string; engine: { found: boolean; ffmpeg: boolean; busy: boolean; waiting: number }; /** The folders are being read for the first time after the start, so videos can still be missing. */ reading: boolean; settings: Settings; home: string; /** The folder in which Claude works. Its chats are found only from there. */ desk: string; dbUrl: string; port: number; version: string; started: string; node: string }
 export interface Found { kind: 'video' | 'idea' | 'note' | 'file' | 'channel'; id: string; title: string; text: string; channel: string; to: string; place?: string; path?: string; file?: Kind; mtime?: number }
 
 /** What YouTube accepts. */

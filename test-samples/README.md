@@ -25,6 +25,14 @@ Everything in this folder goes to GitHub, and the repo is public. A single file 
 
 The results are in [engine/docs/RND.md](../engine/docs/RND.md), section 4b.
 
+## Voice test of VoiceStudio, 31 December 2026
+
+| What | How to use it |
+|---|---|
+| `voicestudio-test.html` | The app [VoiceStudio](https://github.com/debpalash/VoiceStudio): its main voice OmniVoice and its small voice Supertonic 3, beside our ElevenLabs and Libra clips. One woman in five feelings, then six lines. Everything is in one file, open it in a browser |
+
+**Only for listening, not for our videos:** OmniVoice ([k2-fsa](https://huggingface.co/k2-fsa/OmniVoice)) is CC BY-NC 4.0, so it is not allowed in videos that earn. Supertonic 3 ([Supertone](https://huggingface.co/Supertone/supertonic-3)) is OpenRAIL-M: allowed when the video says that the voice is made by AI. The lines of OmniVoice copy made-up Libra voices, not a real person. Results: [engine/docs/RND.md](../engine/docs/RND.md), section 4c.
+
 ## Look of Raaz Ka Naksha with near scenes, 30 December 2026
 
 **It waits for the user's yes.** Pictures, light and music are made by our own code, some sounds are public domain recordings (`engine/assets/sounds/`). No voice yet: the words stand below.

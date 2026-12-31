@@ -1,14 +1,24 @@
-# What changed and why (change of 30 December 2026)
+# What changed and why (fifth change of 31 December 2026)
 
-You asked: repair the weak places, first the three at the top, and make Tara's reason harder to guess. Your idea and your title stay. The old version is kept as story/old/script-04.md.
+You asked: repair all weak places in one go. The idea, the people, the title and the answer are the same. The big moment at the end, "काँपे तो… मेरे थे", is the same too. The version before is kept as story/old/script-20.md.
 
-1. **Bunty's trip to Kamalpur is now a plan, not luck.** He gets on the Kamalpur bus on purpose and buys his ticket three minutes after the gate opens. Every photo he sends goes to his mother, so if the lie came out before nine, everyone would look in Kamalpur, the opposite side from Neemghat. On the phone his story about the "wrong bus in the fog" is an excuse.
-2. **The ticket time now fits.** 2:58 is a clue now: someone who got on by mistake would get off when the conductor asks.
-3. **Tara's lie at 6:10 changed.** She now says "all four of us are fine, Ratangarh is coming". The lie is caught by the conductor, who finds three empty seats in the morning. Later the horn shows where she was. She planned everything and forgot only the horn.
-4. **Tara's reason is harder to guess.** Her father now says she counts every turn on a trip, not that she watches the driver's hands. The depot guard says someone moves an empty bus back and forth at night, and everyone thinks it is Jaggi having fun. Her big bag looks like she is running away. The poster in the first photo shows only "30th, 9 in the morning".
-5. **The answer explains these new clues.** It was Tara driving the bus in the depot at night, with Jaggi keeping watch. Her father then understands why she counts every turn.
-6. The plan came after the news of the bridge closing, a week before. Changing buses in Ratangarh would have been too late for nine. At the gate, half the passengers got off for forty minutes and nobody counted. The third bus reaches the gate only at quarter to three.
-7. The milestone now shows only "Kamalpur 8". The conductor dozed off at night. The ticket photo came late because there was no network.
-8. The poster asks for a two-year-old car licence. The mother had Tara learn the car from her uncle and got the licence. Bunty's mother married after the father stopped driving, so she never knew.
-9. The Shorts, one alternative title, one thumbnail idea, the card and the map were changed to match.
-10. Still open (soft, from the last check): a 40-minute gate for one goods train may feel long; the Kamalpur bus is not shown in the evening; how the father got the conductor's number.
+1. **Shorter lines:** The six long lines are now short lines with one thought each. Some dull lines are out.
+2. **"तीन सुर" now turns the story:** Tara said "रतनगढ़ आने ही वाला है". The horn behind her voice shows that this was a lie.
+3. **"डिपो की रातें":** Your line about Jaggi helping his father is in. Later the mother explains the watchman: he heard the engine and thought it was Jaggi's father.
+4. **"अब आपकी बारी" is now "चाय का कप":** No more "वीडियो रोकिए". The father says that the cup is shaking, not his hand. Then he sees that the mother is too calm. She asks for twenty more minutes. This prepares her secret.
+5. **"फाटक पर तीन बसें":** The conductor asks "सब आ गए?" and Raghu says yes. Before, it was only luck that he slept. The goods train is now two trains that come every night.
+6. **"पोस्टर":** At the dhaba the conductor would have told Papa in the first phone call. The bus reached Ratangarh at 6:45, and Neemghat is three hours from there.
+7. **Jaggi's father has a reason:** Tara's father taught him to drive, and he gives it back to Tara. He does not pick up the phone because he cannot lie to his teacher.
+8. **The end:** The mother says that she knew, and that she waited for him to say it himself. The father says why he talked about the police: he hoped that somebody else would say the truth.
+9. **Softer:** The big bag no longer sounds like running away. The father now says "तेरे हाथ काँपेंगे" only about Tara, not about all girls.
+10. **Points:** 94, before 93. Length 14.2 minutes, the same as before. During the work the points were 93, 98, 92 and 94 with nearly the same text. So one or two points more or less mean little.
+11. **Viewers:** 1 of 4 guessed the answer early, before 2 of 4. All four like the end. In the last look, 3 of 3 judges liked the new version more than the old one.
+12. **Not solved:**
+    - The story still has 8 to 9 names. Four friends and three cities are your idea, so I did not take anybody out.
+    - The check still says that the story never lets the viewer breathe. In two of the four looks it did not say this.
+    - 3 of 4 viewers would now cut "पीहू का अंदाज़ा" first. You said this part works, so I left it.
+    - Two lines have more than 14 words: the train line in "आठ किलोमीटर" and the line about the ground behind the depot in "पता था".
+    - One line of Pihu in "पोस्टर" still sounds a little stiff. Better: "वहाँ से नीमघाट तीन घंटे का रास्ता है।"
+    - Two small questions are open: why Bunty sent the photo so early, and what Tara would do if the third bus came late.
+
+The card and the map fit again. The Shorts and the titles did not need a change.

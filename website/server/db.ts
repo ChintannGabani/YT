@@ -22,7 +22,7 @@ const file = new Schema({ _id: String, place: String, path: String, dir: String,
 file.index({ place: 1, dir: 1 }); file.index({ kind: 1, mtime: -1 });
 const version = new Schema({ _id: String, place: String, path: String, at: String, size: Number, words: Number, why: String, hash: String, text: String }, own); version.index({ place: 1, path: 1, at: -1 });
 const job = new Schema({ _id: String, action: String, video: String, channel: String, title: String, options: any, state: { type: String, index: true }, percent: Number, step: String, left: String, log: [String], made: String, started: String, ended: String, usual: Number, seen: Boolean }, own);
-const task = new Schema({ _id: String, kind: String, video: { type: String, index: true }, channel: String, title: String, ask: String, state: { type: String, index: true }, step: String, log: [String], answer: String, made: String, started: String, ended: String, until: String, words: Number, weekFrom: Number, weekTo: Number, seen: Boolean, model: String, marks: any, plan: any }, own);
+const task = new Schema({ _id: String, kind: String, video: { type: String, index: true }, channel: String, title: String, ask: String, state: { type: String, index: true }, step: String, log: [String], answer: String, made: String, started: String, ended: String, until: String, words: Number, weekFrom: Number, weekTo: Number, seen: Boolean, session: String, second: Boolean, model: String, marks: any, plan: any }, own);
 const activity = new Schema({ _id: String, at: { type: String, index: true }, what: String, text: String, video: { type: String, index: true }, channel: String }, own);
 const setting = new Schema({ _id: String, name: String, tagline: String, you: String, toured: Boolean, value: any }, own);
 

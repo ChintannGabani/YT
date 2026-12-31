@@ -1,5 +1,5 @@
 {
-  "round": 5,
+  "round": 20,
   "steps": {
     "card": {
       "state": "done",
@@ -8,8 +8,8 @@
     },
     "titles": {
       "state": "done",
-      "at": "2026-12-30T15:37:03.830Z",
-      "text": "most clicks: \"बस रास्ते में रुकी ही नहीं… फिर तीन दोस्त उतरे कैसे?\""
+      "at": "2026-12-31T05:51:19.955Z",
+      "text": "most clicks: \"वो बोली: हम चारों ठीक हैं… पर बस में सिर्फ़ एक बचा था\""
     },
     "map": {
       "state": "done",
@@ -23,8 +23,8 @@
     },
     "code": {
       "state": "done",
-      "at": "2026-12-30T15:33:16.863Z",
-      "text": "88 of 100 counted points, 0 stop signs"
+      "at": "2026-12-31T07:45:39.866Z",
+      "text": "94 of 100 counted points, 0 stop signs"
     },
     "sources": {
       "state": "skipped",
@@ -43,44 +43,44 @@
     },
     "reader": {
       "state": "done",
-      "at": "2026-12-30T15:33:15.354Z",
-      "text": "follows your question, felt 4 of 4 planned turns"
+      "at": "2026-12-31T07:42:48.924Z",
+      "text": "follows your question, felt 5 of 5 planned turns"
     },
     "ear": {
       "state": "done",
-      "at": "2026-12-30T15:32:07.419Z",
-      "text": "0 of 206 lines do not sound like people talk (3 new lines read)"
+      "at": "2026-12-31T07:42:57.217Z",
+      "text": "1 of 210 lines do not sound like people talk (7 new lines read)"
     },
     "viewers": {
       "state": "done",
-      "at": "2026-12-30T15:35:47.017Z",
+      "at": "2026-12-31T07:44:37.675Z",
       "text": "1 of 4 knew the answer early, 4 of 4 are happy with the end"
     },
     "breaker": {
       "state": "done",
-      "at": "2026-12-30T15:36:44.681Z",
-      "text": "0 hard and 4 soft holes, 4 of 4 questions of its kind are yes"
+      "at": "2026-12-31T07:45:25.377Z",
+      "text": "0 hard and 2 soft holes, 4 of 4 questions of its kind are yes"
     },
     "repair": {
       "state": "done",
-      "at": "2026-12-29T19:24:15.373Z",
-      "text": ""
+      "at": "2026-12-31T07:45:34.487Z",
+      "text": "the new version is better"
     },
     "shorts": {
       "state": "done",
-      "at": "2026-12-30T15:31:17.684Z",
+      "at": "2026-12-31T05:43:38.326Z",
       "text": "3 of 3 are good"
     },
     "feelings": {
       "state": "done",
-      "at": "2026-12-30T15:37:19.975Z",
-      "text": "2 lines: 2 Excited"
+      "at": "2026-12-31T07:45:48.891Z",
+      "text": "20 lines: 4 Normal, 3 Suspense, 3 Calm, 2 Serious, 2 Angry, 2 Shocked, 1 Excited, 1 Storyteller, 1 Warm, 1 Sad"
     },
     "report": {
       "state": "done",
-      "at": "2026-12-30T15:37:22.431Z",
-      "text": "85 points, 0 stop signs"
+      "at": "2026-12-31T07:46:11.334Z",
+      "text": "94 points, 0 stop signs"
     }
   },
-  "ready": "2026-12-30T15:37:22.427Z"
+  "ready": "2026-12-31T07:46:11.332Z"
 }

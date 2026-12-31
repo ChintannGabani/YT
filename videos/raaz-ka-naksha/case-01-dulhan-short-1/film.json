@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "title": "चालीस सेकंड",
+  "subtitle": "500 गवाह, 0 जवाब",
+  "logline": "Forty seconds of darkness, an empty red chair, two closed gates and one sandal with cotton in it. The answer is in the long video.",
+  "_note": "Lines come one to one from story/shorts.md of case-01-dulhan, short-1. The voices lie in the long video.",
+  "channel": "raaz-ka-naksha",
+  "language": "hi",
+  "format": "short",
+  "cast": {
+    "dulhan": {"person": "dulhan"},
+    "guard": {"person": "guard"},
+    "master": {"person": "master"},
+    "pihu": {"person": "pihu"},
+    "driver": {"name": "ड्राइवर", "voice": "man-1", "look": {"sex": "m", "age": "adult", "height": 1.7, "skin": "#96603a", "hair": "short", "beard": "moustache", "outfit": "shirt", "colors": ["#e8e2d2", "#4a4a52"]}}
+  },
+  "titleCard": false,
+  "endCard": {"text": "वो गई कब?", "sub": "पूरा केस बड़े वीडियो में", "seconds": 2},
+  "scenes": [
+    {"id": "s1-andhera", "title": "Forty seconds of darkness", "place": {"type": "manch", "time": "night"},
+      "actors": [{"who": "dulhan", "at": "bride-seat", "face": "viewer", "act": "sit", "mood": "calm"}],
+      "shots": [
+        {"id": "andhera", "beat": "hook", "transition": "cut", "lead": 0.7, "hold": 0.7, "camera": {"look": [0, 1.0], "size": 3.05, "move": "push-in", "amount": 0.8},
+          "lines": [{"id": "n1", "who": "narrator", "text": "चालीस सेकंड का अँधेरा। दुल्हन कहाँ गई?"}],
+          "actions": [
+            {"at": 0.4, "do": "move", "name": "andhera", "value": 1, "dur": 0.1}, {"at": 0.4, "do": "sfx", "name": "power-down", "gain": 0}, {"at": 0.55, "do": "sfx", "name": "crowd-gasp", "gain": -3},
+            {"at": 0.9, "do": "move", "name": "andhera", "value": 0.7, "dur": 0.5}, {"at": 0.85, "do": "stand", "who": "dulhan"}, {"at": 1.1, "do": "walk", "who": "dulhan", "to": [3.2, -0.1], "speed": 2.4}, {"at": 1.15, "do": "sfx", "name": "ghungroo", "gain": -3},
+            {"at": "n1:दुल्हन-0.25", "do": "hide", "who": "dulhan", "dur": 0}, {"at": "n1:दुल्हन-0.25", "do": "show", "name": "sandal", "dur": 0},
+            {"at": "n1:दुल्हन-0.2", "do": "move", "name": "andhera", "value": 0.3, "dur": 0.06}, {"at": "n1:दुल्हन-0.08", "do": "move", "name": "andhera", "value": 0.8, "dur": 0.06}, {"at": "n1:दुल्हन+0.05", "do": "move", "name": "andhera", "value": 0, "dur": 0.16}, {"at": "n1:दुल्हन+0.05", "do": "sfx", "name": "boom", "gain": -2}]}
+      ]},
+    {"id": "s1-band", "title": "The map: a closed house", "place": {"type": "shaadi", "time": "night"},
+      "actors": [{"who": "guard", "at": "gate-guard", "face": "s", "act": "stand", "mood": "worried"}, {"who": "driver", "at": [29.62, 3.6], "face": 20, "act": "fold", "mood": "calm"}],
+      "crowd": [{"in": "chairs", "n": 24, "act": "talk", "mood": "shock"}, {"in": "stage-front", "n": 4, "act": "talk", "mood": "worried"}, {"in": "gate", "n": 4}],
+      "shots": [
+        {"id": "mehmaan", "beat": "question", "lead": 0.35, "hold": 0.25, "camera": {"at": [7.6, 13.2], "size": 9.6, "move": "push-in"},
+          "lines": [{"id": "n2", "who": "narrator", "text": "पाँच सौ मेहमान सामने बैठे थे।"}],
+          "actions": [{"at": 0.1, "do": "circle", "to": "stage-seat"}, {"at": "n2:सामने", "do": "word", "text": "500 गवाह", "style": "stamp", "dur": 1.6}]},
+        {"id": "aage", "lead": 0.15, "hold": 0.3, "camera": {"at": [14.4, 19.2], "size": 7, "move": "push-in"},
+          "lines": [{"id": "n3", "who": "narrator", "text": "आगे के गेट पर कैमरा। कोई बाहर नहीं गया।"}],
+          "actions": [{"at": 0, "do": "clear"}, {"at": "n3:कैमरा", "do": "circle", "to": [13.05, 20.6], "size": 0.5}, {"at": "n3:कोई", "do": "cross", "to": "gate"}, {"at": "n3:कोई", "do": "word", "text": "बाहर गए: 0", "style": "strip", "dur": 1.9}]},
+        {"id": "peeche", "lead": 0.15, "hold": 0.3, "camera": {"at": "driver", "size": 3.2, "move": "push-in"},
+          "lines": [{"id": "x1", "who": "driver", "text": "पीछे का गेट भी नहीं खुला। मैं नौ बजे से यहीं हूँ।", "mood": "calm"}],
+          "actions": [{"at": 0, "do": "clear"}, {"at": "x1", "do": "act", "who": "driver", "value": "point"}, {"at": "x1:मैं", "do": "act", "who": "driver", "value": "talk"}, {"at": 0.1, "do": "word", "text": "पीछे का गेट", "style": "strip", "dur": 2}]},
+        {"id": "kamre", "lead": 0.15, "hold": 0.35, "camera": {"at": [14.1, 5.9], "size": 16.6, "move": "push-in"},
+          "lines": [{"id": "n4", "who": "narrator", "text": "पाँच कमरे देखे। पानी की टंकी भी। कोई नहीं।"}],
+          "actors": [{"who": "pihu", "at": [7.6, 8.3], "face": "e", "mood": "worried"}, {"who": "guard", "at": [21.5, 8.4], "face": "w", "mood": "worried"}],
+          "actions": [{"at": 0, "do": "clear"}, {"at": 0.05, "do": "run", "who": "pihu", "to": [14.6, 8.3], "speed": 2.4}, {"at": 0.05, "do": "run", "who": "guard", "to": [16.6, 8.4], "speed": 1.9}, {"at": 0.15, "do": "cross", "to": "bride"}, {"at": 0.65, "do": "cross", "to": "family"}, {"at": 1.15, "do": "cross", "to": "passage"}, {"at": 1.65, "do": "cross", "to": "store"}, {"at": 2.15, "do": "cross", "to": "kitchen"}, {"at": "n4:कोई", "do": "word", "text": "कोई नहीं", "style": "stamp", "dur": 1.4}]}
+      ]},
+    {"id": "s1-sandal", "title": "One sandal", "place": {"type": "manch", "time": "night"},
+      "actors": [{"who": "pihu", "at": [0.6, 0.05], "face": "left", "act": "show", "hold": "sandal", "mood": "worried"}, {"who": "master", "at": [-1.6, 0], "face": "right", "act": "behind", "mood": "calm"}],
+      "shots": [
+        {"id": "sandal", "beat": "twist", "lead": 0.35, "hold": 1.0, "camera": {"look": "sandal", "move": "static"},
+          "lines": [{"id": "n5", "who": "narrator", "text": "बस एक सैंडल मिली। दुल्हन के नाप की बनी हुई।"}],
+          "actions": [{"at": "n5.end-0.1", "do": "move", "name": "rui", "value": 1, "dur": 0.9}, {"at": "n5.end-0.1", "do": "sfx", "name": "cloth", "gain": 2}]},
+        {"id": "rui", "beat": "question", "lead": 0.15, "hold": 0.25, "camera": {"look": [0.4, 1.2], "size": 1.75, "move": "pull-out", "amount": 0.5},
+          "lines": [{"id": "p1", "who": "pihu", "text": "पर नाप की सैंडल में… रुई किसने भरी?", "mood": "worried"}],
+          "actions": [{"at": 0, "do": "look", "who": "pihu", "to": "down"}, {"at": "p1:रुई", "do": "look", "who": "pihu", "to": "left"}]},
+        {"id": "kahan", "lead": 0.2, "hold": 0.15, "camera": {"look": "master", "size": 1.6, "move": "follow"},
+          "lines": [{"id": "m1", "who": "master", "text": "ये मत पूछो कि वो कहाँ गई।", "mood": "calm"}],
+          "actors": [{"who": "pihu", "hidden": true}],
+          "actions": [{"at": 0, "do": "look", "who": "master", "to": "right"}, {"at": "m1", "do": "act", "who": "master", "value": "explain"}]},
+        {"id": "kab", "beat": "twist", "lead": 0.25, "hold": 0.6, "camera": {"look": "master", "size": 0.8, "move": "follow"},
+          "lines": [{"id": "m2", "who": "master", "text": "ये पूछो… कि वो गई कब।", "mood": "sly"}],
+          "actions": [{"at": 0, "do": "look", "who": "master", "to": "viewer"}, {"at": "m2:गई", "do": "sfx", "name": "boom", "gain": -2}]}
+      ]},
+    {"id": "s1-ant", "title": "The map: find it", "place": {"type": "shaadi", "time": "night"},
+      "actors": [],
+      "shots": [
+        {"id": "pakadiye", "beat": "moral", "lead": 0.4, "hold": 0.2, "camera": {"at": "all", "size": "desk", "move": "push-in"},
+          "lines": [{"id": "n6", "who": "narrator", "text": "पूरा नक्शा बड़े वीडियो में है। पकड़ सकते हैं, तो पकड़िए।"}],
+          "actions": [{"at": 0.3, "do": "circle", "to": "gate"}, {"at": 0.5, "do": "cross", "to": "back-gate"}, {"at": "n6:पकड़", "do": "question", "to": "stage-seat"}]}
+      ]}
+  ]
+}

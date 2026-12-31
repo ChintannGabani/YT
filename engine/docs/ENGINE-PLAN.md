@@ -316,6 +316,27 @@ The user: "i wnt perfetcv beautoiful look like someone make animation story not 
 - **Rules for the script** are in the skill: every line has an act, a mood and a look (`references/near-scenes.md`).
 - **Test:** `tests/near.test.ts`.
 
+## 13n. Claude in the website: two videos at once, one list, the chat of every work (31 December 2026)
+
+The user wanted a copy button "every place where claude work", one place in the header for all works of Claude, and several works at the same time, "channel wise multiple or video wise multiple". Yes to exactly this plan: 31 December 2026, 11:17.
+
+- **By video, not by channel.** Two works at the same time, each in another video. The channels do not matter. One video never gets two works, because both would write into the same story.
+- **Two, not more:** the week limit of the Claude plan is used twice as fast, and every work is a program of its own. On a computer with 12 GB of memory or less the default is one. The user changes it in the list.
+- **Never two films,** and only one work at a time writes into the rule book: it is the only file that all works share.
+- **What broke is tried once more by itself,** never twice, and never when the login or the program is missing.
+- **Every work knows its chat.** The short works for the voices keep their chat too, since this day (before, they left none).
+- How it works: `website/README.md`. Tested with a stand-in for Claude; two real works at the same time have not run yet.
+
+## 13o. The memory of the drawing (31 December 2026)
+
+The first long film (14 min 50 s, map and near scenes) filled the 24 GB of the office PC. Linux closed the browser, VS Code and the website in it, at 14:33. Reason: the map keeps a cut-out of every wall and thing that stands in front of somebody (`Stage.mask` in `library/map/stage.ts`), one for each size of the camera, until the shot ends. While the camera goes nearer, the size is new in every picture. One process grew to 7 GB, and a Short was drawn at the same time.
+
+- **Cut-outs that the last two pictures did not use are forgotten** (`src/forget.ts`, called by `src/worker.ts`). Measured in one shot: about 560 MB from the first to the last picture, before 1,800 MB after 78 pictures. The pictures are the same, bit for bit.
+- **It is not in `stage.ts` on purpose.** A change in `library/` makes every finished shot old. When `stage.ts` is changed for another reason, move it there. A test watches that the name `masks` still fits.
+- **Only one film is drawn at a time on a computer** (`myTurn` in `src/render.ts`, file `engine/tmp/drawing.json`). The second one waits and goes on by itself. This is also true for two commands of the same Claude.
+- **A process that still holds too much (1.3 to 2 GB) ends after its shot,** and a fresh one goes on. The number of processes counts 1.5 GB for each, before 0.8.
+- Tests: `tests/memory.test.ts`.
+
 ## 14. Still open
 
 0. **Is the look of the map right?** The user got one picture and a sample of about 32 seconds. No full case before a yes. Also open: the public name of the channel ("Raaz Ka Naksha" is taken as a handle), the detective pair.

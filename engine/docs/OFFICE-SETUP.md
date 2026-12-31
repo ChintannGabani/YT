@@ -96,6 +96,7 @@ tar -xzf models/libra.tar.gz -C models/libra --strip-components=1
 
 - On Windows: `mkdir models\libra, models\maya`, write `curl.exe` instead of `curl`, and `.venv\Scripts\python.exe -m huggingface_hub.cli.hf` instead of `.venv/bin/hf`. (`hf.exe` stops without a message when the folder was renamed after the installation, as on the home laptop.)
 - No restart is needed. Open the page "Voices" of a video again: the tool is ready there. `node src/cli.ts doctor` shows it too.
+- **Office PC: done on 31 December 2026** with these commands, about 10 minutes. Both tools spoke two test lines with the right words. Nothing to do there again.
 
 ### ElevenLabs (only when you want to use it)
 
@@ -166,6 +167,7 @@ The MongoDB database is also not on GitHub. The website makes its list again fro
 | `Unknown file extension ".ts"` or "Node.js is too old" | `nvm use 22` |
 | a voice package finds no fitting version | the `.venv` has another Python. Delete `voice/.venv` and do part 3 again with `--python 3.12` |
 | the website says the database is not running | `sudo systemctl start mongod` |
+| `npm test` in `website` fails with "Command createIndexes requires authentication" | the tests want a MongoDB without a login on port 27017, and the one of the office PC asks for a login. Nothing is broken. Copy `website/`, `engine/src` and `engine/settings` to a temporary folder, write port 27099 instead of 27017 in the copied `tests/*.ts` and `server/config.ts`, start `mongod --dbpath <empty folder> --port 27099 --bind_ip 127.0.0.1`, and run the tests there |
 | the website says the cloud database (Atlas) does not let this computer in | the internet address of the PC has changed. In [Atlas](https://cloud.mongodb.com): "Database & Network Access", "IP Access List", "Add IP Address", "Add Current IP Address", "Confirm". Wait a minute. **This office uses two internet lines, so two addresses must be on the list:** ask Claude to find both |
 | MongoDB asks for a user name and password, or you want Atlas | write `SUTRADHAR_DB=<full address>/sutradhar` into `website/.env`. Never into another file: the repo is public |
 | Claude does not start from the website | type `claude` in a terminal and log in |

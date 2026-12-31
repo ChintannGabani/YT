@@ -1,249 +1,249 @@
 {
-  "time": "2026-12-30T15:32:10.812Z",
-  "mark": "038564c478c53671",
+  "time": "2026-12-31T07:42:20.582Z",
+  "mark": "bf64109069f17aee",
   "big": {
-    "q": "चार दोस्त एक ही बस में चढ़े, फिर तीन अलग शहरों में कैसे पहुँचे, और तारा कहाँ गई और क्यों?",
+    "q": "Four friends took one bus. How did they reach three different cities?",
     "from": 3,
-    "to": 157
+    "to": 156
   },
   "questions": [
     {
-      "q": "तारा कहाँ है, और क्या वो ठीक है?",
-      "from": 10,
-      "to": 155
+      "q": "What did Tara badly want that her father refused?",
+      "from": 19,
+      "to": 163
     },
     {
-      "q": "जो बस ढाबे के बाद रुकी ही नहीं, उससे तीन लोग कैसे उतरे?",
-      "from": 61,
-      "to": 142
+      "q": "Why did Tara take such a big bag for one day?",
+      "from": 38,
+      "to": 179
     },
     {
-      "q": "तारा की वो ज़िद क्या थी जिसे पापा ने मना कर दिया?",
-      "from": 21,
-      "to": 165
-    },
-    {
-      "q": "बंटी रतनगढ़ की बस में था, तो कमलपुर के पास कैसे पहुँचा?",
-      "from": 65,
+      "q": "How did Bunty get to Kamalpur, and why?",
+      "from": 60,
       "to": 150
     },
     {
-      "q": "जग्गी कहाँ है, और वो रात को डिपो में क्या करता था?",
-      "from": 89,
-      "to": 169
+      "q": "How does Tara's father know so much about the railway gate?",
+      "from": 74,
+      "to": 204
     },
     {
-      "q": "तारा की माँ ने नौ बजे तक रुकने को क्यों कहा?",
-      "from": 27,
-      "to": 178
+      "q": "Why is Jaggi's father not picking up the phone?",
+      "from": 88,
+      "to": 215
     },
     {
-      "q": "बंटी के सिर के पीछे वाले पोस्टर पर क्या लिखा है?",
-      "from": 29,
-      "to": 162
+      "q": "Why did Tara meet Jaggi at night for three months?",
+      "from": 95,
+      "to": 168
     },
     {
-      "q": "तारा के पापा को फाटक, कोहरे और बस के दरवाज़े का कैसे पता था?",
-      "from": 76,
-      "to": 198
+      "q": "Why do the father's hands shake?",
+      "from": 99,
+      "to": 207
     },
     {
-      "q": "रघु ने नौ बजे क्या समझ आने का वादा किया था?",
-      "from": 122,
-      "to": 184
+      "q": "What happens on the 30th in Neemghat?",
+      "from": 120,
+      "to": 160
     },
     {
-      "q": "तारा के पापा क्या कहेंगे, जब वो टेस्ट देखेंगे?",
-      "from": 196,
-      "to": 205
+      "q": "Why is Tara's mother so calm?",
+      "from": 128,
+      "to": 174
+    },
+    {
+      "q": "Will Tara pass the driving test?",
+      "from": 187,
+      "to": 197
     }
   ],
   "stake": {
-    "who": "तारा (और उसके साथ जग्गी)",
-    "loses": "बस ड्राइवर का टेस्ट देने का मौक़ा और घर से निकलने की आज़ादी, क्योंकि पापा थाने में रिपोर्ट लिखवाने की बात करते हैं",
-    "until": "नौ बजे तक",
-    "at": 10
+    "who": "Tara",
+    "loses": "Her freedom to leave the house; her father also says he will go to the police",
+    "until": "9 o'clock",
+    "at": 11
   },
   "parts": [
     {
       "part": "hook",
       "kind": "question",
-      "new": "चार दोस्त, तीन शहर, और नौ बजे की समय-सीमा",
+      "new": "Four friends on one bus were in three cities by morning. The father sets a 9 o'clock limit.",
       "at": 3,
       "from": 0
     },
     {
       "part": "naksha",
-      "kind": "clue",
-      "new": "नया पुल बंद है, तो बसें पुराने पुल से जाएँगी",
-      "at": 18,
-      "from": 46.1
+      "kind": "danger",
+      "new": "Phones are off. Police are held back only until nine.",
+      "at": 17,
+      "from": 48.9
     },
     {
       "part": "thana",
-      "kind": "question",
-      "new": "तारा की एक ज़िद थी जिसे पापा ने मना किया, और माँ नौ बजे तक रुकने को कहती हैं",
-      "at": 23,
-      "from": 75.4
+      "kind": "clue",
+      "new": "Tara had a strong wish that her father refused.",
+      "at": 19,
+      "from": 68.8
     },
     {
       "part": "raat",
       "kind": "clue",
-      "new": "आधा ढका पोस्टर, चार टिकट, तीन सुर वाला हॉर्न, और तारा सड़क देखती हुई",
-      "at": 29,
-      "from": 104.8
+      "new": "Poster with date 30, Jaggi's father's Neemghat bus, four tickets to Ratangarh, a big red bag.",
+      "at": 23,
+      "from": 80.3
     },
     {
       "part": "subah",
-      "kind": "turn",
-      "new": "बस में सिर्फ़ रघु है, बाकी तीन सीटें ख़ाली, और तारा ने झूठ बोला",
-      "at": 54,
-      "from": 163.8
+      "kind": "danger",
+      "new": "Three seats are empty and Tara lied.",
+      "at": 50,
+      "from": 143.7
     },
     {
       "part": "dhaba",
       "kind": "question",
-      "new": "ढाबे पर बदलना नहीं हो सकता, तो तीन लोग उतरे कैसे",
-      "at": 61,
-      "from": 208
+      "new": "The three did not leave at the dhaba. All 40 passengers were counted.",
+      "at": 56,
+      "from": 197.2
     },
     {
       "part": "pathar",
       "kind": "clue",
-      "new": "बंटी कमलपुर की तरफ़ है, और फाटक से कमलपुर का पीला टिकट मिला",
-      "at": 70,
-      "from": 245.6
+      "new": "Bunty went to Kamalpur. The bus stood at the railway gate.",
+      "at": 65,
+      "from": 225.1
     },
     {
       "part": "horn",
       "kind": "clue",
-      "new": "तारा का वॉइस नोट जग्गी के पापा की नीमघाट वाली बस के पास था, तीनों शहर तय हुए",
-      "at": 88,
-      "from": 321.6
+      "new": "The horn shows Tara was on the Neemghat bus, not near Ratangarh.",
+      "at": 85,
+      "from": 301.9
     },
     {
       "part": "jaggi",
       "kind": "danger",
-      "new": "पापा जग्गी पर भगा ले जाने का इल्ज़ाम लगाते हैं और थाने जाने को तैयार हैं",
-      "at": 91,
-      "from": 371.9
+      "new": "Tara has been meeting Jaggi at night for three months.",
+      "at": 95,
+      "from": 349.8
     },
     {
       "part": "chabi",
       "kind": "danger",
-      "new": "नौ बजने में पचास मिनट बचे, और पापा के हाथ काँपते हैं",
-      "at": 105,
-      "from": 413.1
+      "new": "The father's hands shake. Fifty minutes are left.",
+      "at": 101,
+      "from": 376.6
     },
     {
       "part": "bunty",
-      "kind": "breath",
-      "new": "बंटी कमलपुर में सुरक्षित है, और वो तारा का बैग देने गया था",
-      "at": 114,
-      "from": 430.5
+      "kind": "clue",
+      "new": "Bunty says he gave Tara's bag to the two and was going back.",
+      "at": 110,
+      "from": 394.1
     },
     {
       "part": "raghu",
-      "kind": "clue",
-      "new": "रघु परीक्षा केंद्र पर अकेला है, और माँ ने तारा को एक बार भी फ़ोन नहीं किया",
-      "at": 124,
-      "from": 478.3
+      "kind": "turn",
+      "new": "Raghu admits he is alone. A mass wedding and the date 30 seem to mean Tara is marrying.",
+      "at": 122,
+      "from": 429
     },
     {
       "part": "baari",
-      "kind": "breath",
-      "new": "",
-      "at": 131,
-      "from": 505.2
+      "kind": "clue",
+      "new": "Tara's mother is not afraid and asks for 20 more minutes.",
+      "at": 130,
+      "from": 464.4
     },
     {
       "part": "phatak",
       "kind": "answer",
-      "new": "फाटक पर तीन बसें साथ खड़ी थीं, तारा और जग्गी नीमघाट की बस में गए, बंटी जानबूझकर कमलपुर गया, रघु अपनी सीट पर रहा",
-      "at": 157,
-      "from": 533.2
+      "new": "The three buses met at the gate and the friends changed buses on purpose.",
+      "at": 139,
+      "from": 482.2
     },
     {
       "part": "sach",
-      "kind": "answer",
-      "new": "आज नौ बजे नीमघाट डिपो में महिला बस ड्राइवर का टेस्ट है, और तारा की ज़िद बस चलाना थी",
-      "at": 165,
-      "from": 661.7
+      "kind": "turn",
+      "new": "It is not a wedding. It is a test to become a woman bus driver.",
+      "at": 160,
+      "from": 579.6
     },
     {
       "part": "maa",
       "kind": "heart",
-      "new": "माँ को सब पता था, फ़ॉर्म के पैसे उनकी सिलाई के थे",
-      "at": 176,
-      "from": 726.5
+      "new": "The mother knew and helped. She hid it so the father could not stop the test.",
+      "at": 172,
+      "from": 629.3
     },
     {
       "part": "nau",
       "kind": "answer",
-      "new": "तारा का टेस्ट पास हुआ, और पापा के हाथ काँपे पर तारा के नहीं",
-      "at": 194,
-      "from": 764
+      "new": "Tara backs the bus without touching the flag and gets a green flag.",
+      "at": 197,
+      "from": 690.7
     },
     {
       "part": "kohra",
       "kind": "heart",
-      "new": "पापा खुद पहले बस ड्राइवर थे, कोहरे की रात के बाद उन्होंने स्टीयरिंग छोड़ दिया, और अब वो तारा को सलाह देते हैं",
-      "at": 203,
-      "from": 811.6
+      "new": "The father was a driver whose hands began to shake. He had already guessed the truth.",
+      "at": 207,
+      "from": 734.3
     }
   ],
   "turns": [
     {
-      "at": 55,
-      "was": "चारों दोस्त बस में थे और तारा ने सच बताया था",
-      "is": "बस में सिर्फ़ रघु था, तारा ने पापा से झूठ बोला"
+      "at": 68,
+      "was": "The bus stopped only once, at the dhaba, so nobody could get off later.",
+      "is": "It went by the old bridge and stood at the railway gate."
     },
     {
-      "at": 142,
-      "was": "तारा ने ढाबे पर बस बदल ली",
-      "is": "फाटक पर खड़ी तीन बसों के बीच कोहरे में सब बदला गया"
+      "at": 85,
+      "was": "Tara was near Ratangarh.",
+      "is": "She was on the Neemghat bus."
     },
     {
-      "at": 146,
-      "was": "बंटी कोहरे में ग़लत बस में चढ़ गया",
-      "is": "बंटी जानबूझकर कमलपुर की बस में चढ़ा, ताकि सब उसे ढूँढने में लगें"
+      "at": 147,
+      "was": "Bunty got on the wrong bus by mistake in the fog.",
+      "is": "He chose the Kamalpur bus on purpose."
     },
     {
-      "at": 165,
-      "was": "जग्गी तारा को भगा ले गया",
-      "is": "तारा बस ड्राइवर का टेस्ट देने गई थी"
+      "at": 153,
+      "was": "The three buses met by luck.",
+      "is": "The bridge closure and the train time were known, so it could be planned."
     },
     {
-      "at": 169,
-      "was": "जग्गी रात को डिपो में शौक़ से जाता था, और तारा सहेली के घर पढ़ने",
-      "is": "जग्गी के पापा तारा को बस चलाना सिखाते थे और जग्गी पहरा देता था"
+      "at": 160,
+      "was": "Tara went to Neemghat to marry on the 30th.",
+      "is": "She went for a bus driver test on the 30th."
     },
     {
-      "at": 176,
-      "was": "घर में किसी को कुछ पता नहीं था",
-      "is": "तारा की माँ को सब पता था और उन्होंने मदद की"
+      "at": 168,
+      "was": "Tara went to the depot at night to meet Jaggi.",
+      "is": "She went to learn to drive a bus."
     },
     {
-      "at": 198,
-      "was": "तारा के पापा बस में बैठते ही नहीं",
-      "is": "वो बीस साल पहले इसी रूट पर बस ड्राइवर थे"
+      "at": 172,
+      "was": "Nobody at home knew.",
+      "is": "Tara's mother knew and helped."
     },
     {
-      "at": 203,
-      "was": "लड़कियों के हाथ काँपते हैं",
-      "is": "काँपे तो पापा के अपने हाथ थे"
+      "at": 221,
+      "was": "The father did not notice the horn or understand the plan.",
+      "is": "He knew the horn at 6:10 and had read the poster."
     }
   ],
   "reason": {
-    "why": "तारा बचपन से बस ड्राइवर बनना चाहती थी। पापा ने कोहरे की रात के अपने डर से उसे मना किया। इसलिए उसने दोस्तों और माँ की मदद से झूठ बोलकर टेस्ट दिया।",
-    "at": 165
+    "why": "Tara wanted to drive a bus since childhood, and her father said no.",
+    "at": 163
   },
   "names": [
-    "पीहू",
-    "बंटी",
     "तारा",
+    "बंटी",
     "जग्गी",
     "रघु",
+    "पीहू",
     "मास्टर जी",
     "रतनगढ़",
     "कमलपुर",
@@ -251,24 +251,20 @@
   ],
   "twice": [
     [
-      13,
-      14
+      65,
+      66
     ],
     [
-      67,
-      68
+      120,
+      121
     ],
     [
-      162,
-      163
+      160,
+      161
     ],
     [
-      184,
-      185
-    ],
-    [
-      188,
-      189
+      194,
+      195
     ]
   ],
   "plan": {
@@ -278,7 +274,7 @@
     "idea": "yes",
     "title": {
       "shown": 3,
-      "answered": 157
+      "answered": 156
     },
     "turns": [
       {
@@ -296,63 +292,67 @@
       {
         "part": "maa",
         "felt": "yes"
+      },
+      {
+        "part": "kohra",
+        "felt": "yes"
       }
     ],
     "clues": [
       {
         "id": "pul",
-        "at": 18
+        "at": 30
       },
       {
         "id": "late",
-        "at": 53
+        "at": 50
       },
       {
         "id": "selfie",
-        "at": 39
+        "at": 36
       },
       {
         "id": "horn",
-        "at": 35
-      },
-      {
-        "id": "pathar",
-        "at": 63
-      },
-      {
-        "id": "ticket",
-        "at": 67
-      },
-      {
-        "id": "poster",
-        "at": 29
-      },
-      {
-        "id": "zid",
-        "at": 21
-      },
-      {
-        "id": "depot",
-        "at": 94
-      },
-      {
-        "id": "nine",
         "at": 27
       },
       {
+        "id": "pathar",
+        "at": 40
+      },
+      {
+        "id": "ticket",
+        "at": 65
+      },
+      {
+        "id": "poster",
+        "at": 23
+      },
+      {
+        "id": "zid",
+        "at": 19
+      },
+      {
+        "id": "depot",
+        "at": 92
+      },
+      {
+        "id": "nine",
+        "at": 16
+      },
+      {
         "id": "bag",
-        "at": 113
+        "at": 110
       },
       {
         "id": "calls",
-        "at": 124
+        "at": 118
       },
       {
         "id": "kohra",
-        "at": 72
+        "at": 70
       }
     ],
-    "lost": ""
+    "lost": "The lines never say that only Jaggi's father and Tara's mother knew about the father's shaking hands. It is clear for the mother, but not that Jaggi's father knew."
   },
   "times": [
     0,
@@ -367,209 +367,222 @@
     33.7,
     39,
     43,
-    46.1,
-    46.8,
-    52.9,
-    59.3,
-    64.1,
-    64.8,
-    71,
+    48.9,
+    49.6,
+    54.5,
+    58.4,
+    63.7,
+    68.8,
+    71.4,
     75.4,
-    78.1,
-    82.5,
-    84.7,
-    89.4,
-    95.1,
-    99.5,
-    100.2,
-    104.8,
-    107.9,
-    108.6,
-    113.5,
-    117.4,
-    122.7,
-    123.4,
-    128.7,
-    129.4,
-    135.1,
-    139.1,
-    142.2,
-    142.9,
-    147.3,
-    153.5,
-    158.9,
-    163.8,
-    166.9,
-    167.6,
-    172,
-    178.6,
-    179.3,
-    184.2,
-    187.3,
-    192.1,
-    197.4,
-    198.1,
-    204.7,
-    208,
-    213.7,
-    219.4,
-    224.7,
-    229.1,
-    234.8,
-    240.3,
-    245.6,
-    246.3,
-    251.3,
-    256.6,
-    262.1,
-    262.8,
-    268.1,
-    272.9,
-    279.5,
-    283.7,
-    290.3,
-    295.1,
-    300.6,
-    304.4,
-    309.2,
-    314.5,
-    317.2,
-    321.6,
-    327.3,
-    328,
-    332.9,
-    337.7,
-    340.8,
-    345.7,
-    349,
-    349.7,
-    355.4,
+    77.7,
+    80.3,
+    84.9,
+    85.6,
+    91.4,
+    92.1,
+    96.5,
+    97.2,
+    102.9,
+    107.3,
+    112.1,
+    112.8,
+    116,
+    119.9,
+    123.2,
+    128.5,
+    129.2,
+    133.6,
+    138.3,
+    143.7,
+    144.4,
+    149.3,
+    154.1,
+    160.7,
+    161.4,
+    166.3,
+    169.4,
+    174.2,
+    179.5,
+    180.2,
+    186.8,
+    190.8,
+    193.9,
+    197.2,
+    202.9,
+    208.6,
+    213.9,
+    219.6,
+    225.1,
+    225.8,
+    230.9,
+    231.6,
+    236.4,
+    239.5,
+    242.6,
+    243.3,
+    248.6,
+    253.4,
+    260,
+    264.2,
+    271.2,
+    276.1,
+    281.6,
+    285.3,
+    290.2,
+    296.7,
+    297.4,
+    301.9,
+    307.1,
+    311.6,
+    312.3,
+    314.9,
+    319.8,
+    324.2,
+    324.9,
+    331,
+    331.7,
+    335.7,
+    339.3,
+    344.1,
+    349.8,
+    352.5,
+    358.7,
     359.4,
-    365.5,
-    371.9,
-    376.3,
-    382.4,
-    386.8,
-    390,
+    363.8,
+    370.4,
+    371.7,
+    373.1,
+    376.6,
+    377.3,
+    380.9,
+    383.3,
+    389.5,
+    394.1,
     394.8,
-    400.1,
-    403.2,
-    409.1,
-    413.1,
-    413.8,
-    417.3,
+    397,
+    401.9,
+    405.4,
+    408.5,
+    412.9,
+    418.9,
     419.8,
-    425.9,
-    430.5,
-    431.2,
-    433.5,
-    438.3,
-    441.9,
-    445,
-    449,
-    449.9,
-    454.3,
-    459.8,
-    463.8,
-    469,
-    474.8,
-    478.3,
-    482.7,
-    483.4,
-    488.3,
-    493.5,
-    498,
-    504.5,
-    505.2,
-    505.9,
-    511.2,
-    517.4,
-    522.7,
+    423.8,
+    429,
+    433,
+    433.7,
+    438.6,
+    443.9,
+    450,
+    450.7,
+    451.4,
+    456,
+    459.3,
+    460,
+    464.4,
+    465.1,
+    470,
+    475,
+    475.7,
+    479.5,
+    482.2,
+    482.9,
+    486.8,
+    487.5,
+    491.5,
+    497,
+    498.8,
+    501.9,
+    502.6,
+    508.3,
+    514,
+    517.2,
+    520,
+    521.8,
     527.7,
-    533.2,
-    533.9,
-    539.6,
+    530.6,
+    535.5,
     540.3,
-    547.1,
-    553.7,
-    558.7,
-    564.9,
-    571.2,
-    577.4,
-    584,
-    584.7,
-    590.4,
-    596.5,
+    542.1,
+    546.5,
+    551.8,
+    554.9,
+    559.5,
+    565.3,
+    570.3,
+    574.5,
+    575.2,
+    579.6,
+    584.2,
+    589.9,
+    590.6,
+    595.2,
     599.4,
-    604.3,
-    609.3,
-    614.2,
-    621,
-    624.9,
-    628.9,
-    633.3,
-    639.5,
-    640.2,
-    645.2,
-    650.5,
-    656.4,
-    661.7,
-    665.4,
-    671.6,
-    677.3,
-    678,
-    682.4,
-    686,
-    690.8,
-    696.5,
-    701.8,
-    706.7,
-    713.5,
-    718.3,
-    722.7,
-    726.5,
-    732.2,
-    734,
-    736,
-    739.5,
-    744.4,
-    749.4,
-    754.7,
-    759.1,
-    764,
-    764.7,
-    767.8,
-    768.5,
-    774.4,
-    780.1,
-    784.5,
-    785.2,
-    789.8,
-    791.2,
-    795.2,
-    798.5,
-    799.2,
-    803.6,
-    807.2,
-    811.6,
-    816,
-    822.8,
-    828.5,
-    832.5,
-    838.2,
-    842.2,
-    844.6,
-    845.3,
-    849.9,
-    856.1,
-    860,
-    864.2,
-    868.4,
-    874.5,
-    879,
-    884.9,
-    889.3,
-    895.4
+    603.6,
+    607.1,
+    611.6,
+    616.8,
+    623,
+    629.3,
+    630,
+    634.9,
+    639.1,
+    640.9,
+    642.9,
+    646.4,
+    653.4,
+    659.2,
+    664,
+    669.7,
+    674.6,
+    680.3,
+    685.1,
+    688.7,
+    690,
+    690.7,
+    691.4,
+    695.4,
+    696.1,
+    701.6,
+    706.2,
+    710.6,
+    711.3,
+    715.9,
+    717.3,
+    718,
+    721.6,
+    725.3,
+    726,
+    728.2,
+    731.4,
+    732.1,
+    734.3,
+    739.3,
+    743.3,
+    747.5,
+    751.9,
+    755.9,
+    761.6,
+    765.8,
+    768.2,
+    773.5,
+    774.2,
+    778.8,
+    783.7,
+    786.5,
+    792.5,
+    796,
+    799.3,
+    803.3,
+    807.7,
+    808.4,
+    815,
+    820.4,
+    825.9,
+    830.5,
+    835.1,
+    841.5,
+    845.5
   ],
-  "seconds": 899.2
+  "seconds": 850.5
 }

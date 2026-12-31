@@ -28,11 +28,13 @@ let costs: string | null = null;
 export const countInto = (file: string | null) => { costs = file; };
 function count(c: Cost) { if (!costs) return; const all = fs.existsSync(costs) ? readJson<Cost[]>(costs) : []; all.push(c); writeJson(costs, all.slice(-400)); }
 
+/** A helper that the website starts keeps its chat, so the user can open it in a terminal: its number, and the folder from which it is found. */
+export interface Chat { session: string; room: string }
 export interface Talk { say<T>(text: string, good: (j: T) => string | null): Promise<T>; end(): void }
 /** Opens a conversation with one new Claude. Every "say" must be answered with JSON; a wrong answer is asked for one more time. */
-export function talk(what: string, system: string, who: Ask, minutes = 4): Talk {
+export function talk(what: string, system: string, who: Ask, minutes = 4, chat?: Chat): Talk {
   const prog = claudeProgram(); if (!prog) throw new StudioError('The claude program was not found on this computer. Open a terminal and type: claude'); const t0 = Date.now();
-  const p = spawn(prog.cmd, [...prog.first, '-p', '--model', who.model, '--effort', who.effort, '--tools', '', '--strict-mcp-config', '--no-session-persistence', '--setting-sources', '', '--system-prompt', system, '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose'], { env: cleanEnv(), cwd: os.tmpdir(), windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] });
+  const p = spawn(prog.cmd, [...prog.first, '-p', '--model', who.model, '--effort', who.effort, '--tools', '', '--strict-mcp-config', ...(chat ? ['--session-id', chat.session, '--name', `Voices: ${what}`.slice(0, 80)] : ['--no-session-persistence']), '--setting-sources', '', '--system-prompt', system, '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose'], { env: { ...cleanEnv(), ...(chat ? { CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1' } : {}) }, cwd: chat?.room ?? os.tmpdir(), windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] });
   let err = '', limit: Limit | null = null, words = 0, worth = 0, wait: { ok: (s: string) => void; no: (e: Error) => void } | null = null, dead: Error | null = null;
   const fail = (e: Error) => { dead ??= e; const w = wait; wait = null; w?.no(e); }, stopped = () => p.kill(); process.once('exit', stopped); p.stdin.on('error', () => {}); p.stderr.on('data', d => { err = (err + d).slice(-2000); }); p.on('error', e => fail(new StudioError(`Claude did not start: ${e.message}`)));
   p.on('close', code => { process.off('exit', stopped); fail(new StudioError(`${what}: Claude stopped${code ? ` (${code})` : ''}. ${err.trim().split('\n').at(-1) ?? ''}`)); });
@@ -50,6 +52,6 @@ export function talk(what: string, system: string, who: Ask, minutes = 4): Talk 
   };
 }
 /** One question, one answer. */
-export async function askOnce<T>(what: string, system: string, text: string, who: Ask, good: (j: T) => string | null): Promise<T> { const t = talk(what, system, who, 8); try { return await t.say<T>(text, good); } finally { t.end(); } }
+export async function askOnce<T>(what: string, system: string, text: string, who: Ask, good: (j: T) => string | null, chat?: Chat): Promise<T> { const t = talk(what, system, who, 8, chat); try { return await t.say<T>(text, good); } finally { t.end(); } }
 /** Works through a list, a few at a time: every Claude needs about 300 MB of memory. */
 export async function few<A, B>(list: A[], n: number, work: (a: A, i: number) => Promise<B>): Promise<B[]> { const out: B[] = []; let next = 0; await Promise.all(Array.from({ length: Math.min(n, list.length) }, async () => { while (next < list.length) { const i = next++; out[i] = await work(list[i], i); } })); return out; }

@@ -116,6 +116,30 @@ None of the four newer ones whispers better than Maya 2. Chatterbox, Indic-Mio a
 
 **How it would go into the engine:** a line already has `mood` and `whisper` in `src/types.ts`, but `src/voice.ts` does not send them to the voice. So: send them, add them to the cache key, write one function for the new voice in `voice/tts.py`, and give every person in the box one fixed voice. Make two or three takes of each line and keep the clearest one.
 
+### 4c. VoiceStudio, tested on 31 December 2026
+
+**Asked by the user:** is [VoiceStudio](https://github.com/debpalash/VoiceStudio) like ElevenLabs, and can we use it?
+
+**Short answer:** no need to install it. It is an app (AGPL-3.0, about 10 GB with its parts) that runs voice models of others. Its main voice is not allowed in videos that earn. Listen: `../../test-samples/voicestudio-test.html`.
+
+| Voice inside with Hindi | Licence | On the office PC |
+|---|---|---|
+| OmniVoice, the main voice | weights [CC BY-NC](https://huggingface.co/k2-fsa/OmniVoice): **not for videos that earn** | small version Q4 on the processor, 16 steps, 3 threads: lines of 4 to 10 seconds took 130 to 286 seconds, 1 GB of memory |
+| [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) | OpenRAIL-M: allowed, but it must be said that the voice is made by a machine (Attachment A, e) | 0.4 GB, lines of 5 to 10 seconds took 2 to 8 seconds. Ready voices (7 in the app), no copy of a voice, no setting for feelings, only `<laugh>`, `<breath>`, `<sigh>` |
+| VoxCPM2 | Apache 2.0 | tested on 28 December (4b), weak |
+
+The other voices inside have no Hindi, are not allowed in videos that earn, or need a graphics card.
+
+**Feelings in OmniVoice:** no word like "sad" or "angry". Its own words are only sex, age, pitch, accent and whisper, plus marks like `[laughter]` and `[sigh]`. It copies the feeling of a short example clip (3 to 10 seconds). Our test used made-up Libra voices as examples.
+
+**Letters that Whisper small heard wrong, average of the same six lines:** Supertonic 7.5 %, ElevenLabs 12 % (five lines), OmniVoice 13 %, Libra 14 %. One try for each line.
+
+**Tone of the same sentence in OmniVoice (measured, not heard):** happy is much higher (324 Hz, normal 153 Hz), sad is slower and flatter, angry moves more, whisper has as much normal voice as the normal line (66 % and 67 %), so it is no real whisper.
+
+**Also good to know:** the app puts a hidden mark into every sound, and its statistics are off until the user allows them. Its page says that ONNX Runtime on Linux and Mac reports usage to Microsoft unless `ORT_DISABLE_TELEMETRY=1` is set. Libra uses ONNX Runtime too; not checked in our engine.
+
+**Its Claude skill** (`skills/voicestudio/SKILL.md`) only tells Claude how to control the running app. It has no voices, so it was not added. Tested version of the repo: `421507c`.
+
 ## 5. YouTube
 
 *Read* on YouTube's own [monetization page](https://support.google.com/youtube/answer/1311392). These do not earn:

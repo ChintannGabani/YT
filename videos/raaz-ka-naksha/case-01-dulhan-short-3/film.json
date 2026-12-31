@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "title": "बत्ती किसने बुझाई",
+  "subtitle": "500 गवाह, 0 जवाब",
+  "logline": "The house is dark but the street lamp burns: somebody pulled the switch. Three men hide something. The answer is in the long video.",
+  "_note": "Lines come one to one from story/shorts.md of case-01-dulhan, short-3. The voices lie in the long video.",
+  "channel": "raaz-ka-naksha",
+  "language": "hi",
+  "format": "short",
+  "cast": {
+    "dulhan": {"person": "dulhan"},
+    "mama": {"person": "mama"},
+    "guard": {"person": "guard"},
+    "master": {"person": "master"},
+    "pihu": {"person": "pihu"},
+    "aarav": {"name": "आरव", "voice": "man-2", "look": {"sex": "m", "age": "adult", "height": 1.75, "skin": "#c98d5e", "hair": "short", "beard": "stubble", "outfit": "kurta", "colors": ["#ead9b4", "#f6efe0", "#c08a34"]}}
+  },
+  "titleCard": false,
+  "endCard": {"text": "किसने बुझाई?", "sub": "पूरा केस बड़े वीडियो में", "seconds": 2},
+  "scenes": [
+    {"id": "s3-sadak", "title": "The map: the lamp in the street", "place": {"type": "shaadi", "time": "night"},
+      "actors": [],
+      "crowd": [{"in": "food", "n": 4, "mood": "shock"}, {"in": "mandap", "n": 3, "mood": "shock"}],
+      "shots": [
+        {"id": "sadak", "beat": "hook", "transition": "cut", "lead": 0.1, "hold": 0.4, "camera": {"at": [25.6, 4.6], "size": 11, "move": "push-in"},
+          "lines": [{"id": "n1", "who": "narrator", "text": "पूरी हवेली में अँधेरा। पर सड़क पर बत्ती क्यों जल रही थी?"}],
+          "actions": [{"at": 0, "do": "lights", "to": "lawn", "value": "off", "dur": 0.15}, {"at": 0, "do": "lights", "to": "house", "value": "off", "dur": 0.15}, {"at": 0, "do": "lights", "to": "fire", "value": "off", "dur": 0.15}, {"at": 0, "do": "lights", "to": "main", "value": "off", "dur": 0.15}, {"at": 0, "do": "sfx", "name": "power-down", "gain": 0},
+            {"at": "n1:सड़क", "do": "circle", "to": [28.6, 1.6]}, {"at": "n1:बत्ती", "do": "flag", "to": [28.6, 1.6], "text": "सड़क की बत्ती"}, {"at": "n1:क्यों-0.2", "do": "camera", "to": [27.4, 3], "size": 6.4, "dur": 1.2}]}
+      ]},
+    {"id": "s3-bujhai", "title": "Somebody did it", "place": {"type": "manch", "time": "night"},
+      "actors": [{"who": "master", "at": [-1.2, 0], "face": "front-right", "act": "behind", "mood": "calm"}],
+      "shots": [
+        {"id": "bujhai", "beat": "question", "lead": 0.35, "hold": 0.4, "camera": {"look": "master", "size": 1.6, "move": "follow"},
+          "lines": [{"id": "m1", "who": "master", "text": "क्योंकि बिजली गई नहीं थी। किसी ने बुझाई थी।", "mood": "calm"}],
+          "actions": [{"at": 0, "do": "look", "who": "master", "to": "right"}, {"at": "m1", "do": "act", "who": "master", "value": "explain"}, {"at": "m1:किसी-0.1", "do": "camera", "look": "master", "size": 0.8, "move": "follow"}, {"at": "m1:किसी", "do": "look", "who": "master", "to": "viewer"}, {"at": "m1:बुझाई", "do": "sfx", "name": "boom", "gain": -4}]}
+      ]},
+    {"id": "s3-khaali", "title": "The empty chair", "place": {"type": "manch", "time": "night"},
+      "actors": [{"who": "dulhan", "at": "bride-seat", "face": "viewer", "act": "sit", "mood": "calm"}],
+      "shots": [
+        {"id": "khaali", "beat": "twist", "transition": "cut", "lead": 0.5, "hold": 0.4, "camera": {"look": [0, 1.0], "size": 3.05, "move": "push-in"},
+          "lines": [{"id": "n2", "who": "narrator", "text": "चालीस सेकंड बाद दुल्हन की कुर्सी ख़ाली थी।"}],
+          "actions": [{"at": 0.3, "do": "move", "name": "andhera", "value": 1, "dur": 0.1}, {"at": 0.3, "do": "sfx", "name": "switch", "gain": 2}, {"at": 0.75, "do": "move", "name": "andhera", "value": 0.72, "dur": 0.4}, {"at": 0.6, "do": "stand", "who": "dulhan"}, {"at": 0.85, "do": "walk", "who": "dulhan", "to": [3.2, -0.1], "speed": 2.5}, {"at": 0.9, "do": "sfx", "name": "ghungroo", "gain": -3},
+            {"at": "n2:कुर्सी-0.3", "do": "hide", "who": "dulhan", "dur": 0}, {"at": "n2:कुर्सी-0.3", "do": "show", "name": "sandal", "dur": 0}, {"at": "n2:कुर्सी-0.25", "do": "move", "name": "andhera", "value": 0.3, "dur": 0.06}, {"at": "n2:कुर्सी-0.13", "do": "move", "name": "andhera", "value": 0.8, "dur": 0.06}, {"at": "n2:कुर्सी", "do": "move", "name": "andhera", "value": 0, "dur": 0.16}, {"at": "n2:कुर्सी", "do": "sfx", "name": "boom", "gain": -4}]}
+      ]},
+    {"id": "s3-bhola", "title": "The guard", "place": {"type": "gate", "time": "night"},
+      "actors": [{"who": "guard", "at": "gate-guard", "face": "front-left", "act": "stand", "mood": "worried"}],
+      "shots": [
+        {"id": "chaukidaar", "transition": "cut", "lead": 0.25, "hold": 0.4, "camera": {"look": "guard", "size": 1.35, "move": "follow"},
+          "lines": [{"id": "n3", "who": "narrator", "text": "चौकीदार कहता है, गेट से नहीं हिला। पर कैमरे में उसकी कुर्सी ख़ाली थी।"}],
+          "actions": [{"at": 0, "do": "look", "who": "guard", "to": "viewer"}, {"at": "n3:गेट", "do": "act", "who": "guard", "value": "swear"}, {"at": "n3:हिला", "do": "look", "who": "guard", "to": "left"}, {"at": "n3:पर-0.05", "do": "camera", "look": "cctv", "move": "static"}, {"at": "n3:पर-0.05", "do": "sfx", "name": "switch", "gain": -5}, {"at": "n3:कैमरे+0.1", "do": "word", "text": "10 मिनट ख़ाली", "style": "stamp", "dur": 1.2}, {"at": "n3:कुर्सी", "do": "sfx", "name": "scratch", "gain": -4}, {"at": "n3:ख़ाली+0.25", "do": "camera", "look": "guard", "size": 0.85, "move": "follow"}, {"at": "n3:ख़ाली+0.25", "do": "look", "who": "guard", "to": "viewer"}, {"at": "n3:ख़ाली+0.3", "do": "mood", "who": "guard", "value": "shock"}, {"at": "n3:ख़ाली+0.7", "do": "look", "who": "guard", "to": "down"}]}
+      ]},
+    {"id": "s3-aarav", "title": "The groom", "place": {"type": "manch", "time": "night"},
+      "actors": [{"who": "aarav", "at": [2.4, 0], "face": "front-left", "act": "read", "hold": "phone", "mood": "sad"}],
+      "shots": [
+        {"id": "doolha", "transition": "cut", "lead": 0.2, "hold": 0.2, "camera": {"look": "aarav", "size": 1.6, "move": "follow"},
+          "lines": [{"id": "n4", "who": "narrator", "text": "दूल्हे ने एक मिनट पहले मैसेज भेजा था।"}],
+          "actions": [{"at": 0, "do": "look", "who": "aarav", "to": "down"}, {"at": "n4:मैसेज", "do": "look", "who": "aarav", "to": "left"}]},
+        {"id": "das-minute", "beat": "twist", "lead": 0.15, "hold": 0.5, "camera": {"look": [2.4, 1.65], "size": 2.3, "move": "pull-out", "amount": 0.3},
+          "lines": [{"id": "n5", "who": "narrator", "text": "बस दस मिनट… फिर सब बदल जाएगा।"}],
+          "actions": [{"at": 0.05, "do": "letter", "text": "बस दस मिनट…\nफिर सब बदल जाएगा", "sub": "आरव का मैसेज, 9:41", "dur": 3.2}, {"at": 0.05, "do": "sfx", "name": "pop"}, {"at": "n5:फिर", "do": "look", "who": "aarav", "to": "viewer"}]}
+      ]},
+    {"id": "s3-paise", "title": "The map: Mama's pocket", "place": {"type": "shaadi", "time": "night"},
+      "actors": [{"who": "mama", "at": [15.4, 4.6], "face": 345, "act": "fold", "mood": "worried"}, {"who": "pihu", "at": [14.5, 6.6], "face": 100, "act": "stand", "mood": "shock"}],
+      "shots": [
+        {"id": "paise", "beat": "twist", "lead": 0.35, "hold": 0.3, "camera": {"at": [14.9, 4.9], "size": 3.7, "move": "push-in", "amount": 1.8},
+          "lines": [{"id": "p1", "who": "pihu", "text": "और मामा जी की जेब में… दो लाख रुपये!", "mood": "shock"}],
+          "actions": [{"at": 0, "do": "walk", "who": "pihu", "to": [14.6, 5.5], "speed": 1.5, "face": 100}, {"at": 0, "do": "look", "who": "pihu", "to": "mama"}, {"at": "p1:मामा", "do": "act", "who": "pihu", "value": "point"}, {"at": "p1:दो", "do": "word", "text": "2 लाख रुपये", "style": "stamp", "dur": 1.4}, {"at": "p1:दो", "do": "mood", "who": "mama", "value": "shock"}]}
+      ]},
+    {"id": "s3-mama", "title": "Mama asks for silence", "place": {"type": "manch", "time": "night"},
+      "actors": [{"who": "mama", "at": [3.4, 0], "face": "left", "act": "wait", "mood": "sad"}],
+      "shots": [
+        {"id": "haath-jodta", "lead": 0.3, "hold": 0.4, "camera": {"look": "mama", "size": 1.65, "move": "follow"},
+          "lines": [{"id": "g1", "who": "mama", "text": "अभी मत पूछो। हाथ जोड़ता हूँ।", "mood": "cry"}],
+          "actions": [{"at": 0, "do": "look", "who": "mama", "to": "left"}, {"at": "g1:हाथ-0.2", "do": "act", "who": "mama", "value": "pray"}, {"at": "g1:हाथ", "do": "look", "who": "mama", "to": "down"}]}
+      ]},
+    {"id": "s3-switch", "title": "The map: three men, one switch", "place": {"type": "shaadi", "time": "night"},
+      "actors": [],
+      "shots": [
+        {"id": "teeno", "beat": "question", "lead": 0.35, "hold": 0.4, "camera": {"at": "passage", "size": 6.6, "move": "push-in", "amount": 2},
+          "lines": [{"id": "n6", "who": "narrator", "text": "तीनों कुछ छुपा रहे हैं। पर स्विच किसने गिराया?"}],
+          "actions": [{"at": 0.1, "do": "lineup", "items": [{"who": "guard", "text": "कुर्सी ख़ाली"}, {"who": "aarav", "text": "मैसेज"}, {"who": "mama", "text": "2 लाख"}], "dur": 2.5}, {"at": "n6:स्विच", "do": "circle", "to": [14.12, 3.4], "size": 0.6}, {"at": "n6:किसने", "do": "question", "to": "fuse"}]},
+        {"id": "andaza", "beat": "moral", "lead": 0.25, "hold": 0.2, "camera": {"at": "fuse", "size": 5, "move": "push-in", "amount": 2},
+          "lines": [{"id": "n7", "who": "narrator", "text": "अंदाज़ा लगाइए। फिर पूरा वीडियो देखिए।"}],
+          "actions": [{"at": 0, "do": "clear"}, {"at": 0.05, "do": "question", "to": "fuse"}, {"at": "n7:फिर", "do": "lights", "to": "house", "value": "off", "dur": 0.12}, {"at": "n7:फिर", "do": "sfx", "name": "power-down", "gain": -4}]}
+      ]}
+  ]
+}

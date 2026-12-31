@@ -2,7 +2,7 @@
 import { Router } from 'express';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { DB_SHOWN, ENGINE, HOME, PORT, RULES, SITE, VIDEOS } from '../config.ts';
+import { DB_SHOWN, DESK, ENGINE, HOME, PORT, RULES, SITE, VIDEOS } from '../config.ts';
 import { Activities, Channels, Files, Ideas, Jobs, Notes, SettingRows, Tasks, Videos, dbReady, dbText, diary, everything, settings } from '../db.ts';
 import { bringBack, destroy, listBin } from '../bin.ts';
 import * as jobs from '../jobs.ts';
@@ -20,7 +20,7 @@ export const system = Router();
 const started = new Date().toISOString(), version = (JSON.parse(await fs.readFile(path.join(SITE, 'package.json'), 'utf8')) as { version: string }).version;
 
 system.get('/status', async (q, r) => {
-  const s: Status = { phone: isPhone(q), db: dbReady(), dbText: dbText(), engine: { found: jobs.engineThere(), ffmpeg: !!findTool('ffmpeg'), busy: !!jobs.working(), waiting: dbReady() ? await Jobs.countDocuments({ state: 'waiting' }) : 0 }, reading: dbReady() && stillReading(), settings: await settings(), home: HOME, dbUrl: DB_SHOWN, port: PORT, version, started, node: process.version }; r.json(s);
+  const s: Status = { phone: isPhone(q), db: dbReady(), dbText: dbText(), engine: { found: jobs.engineThere(), ffmpeg: !!findTool('ffmpeg'), busy: !!jobs.working(), waiting: dbReady() ? await Jobs.countDocuments({ state: 'waiting' }) : 0 }, reading: dbReady() && stillReading(), settings: await settings(), home: HOME, desk: DESK, dbUrl: DB_SHOWN, port: PORT, version, started, node: process.version }; r.json(s);
 });
 
 // ------------------------------------------------------------------ home

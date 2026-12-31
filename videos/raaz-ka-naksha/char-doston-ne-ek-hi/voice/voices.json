@@ -1,6 +1,94 @@
 {
  "_help": "Written by the page \"Voices\". people: one tool and one voice for each person. lines: the feeling and your choice for a line. \"studio voice <video>\" shows which line has which name.",
- "people": {},
+ "people": {
+  "तारा के पापा": {
+   "voices": {
+    "libra": {
+     "id": "jon",
+     "name": "Jon"
+    }
+   },
+   "use": "libra"
+  },
+  "कथावाचक": {
+   "voices": {
+    "libra": {
+     "id": "omar",
+     "name": "Omar"
+    }
+   },
+   "use": "libra"
+  },
+  "बंटी की मम्मी": {
+   "voices": {
+    "libra": {
+     "id": "nina",
+     "name": "Nina"
+    }
+   },
+   "use": "libra"
+  },
+  "पीहू": {
+   "voices": {
+    "libra": {
+     "id": "maya",
+     "name": "Maya"
+    }
+   },
+   "use": "libra"
+  },
+  "मास्टर जी": {
+   "voices": {
+    "libra": {
+     "id": "bob",
+     "name": "Bob"
+    }
+   },
+   "use": "libra"
+  },
+  "तारा की माँ": {
+   "voices": {
+    "libra": {
+     "id": "sofia",
+     "name": "Sofia"
+    }
+   },
+   "use": "libra"
+  },
+  "तारा": {
+   "sex": "f",
+   "age": "child",
+   "voices": {
+    "libra": {
+     "id": "aliya",
+     "name": "Aliya"
+    }
+   },
+   "use": "libra"
+  },
+  "बंटी": {
+   "sex": "m",
+   "age": "child",
+   "voices": {
+    "libra": {
+     "id": "sam",
+     "name": "Sam"
+    }
+   },
+   "use": "libra"
+  },
+  "रघु": {
+   "sex": "m",
+   "age": "child",
+   "voices": {
+    "libra": {
+     "id": "sam",
+     "name": "Sam"
+    }
+   },
+   "use": "libra"
+  }
+ },
  "lines": {
   "4098870578": {
    "auto": "suspense"
@@ -796,6 +884,603 @@
   },
   "3535beb9e6": {
    "auto": "excited"
+  },
+  "8ce05da115": {
+   "auto": "story"
+  },
+  "d9d524ef13": {
+   "auto": "scared"
+  },
+  "a004025f80": {
+   "auto": "scared"
+  },
+  "87b61379b8": {
+   "auto": "calm"
+  },
+  "3378d9cbc2": {
+   "auto": "serious"
+  },
+  "980930b0c5": {
+   "auto": "calm"
+  },
+  "aa0a30479a": {
+   "auto": "serious"
+  },
+  "91cdd84885": {
+   "auto": "serious"
+  },
+  "f569936675": {
+   "auto": "calm"
+  },
+  "9c657e3744": {
+   "auto": "normal"
+  },
+  "59caa40d88": {
+   "auto": "normal"
+  },
+  "bc064ef794": {
+   "auto": "normal"
+  },
+  "640b4ba4ef": {
+   "auto": "excited"
+  },
+  "34236aa427": {
+   "auto": "normal"
+  },
+  "71f28def72": {
+   "auto": "serious"
+  },
+  "ac90ef6799": {
+   "auto": "suspense"
+  },
+  "e263da0598": {
+   "auto": "serious"
+  },
+  "7684818150": {
+   "auto": "story"
+  },
+  "31087980aa": {
+   "auto": "shock"
+  },
+  "84fbbebc5a": {
+   "auto": "scared"
+  },
+  "b32ec9a1e4": {
+   "auto": "sad"
+  },
+  "ed116f3a27": {
+   "auto": "normal"
+  },
+  "31d7835b9f": {
+   "auto": "normal"
+  },
+  "541a4ec1a9": {
+   "auto": "serious"
+  },
+  "818150a042": {
+   "auto": "excited"
+  },
+  "21fd9ac252": {
+   "auto": "scared"
+  },
+  "c3df24b086": {
+   "auto": "normal"
+  },
+  "264f26cc07": {
+   "auto": "serious"
+  },
+  "9b79e08684": {
+   "auto": "normal"
+  },
+  "63189c7876": {
+   "auto": "normal"
+  },
+  "08151afd43": {
+   "auto": "shock"
+  },
+  "71df758026": {
+   "auto": "scared"
+  },
+  "471912e3d3": {
+   "auto": "shock"
+  },
+  "d5c681fb56": {
+   "auto": "scared"
+  },
+  "aff4f3832c": {
+   "auto": "scared"
+  },
+  "31bdca2064": {
+   "auto": "angry"
+  },
+  "a2817e45fc": {
+   "auto": "serious"
+  },
+  "da3654c557": {
+   "auto": "serious"
+  },
+  "746a0ac6c0": {
+   "auto": "angry"
+  },
+  "5566458ae5": {
+   "auto": "story"
+  },
+  "1873cc5c43": {
+   "auto": "suspense"
+  },
+  "8a91a211ce": {
+   "auto": "calm"
+  },
+  "1c738fb415": {
+   "auto": "excited"
+  },
+  "7beb5df59d": {
+   "auto": "story"
+  },
+  "de7dc1ada3": {
+   "auto": "suspense"
+  },
+  "11f96d0531": {
+   "auto": "shock"
+  },
+  "777a1d9df4": {
+   "auto": "suspense"
+  },
+  "50b45fb9e8": {
+   "auto": "whisper"
+  },
+  "4133d5c289": {
+   "auto": "story"
+  },
+  "30d0329d15": {
+   "auto": "normal"
+  },
+  "4cd7eba758": {
+   "auto": "story"
+  },
+  "0dab7408b0": {
+   "auto": "serious"
+  },
+  "9ce6371f2b": {
+   "auto": "shock"
+  },
+  "717979081f": {
+   "auto": "calm"
+  },
+  "52df2578c5": {
+   "auto": "serious"
+  },
+  "a83e1a58ef": {
+   "auto": "laughing"
+  },
+  "1ef5af9c43": {
+   "auto": "excited"
+  },
+  "f3a2014783": {
+   "auto": "serious"
+  },
+  "13e3780b31": {
+   "auto": "shock"
+  },
+  "f145ded8fc": {
+   "auto": "calm"
+  },
+  "918cdc0260": {
+   "auto": "normal"
+  },
+  "ceb46118a3": {
+   "auto": "serious"
+  },
+  "00dcd1c62c": {
+   "auto": "calm"
+  },
+  "6ed90861ed": {
+   "auto": "excited"
+  },
+  "f3daf2d8f5": {
+   "auto": "calm"
+  },
+  "98f5805caa": {
+   "auto": "excited"
+  },
+  "c6a2eef202": {
+   "auto": "sad"
+  },
+  "cb4660ba9a": {
+   "auto": "calm"
+  },
+  "93fb0a56b2": {
+   "auto": "calm"
+  },
+  "90c8faf96a": {
+   "auto": "warm"
+  },
+  "3463dec8c4": {
+   "auto": "shock"
+  },
+  "773941e7d4": {
+   "auto": "calm"
+  },
+  "512796be4d": {
+   "auto": "serious"
+  },
+  "bbe1dada4a": {
+   "auto": "suspense"
+  },
+  "4932893335": {
+   "auto": "warm"
+  },
+  "729afb05cf": {
+   "auto": "warm"
+  },
+  "bfac3d21a5": {
+   "auto": "happy"
+  },
+  "22c6ac429c": {
+   "auto": "normal"
+  },
+  "3f4c4c4388": {
+   "auto": "warm"
+  },
+  "149d543f99": {
+   "auto": "warm"
+  },
+  "8399dfba36": {
+   "auto": "shock"
+  },
+  "0428417fbc": {
+   "auto": "sigh"
+  },
+  "a0b5dbb1c7": {
+   "auto": "warm"
+  },
+  "dc7240df0b": {
+   "auto": "warm"
+  },
+  "c8ebc116a9": {
+   "auto": "suspense"
+  },
+  "1438a14a18": {
+   "auto": "serious"
+  },
+  "8353ce052f": {
+   "auto": "serious"
+  },
+  "817a7d559b": {
+   "auto": "happy"
+  },
+  "87b38e1ccc": {
+   "auto": "serious"
+  },
+  "3fc1cbe7b1": {
+   "auto": "warm"
+  },
+  "0abd21857a": {
+   "auto": "angry"
+  },
+  "9a2e4312fb": {
+   "auto": "serious"
+  },
+  "b9a3b6344f": {
+   "auto": "shock"
+  },
+  "c2b7ae9e8c": {
+   "auto": "angry"
+  },
+  "74b3608417": {
+   "auto": "shock"
+  },
+  "023bb08f52": {
+   "auto": "normal"
+  },
+  "2f9985ae59": {
+   "auto": "normal"
+  },
+  "5be6c60315": {
+   "auto": "shock"
+  },
+  "7f65ad8970": {
+   "auto": "suspense"
+  },
+  "9747fae385": {
+   "auto": "suspense"
+  },
+  "1b588cfa47": {
+   "auto": "shock"
+  },
+  "a1601b7ca1": {
+   "auto": "shock"
+  },
+  "bf06a95b1f": {
+   "auto": "suspense"
+  },
+  "eb1cd2da50": {
+   "auto": "suspense"
+  },
+  "4e14a12fe8": {
+   "auto": "shock"
+  },
+  "7ae97820b1": {
+   "auto": "calm"
+  },
+  "37be37c409": {
+   "auto": "calm"
+  },
+  "a6e20882d1": {
+   "auto": "laughing"
+  },
+  "0153eb2776": {
+   "auto": "serious"
+  },
+  "d74c72fb36": {
+   "auto": "serious"
+  },
+  "a89cea9e53": {
+   "auto": "sad"
+  },
+  "9f2538306c": {
+   "auto": "excited"
+  },
+  "8dbf9dc19e": {
+   "auto": "shock"
+  },
+  "516cbb8b75": {
+   "auto": "calm"
+  },
+  "21006f0409": {
+   "auto": "shock"
+  },
+  "d5c5658f20": {
+   "auto": "serious"
+  },
+  "f76cf4ea07": {
+   "auto": "sigh"
+  },
+  "d117d54e2a": {
+   "auto": "sad"
+  },
+  "3e92a5ce46": {
+   "auto": "warm"
+  },
+  "0d9b0cbf1b": {
+   "auto": "sigh"
+  },
+  "e46fae4f07": {
+   "auto": "sad"
+  },
+  "d3226cef09": {
+   "auto": "calm"
+  },
+  "972f42731d": {
+   "auto": "sad"
+  },
+  "d5acdca9bc": {
+   "auto": "warm"
+  },
+  "aa1ced3b5e": {
+   "auto": "serious"
+  },
+  "187364da75": {
+   "auto": "sad"
+  },
+  "30885633d5": {
+   "auto": "sigh"
+  },
+  "045a412dc6": {
+   "auto": "sad"
+  },
+  "479e538a6f": {
+   "auto": "normal"
+  },
+  "1ba67ae76f": {
+   "auto": "normal"
+  },
+  "e4d82f85bf": {
+   "auto": "suspense"
+  },
+  "f4c90bec64": {
+   "auto": "normal"
+  },
+  "cce9c4216c": {
+   "auto": "normal"
+  },
+  "1ea1f78a0a": {
+   "auto": "suspense"
+  },
+  "e1920623c0": {
+   "auto": "calm"
+  },
+  "763232fa31": {
+   "auto": "normal"
+  },
+  "a3557e83e6": {
+   "auto": "normal"
+  },
+  "48b1fd88d7": {
+   "auto": "serious"
+  },
+  "385ef0d57a": {
+   "auto": "angry"
+  },
+  "c2cc956fd2": {
+   "auto": "angry"
+  },
+  "16c8dd5be0": {
+   "auto": "normal"
+  },
+  "2860d0aa36": {
+   "auto": "shock"
+  },
+  "6ceb162f45": {
+   "auto": "angry"
+  },
+  "398c2a2b75": {
+   "auto": "serious"
+  },
+  "e7ad7e67da": {
+   "auto": "warm"
+  },
+  "b22aaf72c2": {
+   "auto": "angry"
+  },
+  "05439e3cb5": {
+   "auto": "calm"
+  },
+  "98812944a6": {
+   "auto": "suspense"
+  },
+  "434d98a637": {
+   "auto": "suspense"
+  },
+  "2785dc7e33": {
+   "auto": "story"
+  },
+  "3f5b9ddb6b": {
+   "auto": "normal"
+  },
+  "208b0eb3a4": {
+   "auto": "serious"
+  },
+  "c1de2d2d83": {
+   "auto": "calm"
+  },
+  "52c3659e5e": {
+   "auto": "shock"
+  },
+  "5f0cf173e9": {
+   "auto": "excited"
+  },
+  "16cb5529f7": {
+   "auto": "sad"
+  },
+  "9eeafa9962": {
+   "auto": "sad"
+  },
+  "094679095f": {
+   "auto": "serious"
+  },
+  "7960bb1e38": {
+   "auto": "normal"
+  },
+  "d341b5457e": {
+   "auto": "serious"
+  },
+  "29ebf2d12c": {
+   "auto": "calm"
+  },
+  "fc27cf2e4e": {
+   "auto": "laughing"
+  },
+  "a47460c99b": {
+   "auto": "calm"
+  },
+  "f3b79981ff": {
+   "auto": "warm"
+  },
+  "f784f423aa": {
+   "auto": "serious"
+  },
+  "8a544b4139": {
+   "auto": "normal"
+  },
+  "ba282efae9": {
+   "auto": "calm"
+  },
+  "bad27b083c": {
+   "auto": "suspense"
+  },
+  "a52b859aa2": {
+   "auto": "calm"
+  },
+  "806c00ad26": {
+   "auto": "suspense"
+  },
+  "6f219d44d1": {
+   "auto": "excited"
+  },
+  "c1cfd2ca0c": {
+   "auto": "happy"
+  },
+  "d367ee340e": {
+   "auto": "sad"
+  },
+  "f94fed6e14": {
+   "auto": "sad"
+  },
+  "44622bd01a": {
+   "auto": "calm"
+  },
+  "312ecf2c84": {
+   "auto": "warm"
+  },
+  "9ce2b45949": {
+   "auto": "suspense"
+  },
+  "eb29b086be": {
+   "auto": "sad"
+  },
+  "7ee5376b46": {
+   "auto": "sigh"
+  },
+  "394ed22f96": {
+   "auto": "normal"
+  },
+  "5f29084e92": {
+   "auto": "normal"
+  },
+  "e8bc96d369": {
+   "auto": "normal"
+  },
+  "5b61a05e06": {
+   "auto": "serious"
+  },
+  "e6b76d148d": {
+   "auto": "normal"
+  },
+  "d0f02933d1": {
+   "auto": "angry"
+  },
+  "6a5354482e": {
+   "auto": "excited"
+  },
+  "233df0c733": {
+   "auto": "suspense"
+  },
+  "5c0a075308": {
+   "auto": "shock"
+  },
+  "0f8cd76f81": {
+   "auto": "serious"
+  },
+  "c702994886": {
+   "auto": "calm"
+  },
+  "9840702ad9": {
+   "auto": "suspense"
+  },
+  "ee6685bd57": {
+   "auto": "calm"
+  },
+  "82d3befcc0": {
+   "auto": "calm"
+  },
+  "437c58474a": {
+   "auto": "story"
+  },
+  "8dc61aef32": {
+   "auto": "warm"
+  },
+  "bef5fc7675": {
+   "auto": "suspense"
+  },
+  "983b7cd334": {
+   "auto": "shock"
+  },
+  "2e677ab0c7": {
+   "auto": "angry"
+  },
+  "957ae2da4c": {
+   "auto": "sad"
   }
  }
 }

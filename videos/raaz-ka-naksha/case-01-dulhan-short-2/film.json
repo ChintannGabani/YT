@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "title": "एक मिनट, दो हाथ",
+  "subtitle": "500 गवाह, 0 जवाब",
+  "logline": "A photo and a video of the same bride at the same minute, but the hands are different. The answer is in the long video.",
+  "_note": "Lines come one to one from story/shorts.md of case-01-dulhan, short-2. The voices lie in the long video.",
+  "channel": "raaz-ka-naksha",
+  "language": "hi",
+  "format": "short",
+  "cast": {
+    "dulhan": {"person": "dulhan"},
+    "maa": {"person": "maa"},
+    "photographer": {"person": "photographer"},
+    "master": {"person": "master"},
+    "pihu": {"person": "pihu"},
+    "kavyalal": {"name": "काव्या", "voice": "young-lady", "look": {"sex": "f", "age": "adult", "height": 1.6, "skin": "#dfa878", "hair": "bun", "outfit": "saree", "colors": ["#b3202c", "#e2b04a", "#7d1420"], "wear": ["earrings"], "bindi": true}}
+  },
+  "titleCard": false,
+  "endCard": {"text": "पीछे क्या है?", "sub": "पूरा केस बड़े वीडियो में", "seconds": 2},
+  "scenes": [
+    {"id": "s2-do-haath", "title": "The map: one minute, two hands", "place": {"type": "shaadi", "time": "night"},
+      "actors": [{"who": "dulhan", "at": "stage-seat", "sit": true, "face": "e", "mood": "calm"}, {"who": "pihu", "at": [5.0, 16.2], "face": "s", "act": "think", "mood": "shock"}],
+      "crowd": [{"in": "chairs", "n": 24, "act": "talk", "mood": "shock"}],
+      "shots": [
+        {"id": "do-haath", "beat": "hook", "transition": "cut", "lead": 0.3, "hold": 0.6, "camera": {"at": [5.5, 14.1], "size": 4.7, "move": "push-in", "amount": 1.8},
+          "lines": [{"id": "p1", "who": "pihu", "text": "एक ही मिनट में दो अलग हाथ? कैसे?", "mood": "shock"}],
+          "actions": [{"at": 0, "do": "lineup", "text": "दोनों: 9:20", "items": [{"who": "kavyalal", "text": "फ़ोटो: कोहनी तक मेहंदी"}, {"who": "dulhan", "text": "वीडियो: एक छोटा फूल"}], "dur": 3.4}, {"at": 0.1, "do": "sfx", "name": "clue"}, {"at": 0.1, "do": "walk", "who": "pihu", "to": [6.3, 14.9], "speed": 1.0, "face": "s"}, {"at": "p1:कैसे", "do": "act", "who": "pihu", "value": "shrug"}]}
+      ]},
+    {"id": "s2-photo", "title": "The photo", "place": {"type": "manch", "time": "night"},
+      "actors": [{"who": "kavyalal", "at": [0, 0.05], "face": "viewer", "act": "stand", "mood": "happy"}],
+      "shots": [
+        {"id": "photo", "beat": "question", "lead": 0.3, "hold": 0.3, "camera": {"look": [0, 1.05], "size": 3.05, "move": "push-in"},
+          "lines": [{"id": "n1", "who": "narrator", "text": "ये शादी की फ़ोटो है। समय… नौ बीस।"}],
+          "actions": [{"at": 0, "do": "flash"}, {"at": 0, "do": "sfx", "name": "shutter"}, {"at": 0.2, "do": "look", "who": "kavyalal", "to": "viewer"}, {"at": "n1:शादी", "do": "time", "text": "9:20", "sub": "कैमरे का समय"}]}
+      ]},
+    {"id": "s2-mehndi", "title": "The map: henna in the photo", "place": {"type": "shaadi", "time": "night"},
+      "actors": [{"who": "kavyalal", "at": "stage-seat", "sit": true, "face": "e", "mood": "happy"}, {"who": "photographer", "at": [5.0, 13.4], "face": "w", "act": "photo", "mood": "calm"}],
+      "shots": [
+        {"id": "mehndi", "lead": 0.3, "hold": 0.5, "camera": {"at": [4.0, 13.4], "size": 5, "move": "push-in"},
+          "lines": [{"id": "n2", "who": "narrator", "text": "दुल्हन की मेहंदी कोहनी तक है।"}],
+          "actions": [{"at": 0.05, "do": "photo", "who": "kavyalal", "text": "फ़ोटो: मेहंदी कोहनी तक", "dur": 3}, {"at": 0.1, "do": "act", "who": "photographer", "value": "photo"}]}
+      ]},
+    {"id": "s2-video", "title": "The video", "place": {"type": "manch", "time": "night"},
+      "actors": [{"who": "dulhan", "at": "bride-seat", "face": "viewer", "act": "sit", "mood": "calm"}, {"who": "pihu", "at": [2.6, 0.05], "face": "left", "act": "show", "hold": "phone", "mood": "shock"}],
+      "shots": [
+        {"id": "video", "lead": 0.35, "hold": 0.3, "camera": {"look": [0, 1.0], "size": 3.05, "move": "push-in"},
+          "lines": [{"id": "n3", "who": "narrator", "text": "और ये उसी शादी का वीडियो। समय… वही नौ बीस।"}],
+          "actions": [{"at": 0.2, "do": "look", "who": "dulhan", "to": "left"}, {"at": "n3:समय", "do": "look", "who": "dulhan", "to": "viewer"}, {"at": "n3:वीडियो", "do": "time", "text": "9:20", "sub": "वीडियो का समय"}]},
+        {"id": "phool", "beat": "twist", "lead": 0.15, "hold": 0.35, "camera": {"look": [2.42, 1.2], "size": 1.75, "move": "pull-out", "amount": 0.5},
+          "lines": [{"id": "p2", "who": "pihu", "text": "यहाँ तो बस एक छोटा-सा फूल है!", "mood": "shock"}],
+          "actions": [{"at": 0, "do": "look", "who": "pihu", "to": "down"}, {"at": "p2:फूल", "do": "look", "who": "pihu", "to": "viewer"}]}
+      ]},
+    {"id": "s2-wahi", "title": "The map: the same chair", "place": {"type": "shaadi", "time": "night"},
+      "actors": [{"who": "dulhan", "at": "stage-seat", "sit": true, "face": "e", "mood": "calm"}],
+      "crowd": [{"in": "chairs", "n": 20}],
+      "shots": [
+        {"id": "wahi", "lead": 0.3, "hold": 0.5, "camera": {"at": [4.0, 13.4], "size": 4.8, "move": "push-in"},
+          "lines": [{"id": "n4", "who": "narrator", "text": "कुर्सी वही। जोड़ा वही। मिनट भी वही।"}],
+          "actions": [{"at": 0.1, "do": "list", "text": "फ़ोटो और वीडियो", "items": [{"text": "कुर्सी वही", "mark": "yes"}, {"text": "जोड़ा वही", "mark": "yes"}, {"text": "मिनट वही", "mark": "yes"}, {"text": "हाथ वही", "mark": "no"}], "dur": 3.9}]}
+      ]},
+    {"id": "s2-khaali", "title": "The empty chair", "place": {"type": "manch", "time": "night"},
+      "actors": [{"who": "maa", "at": [-1.7, 0.05], "face": "right", "act": "stand", "mood": "shock"}, {"who": "master", "at": [2.6, 0], "face": "left", "act": "behind", "mood": "calm"}],
+      "shots": [
+        {"id": "khaali", "beat": "twist", "lead": 0.3, "hold": 0.4, "camera": {"look": [0, 1.0], "size": 3.05, "move": "push-in"},
+          "lines": [{"id": "n5", "who": "narrator", "text": "और बीस मिनट बाद… कुर्सी ख़ाली थी।"}],
+          "actions": [{"at": 0, "do": "show", "name": "sandal", "dur": 0}, {"at": 0, "do": "move", "name": "andhera", "value": 0.75, "dur": 0}, {"at": "n5:कुर्सी-0.3", "do": "move", "name": "andhera", "value": 0.3, "dur": 0.06}, {"at": "n5:कुर्सी-0.18", "do": "move", "name": "andhera", "value": 0.8, "dur": 0.06}, {"at": "n5:कुर्सी-0.02", "do": "move", "name": "andhera", "value": 0, "dur": 0.16}, {"at": "n5:कुर्सी", "do": "sfx", "name": "boom", "gain": -3}]},
+        {"id": "meri-beti", "lead": 0.15, "hold": 0.35, "camera": {"look": "maa", "size": 0.85, "move": "follow"},
+          "lines": [{"id": "a1", "who": "maa", "text": "मेरी बेटी कहाँ है?", "mood": "cry"}],
+          "actions": [{"at": 0, "do": "look", "who": "maa", "to": "bride-seat"}, {"at": "a1:कहाँ", "do": "look", "who": "maa", "to": "viewer"}]},
+        {"id": "phir-se", "beat": "twist", "lead": 0.25, "hold": 0.5, "camera": {"look": "master", "size": 1.6, "move": "follow"},
+          "lines": [{"id": "m1", "who": "master", "text": "फ़ोटो को फिर से देखो। दुल्हन को नहीं… उसके पीछे।", "mood": "calm"}],
+          "actions": [{"at": 0, "do": "look", "who": "master", "to": "left"}, {"at": "m1", "do": "act", "who": "master", "value": "explain"}, {"at": "m1:उसके-0.2", "do": "camera", "look": "master", "size": 0.8, "move": "follow"}, {"at": "m1:उसके", "do": "look", "who": "master", "to": "viewer"}]}
+      ]},
+    {"id": "s2-peeche", "title": "The map: behind the bride", "place": {"type": "shaadi", "time": "night"},
+      "actors": [{"who": "kavyalal", "at": "stage-seat", "sit": true, "face": "e", "mood": "happy"}, {"who": "photographer", "at": [5.6, 12.6], "face": "w", "act": "photo", "mood": "calm"}],
+      "shots": [
+        {"id": "peeche", "beat": "moral", "lead": 0.35, "hold": 0.2, "camera": {"at": [6.6, 12.9], "size": 9.4, "move": "push-in"},
+          "lines": [{"id": "n6", "who": "narrator", "text": "पीछे क्या है? जवाब पूरे वीडियो में है।"}],
+          "actions": [{"at": 0.1, "do": "act", "who": "photographer", "value": "photo"}, {"at": "n6:क्या", "do": "question", "to": [9.5, 13]}, {"at": "n6:क्या", "do": "sfx", "name": "tick"}]}
+      ]}
+  ]
+}

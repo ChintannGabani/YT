@@ -11,6 +11,7 @@ import { askFeelings, countFeelings, putFeelings } from '../../engine/src/feelin
 import * as T from '../../engine/src/takes.ts';
 import { bestOf, chooseBest } from './best-voices.ts';
 import { throwAway } from './bin.ts';
+import { helper } from './chats.ts';
 import * as claude from './claude.ts';
 import { CLAUDE, ENGINE, SKILLS, SPEAKER, VIDEOS, elevenKey } from './config.ts';
 import { Videos, diary } from './db.ts';
@@ -22,7 +23,7 @@ import { probe } from './media.ts';
 import { ears, scanVideo } from './scan.ts';
 import { alone, videoDir } from './store.ts';
 import { Problem, move, slash, wait } from './util.ts';
-import { VOICE_TOOLS, creditsFor, draws, unitFor, type Age, type BinItem, type ElevenAccount, type ElevenWay, type Sex, type VoiceLineRow, type VoicePage, type VoicePerson, type VoicePick, type VoicePlan, type VoiceTool, type VoiceTools, type VoiceTry } from '../shared/types.ts';
+import { VOICE_TOOLS, creditsFor, unitFor, type Age, type BinItem, type ElevenAccount, type ElevenWay, type Sex, type VoiceLineRow, type VoicePage, type VoicePerson, type VoicePick, type VoicePlan, type VoiceTool, type VoiceTools, type VoiceTry } from '../shared/types.ts';
 
 const free: Work[] = [], paid: Work[] = [], failed = new Map<string, string>(), halted = new Map<string, string>(), PAID_AT_ONCE = 2;
 interface Work { video: string; key: string; who: string; tool: VoiceTool; voice: VoicePick; feeling: string; style: string; text: string; said: string; seed: number; price: number; /** Credits for one letter. */ unit: number; /** Who makes a paid line: Claude Code, or the website with a key. */ way: ElevenWay | null; now: boolean; again: boolean; /** It is being made, and a paid one is paid from here on. */ on: boolean; since: number; /** Made again by itself: the first try of this row. */ first?: string; /** No more tries after this one: you pressed Stop. */ last?: boolean }
@@ -90,12 +91,12 @@ function oneVoice(lines: T.VoiceLine[], b: T.Book, who: string) { for (const l o
 /** The voices of ElevenLabs: with a key from their server, else the ones that Claude found. */
 export const elevenList = async (q: Parameters<typeof elevenVoices>[0]): ReturnType<typeof elevenVoices> => (elevenKey() && (await elevenAccount()).ok ? elevenVoices(q) : { voices: eleven.foundVoices(q), more: false });
 /** Claude looks for voices in ElevenLabs that fit: for one person, or for everybody who has none yet. Then it names the best three. */
-export async function findVoices(id: string, who: string, wish: string) { const { people, lines } = await voicePage(id), some = who ? people.filter(p => p.who === who) : people.filter(p => !p.voices.elevenlabs), r = await eleven.find((some.length ? some : people).map(p => ({ who: p.who, sex: p.sex, age: p.age, lines: Object.values(lines).filter(l => l.who === p.who).slice(0, who ? 5 : 2).map(l => l.text) })), wish); if (r.found) await bestVoices(id, who, wish).catch(() => 0); return r; }
-let comparing = false;
+export async function findVoices(id: string, who: string, wish: string) { const { people, lines } = await voicePage(id), some = who ? people.filter(p => p.who === who) : people.filter(p => !p.voices.elevenlabs), h = helper('voices', id, await titleOf(id), eleven.ROOM), r = await eleven.find((some.length ? some : people).map(p => ({ who: p.who, sex: p.sex, age: p.age, lines: Object.values(lines).filter(l => l.who === p.who).slice(0, who ? 5 : 2).map(l => l.text) })), wish, h).catch(e => { h.failed((e as Error).message); throw e; }); h.done(r.found ? `${r.found} voices found` : r.note); if (r.found) await bestVoices(id, who, wish).catch(() => 0); return r; }
+let comparing = false; const titleOf = async (id: string) => (await Videos.findById(id).select('title').lean())?.title ?? id;
 /** Claude compares the voices that were found already with this person (or with everybody who has none yet) and names the best three. Gives back for how many people something fits. */
 export async function bestVoices(id: string, who: string, wish = ''): Promise<number> {
   const { people, lines } = await voicePage(id), some = who ? people.filter(p => p.who === who) : people.filter(p => !p.voices.elevenlabs), voices = eleven.foundVoices({ search: '', sex: '', age: '' }); if (who && !some.length) throw new Problem('This person is not in the script any more.', 404); if (!voices.some(v => v.hindi)) throw new Problem('Let Claude find voices first.', 409); if (comparing) throw new Problem('Claude is comparing voices already. One moment.', 409);
-  comparing = true; try { return await chooseBest(id, videoDir(id), some, people, Object.values(lines), voices, settings().tools.elevenlabs.claude?.finder ?? 'sonnet', wish); } catch (e) { throw e instanceof Problem ? e : new Problem((e as Error).message, 502); } finally { comparing = false; changed('Voices'); }
+  comparing = true; const h = helper('best', id, await titleOf(id)); try { const n = await chooseBest(id, videoDir(id), some, people, Object.values(lines), voices, settings().tools.elevenlabs.claude?.finder ?? 'sonnet', wish, h); if (n) h.done(`For ${n} ${n === 1 ? 'person' : 'people'}`); else h.drop(); return n; } catch (e) { h.failed((e as Error).message); throw e instanceof Problem ? e : new Problem((e as Error).message, 502); } finally { comparing = false; changed('Voices'); }
 }
 /** Who has no voice in this tool yet gets one that fits. With "all" everybody speaks with this tool from now on, else only who had no tool at all. Gives back the people for whom nothing fits. */
 export async function castAll(id: string, tool: VoiceTool, all: boolean): Promise<string[]> {
@@ -129,12 +130,12 @@ export async function intoFilm(id: string) { if (Object.keys(state(id).book.peop
 /** Every line without a feeling gets one; with "all" also the ones that Claude did before. What you chose yourself stays. */
 export async function setFeelings(id: string, all: boolean): Promise<{ lines: number; missing: number; text: string }> {
   if (homeOf(id).id !== id) throw new Problem('The voices of a Short are on the page of its long video.', 409); if (reading) throw new Problem(reading === id ? 'Claude is reading this script already.' : 'Claude is reading the script of another video right now. Wait a moment.', 409); notNow(id, 'Claude is changing the script of this video right now. Wait until it is done.');
-  reading = id; changed('Voices');
-  try { const r = await askFeelings(ENGINE, SKILLS, videoDir(id), { all }); let n = 0; await patchBook(id, b => { n = putFeelings(b, r.lines); }); return { lines: n, missing: r.asked - Object.keys(r.lines).length, text: countFeelings(settings(), r.lines) }; }
-  catch (e) { throw e instanceof Problem ? e : new Problem((e as Error).message, 502); } finally { reading = ''; changed('Voices', 'Tales'); }
+  reading = id; changed('Voices'); const h = helper('feelings', id, await titleOf(id).catch(() => id));
+  try { const r = await askFeelings(ENGINE, SKILLS, videoDir(id), { all, chat: h }); let n = 0; await patchBook(id, b => { n = putFeelings(b, r.lines); }); if (r.asked) h.done(`${n} ${n === 1 ? 'line' : 'lines'} got a feeling`); else h.drop(); return { lines: n, missing: r.asked - Object.keys(r.lines).length, text: countFeelings(settings(), r.lines) }; }
+  catch (e) { h.failed((e as Error).message); throw e instanceof Problem ? e : new Problem((e as Error).message, 502); } finally { reading = ''; changed('Voices', 'Tales'); }
 }
 export const reads = (id: string) => reading === id;
-const notNow = (id: string, why: string) => { const t = claude.working(); if (t?.video === id && ['story', 'change', 'go'].includes(t.kind)) throw new Problem(why, 409); };
+const notNow = (id: string, why: string) => { const t = claude.workOn(id); if (t && ['story', 'change', 'go'].includes(t.kind)) throw new Problem(why, 409); };
 
 // ------------------------------------------------------------------ hard words: repaired once, right in every video
 /** "say" is the spelling that sounds right (empty: as it is written), "right" means that it sounds fine already. Gives back the lines of this video that sound different now. */
@@ -190,7 +191,7 @@ class Helper {
 }
 let speaker: Helper | null = null, checker: Helper | null = null, speaking = false, checking = false, holds = '', checksOff = '', rest: NodeJS.Timeout | null = null, restCheck: NodeJS.Timeout | null = null;
 /** Making pictures needs all the power of this computer, so long lists of voices wait. One single line that you clicked goes on. */
-const engineWorks = () => !!jobs.working() || draws(claude.working()?.kind);
+const engineWorks = () => !!jobs.working() || claude.drawing();
 const later = () => { if (rest) clearTimeout(rest); rest = setTimeout(() => { if (!speaking) { speaker?.end(); speaker = null; } }, 240_000); rest.unref(); };
 let crashes = 0;
 async function runFree() {
@@ -230,7 +231,8 @@ async function runClaude() {
   try {
     while (!closing) {
       const next = paid.find(w => w.way === 'claude' && !w.on); if (!next) break; const pack = paid.filter(w => w.way === 'claude' && !w.on && w.video === next.video).slice(0, eleven.packSize()), single = paid.filter(w => w.way === 'claude').length === 1;
-      const r = await eleven.speak(flowOf(next.video), pack.map(w => ({ say: w.said, voice: w.voice.id, price: w.price, unit: w.unit, wanted: () => paid.includes(w) && !closing, begun: () => { w.on = true; w.since = Date.now(); changed('Voices'); }, got: s => keepSound(w, s) }))).catch(e => ({ all: (e as Error).message, idle: pack.map(() => true), why: pack.map(() => (e as Error).message) }));
+      const h = helper('lines', next.video, await titleOf(next.video).catch(() => next.video), eleven.ROOM), r = await eleven.speak(flowOf(next.video), pack.map(w => ({ say: w.said, voice: w.voice.id, price: w.price, unit: w.unit, wanted: () => paid.includes(w) && !closing, begun: () => { w.on = true; w.since = Date.now(); changed('Voices'); }, got: s => keepSound(w, s) })), h).catch(e => ({ all: (e as Error).message, idle: pack.map(() => true), why: pack.map(() => (e as Error).message) }));
+      const good = r.why.filter(x => !x).length; if (good || !r.all) h.done(`${good} of ${pack.length} lines are there`); else h.failed(r.all);
       pack.forEach((w, i) => { if (r.why[i] && paid.includes(w)) { if (r.all && r.idle[i] && !single) halted.set(w.video, r.all); else failed.set(nameOf(w), r.why[i]); } off(paid, w); }); if (r.all) halt(paid, paid.filter(x => x.way === 'claude' && !x.on), r.all); changed('Voices', 'VoiceTools');
     }
   } finally { making = false; }

@@ -1,6 +1,6 @@
 # YouTube animation project: summary and full chats
 
-Last updated on 31 December 2026, 08:38 (Indian time). Start with [the current films](#films-on-this-pc), [the workflow](#how-one-script-becomes-a-video) or [open decisions](#3-what-is-waiting). The dated chats follow Part 1.
+Last updated on 31 December 2026, 17:58 (Indian time). Start with [the current films](#films-on-this-pc), [the workflow](#how-one-script-becomes-a-video) or [open decisions](#3-what-is-waiting). The dated chats follow Part 1.
 
 | Part | When | Where | What |
 |---|---|---|---|
@@ -28,6 +28,9 @@ Last updated on 31 December 2026, 08:38 (Indian time). Start with [the current f
 | 22 | 30 December 2026, 08:50, and from 20:05, to 31 December | home laptop, Main1 (the chat of Part 20) | Is the website the same on both PCs; the office work pulled and read; 19 bugs of the website; the voices of the bride story; then the new comic people of Raaz Ka Naksha, three rounds of repair after marked screenshots, and the push for the office |
 | 23 | 30 December 2026, from 20:34 | home laptop, Main2 (the chat of Part 18) | The price of ElevenLabs on the page "Voices": the 50% discount is in it, and the page says so; how to make all lines at once |
 | 24 | 30 December 2026, from 21:01 | home laptop, the chat of Part 19 | Where the names and ages of the voices come from |
+| 25 | 31 December 2026, from 09:44 | office PC (Ubuntu), the chat of Part 21 | The work from home is pulled, read and tested on Linux; Libra and Maya 2 installed; ready texts for Claude, two videos at once, the button "Claude" in the header, the copy icon at every work |
+| 26 | 31 December 2026, from 11:27 | office PC (Ubuntu), the second chat of Part 12 | Is VoiceStudio like ElevenLabs? Test page with five feelings; its main voice is not allowed in videos that earn; advice: do not install it |
+| 27 | 31 December 2026, from 13:14 | office PC (Ubuntu), the chat of Part 25 | How to make the voices of the bus story, while Claude makes the bride film; the PC ran out of memory in the middle of the film: the reason, the repair, and where to go on; then the card of Claude shows a stopped work and its second part as one work; the bride preview and the bus voices are ready, and everything is pushed |
 
 **How this file is kept up to date:** the user wants every new chat added here each time, by date and time. The rule is number 10 in `../CLAUDE.md`. New chats go at the end, and Part 1 is corrected at the same time.
 
@@ -67,9 +70,9 @@ YouT/
 
 **Focus since 30 December, 10:31: the visuals.** The user: "visual it very bad very very bad in all channel". This counts for all three looks (map, clay, toon), also for the map look that got a yes on 27 December. No long film in any of them until the user likes a new look. First the user asks questions, then we plan. Claude asked for one YouTube link for each channel with a look the user likes (Question 320). At 10:37 the user allows big changes in the engine. AI video was looked at and is out: paid is too expensive (11:05), and the free way was tested and rejected (11:57). **The decision: "we can only video by script code and engine".** So Claude made a test film only with code (Question 324, ₹0). Watch [before-and-now.mp4](../../test-samples/code-look/before-and-now.mp4): first the old horror scene, then the same moment in the new way. People follow recordings of a real person, places are painted, the lamp gives real light and shadow. **At 12:32 the user said yes to this look for the horror channel: "wow its look good now i like this new look for horror video".** The same day it became a real part of the engine, the drawing style `paint` (Question 325), see [The second channel](#the-second-channel-horror). The map channel and the what-if channel keep their old looks until the user says what comes next. **At 15:02: no story now, the work stays with the pictures** (Question 326). Claude's proposal: a test of 10 to 15 seconds for Kal Subah Se in the same new way, in bright morning colours. It waits for the user's yes. **At 15:24 the user chose Raaz Ka Naksha as the next focus; horror waits.** Claude's proposal (Question 329): two kinds of pictures in one film, the map for places, clues and routes, and near painted scenes when people talk. First a fast test of 20 seconds (Question 332: one place, two people, no guides and no full test run before the yes): map, down to the gate, Bhola and Pihu near, back to the map. The user said yes at 15:34, "fast 2 to 2.5 hour max" for everything, and the `500-gawah` map stays as it is. **The test is ready since 15:57** (Question 333): [map-and-near.mp4](../../test-samples/raaz-look/map-and-near.mp4), 24 seconds, no voice. How it works: a scene of a map film whose place is a painted place of the box (`box/paint/gate.ts`) is drawn near, `src/near.ts` puts both drawings together and lets the camera dive between them. New in the painted look: guard cap, pockets, ponytail, bag, `gloom` (how dark the edges are). New times, counted from the test (Questions 334 and 335): the full 15-minute bride film about 5 hours without voices (about 3 of them only the PC), not 8 to 10. **At 16:06 the user ordered a full small film in this look:** "okay make 60 to 90 second video for raaz ka naksa and with full fix script enhance" (Question 336). It is `bhola-ka-jhooth`: 80 seconds, 20 shots, map and near scenes, true to the facts of the bride case, without its answer: [bhola-ka-jhooth.mp4](../../test-samples/raaz-look/bhola-ka-jhooth.mp4). New for it: the wedding stage as second painted place (`box/paint/manch.ts`), the picture of the gate camera, the sandal from very near, near looks for Master ji, Maa and the veiled bride, guests that dance, the rules in the skill (`references/near-scenes.md`) and `tests/near.test.ts`. **It waits for the user's yes to film and script.** No voice yet: only words on the screen. Reasons and numbers: [RND.md](RND.md), section 6g.
 
-**Before that: the first long video, "केस 01: ग़ायब दुल्हन".** **The script has the user's yes since 30 December, 20:27, and since 23:14 all voices are in it (194 of 194 lines, ElevenLabs, 15 people). No film yet.** Before it came the look sample `500-gawah` (35 seconds, wide); the user said yes to this look on 27 December and wants long videos in this style. On 28 December the script was written through the new story engine: three Shorts and the first version (12.9 minutes) in [case-01-dulhan/story](../../videos/raaz-ka-naksha/case-01-dulhan/story/script.md), 99 points by the old check. No film before the yes (chat or website). On 29 December the stricter check gave a copy of it 77 points and one stop sign. **Repaired in the night to 30 December (00:55 to 01:38, on the website, 15 weak places): now 89 points by the strict check, no stop sign, 14.7 minutes (the limit is 15).** Three small doubts are open in the report: Dadi does not notice the smaller mehndi, nobody picks up the buzzing purse, one phone in the hospital. 3 of 4 test viewers guessed the answer early, all 4 like the end.
+**Before that: the first long video, "केस 01: ग़ायब दुल्हन".** **The script has the user's yes since 30 December, 20:27, and since 23:14 all voices are in it (194 of 194 lines, ElevenLabs, 15 people).** **The film has its first full preview (office PC, 31 December 2026): the user started it on the website at 12:51, and at 14:33 the full memory of the PC closed VS Code and the website (Question 398).** `film.json` is ready (69 scenes, 186 shots, 14 min 50 s), the three Shorts have a preview, and 95 of the 186 shots of the long preview were saved. **The user pressed "Go on with the film" at 15:11, and at 15:18 the whole preview was there** (186 shots, 15 min 11 s, with voices, 960 x 540), without a full memory (Question 401). **Claude on the website finished at 16:18: the long preview (15 min 11 s) and the three Shorts are ready, and now the user watches.** It found and repaired small places in four more rounds, the last preview is from 16:05. Open from its report: the loudest sound of the long film is 0.2 dB over the limit (the final must pass this check), nearly no movement at 2:54, 7:54 and 15:07, listen to 6:54 (Pihu) and 8:46 (Riya), where the speech check missed the first words; the car of the groom is the van of the caterer without flowers, and the groom has no turban. **No final before the user's yes to the preview.** The memory fault of the engine is repaired (`ENGINE-PLAN.md` 13o). **No new place was drawn:** Claude Code does not let the Claude of the website write into `.claude/skills/…/box/`, so the film uses the three old places (wedding house 95 shots, stage 81, gate 10), and the hospital stands in a room of the wedding house. New people stand in `film.json`, that works. Before it came the look sample `500-gawah` (35 seconds, wide); the user said yes to this look on 27 December and wants long videos in this style. On 28 December the script was written through the new story engine: three Shorts and the first version (12.9 minutes) in [case-01-dulhan/story](../../videos/raaz-ka-naksha/case-01-dulhan/story/script.md), 99 points by the old check. No film before the yes (chat or website). On 29 December the stricter check gave a copy of it 77 points and one stop sign. **Repaired in the night to 30 December (00:55 to 01:38, on the website, 15 weak places): now 89 points by the strict check, no stop sign, 14.7 minutes (the limit is 15).** Three small doubts are open in the report: Dadi does not notice the smaller mehndi, nobody picks up the buzzing purse, one phone in the hospital. 3 of 4 test viewers guessed the answer early, all 4 like the end.
 
-**Second script, from the user's own idea** (written by the website from 29 December, 23:34, to 30 December, 00:55): "चार दोस्तों ने एक ही बस पकड़ी, फिर तीन शहरों में कैसे पहुँचे?" in `videos/raaz-ka-naksha/char-doston-ne-ek-hi/story/`. About 14 minutes, 9 speakers, three Shorts (45 to 47 seconds), three repair rounds, report 84 points and no stop sign (counting check 92). In the last viewer test 4 of 4 guessed Tara's reason before the answer (the run before: 0 of 4), and three small holes are open in the report. **It waits for the user's yes.** Its last line promises a fair case next, the bride video promises a house case: the order of the videos is open. A test title got more clicks than the user's own: "बस रास्ते में रुकी ही नहीं… फिर तीन दोस्त उतरे कैसे?".
+**Second script, from the user's own idea** (written by the website from 29 December, 23:34, to 30 December, 00:55): "चार दोस्तों ने एक ही बस पकड़ी, फिर तीन शहरों में कैसे पहुँचे?" in `videos/raaz-ka-naksha/char-doston-ne-ek-hi/story/`. About 14 minutes, 9 speakers, three Shorts (45 to 47 seconds), three repair rounds, report 84 points and no stop sign (counting check 92). In the last viewer test 4 of 4 guessed Tara's reason before the answer (the run before: 0 of 4), and three small holes are open in the report. **Repaired five times on the office website on 31 December (94 points, 14.2 minutes), and the user said yes on the same day at 13:19.** **All 210 lines (script and Shorts) were made with Libra from 16:30 to 17:41, free.** Nobody has listened to them yet, and they are not in the film: that needs "Use in the film" on the page "Voices". Until then they are only on the office PC (`voice/takes/` is not in Git). No film yet. Its last line promises a fair case next, the bride video promises a house case: the order of the videos is open. A test title got more clicks than the user's own: "बस रास्ते में रुकी ही नहीं… फिर तीन दोस्त उतरे कैसे?".
 
 **Plan until 31 December 2026 (agreed on 29 December): first scripts, then their voices.** The user bought the ElevenLabs Starter plan. Until 31 December, voices, music and sound effects made through the ElevenLabs MCP in Claude cost **half the credits**. Tested on 29 December: 30 characters used 15 credits on Eleven v4. The page "Voices" shows the price with the discount, and since 30 December it says so and shows the full price too (Question 352): bride script about 5,423 credits, 10,734 after 31 December.
 
@@ -87,7 +90,7 @@ YouT/
 
 **The story engine is built (28 December, Pack C, options 1 to 24).** `studio write …`, guide: [STORY-ENGINE.md](STORY-ENGINE.md). Card, ten titles, question map, script, four fresh viewers, story breaker, repairs, two or three Shorts, one-page report, rule book, exam. 18 and 23 only have a place for numbers until videos are uploaded. **Since 29 December, 17:30:** it begins with ten ideas **or with the user's own idea** (nobody searches if that is new), it knows seven kinds with an own guide (mystery, horror, gods, family, comedy, facts, and since the evening of 29 December "what if"), gods and facts are compared with their opened source pages, the points are stricter (the writer's notes count half, a reader without notes must find it in the lines), every kind has its own fan among the test viewers, and 10 points and three rules are for the voice. Decisions: `ENGINE-PLAN.md` 13i. **The first complete new story was written with it in the night to 30 December, by the website** (the second script, below).
 
-**The website is built (27 December): Sutradhar.** `OPEN-WEBSITE.cmd` opens http://localhost:4400: a local admin panel for all channels, made with React, Node and MongoDB. Ideas, videos by step, player with notes at a second, story editor, upload texts, calendar, files with preview of video and sound, engine buttons with progress, channels, rules, bin and search. The folders are the truth, the database `sutradhar` is only an index. Guide: [website/README.md](../../website/README.md), decisions: `ENGINE-PLAN.md` 13g. **Since 28 December Claude works inside it:** page "Stories", live steps, report, yes / change / ask, one Claude session for each video through the local `claude` program with the user's own login (no API key), "Open in VS Code" (**the user, 29 December: remember this, and plan new features of the website through Claude Code first, an API key only as an extra; rule 11 in `../CLAUDE.md`**), Shorts beside the long video, a place for YouTube numbers, and a phone door with a password (port 4410). **Since 29 December, 18:13, every page explains itself:** the button "Explain this page" on top (key H) opens a big window with a small map of the page, steps with pictures of the real buttons, all features, tips and keys; "Show me on the page" puts a light on the real places. When a page changes, change its words in `website/client/src/help/words.ts`. **Since 30 December the card "Claude is working" shows the time that is left** (Question 310): only from measured works, part by part, with the shortest and the longest time (`website/shared/pace.ts`, `website/server/pace.ts`). It is on since 01:42 and knows two works: a whole story (81 minutes) and the change of a story (43 minutes). **Beside "Stop" there is a copy icon** (Question 313): it copies `claude --resume <id> --fork-session`, and pasted into a terminal this shows the chat of Claude. A chat that began with another Claude login first asks a question there: "Copy to … and continue". Tested on the home laptop: 24 automatic tests, all pages, one real question to Claude. Not tested: a real phone, the VS Code link by hand (**tried on 30 December: it does not work.** The extension leaves out chats that a program started, so it opens an empty new chat; `claude --resume <id from story/claude.json>` in a terminal works, with `--fork-session` for a copy to read. The copy icon does this since 30 December. Whether the button "Open in VS Code" shall copy the same command waits for the user's yes, Question 313), a whole story or film made only by the website.
+**The website is built (27 December): Sutradhar.** `OPEN-WEBSITE.cmd` opens http://localhost:4400: a local admin panel for all channels, made with React, Node and MongoDB. Ideas, videos by step, player with notes at a second, story editor, upload texts, calendar, files with preview of video and sound, engine buttons with progress, channels, rules, bin and search. The folders are the truth, the database `sutradhar` is only an index. Guide: [website/README.md](../../website/README.md), decisions: `ENGINE-PLAN.md` 13g. **Since 28 December Claude works inside it:** page "Stories", live steps, report, yes / change / ask, one Claude session for each video through the local `claude` program with the user's own login (no API key), "Open in VS Code" (**the user, 29 December: remember this, and plan new features of the website through Claude Code first, an API key only as an extra; rule 11 in `../CLAUDE.md`**), Shorts beside the long video, a place for YouTube numbers, and a phone door with a password (port 4410). **Since 29 December, 18:13, every page explains itself:** the button "Explain this page" on top (key H) opens a big window with a small map of the page, steps with pictures of the real buttons, all features, tips and keys; "Show me on the page" puts a light on the real places. When a page changes, change its words in `website/client/src/help/words.ts`. **Since 30 December the card "Claude is working" shows the time that is left** (Question 310): only from measured works, part by part, with the shortest and the longest time (`website/shared/pace.ts`, `website/server/pace.ts`). It is on since 01:42 and knows two works: a whole story (81 minutes) and the change of a story (43 minutes). **Since 31 December, 11:31 (Question 391): the button "Claude" in the header lists every work (runs, waits, broke, finished), Claude works on two videos at the same time (never two works on one video, never two films; one or two is chosen in that list), a broken work is tried once more by itself, and every work has the copy icon, also finished ones and the short works for the voices.** Website tests: 97, 96 pass, 1 is skipped. Not tried yet: two real works at the same time. **Beside "Stop" there is a copy icon** (Question 313): it copies `claude --resume <id> --fork-session`, and pasted into a terminal this shows the chat of Claude. A chat that began with another Claude login first asks a question there: "Copy to … and continue". Tested on the home laptop: 24 automatic tests, all pages, one real question to Claude. Not tested: a real phone, the VS Code link by hand (**tried on 30 December: it does not work.** The extension leaves out chats that a program started, so it opens an empty new chat; `claude --resume <id from story/claude.json>` in a terminal works, with `--fork-session` for a copy to read. The copy icon does this since 30 December. Whether the button "Open in VS Code" shall copy the same command waits for the user's yes, Question 313), a whole story or film made only by the website.
 
 **How a video is made**
 
@@ -98,7 +101,7 @@ idea → story engine: script, Shorts, report (user says yes) → film.json → 
 
 - Claude writes the case and the script, and draws a missing thing as code. The engine alone can only use things that already exist.
 - Node.js runs the TypeScript files directly. The engine draws with Canvas, composes music and mixes real recorded sounds. Python makes the voice. FFmpeg writes the film.
-- **The voice system is built (29 December): three equal tools, ElevenLabs, Libra and Maya 2. One person = one tool = one voice.** The page "Voices" of a video: test the whole script free, listen in order, good or not good, change the feeling, take another tool, use the chosen sounds in the film. In the terminal: `studio voice`. Decisions: `ENGINE-PLAN.md` 13h, use: [website/README.md](../../website/README.md). ElevenLabs works through Claude Code (`website/server/eleven-claude.ts`). **Home laptop:** ElevenLabs is connected and made the bride story, Libra and Maya 2 are installed (RAM is the limit). **Office PC:** none of the three, by the user's wish; it uses the sounds that come with Git.
+- **The voice system is built (29 December): three equal tools, ElevenLabs, Libra and Maya 2. One person = one tool = one voice.** The page "Voices" of a video: test the whole script free, listen in order, good or not good, change the feeling, take another tool, use the chosen sounds in the film. In the terminal: `studio voice`. Decisions: `ENGINE-PLAN.md` 13h, use: [website/README.md](../../website/README.md). ElevenLabs works through Claude Code (`website/server/eleven-claude.ts`). **Home laptop:** ElevenLabs is connected and made the bride story, Libra and Maya 2 are installed (RAM is the limit). **Office PC:** Libra and Maya 2 since 31 December 2026 (the user's wish); ElevenLabs is not connected there, also the user's wish, its finished sounds come with Git.
 - **The same care for every script of every channel (built on 29 December, the user: "for all general change not for only bride story").** It is in the engine, so the website, the terminal and every new channel have it:
   - **Feelings:** Claude reads the whole script and gives every line one of 17 feelings. New stories get them before the report (step 11, `studio write feelings`), older videos with the button "Let Claude set the feelings". The user's own choice always stays. Tried with the real Claude on a copy of the bride story: all 195 lines, sensible choices.
   - **Word check:** every new sound is compared word by word (96 of 100 wrong words found in real clips, before 1 of 100). Libra and Maya 2 make a bad line again by themselves, at most two more times. A line of ElevenLabs is only marked, never bought again by itself.
@@ -108,17 +111,19 @@ idea → story engine: script, Shorts, report (user says yes) → film.json → 
 
 **What the map drawing has** (`engine/library/map/` and the box): a camera that moves over the model, lamps with real shadows, power cuts, 75 things, 16 outfits, people who walk, point, talk and sit, clue cards, suspects, a time line, lists, stamps, pins, red threads, trails, footprints and ghosts of people. Every card and mark is shown once in `references/every-move.json` and `box/samples/cards.png`. Times in a script can follow a spoken word, so a picture appears on the word.
 
-**Automatic tests, 31 December 2026, 05:05, home laptop:** engine 132 of 132 (17 are for the comic people, `engine/tests/comic.test.ts`: glued arms, collar round the neck, folded hands, every person in every pose, guests that stand on their feet). The website was not changed in this round and its tests were not run again. **Before:** 84 in the engine (one only for Windows; ten are new for the clay drawing) and 70 in the website, all passing in the office on 29 December (19:32 to 19:46). The exam has ten test stories. The engine tests needed more than 9 GB of memory because of one old test; since 29 December about 1.2 GB. **On the home laptop, 30 December 2026, 00:14, with the third channel:** engine 95 of 95 (11 are new, for the cartoon drawing), website 72: 71 pass, 1 is skipped (the sign-in window). The exam has eleven test stories. Five pictures of `kori-mitti` are pixel for pixel the same as before. **On the home laptop, 30 December 2026, 08:45, before the push:** engine 95 of 95, website 82: 81 pass, 1 is skipped (the sign-in window), both typechecks without an error. **In the office (Linux), 30 December 2026, 14:39 to 14:57, with the painted look:** engine 110 tests: 109 pass, 1 is skipped (only for Windows), website 83 tests: 82 pass, 1 is skipped (the sign-in window of Windows), run in a copy with an own small test database, because the MongoDB on this PC asks for a login, both typechecks without an error. **The same day, 16:29 to 16:43, with the near scenes, before the push:** engine 115 tests: 114 pass, 1 is skipped, website 82 pass. 12 pictures of `500-gawah`, `kori-mitti` and `pehla-cup` are pixel for pixel the same as before. **On the home laptop (Windows), 30 December 2026, 20:06 to 20:11, after the pull:** engine 115 of 115, website 83: 82 pass, 1 is skipped (the sign-in window), both typechecks without an error. The painted look and the near scenes work on Windows too (tests only, no film was drawn there yet).
+**Office PC, 31 December 2026, 15:15:** engine 137: 136 pass, 1 is skipped (only for Windows). Five are new, for the memory (`tests/memory.test.ts`). **Office PC (Linux), 31 December 2026, 09:45 to 09:50, after the pull:** engine 132: 131 pass, 1 is skipped (only for Windows), website 88: 87 pass, 1 is skipped (the sign-in window), both typechecks without an error. Four shots with the comic people were drawn on Linux and look right. **Automatic tests, 31 December 2026, 05:05, home laptop:** engine 132 of 132 (17 are for the comic people, `engine/tests/comic.test.ts`: glued arms, collar round the neck, folded hands, every person in every pose, guests that stand on their feet). The website was not changed in this round and its tests were not run again. **Before:** 84 in the engine (one only for Windows; ten are new for the clay drawing) and 70 in the website, all passing in the office on 29 December (19:32 to 19:46). The exam has ten test stories. The engine tests needed more than 9 GB of memory because of one old test; since 29 December about 1.2 GB. **On the home laptop, 30 December 2026, 00:14, with the third channel:** engine 95 of 95 (11 are new, for the cartoon drawing), website 72: 71 pass, 1 is skipped (the sign-in window). The exam has eleven test stories. Five pictures of `kori-mitti` are pixel for pixel the same as before. **On the home laptop, 30 December 2026, 08:45, before the push:** engine 95 of 95, website 82: 81 pass, 1 is skipped (the sign-in window), both typechecks without an error. **In the office (Linux), 30 December 2026, 14:39 to 14:57, with the painted look:** engine 110 tests: 109 pass, 1 is skipped (only for Windows), website 83 tests: 82 pass, 1 is skipped (the sign-in window of Windows), run in a copy with an own small test database, because the MongoDB on this PC asks for a login, both typechecks without an error. **The same day, 16:29 to 16:43, with the near scenes, before the push:** engine 115 tests: 114 pass, 1 is skipped, website 82 pass. 12 pictures of `500-gawah`, `kori-mitti` and `pehla-cup` are pixel for pixel the same as before. **On the home laptop (Windows), 30 December 2026, 20:06 to 20:11, after the pull:** engine 115 of 115, website 83: 82 pass, 1 is skipped (the sign-in window), both typechecks without an error. The painted look and the near scenes work on Windows too (tests only, no film was drawn there yet).
 
 ### Films on this PC
 
-The finished videos are on the home laptop. The office PC only has the previews of `500-gawah`, `kori-mitti` and `kori-mitti-paint`.
+The finished videos are on the home laptop. The office PC has the previews of `500-gawah`, `kori-mitti`, `kori-mitti-paint` and, **since 31 December 2026, the bride film with its three Shorts (only there)**.
 
 | Script | What | Video in `renders/` |
 |---|---|---|
 | [500-gawah](../../videos/raaz-ka-naksha/500-gawah/film.json) | Raaz Ka Naksha, look sample | wide, final |
 | [look-test](../../videos/raaz-ka-naksha/look-test/film.json) | Raaz Ka Naksha, test of map and near painted scenes in one film, 24 s, no voice. The first test | wide, preview in full size (office PC). A copy is in `test-samples/raaz-look/` |
 | [bhola-ka-jhooth](../../videos/raaz-ka-naksha/bhola-ka-jhooth/film.json) | Raaz Ka Naksha, "भोला का झूठ", 1 min 20 s, map and near scenes, no voice. **Made again on 31 December 2026 with the new comic people** (the first version was rejected, Question 375), and **a second time the same night, 04:00** (new shoulders and arms, the same guard on the map, Question 377). **The user: "okay new version look good"** (Question 378), then six more places marked in red: neck, collars, folded hands, bouncing guests (Question 379). These are repaired in the engine; **only six shots are drawn new, the full film waits until the user says "make it"** | wide, preview in full size (home laptop). In `test-samples/raaz-look/`: first `bhola-ka-jhooth.mp4`, second `bhola-ka-jhooth-new.mp4`, **newest `bhola-ka-jhooth-new-2.mp4`**; side by side: `bhola-old-new.mp4` (first and second), `bhola-last-and-new.mp4` (second and third), **`bhola-before-and-fixed.mp4`** (third and the repair of 05:00, only the six shots, 22 seconds). The old film and the side-by-side film are also in the `renders/` folder of the video, so the website shows them in the list under the player (Question 376) |
+| [case-01-dulhan](../../videos/raaz-ka-naksha/case-01-dulhan/film.json) | Raaz Ka Naksha, **the first long film**, "केस 01: ग़ायब दुल्हन", 15 min 11 s, 69 scenes, 186 shots, all voices | wide, preview 960 x 540 (office PC, 31 December, 16:05). 88 MB, not in Git |
+| [short 1](../../videos/raaz-ka-naksha/case-01-dulhan-short-1/film.json), [short 2](../../videos/raaz-ka-naksha/case-01-dulhan-short-2/film.json), [short 3](../../videos/raaz-ka-naksha/case-01-dulhan-short-3/film.json) | the three Shorts of the bride film, with voices | upright, preview (office PC, 31 December) |
 | [kori-mitti-paint](../../videos/mitti-ke-putle/kori-mitti-paint/film.json) | Mitti Ke Putle (horror), look sample in the painted look (approved), 35.5 s, no voice yet | wide, preview in full size (office PC). A copy is in `test-samples/horror-look/` |
 | [kori-mitti](../../videos/mitti-ke-putle/kori-mitti/film.json) | the same story in the old clay look, 29.5 s, only for comparing | wide, preview. A copy is in `test-samples/horror-look/` |
 | [pehla-cup](../../videos/kal-subah-se/pehla-cup/film.json) | Kal Subah Se (what if), look sample, 47 s, no voice yet | wide, preview (home laptop). A copy is in `test-samples/what-if-look/` |
@@ -127,7 +132,7 @@ The finished videos are on the home laptop. The office PC only has the previews 
 **Removed because the user did not like them:** the Codex cut `my-film-30s-cinema`, the samples `daav-pench-30s`, `kuan-10s` and `kuan-1min`. Do not make them again.
 
 
-**Working on another computer.** Follow [OFFICE-SETUP.md](OFFICE-SETUP.md): programs, exact versions, first message for Claude, daily steps. **All work up to 30 December 2026, evening, is on GitHub (`main`)**, pushed from the office PC: the painted look, the near scenes of Raaz Ka Naksha, the new film. The push before it came from the home laptop on 30 December, 08:50: the three channels, both stories, the website. The one before that came from the office on 29 December, 19:52. The office PC was switched off after this push, so nothing more came from there that evening. The folders were moved on 26 December (`engine/films/` is now `videos/stories/`, `engine/engine/` is now `engine/src/`), see `ENGINE-PLAN.md`.
+**Working on another computer.** Follow [OFFICE-SETUP.md](OFFICE-SETUP.md): programs, exact versions, first message for Claude, daily steps. **All work up to 31 December 2026, evening, is on GitHub (`main`)**, pushed from the office PC: the memory repair, the works in parts, the prompts for repairs, the script of the bride film, the bus story with the user's yes. Before that the home laptop pushed on 31 December in the early morning (new comic people), and the office on 30 December, evening: the painted look, the near scenes of Raaz Ka Naksha, the film `bhola-ka-jhooth`. The push before it came from the home laptop on 30 December, 08:50: the three channels, both stories, the website. The one before that came from the office on 29 December, 19:52. The office PC was switched off after this push, so nothing more came from there that evening. The folders were moved on 26 December (`engine/films/` is now `videos/stories/`, `engine/engine/` is now `engine/src/`), see `ENGINE-PLAN.md`.
 
 ### The second channel: horror
 
@@ -181,11 +186,11 @@ The finished videos are on the home laptop. The office PC only has the previews 
 | **New people in the near scenes of Raaz Ka Naksha** (comic people). The same person stands on the map and in the near scene | the user, 31 December: "okay new version look good", wanted in every next video | Questions 375 to 378, [near-scenes.md](../../.claude/skills/raaz-ka-naksha/references/near-scenes.md) |
 | **Neck, collars, folded hands, turban, guests in the background** built new for all 14 people of the channel | repaired on 31 December, 05:00, shown as a clip of six shots. **Waits for the user's look** | Question 379 |
 | **Film `bhola-ka-jhooth`** (80 seconds) | only six shots are drawn with the last repair. **The full film only when the user says so** | "Films on this PC" above, point 1e in "What is waiting" |
-| **Bride story `case-01-dulhan`** | the script has the user's yes. **All 15 people have an ElevenLabs voice, and all lines are made and chosen** (194 of the script, 27 of the Shorts). The sounds are in Git, so the office needs no ElevenLabs for this film. No film yet | Questions 369 to 374 |
-| **Bus story `char-doston-ne-ek-hi`** | repaired on 30 December, 21:07: 85 points, no stop sign, **waits for the yes** | "Second script" above |
+| **Bride story `case-01-dulhan`** | the script has the user's yes. **All 15 people have an ElevenLabs voice, and all lines are made and chosen** (194 of the script, 27 of the Shorts). The sounds are in Git, so the office needs no ElevenLabs for this film. **The first full preview and three Shorts are ready since 31 December, 16:18, they wait for the user's look** | Questions 369 to 374 |
+| **Bus story `char-doston-ne-ek-hi`** | repaired on 31 December on the office website: **94 points** (85 before), 14.2 minutes, no stop sign, **yes of the user at 13:19**, all 210 lines made with Libra, not yet in the film | "Second script" above |
 | **Website** | 19 bugs repaired, "Next step" says the right order, voice suggestions by sex, age and role, "Which one fits best?", old and new video in the list under the player | Questions 354, 360, 368, 369, 376 |
 
-**Do this once in the office, in this order**
+**Do this once in the office, in this order** (31 December, 09:50: points 1, 2 and 4 are done, everything works on Linux. Open: 3 and 5 to 7)
 
 1. `git pull` in `YouT`. If Git stops because of local files: look at them first, never "force" or "reset". The pull is about 150 MB (videos to compare and voices).
 2. No new packages: no `npm ci`, no new Python packages.
@@ -194,7 +199,7 @@ The finished videos are on the home laptop. The office PC only has the previews 
 5. **Watch** [bhola-before-and-fixed.mp4](../../test-samples/raaz-look/bhola-before-and-fixed.mp4) (22 seconds, left before, right fixed). Older comparisons lie beside it. The folder `renders/` is not in Git, so the player of the website in the office still shows the old film of 30 December.
 6. **When the user says "make the full video":** `node src/cli.ts preview raaz-ka-naksha/bhola-ka-jhooth --draft --large` in `engine/`. The office has no finished shots of the new drawing, so it draws all of them (on 30 December the full size took 10 minutes there). Look at every shot, then make the side-by-side with the last version. `--draft` means: without voices, because the five people and the storyteller of this film have none yet.
 7. **Bride film:** the next step is the first scene "चालीस सेकंड" (about 40 seconds) with the real voices, then the whole film. It waits for the user's yes. `studio write status` prints "waits for the yes" also for this story: that sentence is always the same. The yes stands in `story/yes.json` and fits the script of today, the website shows it.
-8. **Not without the user's word:** no ElevenLabs connection on the office PC, no Libra or Maya 2 there. The half price of ElevenLabs ends on 31 December 2026.
+8. **Not without the user's word:** no ElevenLabs connection on the office PC. (Libra and Maya 2 are installed there since 31 December 2026, the user's wish.) The half price of ElevenLabs ends on 31 December 2026.
 9. Talks with Claude about a story and tries of voices (`claude.json`, `talk.jsonl`, `voice/takes/`) stay on the laptop.
 
 **What the user has to decide:** section 3, "What is waiting".
@@ -241,9 +246,28 @@ waits for me.
 4. **Old films:** the pull takes the scripts in `videos/stories/` away, but finished videos and caches there are not in Git and can stay behind. Then the website shows an empty channel "Stories". Show the user what is in the folder and ask before you delete it.
 5. Run the tests: `npm test` and `npm run typecheck` in `engine` and in `website`. The cartoon drawing (`toon`) and the time label were never tried on Linux.
 6. **Go on with a story:** open it on the website. The chat with Claude about it stays on the laptop (`claude.json`, `talk.jsonl` are not in Git), so the office starts a new chat that reads the story files.
-7. **Not without the user's word:** no ElevenLabs connection on the office PC, no Libra or Maya 2 there. Maya 2 fits the office better (it needs 4.7 GB of free RAM).
+7. **Not without the user's word:** no ElevenLabs connection on the office PC. (Libra and Maya 2 are installed there since 31 December 2026.)
 
 ### For the home laptop, after the next pull
+
+**New from the office on 31 December 2026, 09:43 to 18:00.** If you read this at home, it has arrived. The older lists stand below.
+
+| What | State | Read |
+|---|---|---|
+| **The bride film** (`film.json`, 186 shots) and three Shorts | first preview ready in the office, the user has not judged it yet. The videos are not in Git: copy them, or make them again | "Before that: the first long video" above |
+| **Memory repair of the engine** (`engine/src/forget.ts`, `render.ts`, `worker.ts`): one drawing program grew to 7 GB, now two need about 1.2 GB together. Only one film is drawn at a time | works on Linux, **never tried on Windows** | `ENGINE-PLAN.md` 13o, Question 398 |
+| **Website:** the button "Claude" in the header shows every work of every video, with "Go on"; a stopped work and its second part stand on one card | works | [website/README.md](../../website/README.md), Question 402 |
+| **Website:** ready prompts for repairs of a story ("Fix everything" and smaller choices), and a button to copy the command of a chat | works | Questions 388 to 391 |
+| **Bus story** | yes of the user, 210 lines made with Libra, only in the office until "Use in the film" | point 1b in "What is waiting" |
+| **VoiceStudio** tested | do not install it | `RND.md` 4c |
+
+**Do this once at home**
+
+1. `git pull` in `YouT`. If Git stops because of local files: look at them first, never "force" or "reset". No new packages.
+2. Close the browser, then `npm.cmd test` and `npm.cmd run typecheck` in `engine` and in `website`. If something fails on Windows, repair it before new work.
+3. Watch the bride film: copy `videos/raaz-ka-naksha/case-01-dulhan/renders/case-01-dulhan-wide-preview.mp4` from the office PC to the same folder. Or press "Preview" on the website: all 186 shots are drawn new, about 30 minutes in the office, longer on the laptop.
+
+**The list of 30 December**
 
 **The user goes home on 30 December 2026 and wants to go on there with the work from the office.** Everything below was made in the office since 30 December, 09:44. If you read this at home, it has arrived. **Done at home on 30 December, 20:11:** points 1, 2 and 4 (no conflict, all tests pass on Windows). The three new films were copied from `test-samples/` into `renders/` of their videos, so the website on the laptop can play them.
 
@@ -316,7 +340,7 @@ What is still different:
 | Finished videos, caches | each PC has its own | `final <name>` makes them again, or copy the MP4 |
 | Database, history and Claude chats of the website | each PC has its own | nothing. Stories, notes and reports are in the folders and come with GitHub. **Never one database for both PCs:** the website deletes a video from the list when its folder is missing on that PC |
 | `website/.env` (login for Atlas, and the ElevenLabs key when the user sets one) | only in the office | stays there, never in Git. Each PC needs its own |
-| Libra and Maya 2 | on the home laptop since 30 December, not in the office. Never in Git | install them in the office when the user says so: part 3 of [OFFICE-SETUP.md](OFFICE-SETUP.md). Maya 2 fits better there, the home laptop has too little RAM |
+| Libra and Maya 2 | on both: home laptop since 30 December, office PC since 31 December 2026. Never in Git | nothing to do. Maya 2 works only in the office, the home laptop has too little RAM |
 | Every try of a voice (`voice/takes/`) | on the PC that made it | the chosen sounds and the user's choices (`voice/recorded/`, `voice/voices.json`) come with GitHub |
 | Kokoro | deleted on both PCs (home: 29 December, 21:40) | nothing |
 | ElevenLabs in Claude | the chat at home has it (plugin). The website has its own connection, not made on any PC yet | press "Connect ElevenLabs" on the page "Voices", once on each PC. Not on the office PC for now (the user's wish) |
@@ -333,7 +357,7 @@ What is still different:
 | Blender | Free, also for videos that earn money. Not installed. **Not needed for 2D only.** If used: Claude writes a script and runs Blender without a window. The home laptop is weak for 3D (7.8 GB of memory, no graphics card) |
 | Friend's setup | The friend has two folders in `friend-examples/`: `faceless-divine-tale-shorts` and `faceless-horror-shorts`. Both are Claude skills that need new drawing code for every story. We learned from what they do well, but **copied nothing**. Do not copy their style, drawings or stories |
 | Taxi story "मीटर चालू है" | Not the user's. Never use it |
-| Voice | **Decided on 29 December: ElevenLabs, Libra and Maya 2 are three equal tools, and one person has one tool.** First listen to the script free; what is not good enough goes to ElevenLabs. No Kokoro ("very bad"). The user chooses on the website. **29 December, 15:48: the user finds ElevenLabs good, tests the page without help, and wants no more building for voice now.** Fix only what the test shows. Open: which person gets which tool and voice. Numbers: `RND.md` 4b |
+| Voice | **Decided on 29 December: ElevenLabs, Libra and Maya 2 are three equal tools, and one person has one tool.** First listen to the script free; what is not good enough goes to ElevenLabs. No Kokoro ("very bad"). The user chooses on the website. **29 December, 15:48: the user finds ElevenLabs good, tests the page without help, and wants no more building for voice now.** Fix only what the test shows. Open: which person gets which tool and voice. Numbers: `RND.md` 4b. **31 December: VoiceStudio tested** (`RND.md` 4c): main voice not allowed in videos that earn, advice is not to install it; open: does the user want its fast small voice Supertonic 3 as a fourth free tool |
 | Check page before upload | Wanted, but only **after the engine is fully fixed**. Full plan in `PENDING.md` |
 | Self-learning engine | Wanted, but **pending**. The engine may change its lessons and small settings by itself. Its code changes only after the tests pass and the user says yes. Full plan in `PENDING.md` |
 | Learning from other projects | On 26 December the user allowed clones for learning. Three are in `E:\YouTube\learn-from` on the home laptop, outside this repo: ClaudeAnimationBase, stick-figure-film-skill, cinecode (all MIT). Read only: do not run them, do not copy code, characters or drawings |
@@ -350,12 +374,12 @@ What is still different:
 
 **Waiting for the user**
 
-1. **The bride script has the user's yes** (30 December, 20:27, on the website; 89 points). **The voices are done** (30 December, 23:14: 194 of 194 lines are in the film, the 27 lines of the Shorts too). Nobody has judged the lines one by one yet. Next: the first scene "चालीस सेकंड" as a test, then the whole film. Not started, waits for the yes. The weekly Claude limit was at 91 % on 28 December, 02:00, and starts new on 31 December, 22:30: make the film after that. On the office PC the website showed another state on 28 December, 11:14: 63 %, new on 30 December, 01:30.
-1b. **The yes to the second script** (`char-doston-ne-ek-hi`, 85 points, no stop sign; repaired on the website on 30 December, 21:07; still weak: the start with the map and the police talk) and its three Shorts, and which video comes first.
+1. **The bride script has the user's yes** (30 December, 20:27, on the website; 89 points). **The voices are done** (30 December, 23:14: 194 of 194 lines are in the film, the 27 lines of the Shorts too). Nobody has judged the lines one by one yet. **The first full preview and the three Shorts are ready since 31 December, 16:18 (office PC). Next: the user watches them, then notes or the yes, then the final.** Open question: shall Claude draw the hospital and the other missing places? Then all 186 shots are drawn again, about 30 minutes. How it came: on 31 December, 12:49, the user said the 5 hours are okay and wants it whole and perfect, with every missing place and person (Question 394); the user started it with "Make the film" on the website of the office PC at 12:51. Missing before the start: Nani, nurse, Samdhi ji, driver, and about five near places. The weekly Claude limit was at 91 % on 28 December, 02:00, and starts new on 31 December, 22:30: make the film after that. On the office PC the website showed another state on 28 December, 11:14: 63 %, new on 30 December, 01:30.
+1b. **The voices of the second script** (`char-doston-ne-ek-hi`, 94 points, yes of the user on 31 December, 13:19). All 210 lines are made with Libra. Next: the user listens ("Listen in order"), then "Use in the film", then a push, so that the home laptop gets them too. After that the film. Open: which video comes first.
 1c. **The button "Open in VS Code" on the website** opens only an empty chat. Shall it copy the command for the terminal, like the new copy icon (Question 313)?
 1d. **The first real horror story in the painted look.** Claude's proposal of 30 December (Question 325): the idea "कुम्हार की ताक पर आज एक पुतले का रंग उतर गया" from the list of the channel, about 3 minutes, only in the two places that are ready. **Not now** (the user, 30 December, 15:02: "no current dot work on story"). Write no story until the user asks for it.
 1e. **The yes to the new people in `bhola-ka-jhooth`** (Raaz Ka Naksha, 80 seconds, Question 375). The user rejected the first people on 30 December, 23:45 (hands, heads, rubber bodies, shaking, captions). On 31 December they were drawn new as calm comic people: `engine/library/paint/comic/`, switched on by `"people": "comic"` in the channel.json of Raaz Ka Naksha only; the horror channel is unchanged. Rules: [near-scenes.md](../../.claude/skills/raaz-ka-naksha/references/near-scenes.md), all poses: `box/samples/near-poses.png`. The user's favourite example is "Kala Kavach". **Answer of the user: "little bit better now", but the joint of arm and body was weird and the guard on the map was another man (Question 377).** Repaired the same night: body and sleeve have one line, cloth lies on the shoulder, and everybody with a `paint.look` is drawn as the same person on the map (`engine/library/map/comic.ts`; `check` warns when somebody has none; at that time only 5 people had it). **The user on 31 December, about 04:10: "okay new version look good", and asked for the same in every next video (Question 378).** Now everybody of the channel gets the new look by itself (`engine/library/map/near-look.ts`), and neck, collars, folded hands, turban and guests in the background are built new for all people (Question 379, `clothes.ts`, `face.ts`, `hands.ts`, `crowd.ts`). **Do not make the full film before the user says so.** After that word: voices for five people and the story-teller (the user chooses), then the final, then the first scene of the bride film. **No long film before the yes.**
-2. **Voices.** The system works: on 30 December the home laptop made all 221 lines of the bride story with ElevenLabs through Claude Code (5,423 credits, half price). The user wants no more building for voice (29 December, 15:48). **`bhola-ka-jhooth` has no voices yet** (five people and the storyteller, the user chooses). Not on the office PC for now: "Connect ElevenLabs". Waiting for: the word to install Libra and Maya 2 in the office too (5.6 GB; the home laptop has them since 30 December), and then the user's choice for each person. Feelings, word check and hard words are built (section 1); the first real lines show how good they are, see [PENDING.md](PENDING.md), point 3.
+2. **Voices.** The system works: on 30 December the home laptop made all 221 lines of the bride story with ElevenLabs through Claude Code (5,423 credits, half price). The user wants no more building for voice (29 December, 15:48). **`bhola-ka-jhooth` has no voices yet** (five people and the storyteller, the user chooses). Not on the office PC for now: "Connect ElevenLabs". Libra and Maya 2 are on both PCs (office since 31 December: all big files match their checksums, two test lines with each tool, words right; Libra starts in 11 seconds and needs about 13 seconds for a short line, Maya 2 starts in 59 seconds and needs about 20 seconds; most memory 2.1 and 4.1 GB). Maya 2 starts from the website only when 4.7 GB are free: close Chrome tabs when the page says so. Waiting for: the user's choice for each person. Feelings, word check and hard words are built (section 1); the first real lines show how good they are, see [PENDING.md](PENDING.md), point 3.
    **Next focus (the user, 29 December, 15:53):** train the engine for scripts that fit the voice, and for better pictures and animation. Claude's advice: first the script, then the visual. The script part is built since 29 December (order of 16:31: own idea, points 1 to 4). Left: 3 to 5 links of Hindi story videos from the user, a first complete story of another kind. The visual part ([PENDING.md](PENDING.md), point 4) is the main work since 30 December: the painted look of the horror channel is built, see [The second channel](#the-second-channel-horror).
 3. **Channel name.** The handle "Raaz Ka Naksha" is taken on YouTube. The names of the people are also only drafts.
 4. **Other channels.** The user wants 2 or 3 channels on separate Google accounts. The third one is "what if" (built on 29 December, evening): **open is the yes to its look**, see [The third channel](#the-third-channel-what-if). The second one is horror (built on 29 December, **painted look approved on 30 December**). Open: its first real story, its name, its Google account, and the review of its older code (it was pushed without one, as the user wanted). All ideas are in [CHANNEL-IDEAS.md](../../CHANNEL-IDEAS.md).
@@ -13123,3 +13147,660 @@ Start with step 1, then send me a picture of the list, and I'll check it before 
 **Claude (short note):** Built and live. In the voice window of ElevenLabs the button "Which one fits best?" lets Claude compare all found voices with the person and the story (free, about 5 to 15 seconds). The best three stand on top with "Claude's 1st choice", "2nd choice", "3rd choice" and the reason. After "Find more voices" it happens by itself. ElevenLabs itself gives no "best" mark, only name, description and an example, and Claude cannot hear. Files: `website/server/best-voices.ts`, `bestVoices` in `website/server/voices.ts`, route `/best`, `VoiceBox.tsx`; answers are kept in `website/.cache/claude/best.json`. For the narrator: 1. Aashish, 2. Ayush M, 3. Rohit (Aashish was first in three of three tries). Tests of the voices and the help pass. No credits were spent and no voice was chosen. At the same time Main1 improved the search for women and characters in the same files; that part needs Main1's restart. Not pushed.
 
 **Added at 22:01:** Main1 finished its part (210 Hindi voices for all 15 people). While checking it I found a mistake of mine: Claude compared only the newest 120 voices, so 90 older ones, also Aashish, were left out without a word. The limit is 400 now (`MOST` in `best-voices.ts`), tests pass, website restarted. Compared again for everybody (25 s, no credits): all 15 people have suggestions and 15 different first choices. Narrator: Aashish, Ayush M, Karna. Watch out when choosing: "Rhea" is the first choice for माँ and for काव्या, and "Danish Khan" stands in three lists; the names look like one speaker with several voices, so do not take the same name for two people. No ElevenLabs voice is chosen yet.
+
+# Part 25: 31 December 2026, from 09:44 (office PC, Ubuntu, the chat of Part 21)
+
+## Question 381 (31 December 2026, 09:43)
+
+**User:**
+
+> get the latest pull and also read project context file
+
+**Claude:**
+
+Done. I pulled the 4 updates from your home laptop and read the context file with your newest home chats.
+
+**What is new from home**
+- **New people in Raaz Ka Naksha:** you rejected my first people (hands, heads, rubber bodies). At home they were drawn new, and you said "okay new version look good". Neck, collars, folded hands and the guests are repaired too.
+- **Bride story:** the script has your yes, and all 221 voice lines are made with ElevenLabs. There is no film yet.
+- **Bus story:** repaired, 85 points. It waits for your yes.
+- **Website:** 19 bugs repaired, and better voice suggestions.
+
+**Does it work on this PC? Yes.**
+- Engine: 131 tests pass, 1 is skipped because it is only for Windows.
+- Website: 87 tests pass, 1 is skipped.
+- I drew 4 shots with the new people here. They look like in your home clips.
+
+The website is not running now, because this PC was restarted. To open it, run `node website/open.mjs` in the `YouT` folder.
+
+**What waits for you:** watch this 22-second clip, left is before and right is fixed: [bhola-before-and-fixed.mp4](../../test-samples/raaz-look/bhola-before-and-fixed.mp4)
+
+If it looks good, the next step is the full 80-second film with the new people. It has no voices yet, only words on the screen. The PC needs about 10 minutes to draw it, measured with the old people.
+
+Should I make the full video of "भोला का झूठ" now?
+
+## Question 382 (31 December 2026, 09:57)
+
+**User:**
+
+> what is next to work ?
+
+**Claude:**
+
+Next is the picture work. The voices of your bride story are ready, so now it needs its film. I suggest this order:
+
+| Step | What | Time | Needs from you |
+|---|---|---|---|
+| **1** | Full film "भोला का झूठ" (80 seconds) with the new people | about 10 min, the PC draws it | your yes |
+| **2** | First scene of the bride film, "चालीस सेकंड", about 40 seconds | about 20 to 30 min | your yes |
+| **3** | You watch both and tell me what is wrong | | your eyes and ears |
+| **4** | The full bride film, about 15 minutes long | several hours | your yes to step 2 |
+
+**Step 2 is the most important one.** It will be our first scene with the new people and real voices together. You will hear if the voice, the lips and the pauses fit. The stage, the gate and the map for it are ready.
+
+**Before step 4** I must draw new places, for example the bride's room, the back lane and the hospital.
+
+**Only today, at home:** "भोला का झूठ" has no voices yet. Its 20 lines need about 350 ElevenLabs credits today, and about double from tomorrow. It is a small amount, so no stress if you miss it. The office PC is not connected to ElevenLabs, as you wanted.
+
+**Later:** your yes to the bus story, and the horror channel.
+
+Should I start now with step 1 and step 2?
+
+## Question 383 (31 December 2026, 10:00)
+
+**User:**
+
+> do insta;; the both maya and libra
+
+**Claude:**
+
+Yes, done. **Libra and Maya 2 are both installed on this PC and ready.** The website sees them too.
+
+I tested each tool with two short Hindi lines. The words were right in all four.
+
+| Tool | Voices | Start | One short line | Free memory it needs |
+|---|---|---|---|---|
+| Libra | 8 | 11 seconds | about 13 seconds | 2.5 GB |
+| Maya 2 | 19 | 1 minute | about 20 seconds | 4.7 GB |
+
+**What you do now:** open the page "Voices" again (press F5). The yellow message is gone.
+
+**One thing to know:** Maya 2 needs a lot of memory. Chrome takes about 7 GB on this PC. If the page says "Maya 2 needs 4.7 GB of free memory", close some Chrome tabs and try again.
+
+I can't hear if a voice sounds good or has the right feeling. Only you can judge that.
+
+Both are free. ElevenLabs is still not connected here, as you wanted. Nothing is pushed.
+
+"भोला का झूठ" has 20 lines and no voices yet. Libra needs about 5 minutes for all of them, free. Then you listen on the page and say which voice is good.
+
+Should I make these 20 lines with Libra now?
+
+## Question 384 (31 December 2026, before 10:21)
+
+**User** (with a picture of the page "Story" of the bus story)**:**
+
+> i have question  in my office pc i want to fix story by claude direct so i have question like i can do that […] and it works right  and also i want to know like from where i can see that claude session which start in rom website all the chats session from where i can see? and also i want to know like if new session start then that session have the context related to the all skill story for work on that right yes or no question my answer ?
+
+*The part about who can see the chats is left out in the question and in the answer, because this repo is public.*
+
+**Claude:**
+
+**1. Does it work on this PC?** Yes. The website starts Claude on this PC with your login. "Fix this", "No, change it" and the box "Talk with Claude" all work. Claude keeps a copy of the old script before it changes something.
+
+**2. Where do I see the chats?** On the website: open the video, then "Story", then "Talk with Claude" on the right. Every video has one chat. There is no page yet that shows the chats of all videos in one list. The VS Code extension does not list these chats, because Claude hides chats that a program started. "Open in VS Code" shows only an empty chat. While Claude works or after it stopped, the copy icon beside "Stop" gives a command for the terminal, and there you see the full chat. This story says "Nothing yet" because its old chat is on the home PC. Claude deletes the full chat after 30 days by default. The story files stay.
+
+**3. Does a new chat know the story and the skill?** Yes, with "Change the story" and "Fix this". It is told to read the story rules, the skill of the channel and the files of this story first. "Only ask" gets the story folder, but not the order to read the skill. A new chat does not know our chat here in VS Code or the old chat at home. So write everything important into the box.
+
+## Question 385 (31 December 2026, 10:33)
+
+**User:**
+
+> okay so in this opc it open new chat for that video because it office pc not home in home there are one for that right so any issue in that comes ? or anything that issue will generate claude issue come or no?
+
+**Claude:**
+
+**No, no error will come.** A new chat on this PC is normal.
+
+I checked your bus story here: all its files are on this PC (story card, map, script, Shorts and the four old scripts), and the check finds no problem. Claude reads these files, so it works on the newest script that was pushed from home.
+
+**What is different:** the new chat does not know what you said in the old chat at home. If something from there is important, write it again in the box. For example: "Keep the ending, change only the middle."
+
+**The one real risk:** changing the same story on both PCs at the same time. Then Git gets two different versions, and they clash.
+
+So one simple rule: **finish on one PC, push, then pull on the other PC before you start there.**
+
+For today: make your change here and tell me "push" when you finish. At home, pull first. The old chat at home still works after that, but it remembers the old script. So tell it first: "Read the script again, I changed it in the office."
+
+## Question 386 (31 December 2026, 10:34)
+
+**User:**
+
+> and i have also question like in loal i use claude code in website direct programmer throw so it may banned the claude account if claude know or its legal in the local ?
+
+**Claude:**
+
+**A ban for this is unlikely, and it is not against the law.** But I can't promise 100%, because no official page names "a private website on my own PC" in clear words.
+
+**Why the risk is low**
+- Your website does not trick Claude. It starts the real Claude Code program with `claude -p`, an official command made for scripts.
+- Claude's help page says this command works with a plan login and [uses your normal plan limits](https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan).
+- Your website never takes your login out of Claude Code. It runs only on your PC, and only you use it.
+
+**Why I can't say 100%**
+- The [general terms](https://www.anthropic.com/legal/consumer-terms) forbid use by scripts, except where Claude's company allows it. The help page points to "allowed", but it does not say it word for word.
+- The company can also stop any account by its own decision.
+
+**What can really bring a problem** ([rules](https://code.claude.com/docs/en/legal-and-compliance))
+1. Giving your Claude login to another person, also a friend or a colleague.
+2. Letting other people use your website with your login.
+3. Selling the website, or putting it online, with your login inside.
+4. Copying the login key out of Claude Code into another tool.
+
+So keep it like now: your PC, your login, only you.
+
+**If you want to be fully safe later:** use an API key for the website. That is the official way for programs. The Max plan now includes [$100 of API credit every month](https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans). When it is used up, it stops, unless you bought extra credit. The website does not use a key today, so I would have to change it first. You don't need this now.
+
+## Question 387 (31 December 2026, 10:48)
+
+**User:**
+
+> give me the prompt i can put in the in the change the story in that
+
+**Claude:**
+
+Written for: the Claude on your website.
+
+I read the full script and the report first. Your ending and the answer at the gate are strong, all four test viewers liked them. The weak part is **the first three minutes**. So this prompt repairs that and leaves the good parts alone.
+
+Copy all of this into the box, with **Change the story** selected, and press **Send**:
+
+```text
+Repair the weak places of this script in one go. Keep my idea, the title, the answer at the फाटक, the driving test and the line "काँपे तो… मेरे थे". They are good.
+
+1. START (0:46 to 2:44) is the biggest problem. Viewers were bored in "naksha" and "thana".
+- Begin "naksha" with the worry of the families, not with bridges and roads. Show the map only when somebody needs it, in one or two short lines.
+- Make "naksha" and "thana" together about half as long. Tara's father and his 9 o'clock threat must come early.
+- "raat" has 90 seconds without anything new. Put a new question or a surprise in the middle of it.
+- Keep the clue that the new bridge is closed, but hide it in a natural line.
+
+2. MIDDLE
+- "jaggi": the quarrel is too long. Cut it to the two facts we need later: Jaggi goes to the depot at night, and somebody moves an empty bus there.
+- "chabi": take out the like request with the कचौड़ी. It stops the story.
+- "baari": only the 3 or 4 strongest clues, short.
+- "phatak": Master ji explains too much in one block. Cut what is not needed, and let Pihu or a mother react between the facts.
+
+3. END ("kohra")
+- After "काँपे तो… मेरे थे" finish fast. Keep Tara's answer to her father.
+- Only one short comment question, and one short line for the next video.
+
+4. MAKE IT CLEAR
+- Say in one line at the start who Pihu is.
+- Always say "जग्गी के पापा", never "बच्चों के पापा". Listeners got mixed up.
+- Early in "raat", the mother swipes past the second photo for one second. The poster is half seen and nobody can read it yet.
+- Say how Tara's father got the number of the conductor.
+- Explain in one line why he still knows the time of the goods train, but do not give away his secret.
+
+RULES
+- No new person and no new place. Every clue that the answer needs must stay before the stop.
+- Simple spoken Hindi, short lines, one thought in one line.
+- The film must not get longer than now. A little shorter is better.
+- Change the Shorts, the card and the map only where they no longer match.
+- Run all checks and the test viewers again, and tell me old points and new points. Do not say yes for me.
+```
+
+**Good to know**
+- It takes about 40 minutes. The last big change like this took 42 minutes. The page shows the time left.
+- Send this one time. Don't press the three "Fix this" buttons too, it is all inside.
+- The old script is kept. If you like the new one less, you can go back.
+- The points can go up or down. Read the first three minutes yourself, that tells you more than the number.
+
+## Question 388 (31 December 2026, 11:00)
+
+**User:**
+
+> what i want like i want there prompt by defautl suggestion prompr like full fix or the main 3 fix like that 2,3,or 4 option i want there in claude sugegstion no need to write manual can we do like ta=hat ? in website change ?
+
+**Claude:**
+
+Yes, and it is done. You don't need to write the prompt yourself any more.
+
+In **Talk with Claude** you now see up to 4 ready buttons:
+
+| Button | What it does |
+|---|---|
+| **Fix everything** | All weak places, from the start to the end |
+| **Fix the 3 main places** | Only the weakest ones |
+| **Make the start stronger** | The first 3 minutes |
+| **Make it easier to understand** | Places that viewers did not understand |
+
+If one does not fit the story, it is not there. Sometimes "Make it shorter" comes instead.
+
+**How to use it:** click one button. The full prompt goes into the box. Read it, change it if you want, then press **Send**. Nothing starts before "Send".
+
+The prompts are made from the report of that story, so every story gets its own. They use none of your Claude limit until you press "Send".
+
+**Where to see it now:** open the bride story ("केस 01"), tab "Story". It is only for looking, that script already has your yes.
+
+In the bus story you don't see the buttons now, because Claude is working there since 11:00 with the prompt that you sent. They come back with the new report.
+
+I tested the buttons in a browser, and all website tests pass. Your running work was not stopped. Nothing is pushed.
+
+**One rule:** don't close the website or its terminal until the bus story is finished.
+
+## Question 389 (31 December 2026, 11:07)
+
+**User:**
+
+> and also can we copy button put every place where claude work like in voice and else otehr place every place so i can check the all from copy paste in every place where claude work 
+> 
+> and after that what i want like in our application common button on header for the where where claude is working and where it set claude for working for that something set in ehader so we can direct see the claude progress there each claude work in website all show tere prosessing and also not processing whataver fix by your selef ther 
+> 
+> 
+> and also i have question like we can run claude multiple claude code session in website direct ?? like if one story script claude code work then i want to working claude code on the voice then also i can able to like that  in for that we can do channel wise multiple or video wise multiple like if in same video we want work multiple claude code action then i know we cant able to becausse each video video wise same claude chat is using right so we cant do multiple prompt at once on same video but we can different video wise multiple claude we can run right so we can do like that first question my answer and after that we can proced next and what we have current we have multiple claide code session we can start from website or not tell em that 
+> 
+> and in short tell me easy and understandbvale way
+
+**Claude:**
+
+**Yes, we can do it: different videos at the same time, one Claude for each video.** You understood it right: the same video can't have two, because both would change the same script.
+
+**What you have today**
+
+| Work | Today |
+|---|---|
+| Story, change, question, film | Only **one** Claude at a time. The next one waits in a line and starts by itself |
+| Voices, "Let Claude set the feelings" | Works beside a story, but only on **another** video |
+
+So you can start many works today, but the stories run one after the other.
+
+**What I suggest**
+1. **Different videos together:** 2 Claude works at the same time, the rest waits. Video-wise, not channel-wise, so two videos of one channel work too.
+2. **Films stay one at a time.** Drawing makes this PC very busy.
+3. **Button in the header:** for example "Claude: 1 working, 2 waiting". One click shows every work: which video, what it does now, time left, Stop and Go on. If a work breaks, it tries again one time by itself, then it shows you the reason.
+4. **Copy button everywhere Claude works:** the same one that is beside "Stop" now, also for voices, film, ideas and in the header list. It stays there when the work is finished. You paste it in the terminal and see the full chat.
+
+**The price:** two Claude works use your plan limit about two times as fast. Now 24% of this week is used.
+
+**Time:** about 45 to 60 minutes. I build it in a copy first. I put it into the website only when the bus story is finished, because the website must restart for this.
+
+Should I build these 4 things now, with 2 Claude works at the same time?
+
+## Question 390 (31 December 2026, 11:16)
+
+**User:**
+
+> what you want to tell what we do what cant and what you suggest?
+
+**Claude:**
+
+In easy words:
+
+**What we can do**
+- Claude works on 2 different videos at the same time. Example: Claude repairs the bus story, and at the same time Claude works on the voices of the bride video.
+- One button at the top of the website shows all Claude works: which is running, which waits, which broke.
+- A copy button at every Claude work, so you can see its full chat in the terminal.
+
+**What we can't do**
+- Two Claude works on the **same** video. Both would change the same script and break it. The second one waits.
+- Two films at the same time. This PC is too slow for that.
+
+**What I suggest**
+Build all three things from "What we can do". It takes me about 45 to 60 minutes. Your bus story goes on, I put the new things in only after it is finished.
+
+Should I build it?
+
+## Question 391 (31 December 2026, 11:17)
+
+**User:**
+
+> okay do this 
+> 
+> What we can do
+> 
+> Claude works on 2 different videos at the same time. Example: Claude repairs the bus story, and at the same time Claude works on the voices of the bride video.
+> One button at the top of the website shows all Claude works: which is running, which waits, which broke.
+> A copy button at every Claude work, so you can see its full chat in the terminal.
+
+**Claude:**
+
+**All three are ready and live on your website.** Press F5 once.
+
+1. **Two videos at the same time.** You can start a work in one video, then a work in another video. A third one waits. One video never gets two works, and only one film is made at a time.
+2. **The button "Claude" on top of every page.** It says "Claude is free", or for example "2 working, 1 waiting". Click it, and you see what runs, waits, broke or is finished. There you also choose one or two videos at the same time.
+3. **The copy button at every Claude work,** also when it is finished, and on the page "Voices". Paste the line into a terminal, and you see the whole chat. Voice works from before today have no saved chat.
+
+If a work breaks, Claude tries it one more time by itself. If it breaks again, you see the reason and the button "Go on".
+
+All website tests pass. I tested two works at the same time only with a pretend Claude, so your first two real works are the real test. Two works also use your week limit about twice as fast. It was at 25% at 11:12.
+
+**Your bus story is finished too: 94 points, before 85.** It is now 13.8 minutes long and has no stop sign. Two small mistakes with Tara's father are still open. On its page you can press "Fix this" beside them, or say yes to the script.
+
+Nothing is on GitHub yet.
+
+## Question 392 (31 December 2026, 12:30)
+
+**User:**
+
+> bhola-before-and-fixed.mp4 why this video and like this updated test video not on website bhola-before-and-fixed.mp4?
+
+**Claude:**
+
+**It is on the website, but in a place where nobody would look.** Open [Files, tab "Voice tests"](http://localhost:4401/files?place=voices) and scroll down to `bhola-before-and-fixed.mp4`. The name of that tab is wrong, because all test clips are there, not only voices.
+
+**Why it is not on the page of "भोला का झूठ":**
+
+1. **It is only a test clip.** It is 22 seconds long and shows six repaired shots: left before, right fixed. The film page shows only real films from the folder of that film.
+2. **The new film was made on your home PC.** Finished films do not go to GitHub, because they are too big. So the film page on this office PC still plays the old film from yesterday, 30 December.
+
+The newest full film (1:20) is in the same tab: `bhola-ka-jhooth-new-2.mp4`. It does not have the last six repairs yet.
+
+**My suggestion:**
+
+- Make the full new film on this PC, with all repairs. It takes about 10 minutes and is free. After that, the film page plays the new one. It has no voices yet.
+- Change the tab name to "Test clips", and show the test clips of a film on its own page too.
+
+Should I make the full new film of "भोला का झूठ" now, and also do the change for the test clips?
+
+## Question 393 (31 December 2026, 12:43)
+
+**User:**
+
+> in the  first video in the raaz ka naksha its like  voice generated by the elevan labe now what next from where i can generate the full visual for full script now whataver we have fixed version skill for that on tht fixed code i want to make the full visual and also voice attached so from where i can in website somethig start start button or claude working button in website so claude start on that and visual generate by the engine and ffmeg fout audio on it whatavert voice we generate that perfecrt ? liek that or how we can strt the full from where ?
+
+(The picture shows the tab "Pictures and sound" of the bride video "केस 01: ग़ायब दुल्हन": no pictures yet, 221 recorded voices.)
+
+**Claude:**
+
+**Yes, the button is already on the website.** Open the tab [Story of the bride video](http://localhost:4401/videos/raaz-ka-naksha/case-01-dulhan/story). On top is a card "The script has your yes". Press **"Make the film"**, then "Yes, make it".
+
+**What happens then:**
+
+1. Claude writes all scenes from your script, with the fixed Raaz Ka Naksha skill: the new comic people, the map and the near scenes.
+2. The engine draws the pictures and puts your ElevenLabs voices, music and sounds on them. All 194 lines are ready.
+3. You get a preview with voices on the page of the video. You write notes, and Claude repairs those places.
+4. After your yes, the engine makes the final video.
+
+**But please don't start with the whole film.**
+
+- It is about 15 minutes long. My estimate is about 5 hours, not measured. It also uses your Claude week limit, which is at 27% now.
+- We have never used this button for a real long film.
+- Nobody has seen the new people together with real voices yet.
+- Some places are not drawn yet, for example the hospital. Claude must draw them new.
+
+**Better: first only the first scene, "चालीस सेकंड".** It is about 40 seconds long, with your real voices, and takes about 20 to 30 minutes. If you like it, it stays in the film, and then you press "Make the film" for the rest.
+
+The website has no button for only one scene yet. I can add it in about 10 minutes, and your bus story can go on meanwhile.
+
+Should I add the button "First scene only" beside "Make the film", so you can start it yourself?
+
+## Question 394 (31 December 2026, 12:48)
+
+**User:**
+
+> its okay 5 hour we make it perfect draw all needed short place character and whataver but what we fix ed at my home all thinsg like that no otehr issue will come hear right fixed version code  it will make yes or no ?
+
+**Claude:**
+
+**Yes, it will use the fixed version from your home PC.** I checked it on this PC now:
+
+- The fixed code and the fixed skill are here: the comic people, neck, collars, folded hands and guests.
+- All 35 tests for the people, the near scenes and the voices pass.
+- All 194 voices are ready.
+- Claude on the website may draw everything that is missing: 4 people (नानी, नर्स, समधी जी, ड्राइवर) and about 5 places, for example the bride's room, the back lane and the hospital.
+
+**"No other issue at all": no, I can't promise that.** This button has never made a long film. New people and places can have small mistakes. That is why you get a preview first. You write notes, and Claude repairs those places.
+
+**How to start:** open [the story page](http://localhost:4401/videos/raaz-ka-naksha/case-01-dulhan/story), press "Make the film", then "Yes, make it". Nothing else is running now.
+
+**The 5 hours have two parts (my estimate, not measured):**
+
+1. About 3 hours until the small preview with your voices.
+2. After your yes, about 2 hours 30 minutes for the final video in full size.
+
+Claude also makes 3 Shorts after the long preview, and that takes extra time.
+
+**While it works:**
+
+- Leave the PC on and the website running. If it stops, press "Go on". Finished work stays.
+- Don't pull new code. That can restart the website and stop Claude.
+- You see the progress in the button "Claude" on top.
+- If Claude stops after the first 20 seconds of film and asks you, that is normal. Watch it, then press "Make the film" again.
+
+## Question 395 (31 December 2026, 12:50)
+
+**User:**
+
+> cureent do not start work hear i can start from website right just answer my question
+
+**Claude:**
+
+**Yes, right. You start it yourself from the website.** I have not started the film, and I will not start it here.
+
+When you want it: [story page of the bride video](http://localhost:4401/videos/raaz-ka-naksha/case-01-dulhan/story), "Make the film", then "Yes, make it".
+
+---
+
+# Part 26: 31 December 2026, from 11:27 (office PC, Ubuntu, the second chat of Part 12)
+
+## Question 396 (31 December 2026, 11:27, answered at 12:52)
+
+(Other questions with lower numbers were asked in the first office chat at the same time.)
+
+**User:**
+
+> can you please check this github repo what it have and its voice like elevan lab see and check if we can use this then https://github.com/debpalash/voicestudio check perfect all and tell me we can use this in our and do skill clone and using that give me hear in chat one sample for diffent voice like emtion sad normal angry and all sample and make one html file for this test example
+
+**Claude:**
+
+**Test page is ready: [voicestudio-test.html](../../test-samples/voicestudio-test.html).** Open it in Chrome. You hear normal, sad, angry, happy, whisper, old man and a laugh, with ElevenLabs and Libra beside them.
+
+**Can we use VoiceStudio? Main voice no, one small voice yes.** It is a free app that runs other people's voice models on your PC.
+
+| Voice inside | Feelings | In videos that earn money | Time for one line on this PC |
+|---|---|---|---|
+| OmniVoice (main voice) | copies the feeling from an example clip | **No**, [its makers forbid it](https://huggingface.co/k2-fsa/OmniVoice) | 2 to 5 minutes |
+| Supertonic 3 | almost none | Yes, if the video says "AI voice" | 2 to 8 seconds |
+
+**Is it like ElevenLabs?** I can't hear, I only measured. The words are as clear as ElevenLabs. Happy is clearly different from normal in the numbers. Sad and angry change less. The whisper is not a real whisper. Your ears decide.
+
+**My advice: don't install it.** Libra is already on this PC. It is free, allowed in your videos, and has feelings. Keep ElevenLabs for the important lines.
+
+**About the skill:** I read the skill in this repo. It has no voices, it only controls their app. So I did not add it. Nothing changed in your engine or website, and nothing is pushed.
+
+Listen to "Normal story-teller" from Supertonic 3. Do you like it enough that I should add it as a fourth free voice tool?
+
+# Part 27: 31 December 2026, from 13:14 (office PC, Ubuntu, the chat of Part 25)
+
+## Question 397 (31 December 2026, 13:17)
+
+**User:**
+
+> i want to generate voice so how i can for this story in which button what do and does? explain easy simple
+
+(The picture shows the tab "Voices" of the bus story: no voice yet, ElevenLabs not connected on this PC, and "Claude makes a film" in the header.)
+
+**Claude:**
+
+**First say yes to the script.** Tab "Story", button "Yes, it is good". If the script changes later, the changed lines need new voices.
+
+Then choose **one** of these two ways on the page "Voices":
+
+**Way 1: Libra, free**
+
+1. Under Libra, press **"The whole script"**. Every person gets a fitting voice by itself, and all 210 lines are made.
+2. It takes about 45 minutes. But it starts only after Claude has finished the bride film, because both need the PC. You can press it now, and it waits.
+
+**Way 2: ElevenLabs, best feelings, costs credits**
+
+1. Press **"Connect ElevenLabs"** and sign in once in the browser.
+2. Press **"Use for everybody"** there. Claude looks for a fitting voice for each person. You can change each one under "Who speaks".
+3. Press **"The whole script: about 5,248 credits"**. You see the price again before anything is made. This way does not wait for the film.
+
+**Then, for both ways:**
+
+| Button | What it does |
+|---|---|
+| "Listen in order" | Plays line after line. Press G for good, B for not good |
+| "Use in the film" | Puts the voices into the film. Without this, the film stays silent |
+
+The feelings are already set for every line, so you don't need to do that.
+
+**My suggestion: ElevenLabs, today.** The half price ends today. After that the same script costs about 10,396 credits. You said before that you don't want ElevenLabs on this office PC, so connect it only if that is okay for you now. If not, take Libra.
+
+## Question 398 (31 December 2026, 14:37)
+
+**User:**
+
+> okay look issue while runnignclaude fillig 15 min video unexpectly my pc crashed vs code and close it sutradhat in half way my office pc badly 100% memory use i think and crashed now in website i cant able to that claude session o resume from left in website so what to do where to do how to do resume that
+
+**Claude:**
+
+**Nothing important is lost.** 61% of the film pictures are saved, and the three Shorts have their previews.
+
+**How to go on:**
+
+1. Close programs you don't need (many Chrome tabs, Teams).
+2. Start the website in the normal Ubuntu Terminal, not inside VS Code: stop it in VS Code with Ctrl+C, then run `npm run dev` in `YouT/website`. Then a VS Code crash can't close the website.
+3. Open [the story page of the bride video](http://localhost:4401/videos/raaz-ka-naksha/case-01-dulhan/story) and press F5.
+4. Press the yellow button **"Go on with the film"**. The same Claude chat opens again, and only the missing 91 of 186 shots are drawn. That should take about 10 to 15 minutes. After that Claude still checks the film, and I have no measured time for that part.
+
+**Why it crashed:** it was a mistake in our engine, not your PC. While the camera moved nearer, the engine kept old picture parts and never threw them away. One drawing program grew to 7 GB, and a Short was drawn at the same time. The memory was full, so Linux closed Chrome, VS Code and the website.
+
+**I repaired it:**
+
+- Two drawing programs now need about 1.2 GB together, and the pictures are the same as before.
+- Only one film is drawn at a time. The second one waits.
+- The button "Claude" in the header now also shows stopped works, with "Go on".
+
+The engine tests pass. The whole film has not run with the repair yet.
+
+**One correction:** I told you before that Claude on the website can draw the missing places. That was wrong. Claude Code does not allow it to write into the skill folder. So the film uses only the three old places, and the hospital scene stands in a room of the wedding house.
+
+My suggestion: finish this preview first and watch it. If the hospital looks wrong to you, tell me, and I draw it here.
+
+## Question 399 (31 December 2026, 15:08)
+
+**User:**
+
+> what measn this by ?
+> 
+> The engine tests pass. The whole film has not run with the repair yet.
+> 
+> One correction: I told you before that Claude on the website can draw the missing places. That was wrong. Claude Code does not allow it to write into the skill folder. So the film uses only the three old places, and the hospital scene stands in a room of the wedding house.
+> 
+> My suggestion: finish this preview first and watch it. If the hospital looks wrong to you, tell me, and I draw it here.
+
+**Claude:**
+
+It means three things:
+
+**1. The memory repair is tested, but not on the full film.** I tested it on single shots, and the memory stayed low. The full 15-minute film has not run with it yet. That happens when you press "Go on with the film". I expect no crash, but only that run proves it.
+
+**2. The hospital in the film is not a real hospital.** The story has 5 hospital scenes, but we have no drawing of a hospital yet. I said Claude on the website would draw it by itself. That was my mistake: it is not allowed to add new places. So it used a room of the wedding house, with cold light. The voices and the story are the same. Only the background is not right.
+
+**3. You can decide after you see it.** Finish the film first and watch the hospital scenes. If the room looks okay to you, we change nothing. If it looks wrong, tell me "draw the hospital". I draw it here in this chat. After that the PC must draw all shots of the film again, about 30 minutes.
+
+**What to do now:** press "Go on with the film". It is not running at the moment.
+
+## Question 400 (31 December 2026, 15:10)
+
+**User:**
+
+> issue coem what is this ?
+
+(Pasted terminal text left out: "npm run dev" and "pnpm run dev" in a second terminal both stop with "Found another Vite dev process for this project at http://127.0.0.1:4401/".)
+
+**Claude:**
+
+**Nothing is broken.** The website is already running in your VS Code terminal. The same website can't run two times, so the second start stopped itself.
+
+**To move it to the normal terminal:**
+
+1. Go to VS Code and open the terminal where Sutradhar runs. You see lines there that begin with `[server]` and `[client]`.
+2. Press **Ctrl+C** there. The old website stops.
+3. In the normal terminal, in `YouT/website`, run `npm run dev` again.
+4. The page opens by itself. On the story page of the bride video, press **"Go on with the film"**.
+
+You can't find that terminal in VS Code? Then run this in the normal terminal, and after it step 3:
+
+```
+kill 121007
+```
+
+It stops only the old Sutradhar website. Your other project keeps running.
+
+**Do this before you press "Go on with the film".** The film is not running now, so it is safe. Later, stopping the website would stop the film again.
+
+## Question 401 (31 December 2026, 15:17)
+
+**User:**
+
+> it start from where it left on gon on right ? but it show like from begin time show like that why ?
+
+**Claude:**
+
+**Yes, it went on from where it stopped.** It only looks like a new start.
+
+I checked it now: the 95 saved shots were used again, and only the 91 missing shots were drawn. That took 6 minutes, and the PC did not run out of memory.
+
+**Why it looks like the beginning:** the yellow button makes a new card on the page, so the clock and the list of steps start at 0. But behind it is the same Claude chat. Its first line there says "Session was cut. Look what is finished". The percent number also counts only the missing shots, so it starts at 0% too.
+
+**The full preview is ready:** all 186 shots, 15 minutes, with the voices. You can watch it on the tab [Overview](http://localhost:4401/videos/raaz-ka-naksha/case-01-dulhan). Press F5 if you don't see it.
+
+Claude is still working and checks the film now, so some places can still change. Please keep the website open until the card says it is done.
+
+## Question 402 (31 December 2026, 15:20)
+
+**User:**
+
+> can we set something hear for like this time this work done and close and now it resume like that its so confusing so
+>
+> (a moment later) look this image
+
+(The picture shows the page "Engine" with the yellow card "Claude is working: Make the film", 9 min 24 s, "Show the steps (48)".)
+
+**Claude:**
+
+**Done. The card now shows both parts of the work.** It looks like this on your page now:
+
+> **Claude goes on: Make the film** · part 2
+> Part 2: 10 min 36 s, together 1 h 52 min
+>
+> **Part 1:** 12:51 to 14:33, 1 h 42 min. Then the website was closed.
+> **Part 2:** Since 15:11. It goes on from there, and what was ready stays.
+
+- **All pages show it:** Engine (the page in your picture), Stories, Overview, Story, and the list of the button "Claude" on top.
+- **"Show the steps"** now shows the steps of part 1 and part 2. Before, it showed only the new ones.
+- **When it is finished,** the list says "Done in 2 parts" with the whole time, not two separate works.
+
+Press F5 if you still see the old card. The film work was not disturbed. Claude has checked the preview and repairs three small places now, so the picture can still change.
+
+"Time left: not known yet" is normal. This is the first film that Claude makes on this PC, so the website has no older time to compare with.
+
+## Question 403 (31 December 2026, 17:53)
+
+**User:**
+
+> okay update project context file and push the code all whataver generated and do
+
+**Claude:**
+
+**Done. The context file is updated, and all of today's work is on GitHub.**
+
+**What went up:**
+- **Engine:** the memory repair, so the PC does not crash again while it draws a film.
+- **Website:** the "Claude" button on top, "Go on" for stopped work, the card with parts, and the ready prompts.
+- **Bride film:** its film script, and the scripts of its three Shorts.
+- **Bus story:** the repaired script with your yes, and which voice each person has.
+- **From your other chat:** the VoiceStudio test page.
+
+All tests pass on this PC. I also checked for passwords, keys and emails before the push, and found none.
+
+**Two things are only on this office PC:**
+
+1. **The finished videos.** Git leaves them out because they are big. To watch the bride film at home, copy this file to a USB stick: `YouT/videos/raaz-ka-naksha/case-01-dulhan/renders/case-01-dulhan-wide-preview.mp4` (88 MB).
+2. **The 210 Libra voices of the bus story.** They are ready since 17:41, but still only tries. Open the bus story, page "Voices", and press **"Use in the film"**. Then tell me "push again", and they come to your home PC too.
+
+**The bride film is ready to watch:** 15 minutes, with all voices, and three Shorts. Claude finished it at 16:18. Watch it first, then tell me what you don't like.
+
+**At home:** run `git pull`, then tell Claude: "Read Part 1 of PROJECT-CONTEXT.md and do the list for the home laptop with me." The memory repair was never tried on Windows, so the tests must run there first.

@@ -6,6 +6,7 @@ const more = api.injectEndpoints({ endpoints: b => ({
   desk: b.query<Desk, void>({ query: () => '/stories/desk', providesTags: ['Desk'] }),
   tale: b.query<TalePage, string>({ query: id => `/stories/${id}`, providesTags: ['Tales'] }),
   setModel: b.mutation<Desk, 'opus' | 'sonnet'>({ query: model => ({ url: '/stories/desk', method: 'PATCH', body: { model } }), invalidatesTags: ['Desk'] }),
+  setPlaces: b.mutation<Desk, 1 | 2>({ query: atOnce => ({ url: '/stories/desk', method: 'PATCH', body: { atOnce } }), invalidatesTags: ['Desk'] }),
   newStory: b.mutation<Video, { channel: string; wish: string; own: boolean; kind?: string; title?: string; idea?: string }>({ query: body => ({ url: '/stories', method: 'POST', body }), invalidatesTags: ['Videos', 'Desk', 'Home', 'Channels', 'Ideas'] }),
   /** One of the ten ideas (idea, wish), or an own one instead (own, kind). */
   chooseIdea: b.mutation<Video, { id: string; idea?: string; wish?: string; own?: string; kind?: string }>({ query: ({ id, idea, ...body }) => ({ url: `/stories/${id}/choose`, method: 'POST', body: { id: idea, ...body } }), invalidatesTags: ['Videos', 'Desk', 'Home', 'Ideas', 'Tales'] }),
@@ -24,5 +25,5 @@ const more = api.injectEndpoints({ endpoints: b => ({
   phone: b.query<Phone, void>({ query: () => '/stories/phone', providesTags: ['Settings'] }),
   setPhone: b.mutation<Phone, { on: boolean; password?: string }>({ query: body => ({ url: '/stories/phone', method: 'POST', body }), invalidatesTags: ['Settings'] }),
 }) });
-export const { useDeskQuery, useTaleQuery, useLazyTaleQuery, useSetModelMutation, useNewStoryMutation, useChooseIdeaMutation, useGiveTaskMutation, useStopTaskMutation, useTaskAgainMutation, useDropTaskMutation, useSeenTasksMutation, usePickTitleMutation, useSavePersonMutation, useSaveCurveMutation, useStoryRulesQuery, useChangeRulesMutation, useRunExamMutation, useLearnFromMutation, usePhoneQuery, useSetPhoneMutation } = more;
+export const { useDeskQuery, useTaleQuery, useLazyTaleQuery, useSetModelMutation, useSetPlacesMutation, useNewStoryMutation, useChooseIdeaMutation, useGiveTaskMutation, useStopTaskMutation, useTaskAgainMutation, useDropTaskMutation, useSeenTasksMutation, usePickTitleMutation, useSavePersonMutation, useSaveCurveMutation, useStoryRulesQuery, useChangeRulesMutation, useRunExamMutation, useLearnFromMutation, usePhoneQuery, useSetPhoneMutation } = more;
 export const talesApi = more;

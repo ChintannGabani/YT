@@ -1,56 +1,40 @@
 {
-  "time": "2026-12-30T15:36:44.677Z",
-  "mark": "038564c478c53671",
+  "time": "2026-12-31T07:45:25.376Z",
+  "mark": "bf64109069f17aee",
   "holes": [
     {
-      "part": "sach",
+      "part": "phatak",
       "level": "soft",
-      "text": "The full poster photo appears only after the answer. Bunty's mummy looked at her photos all morning but 'remembers' the second photo only at the end. It feels like a late clue.",
-      "repair": "In raat, let mummy swipe past the second photo for one second, with the poster half seen behind Bunty."
+      "text": "बंटी का झूठा निशान सिर्फ़ तब काम आना था जब झूठ जल्दी खुले। पर उसने कमलपुर का टिकट और पत्थर वाली फ़ोटो मम्मी को पहले ही भेज दी। उसी से 'सब रतनगढ़ में साथ हैं' वाला झूठ टूटता है। दर्शक पूछेगा: ये फ़ोटो भेजी ही क्यों?",
+      "repair": "मास्टर जी की एक लाइन जोड़ें: 'फ़ोटो न आती, तो मम्मी रात को ही फ़ोन घुमा देतीं। इसलिए भेजी, पर ऐसी कि कोई नीमघाट न सोचे।'"
     },
     {
-      "part": "pathar",
+      "part": "phatak",
       "level": "soft",
-      "text": "Papa left this route 20 years ago and never rides buses. Yet he speaks of the 2:15 goods train 'every night' as a fact for today.",
-      "repair": "Add one line: 'Twenty years have passed and that train still has not changed its time.'"
-    },
-    {
-      "part": "subah",
-      "level": "soft",
-      "text": "Papa calls the conductor of a night bus, but we never learn how he has the conductor's number.",
-      "repair": "Show the conductor's number printed on the ticket photo, or say 'Raghu gave me the number'."
-    },
-    {
-      "part": "hook",
-      "level": "soft",
-      "text": "Pihu is never introduced. Viewers will ask who this girl is and why she is with the family.",
-      "repair": "Add one line, e.g. 'Pihu, the master ji's granddaughter.'"
+      "text": "कोहरा इतना है कि बोनट नहीं दिखता, फिर भी जग्गी के पापा की बस फाटक खुलने से सिर्फ़ दस मिनट पहले पहुँच जाती है। थोड़ी भी देर होती तो पूरी योजना टूट जाती। कोई नहीं बताता कि तब तारा क्या करती।",
+      "repair": "मास्टर जी की एक लाइन जोड़ें: 'बस न आती, तो तारा अपनी सीट से उठती ही नहीं। तीसरा हॉर्न सुनकर ही उतरी।'"
     }
   ],
   "simpler": [
     {
-      "answer": "They changed buses at the dhaba",
-      "closed": "The 12:52 selfie shows all four on the bus. The conductor counted 40 heads. Jaggi's papa's bus comes half an hour later."
+      "answer": "तारा और जग्गी ने ढाबे पर ही बस बदल ली",
+      "closed": "ढाबे के बाद वाली सेल्फ़ी देखो, पीहू। चारों अपनी सीटों पर हैं।"
     },
     {
-      "answer": "They sat in different buses from Lalganj",
-      "closed": "The families saw all four get on one bus, and Tara sent a photo of all four tickets."
+      "answer": "तारा सीधे नीमघाट वाली बस में बैठ जाती",
+      "closed": "नीमघाट की बस में बैठती, तो आप रोक लेते।"
     },
     {
-      "answer": "All four are together in Ratangarh and the photos are old",
-      "closed": "Three seats were empty, the stone says Kamalpur 8, the ticket is from that night, and Raghu says he is alone."
+      "answer": "रतनगढ़ पहुँचकर वहाँ से नीमघाट चली जाती",
+      "closed": "और बस रतनगढ़ पहुँची पौने सात बजे। वहाँ से नीमघाट तीन घंटे है।"
     },
     {
-      "answer": "Tara went to Ratangarh and took a bus to Neemghat from there",
-      "closed": "From Ratangarh she would never reach Neemghat by nine. The phatak was the only place where the Neemghat bus stood next to hers."
+      "answer": "बंटी कोहरे में ग़लती से दूसरी बस में चढ़ गया",
+      "closed": "ग़लत बस होती, तो कंडक्टर के पूछते ही उतर जाता।"
     },
     {
-      "answer": "Bunty got on the wrong bus by mistake in the fog",
-      "closed": "He bought a Kamalpur ticket within three minutes, and Kamalpur is in the opposite direction from Neemghat."
-    },
-    {
-      "answer": "Jaggi ran away with Tara",
-      "closed": "The poster shows a 9 o'clock test, and on the 9 o'clock video call Tara is in the driver's seat."
+      "answer": "तारा और जग्गी शादी करने भागे हैं",
+      "closed": "शादी नहीं। वो फ़ोटो दिखाइए, जिसमें बंटी ने सिर झुका लिया था।"
     }
   ],
   "real": "",
@@ -61,25 +45,25 @@
       "ask": "Could a careful viewer find the answer from what was shown before it?",
       "ok": true,
       "part": "",
-      "why": "The closed bridge, the 40-minute phatak, the half-hour gap, the Kamalpur ticket and the horn are all shown before the stop."
+      "why": "बंद पुल, फाटक, पीला टिकट, तीन सुर का हॉर्न और बैग वाली बात सब जवाब से पहले दिखते हैं।"
     },
     {
       "ask": "Is everything possible in the time and at the place that the story gives?",
       "ok": true,
       "part": "",
-      "why": "The times fit: dhaba 12:52, phatak 2:20 to 2:55, ticket 2:58, Ratangarh 6:45, test at 9."
+      "why": "दस बजे, साढ़े दस, पौने तीन, 2:58 और पौने सात के समय आपस में बैठते हैं।"
     },
     {
       "ask": "Does everybody who looks guilty have an honest reason for it, and do we hear that reason?",
       "ok": true,
       "part": "",
-      "why": "Jaggi, maa, Raghu, Bunty and papa all get their honest reasons on screen."
+      "why": "रघु का वादा, माँ का डर, जग्गी का पहरा, जग्गी के पापा का कर्ज़ और पापा की शर्म, सबकी वजह सुनाई देती है।"
     },
     {
       "ask": "Does the answer come without a coincidence and without a new person?",
       "ok": true,
       "part": "",
-      "why": "The plan was made after the bridge news, Jaggi's papa planned it, and no new person solves it."
+      "why": "फाटक का समय और बंद पुल पहले से पता थे, और जवाब में कोई नया आदमी नहीं आता।"
     }
   ]
 }

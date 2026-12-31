@@ -24,7 +24,7 @@ const must = async (...args: string[]) => { const r = await engine(...args); if 
 
 // ------------------------------------------------------------------ Claude: what works, what waits, the limit
 stories.get('/desk', async (_q, r) => r.json(await claude.desk()));
-stories.patch('/desk', async (q, r) => { await claude.setModel(one(q.body.model, ['opus', 'sonnet'], 'The model')); r.json(await claude.desk()); });
+stories.patch('/desk', async (q, r) => { if (q.body.atOnce !== undefined) await claude.setPlaces(Number(one(String(q.body.atOnce), ['1', '2'], 'How many at the same time'))); else await claude.setModel(one(q.body.model, ['opus', 'sonnet'], 'The model')); r.json(await claude.desk()); });
 stories.post('/tasks/:id/stop', async (q, r) => { await claude.stop(q.params.id); r.json({ ok: true }); });
 stories.post('/tasks/:id/again', async (q, r) => r.json(await claude.again(q.params.id)));
 stories.delete('/tasks/:id', async (q, r) => { await claude.remove(q.params.id); r.json({ ok: true }); });

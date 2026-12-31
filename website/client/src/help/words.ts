@@ -27,6 +27,7 @@ export const HELP: Record<HelpId, PageHelp> = {
   ], can: [
     { sort: 'see', icon: 'CalendarDays', name: '“Next seven days”', text: 'What is planned. Click an empty day to plan a video.' },
     { sort: 'see', icon: 'Images', name: '“Newest files”', text: 'The last pictures, videos and sounds. Click to look or listen.' },
+    { sort: 'see', icon: 'Bot', name: '“Claude is free”', text: 'On top of every page. The list shows what Claude does, and what waits, broke or was stopped.', pc: true },
     { sort: 'see', icon: 'HardDrive', name: 'Engine and disk', text: 'Is the engine free, and how much space is left?' },
     { sort: 'see', icon: 'Tv', name: 'Only one channel', text: 'Choose it at the top left. Every page then shows only this one.' },
     { sort: 'change', icon: 'MousePointerClick', name: 'Right click', text: 'On a thread or a file it opens a menu: rename, copy, delete.', pc: true },
@@ -57,7 +58,9 @@ export const HELP: Record<HelpId, PageHelp> = {
     { icon: 'BookOpen', do: 'Read and decide', how: 'Under “Your stories” a yellow mark shows what waits for you. Click on the story.', pic: { row: '500 गवाह, 0 जवाब', sub: '84 points', icon: 'BookOpen', tag: ['Waits for your yes', 'sun'] }, at: '=Your stories' },
   ], can: [
     { sort: 'see', icon: 'ListChecks', name: 'See Claude work', text: 'Every step stands there, and how much time is left. “Stop” keeps what is written.' },
-    { sort: 'see', icon: 'Copy', name: 'The copy icon beside “Stop”', text: 'Copies a command. Paste it into a terminal, and you see the chat up to that moment.', pc: true },
+    { sort: 'see', icon: 'Copy', name: 'The copy icon', text: 'Every work of Claude has it. Paste the line into a terminal, and you see the whole chat.', pc: true },
+    { sort: 'see', icon: 'Layers', name: 'Two videos at once', text: 'Claude works on two videos at the same time. Choose one or two in its list on top.', pc: true },
+    { sort: 'safe', icon: 'History', name: 'A work broke or was stopped?', text: 'Press “Go on”, here or in the list “Claude” on top. What is ready stays.' },
     { sort: 'see', icon: 'Gauge', name: '“Your Claude plan”', text: 'How much is used, of five hours and of the week.' },
     { sort: 'change', icon: 'Bot', name: '“Who writes?”', text: 'Opus is the best one. Sonnet saves your limit.', pc: true },
     { sort: 'see', icon: 'History', name: '“What Claude did”', text: 'Every work, how long it took and what it used.' },
@@ -246,7 +249,7 @@ export const HELP: Record<HelpId, PageHelp> = {
     { icon: 'ListChecks', do: 'Let Claude work', how: 'The list shows what is done, the card on top how much time is left. You can leave the page.', pic: { ticks: [['Story card', true], ['Script', true], ['Reader without notes', false]] }, at: '.tale-steps' },
     { icon: 'Gauge', do: 'Look at the points', how: '100 is the most. “Fix this” beside a weak place lets Claude repair it. A red stop sign must go.', pic: { ring: 84, text: 'of 100 points' }, at: '.decide' },
     { icon: 'BookOpen', do: 'Read the script', how: '“Read it” brings you to the text. Click on a part in the report to jump there.', pic: { line: 'पाँच सौ मेहमान। और एक दुल्हन।', who: 'कथावाचक' }, at: '#texts' },
-    { icon: 'MessageCircle', do: 'Tell Claude what is wrong', how: 'In your own words, any language. It repairs only this and checks again.', pic: { say: 'The middle is boring.', then: 'I repaired two places.' }, at: '#talk' },
+    { icon: 'MessageCircle', do: 'Tell Claude what is wrong', how: 'Click on a ready text like “Fix everything”, or write your own words in any language. Then press “Send”.', pic: { say: 'The middle is boring.', then: 'I repaired two places.' }, at: '#talk' },
     { icon: 'ThumbsUp', do: 'Say yes', how: 'Then you choose the voices in the tab “Voices”. After them, “Make the film” is for Claude.', pic: { b: [['No, change it', 'ThumbsDown'], ['Yes, it is good', 'ThumbsUp', 'sun']] }, at: '.decide .btn.sun | .decide.yes' },
   ], can: [
     { sort: 'see', icon: 'TrendingDown', name: '“Who wants to go on?”', text: 'The curve shows where new readers lose interest.' },
@@ -291,6 +294,7 @@ export const HELP: Record<HelpId, PageHelp> = {
     { sort: 'see', icon: 'Play', name: '“Play the scene”', text: 'Hear one scene alone. “All good” marks the rest of it.' },
     { sort: 'make', icon: 'Users', name: '“Use for everybody”', text: 'All people speak with this tool.' },
     { sort: 'safe', icon: 'Users', name: '“Two people sound the same”', text: 'It warns you when one voice speaks for two people in the same part.' },
+    { sort: 'see', icon: 'Copy', name: 'The copy icon', text: 'Paste the line into a terminal, and you see what Claude did for the voices.', pc: true },
     { sort: 'safe', icon: 'CircleStop', name: '“Stop”', text: 'All lines that are finished stay.' },
   ], tips: ['First say yes to the script. A line that changes later needs a new voice.'], keys: [['Space', 'Play or pause'], ['← →', 'Line before or next'], ['G', 'Good'], ['B', 'Not good'], ['Esc', 'Stop listening']] },
 
