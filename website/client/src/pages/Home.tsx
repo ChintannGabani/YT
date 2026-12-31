@@ -2,10 +2,11 @@
 import { useMemo, useRef, useState } from 'react';
 import { AppWindow, ArrowRight, CalendarPlus, Check, Clapperboard, FileUp, HardDrive, Lightbulb, Play, Sparkles, Zap, PenLine } from 'lucide-react';
 import { Link, useNavigate } from 'react-router';
-import { ACTIONS, type FileInfo, type Need, type Video } from '../../../shared/types.ts';
+import { ACTIONS, draws, type FileInfo, type Need, type Video } from '../../../shared/types.ts';
 import { useAddIdeaMutation, useHomeQuery, useIdeasQuery, useJobsQuery, useNotesQuery, useStatusQuery, useVideosQuery } from '../app/api.ts';
 import { ago, bytes, clock, cx, dayDate, fileOf, greeting, iso, plural, videoUrl } from '../app/lib.ts';
 import { open, set, show, useApp, useSend } from '../app/store.ts';
+import { useDeskQuery } from '../app/tales.ts';
 import { fileItems, showInWindows } from '../media/files.tsx';
 import { SoundRow } from '../media/Wave.tsx';
 import { VideoPlayer } from '../media/VideoPlayer.tsx';
@@ -42,8 +43,8 @@ export function FileTile({ f, onOpen, list }: { f: FileInfo; onOpen: () => void;
   const m = useMenu(() => fileItems(f, list), f.name); return <button type="button" className={cx('tile', f.kind, f.media && f.media.height > f.media.width && 'tall')} title={f.name} onClick={onOpen} onContextMenu={m.onContext}><span className="tile-pic"><FilePicture file={f} w={320} />{f.kind === 'video' ? <><span className="tile-play"><Play size={16} fill="currentColor" /></span>{f.media ? <span className="tile-time num">{clock(f.media.duration)}</span> : null}</> : null}</span><b className="cut">{f.role ? f.role[0].toUpperCase() + f.role.slice(1) : f.place === 'look' ? plain(f.name) : f.name}</b><small className="cut">{f.video ? f.video.split('/')[1] : f.place === 'look' ? 'channel look' : f.place === 'voices' ? 'voice test' : bytes(f.size)}, {ago(f.mtime)}</small>{m.menu}</button>;
 }
 function Space({ free, total, videos, work }: { free: number; total: number; videos: number; work: number }) {
-  const { data: jobs } = useJobsQuery(), job = jobs?.find(j => j.state === 'working'), last = jobs?.find(j => j.state === 'done' && j.action !== 'approve'), low = total > 0 && free < 10e9;
-  return <section className="card pad facts-box"><Link to="/engine" className="fact"><Sparkles size={19} /><span className="grow"><b>{job ? ACTIONS[job.action].name : 'The engine is free'}</b><small className="cut">{job ? `${job.title}${job.percent !== null ? `, ${job.percent}%` : ''}` : last ? `Last: ${ACTIONS[last.action].name.toLowerCase()}, ${ago(last.ended ?? last.made)}` : 'It can make pictures, previews and final videos'}</small></span></Link><Link to="/engine" className="fact"><HardDrive size={19} /><span className="grow"><b className={low ? 'bad-text' : ''}>{bytes(free)} free on this disk</b><small className="cut">Videos use {bytes(videos)}{work > 1e6 ? `, ${bytes(work)} of it are work files` : ''}</small></span></Link></section>;
+  const { data: jobs } = useJobsQuery(), { data: desk } = useDeskQuery(), film = desk?.tasks.find(t => t.state === 'working' && draws(t.kind)), job = jobs?.find(j => j.state === 'working'), last = jobs?.find(j => j.state === 'done' && j.action !== 'approve'), low = total > 0 && free < 10e9;
+  return <section className="card pad facts-box"><Link to="/engine" className="fact"><Sparkles size={19} /><span className="grow"><b>{job ? ACTIONS[job.action].name : film ? 'Claude makes a film' : 'The engine is free'}</b><small className="cut">{job ? `${job.title}${job.percent !== null ? `, ${job.percent}%` : ''}` : film ? film.title : last ? `Last: ${ACTIONS[last.action].name.toLowerCase()}, ${ago(last.ended ?? last.made)}` : 'It can make pictures, previews and final videos'}</small></span></Link><Link to="/engine" className="fact"><HardDrive size={19} /><span className="grow"><b className={low ? 'bad-text' : ''}>{bytes(free)} free on this disk</b><small className="cut">Videos use {bytes(videos)}{work > 1e6 ? `, ${bytes(work)} of it are work files` : ''}</small></span></Link></section>;
 }
 /** The things that are done most, one click away. */
 function DoRow({ channel }: { channel: string }) {

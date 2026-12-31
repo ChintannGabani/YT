@@ -37,10 +37,12 @@ export interface VoiceScript { from: 'film' | 'script' | ''; groups: VoiceGroup[
 const text = (f: string) => { try { return fs.readFileSync(f, 'utf8').replace(/^\ufeff/, ''); } catch { return ''; } };
 const json = <T>(f: string): T | null => { const s = text(f); if (!s) return null; try { return JSON.parse(s) as T; } catch { return null; } };
 const isDir = (d: string) => { try { return fs.statSync(d).isDirectory(); } catch { return false; } };
-/** Writes a second file first, so a crash never leaves half a file. Windows says "busy" for a moment when somebody reads it. */
+/** Windows says "busy" for a moment when another program reads a file. So it is tried again for about two seconds. */
+function patient(work: () => void) { for (let i = 1; ; i++) { try { work(); return; } catch (e) { if (i > 9 || !['EPERM', 'EBUSY', 'EACCES'].includes((e as NodeJS.ErrnoException).code ?? '')) throw e; } Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 40 * i); } }
+/** Writes a second file first, so a crash never leaves half a file. */
 function write(file: string, s: string) {
   fs.mkdirSync(path.dirname(file), { recursive: true }); const tmp = `${file}.${randomBytes(4).toString('hex')}.tmp`; fs.writeFileSync(tmp, s);
-  for (let i = 1; ; i++) { try { fs.renameSync(tmp, file); return; } catch (e) { if (i > 8 || !['EPERM', 'EBUSY', 'EACCES'].includes((e as NodeJS.ErrnoException).code ?? '')) { fs.rmSync(tmp, { force: true }); throw e; } } Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 40 * i); }
+  try { patient(() => fs.renameSync(tmp, file)); } catch (e) { fs.rmSync(tmp, { force: true }); throw e; }
 }
 export const takeId = () => Date.now().toString(36) + randomBytes(3).toString('hex');
 
@@ -241,14 +243,16 @@ export const isNew = (s: VoiceState, key: string) => { const t = s.chosen.get(ke
 
 /** Copies the chosen sounds into voice/recorded, where the film finds them. Sounds of lines that do not exist any more go away; your own files stay. */
 export function putIntoFilm(dir: string, skills: string): { put: number; ready: number; missing: VoiceLine[]; away: number } {
-  const s = voicesOf(dir, skills), kept: Record<string, Kept> = {}, seen = new Set<string>(), missing: VoiceLine[] = []; let put = 0, ready = 0; fs.mkdirSync(recorded(dir), { recursive: true });
+  const s = voicesOf(dir, skills), kept: Record<string, Kept> = {}, seen = new Set<string>(), missing: VoiceLine[] = [], gone: string[] = []; let put = 0, ready = 0; fs.mkdirSync(recorded(dir), { recursive: true });
   for (const l of s.lines) {
     if (seen.has(l.key)) continue; seen.add(l.key); const t = s.chosen.get(l.key), old = s.kept[l.key]; if (!t) { missing.push(l); continue; } ready++; if (t.id.startsWith('file-')) continue; if (!isNew(s, l.key)) { kept[l.key] = old; continue; }
-    const file = l.key + path.extname(t.file).toLowerCase(), tmp = path.join(recorded(dir), `${file}.tmp`); fs.copyFileSync(path.join(dir, t.file), tmp); if (old && old.file !== file) fs.rmSync(path.join(recorded(dir), old.file), { force: true }); fs.renameSync(tmp, path.join(recorded(dir), file)); put++;
+    const file = l.key + path.extname(t.file).toLowerCase(), tmp = path.join(recorded(dir), `${file}.tmp`); fs.copyFileSync(path.join(dir, t.file), tmp); patient(() => fs.renameSync(tmp, path.join(recorded(dir), file))); if (old && old.file !== file) gone.push(old.file); put++;
     kept[l.key] = { file, take: t.id, tool: t.tool, voice: t.voice, name: t.name, feeling: t.feeling, who: l.who, text: l.text, seconds: t.seconds, credits: t.credits, at: t.at };
   }
-  const now = new Set(Object.values(kept).map(k => k.file)); let away = 0; for (const [k, v] of Object.entries(s.kept)) if (!kept[k] && !now.has(v.file) && /^[0-9a-f]{10}/.test(v.file)) { fs.rmSync(path.join(recorded(dir), v.file), { force: true }); away++; }
-  write(chosenFile(dir), JSON.stringify({ _help: 'Written by the page "Voices". Which tool and which voice made each sound in this folder.', lines: kept }, null, 1) + '\n'); return { put, ready, missing, away };
+  const now = new Set(Object.values(kept).map(k => k.file)); let away = 0; for (const [k, v] of Object.entries(s.kept)) if (!kept[k] && !now.has(v.file) && /^[0-9a-f]{10}/.test(v.file)) { gone.push(v.file); away++; }
+  write(chosenFile(dir), JSON.stringify({ _help: 'Written by the page "Voices". Which tool and which voice made each sound in this folder.', lines: kept }, null, 1) + '\n');
+  for (const f of new Set(gone)) if (!now.has(f)) try { patient(() => fs.rmSync(path.join(recorded(dir), f), { force: true })); } catch { /* somebody still reads it. Nothing points to it any more, so it does no harm */ }
+  return { put, ready, missing, away };
 }
 /** For the film: the sound that was chosen for every line of film.json. */
 export function filmSounds(dir: string, skills: string): Map<string, string> { const h = homeOf(dir), kept = readChosen(h.dir), out = new Map<string, string>(); if (!Object.keys(kept).length) return out; for (const [id, key] of filmKeys(dir, skills)) { const k = kept[key], f = k ? path.join(recorded(h.dir), k.file) : ''; if (f && fs.existsSync(f)) out.set(id, f); } return out; }

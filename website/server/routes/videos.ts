@@ -14,7 +14,7 @@ import { changeIdeas, changeNotes, patchMeta, readKit, videoDir, writeKit, type 
 import { addClick, isTale, writeYes } from '../tale.ts';
 import { keepVersion } from '../texts.ts';
 import { Problem, day, exists, freePath, isFolderName, list, locate, move, newId, number, one, readJson, sha, slugify, text, today, walk, writeText } from '../util.ts';
-import { FOLDER_STAGES, LIMITS, UPLOAD_CHECKS, type Kit, type Numbers, type Script, type Timeline, type Video, type VideoPage, type YesStage } from '../../shared/types.ts';
+import { FOLDER_STAGES, LIMITS, UPLOAD_CHECKS, isMute, type Kit, type Numbers, type Script, type Timeline, type Video, type VideoPage, type YesStage } from '../../shared/types.ts';
 
 export const videos = Router();
 const idOf = (p: Record<string, string | string[]>) => `${p.channel}/${p.slug}`;
@@ -53,10 +53,11 @@ videos.patch('/:channel/:slug', async (q, r) => {
   if ('numbers' in p) await diary('numbers', 'Numbers from YouTube saved', id); r.json(now);
 });
 
+const claudeAway = (id: string) => { if (claude.worksOn(id)) throw new Problem('Claude is working on this video. Wait or stop it first.', 409); };
 const noVoices = (id: string) => { if (speaking.reads(id)) throw new Problem('Claude is reading the script of this video for the voices. Wait a moment.', 409); if (speaking.working(id)) throw new Problem('Voices are being made for this video. Wait or stop it on the page "Voices" first.', 409); };
 /** Gives a video a new folder (other name, other channel) and takes everything that belongs to it along. */
 export async function moveVideo(id: string, to: string) {
-  const [, oldSlug] = id.split('/'), [channel, slug] = to.split('/'), v = await need(id), from = videoDir(id), dest = videoDir(to); if (jobs.working()?.video === id) throw new Problem('The engine is working on this video. Wait or stop it first.', 409); if (claude.working()?.video === id) throw new Problem('Claude is working on this video. Wait or stop it first.', 409); noVoices(id);
+  const [, oldSlug] = id.split('/'), [channel, slug] = to.split('/'), v = await need(id), from = videoDir(id), dest = videoDir(to); if (jobs.working()?.video === id) throw new Problem('The engine is working on this video. Wait or stop it first.', 409); claudeAway(id); noVoices(id);
   if (await exists(dest)) throw new Problem('There is already a folder with this name.', 409); await move(from, dest);
   if (slug !== oldSlug) for (const f of v.renders) if (f.name.startsWith(`${oldSlug}-`)) await move(path.join(dest, 'renders', f.name), path.join(dest, 'renders', slug + f.name.slice(oldSlug.length))).catch(() => {});     // the engine looks for <folder name>-wide-final.mp4
   const cover = v.cover?.path; await patchMeta(to, m => ({ ...m, ...(m.cover && cover ? { cover: { ...m.cover, path: m.cover.path.replace(`${id}/`, `${to}/`).replace(`/renders/${oldSlug}-`, `/renders/${slug}-`) } } : {}) }));
@@ -68,13 +69,15 @@ videos.post('/:channel/:slug/move', async (q, r) => {
   const id = idOf(q.params), [c, s] = id.split('/'), channel = q.body.channel ? text(q.body.channel, 64) : c, slug = q.body.slug ? text(q.body.slug, 64) : s; if (!isFolderName(channel)) throw new Problem('Choose a channel.'); if (slug !== s) await mustBeFree(slug);
   const v = channel === c && slug === s ? await need(id) : await moveVideo(id, `${channel}/${slug}`); if (`${channel}/${slug}` !== id) await diary('name', `Folder: ${id} to ${channel}/${slug}`, `${channel}/${slug}`); r.json(v);
 });
+/** A copy is a new video: it has its own conversation with Claude, no yes, no notes and no numbers from YouTube. */
+const NOT_COPIED = /^(cache|build|renders|export|approvals|reports|numbers|voice\/takes)(\/|$)|\.tmp$|^video\.json$|^notes\.jsonl$|^story\/(claude\.json|talk\.jsonl|yes\.json)$|^check\/people\.json$/;
 videos.post('/:channel/:slug/copy', async (q, r) => {
   const id = idOf(q.params), v = await need(id), title = text(q.body.title, 200, 'The title').trim() || `${v.title} (copy)`, slug = await freeSlug(slugify(title)), to = `${v.channel}/${slug}`, dir = videoDir(id);
-  for (const f of await walk(dir, rel => /^(cache|build|renders|export|approvals|reports|voice\/takes)(\/|$)|\.tmp$|^video\.json$|^notes\.jsonl$/.test(rel))) { const dest = path.join(videoDir(to), f.rel); await fs.mkdir(path.dirname(dest), { recursive: true }); await fs.copyFile(path.join(dir, f.rel), dest); }
+  for (const f of await walk(dir, rel => NOT_COPIED.test(rel))) { const dest = path.join(videoDir(to), f.rel); await fs.mkdir(path.dirname(dest), { recursive: true }); await fs.copyFile(path.join(dir, f.rel), dest); }
   await fs.mkdir(videoDir(to), { recursive: true }); await patchMeta(to, () => ({ title, made: new Date().toISOString() })); const n = await scanVideo(to); await diary('new', `Copy of "${v.title}"`, to); r.status(201).json(n);
 });
 videos.delete('/:channel/:slug', async (q, r) => {
-  const id = idOf(q.params), v = await need(id); if (jobs.working()?.video === id) throw new Problem('The engine is working on this video. Stop it first.', 409); noVoices(id);
+  const id = idOf(q.params), v = await need(id); if (jobs.working()?.video === id) throw new Problem('The engine is working on this video. Stop it first.', 409); claudeAway(id); noVoices(id); await claude.forget(id);
   const item = await throwAway('video', id, v.title); await scanVideo(id); await diary('bin', `Moved to the bin: ${v.title}`, id); r.json(item);
 });
 
@@ -126,10 +129,11 @@ videos.post('/:channel/:slug/frame', async (q, r) => {
 // ------------------------------------------------------------------ your yes
 videos.post('/:channel/:slug/yes', async (q, r) => {
   const id = idOf(q.params), v = await need(id), stage = one<YesStage>(q.body.stage, ['story', 'preview', 'final'], 'The step'), dir = videoDir(id);
-  const own = stage === 'story' && (await isTale(id)) && !v.has.script; if (await isTale(id)) await addClick(id, q.body.yes === false ? `took back the yes to the ${stage}` : `said YES to the ${stage}`);
-  if (own) { if (q.body.yes !== false && !v.words) throw new Problem('There is no script to say yes to.', 409); await writeYes(id, q.body.yes !== false); await scanVideo(id); await diary('yes', q.body.yes === false ? 'You took back the yes to the story' : 'You said yes to the story', id); r.json({ job: null }); return; }
+  const tale = await isTale(id), own = stage === 'story' && tale; if (own && q.body.yes !== false && !(await fs.readFile(path.join(dir, 'story', 'script.md'), 'utf8').catch(() => '')).trim()) throw new Problem('There is no script to say yes to.', 409);
+  if (stage === 'preview' && q.body.yes !== false && isMute(v.renders.find(x => x.what === 'preview'))) throw new Problem('This preview has no voice yet, so it cannot have your yes. First the voices, then a preview with voice.', 409);
+  if (tale) await addClick(id, q.body.yes === false ? `took back the yes to the ${stage}` : `said YES to the ${stage}`);
+  if (own) { await writeYes(id, q.body.yes !== false); if (q.body.yes === false) await fs.rm(path.join(dir, 'approvals', 'story.json'), { force: true }); await scanVideo(id); await diary('yes', q.body.yes === false ? 'You took back the yes to the story' : 'You said yes to the story', id); r.json({ job: null }); return; }
   if (q.body.yes === false) {
-    if (stage === 'story') await writeYes(id, false);
     for (const f of await fs.readdir(path.join(dir, 'approvals')).catch(() => [] as string[])) if (stage === 'story' ? f === 'story.json' : f.startsWith(`${stage}-`)) await fs.rm(path.join(dir, 'approvals', f), { force: true });
     await patchMeta(id, m => { const yes = { ...m.yes }; delete yes[stage]; return { ...m, yes: Object.keys(yes).length ? yes : undefined }; }); await scanVideo(id); await diary('yes', `You took back the yes to the ${stage}`, id); r.json({ job: null }); return;
   }

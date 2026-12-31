@@ -8,7 +8,7 @@ import { bringBack, destroy, listBin } from '../bin.ts';
 import * as jobs from '../jobs.ts';
 import { changed } from '../live.ts';
 import { findTool } from '../media.ts';
-import { scanAll, scanIdeas, scanVideo } from '../scan.ts';
+import { scanAll, scanIdeas, scanVideo, stillReading } from '../scan.ts';
 import { changeIdeas, changeNotes, type NoteLine } from '../store.ts';
 import { keepVersion } from '../texts.ts';
 import { Problem, escapeRegex, list, newId, one, text, today, writeText } from '../util.ts';
@@ -20,7 +20,7 @@ export const system = Router();
 const started = new Date().toISOString(), version = (JSON.parse(await fs.readFile(path.join(SITE, 'package.json'), 'utf8')) as { version: string }).version;
 
 system.get('/status', async (q, r) => {
-  const s: Status = { phone: isPhone(q), db: dbReady(), dbText: dbText(), engine: { found: jobs.engineThere(), ffmpeg: !!findTool('ffmpeg'), busy: !!jobs.working(), waiting: dbReady() ? await Jobs.countDocuments({ state: 'waiting' }) : 0 }, settings: await settings(), home: HOME, dbUrl: DB_SHOWN, port: PORT, version, started, node: process.version }; r.json(s);
+  const s: Status = { phone: isPhone(q), db: dbReady(), dbText: dbText(), engine: { found: jobs.engineThere(), ffmpeg: !!findTool('ffmpeg'), busy: !!jobs.working(), waiting: dbReady() ? await Jobs.countDocuments({ state: 'waiting' }) : 0 }, reading: dbReady() && stillReading(), settings: await settings(), home: HOME, dbUrl: DB_SHOWN, port: PORT, version, started, node: process.version }; r.json(s);
 });
 
 // ------------------------------------------------------------------ home
@@ -52,7 +52,7 @@ system.get('/search', async (q, r) => {
 
 // ------------------------------------------------------------------ engine
 system.get('/jobs', async (_q, r) => { const now = jobs.working(), rows = await Jobs.find().sort({ made: -1 }).limit(60).lean(); r.json(rows.map(j => (now?._id === j._id ? now : j))); });
-system.post('/jobs', async (q, r) => { const o = q.body.options ?? {}; if (q.body.action === 'approve') throw new Problem('Use the yes button of the video.'); r.status(201).json(await jobs.add(one(q.body.action, Object.keys(ACTIONS) as Action[], 'The work'), { video: text(q.body.video, 140), channel: text(q.body.channel, 64) }, { ...(o.format ? { format: one(o.format, ['wide', 'short'] as const, 'The shape') } : {}), ...(o.shots ? { shots: list(o.shots, 60, 40, 'Shots') } : {}), ...(o.stage ? { stage: one<YesStage>(o.stage, ['story', 'preview', 'final'], 'The step') } : {}) })); });
+system.post('/jobs', async (q, r) => { const o = q.body.options ?? {}; if (q.body.action === 'approve') throw new Problem('Use the yes button of the video.'); r.status(201).json(await jobs.add(one(q.body.action, Object.keys(ACTIONS) as Action[], 'The work'), { video: text(q.body.video, 140), channel: text(q.body.channel, 64) }, { ...(o.format ? { format: one(o.format, ['wide', 'short'] as const, 'The shape') } : {}), ...(o.shots ? { shots: list(o.shots, 60, 40, 'Shots') } : {}), ...(o.stage ? { stage: one<YesStage>(o.stage, ['story', 'preview', 'final'], 'The step') } : {}), ...(o.draft ? { draft: true } : {}) })); });
 system.post('/jobs/:id/stop', async (q, r) => { await jobs.stop(q.params.id); r.json({ ok: true }); });
 system.post('/jobs/seen', async (_q, r) => { await Jobs.updateMany({ seen: false }, { seen: true }); changed('Jobs', 'Home'); r.json({ ok: true }); });
 system.delete('/jobs/:id', async (q, r) => { await jobs.remove(q.params.id); r.json({ ok: true }); });

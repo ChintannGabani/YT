@@ -14,7 +14,7 @@ const more = api.injectEndpoints({ endpoints: b => ({
   taskAgain: b.mutation<Task, string>({ query: id => ({ url: `/stories/tasks/${id}/again`, method: 'POST' }), invalidatesTags: ['Desk', 'Tales', 'Home'] }),
   dropTask: b.mutation<void, string>({ query: id => ({ url: `/stories/tasks/${id}`, method: 'DELETE' }), invalidatesTags: ['Desk', 'Tales', 'Home'] }),
   seenTasks: b.mutation<void, void>({ query: () => ({ url: '/stories/seen', method: 'POST' }), invalidatesTags: ['Desk', 'Home'] }),
-  pickTitle: b.mutation<void, { id: string; index: number }>({ query: ({ id, index }) => ({ url: `/stories/${id}/title`, method: 'POST', body: { index } }), invalidatesTags: ['Tales'] }),
+  pickTitle: b.mutation<void, { id: string; index: number }>({ query: ({ id, index }) => ({ url: `/stories/${id}/title`, method: 'POST', body: { index } }), invalidatesTags: ['Tales', 'Videos', 'Home'] }),
   savePerson: b.mutation<void, { id: string } & Partial<PersonTest> & { remove?: string }>({ query: ({ id, ...body }) => ({ url: `/stories/${id}/people`, method: 'POST', body }), invalidatesTags: ['Tales'] }),
   saveCurve: b.mutation<void, { id: string; text?: string; test?: { kind: 'title' | 'thumbnail'; tried: { text: string; share: string }[]; note?: string } }>({ query: ({ id, ...body }) => ({ url: `/stories/${id}/numbers`, method: 'POST', body }), invalidatesTags: ['Tales', 'Files'] }),
   storyRules: b.query<{ book: RuleBook; exam: Exam | null }, void>({ query: () => '/stories/rules', providesTags: ['Rules'] }),

@@ -15,7 +15,7 @@ const STOPS: TourStop[] = [
   { title: 'Choose a channel', text: 'Each channel has its own colour. Choose one, and every page shows only that channel. "All channels" shows everything.', at: '.switcher' },
   { title: 'The pages', text: 'Ideas, stories, videos, calendar and files are on top. The engine, your notes and the channels are below. The number shows how many wait there.', at: '.side nav' },
   { title: 'Start here every day', text: 'This list shows which video needs you now. Each line has the button for the next step.', at: '.needs' },
-  { title: 'Make something new', text: 'A story with Claude, a video, an idea, a channel, or files from Windows. You can also drop files on any page.', at: 'header.top .btn.sun' },
+  { title: 'Make something new', text: 'A story with Claude, a video, an idea, a channel, or files from your computer. You can also drop files on any page.', at: 'header.top .btn.sun' },
   { title: 'Find anything', text: 'Press Ctrl K on any page. It finds videos, ideas, files and also words inside a story.', at: '.find' },
   { title: 'The engine', text: 'It draws your videos, puts in the voices and the music, and renders them. Here you see if it is free, or how far it is.', at: 'header.top .pill' },
   { title: 'Every page explains itself', text: 'Press this button on any page. A big window shows step by step what you can do there, with pictures of the real buttons.', at: '.explain-btn' },

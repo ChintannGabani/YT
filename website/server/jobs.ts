@@ -14,10 +14,13 @@ import { ACTIONS, FOLDER_STAGES, type Action, type Job, type Video } from '../sh
 
 let current: { job: Job; child: ChildProcess | null; stopping: boolean } | null = null, closing = false;
 export const working = () => current?.job ?? null;
+/** Claude draws films with the engine too. Two heavy works at once are too much for the memory, so the list waits. claude.ts says when, and wakes the list afterwards. */
+let claudeDraws = () => false; export const waitWhile = (f: () => boolean) => { claudeDraws = f; }, wake = () => { void next().catch(e => console.error('!', e)); };
+const LIGHT: Action[] = ['approve', 'check', 'doctor'];
 export const engineThere = () => fs.existsSync(path.join(ENGINE, 'src', 'cli.ts'));
 
 function argsOf(j: Job): string[] {
-  const slug = j.video.split('/')[1], o = j.options, extra = [...(o.format ? ['--format', o.format] : []), ...(o.shots?.length ? ['--shot', o.shots.join(',')] : [])];
+  const slug = j.video.split('/')[1], o = j.options, extra = [...(o.format ? ['--format', o.format] : []), ...(o.shots?.length ? ['--shot', o.shots.join(',')] : []), ...(o.draft && j.action === 'preview' ? ['--draft'] : [])];
   if (j.action === 'doctor') return ['doctor']; if (j.action === 'samples') return ['samples', j.channel];
   if (j.action === 'approve') { const tag = j.step; return ['approve', slug, o.stage!, ...(tag ? ['--format', tag.startsWith('short') ? 'short' : 'wide', ...(tag.endsWith('-ink') ? ['--drawing', 'ink'] : [])] : [])]; }
   return [j.action, slug, ...extra];
@@ -43,7 +46,7 @@ export async function add(action: Action, target: { video?: string; channel?: st
 
 const plain = (s: string) => s.replace(/\u001b\[[0-9;]*m/g, '').replace(/\s+$/, ''), noise = /ExperimentalWarning|node --trace-warnings/;
 async function next() {
-  if (current || closing) return; const row = await Jobs.findOne({ state: 'waiting' }).sort({ made: 1 }).lean(); if (!row || current) return;
+  if (current || closing) return; const row = await Jobs.findOne({ state: 'waiting', ...(claudeDraws() ? { action: { $in: LIGHT } } : {}) }).sort({ made: 1 }).lean(); if (!row || current || closing || (claudeDraws() && !LIGHT.includes(row.action))) return;
   const job: Job = { ...row, state: 'working', started: new Date().toISOString() }, args = argsOf(job); job.step = 'Starting'; current = { job, child: null, stopping: false }; const me = current;
   await Jobs.updateOne({ _id: job._id }, { state: job.state, started: job.started, step: job.step }); jobNews(job); changed('Jobs');
   let sent = 0, saved = Date.now(), late: NodeJS.Timeout | null = null, lastPercent = false;

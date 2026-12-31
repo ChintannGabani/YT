@@ -9,10 +9,10 @@ import { Channels, Ideas, Tasks, Videos, diary, recall, remember } from '../db.t
 import { changed } from '../live.ts';
 import { phoneState, setPhone } from '../phone.ts';
 import { scanChannel, scanIdeas, scanVideo } from '../scan.ts';
-import { alone, changeIdeas, patchMeta, videoDir } from '../store.ts';
+import { alone, changeIdeas, patchMeta, readKit, videoDir, writeKit } from '../store.ts';
 import { patchClaude, talePage, writeIdea } from '../tale.ts';
 import { Problem, isFolderName, newId, number, one, readJson, slugify, text, today, writeJson, writeText } from '../util.ts';
-import { KINDS, TASKS, type Exam, type PersonTest, type RuleBook, type StoryRule, type TaleIdea, type TalePage } from '../../shared/types.ts';
+import { KINDS, TASKS, type Exam, type Kit, type PersonTest, type RuleBook, type StoryRule, type TaleIdea, type TalePage } from '../../shared/types.ts';
 import { freeSlug, moveVideo, need } from './videos.ts';
 
 export const stories = Router();
@@ -66,7 +66,9 @@ stories.post('/:channel/:slug/choose', async (q, r) => {
 stories.post('/:channel/:slug/task', async (q, r) => { const id = idOf(q.params); await need(id); r.status(201).json(await claude.add(one(q.body.kind, (Object.keys(TASKS) as (keyof typeof TASKS)[]).filter(k => k !== 'lesson'), 'The work'), id, text(q.body.text, 8000, 'Your text'))); });
 stories.post('/:channel/:slug/title', async (q, r) => {
   const id = idOf(q.params), f = path.join(videoDir(id), 'story', 'titles.json'), n = number(q.body.index, 'The title', 50); await need(id); const t = await alone(f, async () => { const j = await readJson<{ titles: { text: string }[]; chosen: number }>(f); if (!j?.titles?.[n ?? -1]) throw new Problem('This title does not exist.', 404); j.chosen = n!; await writeJson(f, j); return j.titles[n!].text; });
-  const rep = path.join(videoDir(id), 'check', 'report.json'), j = await readJson<{ title: string; titles: { chosen: boolean }[] }>(rep).catch(() => null); if (j?.titles) { j.title = t; j.titles.forEach((x, i) => { x.chosen = i === n; }); await writeJson(rep, j); } await claude.click(id, `chose the title "${t}"`); r.json({ ok: true });
+  const rep = path.join(videoDir(id), 'check', 'report.json'), j = await readJson<{ title: string; titles: { chosen: boolean }[] }>(rep).catch(() => null); if (j?.titles) { j.title = t; j.titles.forEach((x, i) => { x.chosen = i === n; }); await writeJson(rep, j); }
+  // the video and its upload texts get this title too
+  await patchMeta(id, m => ({ ...m, title: t })); const kit = await readKit(id); if (kit?.saved) await writeKit(id, { ...(kit as Kit), title: t, titles: [t, ...(kit.titles ?? []).filter(x => x !== t)] }); await scanVideo(id); await claude.click(id, `chose the title "${t}"`); r.json({ ok: true });
 });
 stories.post('/:channel/:slug/people', async (q, r) => {
   const id = idOf(q.params), f = path.join(videoDir(id), 'check', 'people.json'), b = q.body as Record<string, unknown>; await need(id); await alone(f, async () => { const all = (await readJson<PersonTest[]>(f)) ?? []; if (b.remove) { await writeJson(f, all.filter(x => x.id !== b.remove)); return; } const name = text(b.name, 60, 'The name').trim(); if (!name) throw new Problem('Who was it? A first name is enough.'); await writeJson(f, [...all, { id: newId(), name, date: today(), want: text(b.want, 600), guess: text(b.guess, 600), dull: text(b.dull, 600), unclear: text(b.unclear, 600), goOn: one(b.goOn, ['yes', 'maybe', 'no'], 'The answer') }].slice(-30)); });

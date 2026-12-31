@@ -19,7 +19,7 @@ export const yesMark = async (id: string) => textMark(`${await textOf(id, 'story
 export interface YesFile { time: string; mark: string }
 export const readYes = async (id: string) => { const y = await get<YesFile>(id, 'story', 'yes.json'); return y ? { at: y.time, state: y.mark === (await yesMark(id)) ? 'yes' as const : 'changed' as const } : null; };
 export async function writeYes(id: string, yes: boolean) { if (yes) await writeJson(at(id, 'story', 'yes.json'), { time: new Date().toISOString(), mark: await yesMark(id) }); else await fs.rm(at(id, 'story', 'yes.json'), { force: true }); }
-export const isTale = async (id: string) => (await exists(at(id, 'story', 'script.md'))) || (await exists(at(id, 'story', 'idea.json'))) || (await exists(at(id, 'story', 'ideas.json'))) || (await exists(at(id, 'story', 'card.json'))) || (await exists(at(id, 'story', 'claude.json')));
+export const isTale = async (id: string) => (await exists(at(id, 'story', 'script.md'))) || (await exists(at(id, 'story', 'idea.json'))) || (await exists(at(id, 'story', 'ideas.json'))) || (await exists(at(id, 'story', 'card.json')));
 
 /** story/idea.json: whose idea it is, and which kind of story (engine/src/tale/format.ts, IdeaNote). Without a text the idea is not decided yet. */
 export interface IdeaFile { from: 'you' | 'claude'; genre: string; text: string; made: string }

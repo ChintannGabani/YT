@@ -106,7 +106,7 @@ async function readVideo(id: string): Promise<VideoRow | null> {
     else if (own) { at = own.at; state = own.hash === (s === 'story' ? storyHash(story) : String((s === 'final' ? final : preview)?.mtime ?? '')) ? 'yes' : 'changed'; }
     yes[s] = { state, at };
   }
-  const tale = await taleInfo(id), agreed = tale ? await readYes(id) : null; if (tale && !shown.some(f => f.rel === 'approvals/story.json')) yes.story = agreed ?? { state: 'no', at: null };      // the story engine keeps the yes next to the script
+  const tale = await taleInfo(id), agreed = tale ? await readYes(id) : null; if (tale) yes.story = agreed ?? { state: 'no', at: null };      // the story engine keeps the yes next to the script
 
   const title = meta.title || film?.title || heading || slug.replace(/-/g, ' '), kit = makeKit(await readKit(id), film, title), parts = kitParts(kit), uploaded = !!meta.youtube || !!meta.published;
   const stills = rows.filter(r => /\/renders\/stills/.test(r.path)), look = rows.find(r => /\/renders\/look/.test(r.path)), auto: Video['stage'] = uploaded ? 'uploaded' : final ? 'ready' : film && (stills.length || renders.length) ? 'film' : 'story';
@@ -153,12 +153,15 @@ export async function scanPlace(p: Place) {
   if (await saveFiles({ place: p.id }, found.filter(f => p.allow(f.rel)).map(f => fileRow(p.id, f.rel, f)), p.dir)) changed('Files');
 }
 
+let readOnce = false;
+/** Right after the start videos can still be missing in the lists. */
+export const stillReading = () => !readOnce;
 export async function scanAll() {
   await fsp.mkdir(VIDEOS, { recursive: true }); const channels = await folders(VIDEOS), boxes: string[] = []; for (const s of await folders(SKILLS)) if (await exists(boxFile(s))) boxes.push(s);
   const ids = [...new Set([...channels, ...boxes])], videos = (await Promise.all(channels.map(async c => (await folders(path.join(VIDEOS, c))).map(v => `${c}/${v}`)))).flat();
   for (const c of await Channels.find().select('_id').lean()) if (!ids.includes(c._id)) await scanChannel(c._id);
   for (const v of await Videos.find().select('_id').lean()) if (!videos.includes(v._id)) await scanVideo(v._id);
-  for (const c of ids) await scanChannel(c); await scanIdeas(''); for (const v of videos) await scanVideo(v); for (const p of PLACES) if (p.id !== 'videos') await scanPlace(p);
+  for (const c of ids) await scanChannel(c); await scanIdeas(''); for (const v of videos) await scanVideo(v); for (const p of PLACES) if (p.id !== 'videos') await scanPlace(p); readOnce = true;
 }
 
 /** Makes the pictures of all videos in quiet moments, so the pages are complete at once. */

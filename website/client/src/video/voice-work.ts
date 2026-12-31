@@ -1,5 +1,5 @@
 // What a click on the page "Voices" does. Work that costs credits always shows its price first.
-import type { Color, VoiceLineRow, VoicePage, VoicePerson, VoiceTool, VoiceTry } from '../../../shared/types.ts';
+import { creditsFor, type Color, type VoiceLineRow, type VoicePage, type VoicePerson, type VoiceTool, type VoiceTry } from '../../../shared/types.ts';
 import { dateWords, plural, videoUrl } from '../app/lib.ts';
 import { play, store, tune } from '../app/store.ts';
 import { voicesApi, type NewVoice } from '../app/voices.ts';
@@ -13,6 +13,12 @@ export const toolName = (t: VoiceTry['tool']) => (t === 'own' ? 'Own recording' 
 export const credits = (n: number) => plural(n, 'credit');
 /** "half price until 31 Dec", as long as the offer runs. */
 export const offerWords = () => { const a = tools()?.account; return a && a.part < 1 && a.until ? `${a.part === 0.5 ? 'half price' : `${Math.round(a.part * 100)}% of the price`} until ${dateWords(a.until)}` : ''; };
+/** Says beside every price of ElevenLabs if the discount is in it: "The 50% discount is already in this price." */
+export const discountWords = () => { const a = tools()?.account; return !a ? '' : a.part < 1 ? `The ${Math.round((1 - a.part) * 100)}% discount is already in this price.` : 'This is the full price, without a discount.'; };
+/** What these lines cost without the discount, counted line by line like the real price. */
+export function fullPrice(page: VoicePage, lines: VoiceLineRow[], tool: VoiceTool): number {
+  const a = tools()?.account; if (!a) return 0; const full = { part: 1, units: Object.fromEntries(Object.entries(a.units).map(([k, u]) => [k, u / a.part])) }; return lines.reduce((n, l) => n + creditsFor(l.letters, personOf(page, l.who)?.voices[tool], full), 0);
+}
 const names = (l: string[]) => (l.length > 4 ? `${l.slice(0, 4).join(', ')} and ${l.length - 4} more` : l.join(', '));
 export const chosenTry = (l: VoiceLineRow) => l.tries.find(t => t.id === l.chosen);
 export const personOf = (page: VoicePage, who: string): VoicePerson | undefined => page.people.find(p => p.who === who);
@@ -39,7 +45,7 @@ export async function makeLines(page: VoicePage, keys: string[], tool: VoiceTool
   const t = tools()?.tools[tool], what = { id: page.video, keys, tool, ...(o.voice ? { voice: o.voice } : {}), again: !!o.again }; let price = o.price; if (!t || !keys.length) return false; if (!t.ready) { complain(new Error(`${t.name} cannot be used now. ${t.why}`)); return false; }
   if (t.paid && price === undefined) {
     const p = await run(send(e.makeVoices.initiate({ ...what, dry: true }))); if (!p) return false; if (!p.lines) { say(p.noVoice.length ? `Choose a voice in ${t.name} first for ${names(p.noVoice)}` : 'All these lines are there already'); return false; }
-    const ok = await sure({ title: `Make ${plural(p.lines, 'line')} with ${t.name}?`, text: `This costs about ${credits(p.price)}${offerWords() ? ` (${offerWords()})` : ''}.${p.left !== null ? ` You have ${credits(p.left)}.` : ''}${p.noVoice.length ? ` ${names(p.noVoice)} must get a voice first and ${p.noVoice.length > 1 ? 'are' : 'is'} left out.` : ''}${page.yes ? '' : ' Your yes to the script is still missing: a line that changes later must be paid again.'}`, button: `Make them for ${credits(p.price)}` }); if (!ok) return false; price = p.price;
+    const ok = await sure({ title: `Make ${plural(p.lines, 'line')} with ${t.name}?`, text: `This costs about ${credits(p.price)}. ${discountWords()}${p.left !== null ? ` You have ${credits(p.left)}.` : ''}${p.noVoice.length ? ` ${names(p.noVoice)} must get a voice first and ${p.noVoice.length > 1 ? 'are' : 'is'} left out.` : ''}${page.yes ? '' : ' Your yes to the script is still missing: a line that changes later must be paid again.'}`, button: `Make them for ${credits(p.price)}` }); if (!ok) return false; price = p.price;
   }
   const r = await run(send(e.makeVoices.initiate({ ...what, ...(price !== undefined ? { price } : {}) }))); if (!r) return false;
   if (keys.length > 1 || !r.lines) say(r.lines ? `${plural(r.lines, 'line')} on the list of ${t.name}${r.noVoice.length ? `. No voice yet: ${names(r.noVoice)}` : ''}` : r.noVoice.length ? `Choose a voice in ${t.name} first for ${names(r.noVoice)}` : 'All these lines are there already'); return r.lines > 0;

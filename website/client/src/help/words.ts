@@ -171,7 +171,7 @@ export const HELP: Record<HelpId, PageHelp> = {
     { sort: 'see', icon: 'Columns3', name: '“Board”', text: 'Opens Videos with only this channel.' },
     { sort: 'see', icon: 'ExternalLink', name: '“YouTube”', text: 'Opens the real channel, when its link is saved.' },
     { sort: 'safe', icon: 'Moon', name: '“Let this channel rest”', text: 'Hides it on Home until you switch it back.' },
-    { sort: 'see', icon: 'FolderOpen', name: 'Its real folder', text: '“Show the folder in Windows” opens it on your computer.' },
+    { sort: 'see', icon: 'FolderOpen', name: 'Its real folder', text: '“Show in the file manager” opens it on your computer.' },
     { sort: 'safe', icon: 'Trash2', name: '“Delete the channel”', text: 'It goes to the bin with all its videos and can come back.' },
   ], tips: ['No own look yet? Tell Claude: make a skill for this channel.'] },
 
@@ -214,7 +214,7 @@ export const HELP: Record<HelpId, PageHelp> = {
   // ------------------------------------------------------------------ one video
   'v-overview': { name: 'Overview', icon: 'MonitorPlay', tone: 'violet', line: 'Watch the video, write down what is wrong, and say yes when it is good.', next: 'v-story', steps: [
     { icon: 'Play', do: 'Watch it', how: 'Press play or the space key. The mouse on the thread shows small pictures.', pic: { draw: 'play' }, at: '.watch-main' },
-    { icon: 'MessageSquarePlus', do: 'Something wrong? Write a note', how: 'Press N at this second and write it in any language. Claude reads it before the next version.', pic: { row: 'The chair is too dark here', time: '0:16' }, at: '.note-new | .note-form' },
+    { icon: 'MessageSquarePlus', do: 'Something wrong? Write a note', how: 'Press N at this second, in any language. Then “Let Claude repair it” sends your open notes.', pic: { row: 'The chair is too dark here', time: '0:16' }, at: '.note-new | .note-form' },
     { icon: 'ThumbsUp', do: 'All good? Say yes', how: 'Then the next work can begin. You can take your yes back.', pic: { b: [['Yes, it is good', 'ThumbsUp', 'sun']] }, at: '.watch-main footer' },
     { icon: 'ArrowRight', do: 'Do the next step', how: 'This card always says what comes next. Its yellow button starts it.', pic: { row: 'Make the final video', sub: 'The preview has your yes.', icon: 'ArrowRight' }, at: '.next' },
   ], can: [
@@ -244,10 +244,10 @@ export const HELP: Record<HelpId, PageHelp> = {
   'v-story': { name: 'Story', icon: 'PenLine', tone: 'violet', line: 'From an idea to a script with your yes. Claude writes, new readers test, you decide.', next: 'v-voices', steps: [
     { icon: 'Lightbulb', do: 'Choose an idea', how: 'Claude shows the best three of ten. “Take this one”, or write your own below.', pic: { row: 'और कुर्सी… ख़ाली।', sub: 'Mystery', icon: 'Lightbulb', b: 'Take this one' }, at: '.tale-ideas' },
     { icon: 'ListChecks', do: 'Let Claude work', how: 'The list shows what is done, the card on top how much time is left. You can leave the page.', pic: { ticks: [['Story card', true], ['Script', true], ['Reader without notes', false]] }, at: '.tale-steps' },
-    { icon: 'Gauge', do: 'Look at the points', how: '100 is the most. A red stop sign must be repaired before you can say yes.', pic: { ring: 84, text: 'of 100 points' }, at: '.decide' },
+    { icon: 'Gauge', do: 'Look at the points', how: '100 is the most. “Fix this” beside a weak place lets Claude repair it. A red stop sign must go.', pic: { ring: 84, text: 'of 100 points' }, at: '.decide' },
     { icon: 'BookOpen', do: 'Read the script', how: '“Read it” brings you to the text. Click on a part in the report to jump there.', pic: { line: 'पाँच सौ मेहमान। और एक दुल्हन।', who: 'कथावाचक' }, at: '#texts' },
     { icon: 'MessageCircle', do: 'Tell Claude what is wrong', how: 'In your own words, any language. It repairs only this and checks again.', pic: { say: 'The middle is boring.', then: 'I repaired two places.' }, at: '#talk' },
-    { icon: 'ThumbsUp', do: 'Say yes', how: 'After this the voices and the film can begin. You can take it back.', pic: { b: [['No, change it', 'ThumbsDown'], ['Yes, it is good', 'ThumbsUp', 'sun']] }, at: '.decide .btn.sun | .decide.yes' },
+    { icon: 'ThumbsUp', do: 'Say yes', how: 'Then you choose the voices in the tab “Voices”. After them, “Make the film” is for Claude.', pic: { b: [['No, change it', 'ThumbsDown'], ['Yes, it is good', 'ThumbsUp', 'sun']] }, at: '.decide .btn.sun | .decide.yes' },
   ], can: [
     { sort: 'see', icon: 'TrendingDown', name: '“Who wants to go on?”', text: 'The curve shows where new readers lose interest.' },
     { sort: 'see', icon: 'Users', name: 'What the readers said', text: 'Open the line “Show the whole report” to read it.' },
@@ -277,8 +277,8 @@ export const HELP: Record<HelpId, PageHelp> = {
 
   'v-voices': { name: 'Voices', icon: 'AudioLines', tone: 'violet', line: 'Give every person a voice, listen to every line, and put the good ones into the film.', next: 'v-pictures', steps: [
     { icon: 'Drama', do: 'Set the feelings', how: 'Claude reads the script and gives every line its feeling: sad, angry, a whisper.', pic: { b: [['Let Claude set the feelings', 'Sparkles', 'sun']] }, at: '=Feelings' },
-    { icon: 'Users', do: '“Choose the voices”', how: 'One person, one tool, one voice. Listen to some and take the best one.', pic: { draw: 'people' }, at: '=Who speaks' },
-    { icon: 'AudioLines', do: 'Make the lines', how: 'Libra and Maya 2 are free. ElevenLabs shows you the price in credits first.', pic: { chips: [['Libra', 'good'], ['Maya 2', 'good'], ['ElevenLabs', 'sun']] }, at: '.v-tools' },
+    { icon: 'Users', do: '“Choose the voices”', how: 'One person, one voice. For ElevenLabs Claude puts its best three on top, you listen and decide.', pic: { draw: 'people' }, at: '=Who speaks' },
+    { icon: 'AudioLines', do: 'Make the lines', how: 'Libra and Maya 2 are free. ElevenLabs shows the price first, and if the 50% discount is in it.', pic: { chips: [['Libra', 'good'], ['Maya 2', 'good'], ['ElevenLabs', 'sun']] }, at: '.v-tools' },
     { icon: 'Headphones', do: '“Listen in order”', how: 'It plays line after line. You only press a key for each one.', pic: { keys: [['G', 'good'], ['B', 'not good']] }, at: '=Listen in order' },
     { icon: 'RotateCcw', do: 'Repair the bad ones', how: 'Make a line again. Or repair a hard word once, and it is right in every video.', pic: { line: 'पाँच सौ मेहमान।', off: 'मेहमान' }, at: '=Hard words' },
     { icon: 'Clapperboard', do: '“Use in the film”', how: 'When you like the lines. Better ones can come later.', pic: { b: [['Use in the film', 'Clapperboard', 'sun']] }, at: '=Use in the film' },
@@ -290,6 +290,7 @@ export const HELP: Record<HelpId, PageHelp> = {
     { sort: 'see', icon: 'ListFilter', name: 'Small lists', text: 'Only what you still have to hear, what is not good, or what has no voice.' },
     { sort: 'see', icon: 'Play', name: '“Play the scene”', text: 'Hear one scene alone. “All good” marks the rest of it.' },
     { sort: 'make', icon: 'Users', name: '“Use for everybody”', text: 'All people speak with this tool.' },
+    { sort: 'safe', icon: 'Users', name: '“Two people sound the same”', text: 'It warns you when one voice speaks for two people in the same part.' },
     { sort: 'safe', icon: 'CircleStop', name: '“Stop”', text: 'All lines that are finished stay.' },
   ], tips: ['First say yes to the script. A line that changes later needs a new voice.'], keys: [['Space', 'Play or pause'], ['← →', 'Line before or next'], ['G', 'Good'], ['B', 'Not good'], ['Esc', 'Stop listening']] },
 
@@ -325,7 +326,7 @@ export const HELP: Record<HelpId, PageHelp> = {
     { icon: 'HardDrive', do: '“Clean up”', how: 'Deletes the work files of the engine and frees space. It can make them again.', pic: { bar: 38, text: 'Work files' }, at: '=Clean up' },
   ], can: [
     { sort: 'see', icon: 'FolderTree', name: '“Folders”', text: 'The same files, as they lie in the folders.' },
-    { sort: 'see', icon: 'AppWindow', name: '“Show in Windows”', text: 'Opens the real folder on your computer.' },
+    { sort: 'see', icon: 'AppWindow', name: '“Show in the file manager”', text: 'Opens the real folder on your computer.' },
     { sort: 'see', icon: 'Layers', name: 'Groups', text: 'Videos, story, pictures, sound, upload and reports.' },
     { sort: 'see', icon: 'HardDrive', name: 'Space', text: 'The line on top shows how much this video needs.' },
   ], tips: ['A deleted file goes to the bin and can come back.'] },

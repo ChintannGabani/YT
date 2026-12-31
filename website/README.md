@@ -55,8 +55,8 @@ The tab "Voices" of a video. Three tools, side by side: **Libra** and **Maya 2**
 
 - **Free tools** must be on this computer once: tell Claude "install Libra and Maya 2" ([OFFICE-SETUP.md](../engine/docs/OFFICE-SETUP.md)). Only one of them is in the memory at a time, and it waits while the engine makes pictures.
 - **ElevenLabs works through Claude Code, without an API key.** Press "Connect ElevenLabs" and sign in once in the browser tab that opens. Every computer needs this once. After that a click starts the local `claude` program, only for voices, and Claude makes exactly the lines that you ordered: one order for each line, the first line alone, then eight at a time. The sounds appear next to Libra and Maya 2. Sometimes ElevenLabs sends two sounds for one line: both are kept, the price counts once.
-- **The website watches every step of Claude.** Before a line is started, `server/eleven-claude.ts` checks the words, the voice, the model, the number of tries, and that the line was not started before. Everything else is refused. For a new voice Claude asks ElevenLabs for the price first, which is free. If a line costs more than the page showed, nothing is made and the page shows the new price. If the price cannot be read, only one line is made and the list stops, so you can look on elevenlabs.io what it cost.
-- **Voices:** write a wish ("warm grandmother") and Claude finds Hindi voices in ElevenLabs. Finding and hearing the examples is free. A voice ID from elevenlabs.io can be pasted too.
+- **The website watches every step of Claude.** Before a line is started, `server/eleven-claude.ts` checks the words, the voice, the model, the number of tries, and that the line was not started before. Everything else is refused. For a new voice Claude asks ElevenLabs for the price first, which is free. If a line costs more than the page showed, nothing is made and the page shows the new price. Beside the price the page says if the 50% discount is already in it, and what the same lines cost without it. If the price cannot be read, only one line is made and the list stops, so you can look on elevenlabs.io what it cost.
+- **Voices:** write a wish ("warm grandmother") and Claude finds Hindi voices in ElevenLabs. Finding and hearing the examples is free. Claude then compares the descriptions with the person and the story and puts its best three on top, with the reason (`server/best-voices.ts`; "Which one fits best?" does it for voices that are there already). It cannot hear them, so your ear decides. A voice ID from elevenlabs.io can be pasted too.
 - **Stop** ends the list. Only the lines that are paid already are finished. If the whole list stops for one reason (no credits, limit of the Claude plan, new sign-in), the reason stands in the bar at the bottom.
 - **An API key is only an extra,** for example when the Claude limit is used up: "Use an API key instead" on the page (rights: Text to Speech, Voices, User; full price). It is saved in `website/.env`, which Git ignores, and is never shown again. Give the key a credit limit on elevenlabs.io.
 - Nothing that costs credits starts by itself: not after a restart, not twice after a double click, and not when the price changed.
@@ -69,7 +69,7 @@ Settings, "On your phone": choose a password, switch it on, open the shown addre
 
 ## Where things are saved
 
-The folders are the truth. MongoDB is a fast list of them, so everything can also be changed in Windows or by Claude, and the page shows it.
+The folders are the truth. MongoDB is a fast list of them, so everything can also be changed in the file manager or by Claude, and the page shows it.
 
 | What | Where |
 |---|---|
@@ -99,7 +99,10 @@ If the database is deleted, the page reads the folders again. Only the last row 
 - It answers only on this computer. Other computers and other websites cannot use it, except your phone when you switch it on.
 - YouTube numbers are not connected yet. Write views, clicks and the loss curve by hand in the tab "Numbers"; the story engine uses them for the next story.
 - Nothing is uploaded to YouTube by itself. You copy the texts and add the link after the upload.
-- The engine does one work at a time. "Stop" ends only what the website started.
+- The engine does one work at a time. "Stop" ends only what the website started. While Claude makes or repairs a film, previews, final videos and free voices wait for it (and Claude waits for them). Checks and your yes do not wait.
+- "Fix this" beside a weak place of the report lets Claude repair one place or all of them. "Let Claude repair it" under the notes of a preview sends the open notes; after the new preview they get a tick.
+- A preview without voices is silent, so it gets no yes. The page asks before it makes one. A work of Claude that draws may take up to 14 hours, every other one up to 3.
+- A copy of a video starts new: no yes, no notes, no numbers and its own conversation with Claude.
 - Delete always means "to the bin".
 
 ## For the one who changes the code

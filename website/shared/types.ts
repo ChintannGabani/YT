@@ -66,6 +66,10 @@ export type Age = 'child' | 'young' | 'adult' | 'old' | '';
 export interface VoicePick { id: string; name: string; rate?: number }
 export interface VoiceInfo { id: string; name: string; sex: Sex; age: Age; about: string; rate?: number }
 export interface ElevenVoice extends VoiceInfo { rate: number; mine: boolean; owner: string; sample: boolean; hindi: boolean }
+/** Was this voice made to tell a whole story? That is right for the narrator. Everybody else should sound like a person who talks. */
+export const tellsStories = (v: Pick<VoiceInfo, 'name' | 'about'>) => /narrat|stor(y|ies)|documentar|audio ?book|mytholog|voice ?over|कथा|कहानी/i.test(`${v.name} ${v.about}`);
+/** The place of a voice in the list of one person: 0 fits best. A storyteller for the narrator, a talking voice for the others, then the age. For old people and children the age counts most, because such voices are rare. */
+export const voiceFit = (p: { who: string; age: Age }, v: VoiceInfo): number => { const ages: Age[] = ['child', 'young', 'adult', 'old'], rare = p.age === 'old' || p.age === 'child'; return (tellsStories(v) === (p.who === 'कथावाचक') ? 0 : 3) + (p.age && v.age ? Math.abs(ages.indexOf(p.age) - ages.indexOf(v.age)) * (rare ? 4 : 2) : rare ? 4 : 1); };
 /** How the website reaches ElevenLabs. "claude": Claude Code makes the lines with your sign-in, without a key. "key": the website makes them itself with an API key. */
 export const ELEVEN_WAYS = ['claude', 'key'] as const;
 export type ElevenWay = (typeof ELEVEN_WAYS)[number];
@@ -90,7 +94,9 @@ export interface VoiceLineRow {
   busy: Partial<Record<VoiceTool, 'waiting' | 'working'>>; failed: Partial<Record<VoiceTool, string>>;
   /** Voices that are being made for this line now. */ asked: string[]; /** What ElevenLabs counts, and what it costs with the voice of this person. */ letters: number; price: number;
 }
-export interface VoicePerson { who: string; lines: number; letters: number; sex: Sex; age: Age; feeling: string; use: VoiceTool | null; voices: Partial<Record<VoiceTool, VoicePick>>; made: Record<VoiceTool, number>; ready: number }
+/** One of up to three voices of ElevenLabs that Claude named for a person, from the descriptions. "why" is its reason. */
+export interface BestVoice { id: string; why: string }
+export interface VoicePerson { who: string; lines: number; letters: number; sex: Sex; age: Age; feeling: string; use: VoiceTool | null; voices: Partial<Record<VoiceTool, VoicePick>>; made: Record<VoiceTool, number>; ready: number; /** The best voice first. Empty as long as Claude was not asked. */ best: BestVoice[] }
 /** A word that a tool could not say so that the computer understands it, in at least two tries. */
 export interface HardWord { word: string; tool: VoiceTool; lines: string[]; tries: number }
 /** A word that you repaired, or found right. "where": it counts in every video, in this channel, or only in this video. "lines": so many lines of this video have it. */
@@ -100,6 +106,12 @@ export interface VoicePage {
   /** "claude": so many of the paid lines are made by Claude Code, and "step" is what it does now. "stopped": why the last list ended before its last line. */ work: { free: number; paid: number; claude: number; step: string; stopped: string; tools: VoiceTool[]; seconds: number | null; holds: string; /** Lines that are made again by themselves, and new sounds that the computer still listens to. */ again: number; hears: number }; film: { ready: number; news: number; missing: number }; spent: number;
   /** "missing": so many lines have no feeling yet. "reading": Claude reads the script right now. */ feelings: { missing: number; reading: boolean }; words: { hard: HardWord[]; saved: SavedWord[] };
 }
+/** The parts of the script where these two people both speak. There one voice for both is a real mistake: nobody hears who speaks. */
+export const meet = (p: Pick<VoicePage, 'groups' | 'lines'>, a: string, b: string): string[] => p.groups.filter(g => { const who = new Set(g.keys.map(k => p.lines[k]?.who)); return who.has(a) && who.has(b); }).map(g => g.name);
+/** Who has this voice already? In a free tool only people who really speak with it count, because everybody gets a first voice there by itself. */
+export const ownersOf = (people: VoicePerson[], tool: VoiceTool, voice: string, not: string): VoicePerson[] => people.filter(p => p.who !== not && p.voices[tool]?.id === voice && (tool === 'elevenlabs' || p.use === tool));
+/** Two people who speak with the same voice now and meet in the script. "b" is the one with fewer lines. */
+export const twins = (p: Pick<VoicePage, 'groups' | 'lines' | 'people'>): { a: VoicePerson; b: VoicePerson; voice: string; parts: string[] }[] => p.people.flatMap((x, i) => p.people.slice(i + 1).flatMap(y => { const v = x.use && x.use === y.use ? x.voices[x.use] : undefined; if (!v || y.voices[y.use!]?.id !== v.id) return []; const parts = meet(p, x.who, y.who), [a, b] = x.lines >= y.lines ? [x, y] : [y, x]; return parts.length ? [{ a, b, voice: v.name, parts }] : []; }));
 /** What a click would make, before anything is made. */
 export interface VoicePlan { lines: number; price: number; left: number | null; noVoice: string[]; seconds: number | null }
 
@@ -134,7 +146,7 @@ export const ACTIONS = {
 } as const;
 export type Action = keyof typeof ACTIONS;
 export type JobState = 'waiting' | 'working' | 'done' | 'failed' | 'stopped';
-export interface Job { _id: string; action: Action; video: string; channel: string; title: string; options: { format?: Format; shots?: string[]; stage?: YesStage }; state: JobState; percent: number | null; step: string; left: string; log: string[]; made: string; started: string | null; ended: string | null; usual: number | null; seen: boolean }
+export interface Job { _id: string; action: Action; video: string; channel: string; title: string; options: { format?: Format; shots?: string[]; stage?: YesStage; /** A silent preview, before the voices. */ draft?: boolean }; state: JobState; percent: number | null; step: string; left: string; log: string[]; made: string; started: string | null; ended: string | null; usual: number | null; seen: boolean }
 
 // ------------------------------------------------------------------ the story engine and Claude
 /** The short story of a story, for lists and the next step. */
@@ -178,10 +190,15 @@ export const TASKS = {
   change: { name: 'Change the story', about: 'Claude changes only what you say and checks it again.' },
   ask: { name: 'Answer a question', about: '' },
   go: { name: 'Go on', about: 'Claude goes on where it stopped.' },
-  film: { name: 'Make the film', about: 'Pictures, voice and a preview, after your yes to the script.' },
+  film: { name: 'Make the film', about: 'Pictures and a preview, after your yes to the script. You choose the voices.' },
+  notes: { name: 'Repair by your notes', about: 'Claude repairs the film at the places of your notes and makes a new preview.' },
   lesson: { name: 'Learn from a video', about: 'Claude reads the text of a teacher video and finds three lessons.' },
 } as const;
 export type TaskKind = keyof typeof TASKS;
+/** Works of Claude that draw with the engine. They take hours and much memory, so the engine and the voices wait for them, and they wait for the engine. */
+export const draws = (k?: TaskKind) => k === 'film' || k === 'notes';
+/** A preview that was made before the voices. The engine takes no yes for it, because the voices change the length of every picture. */
+export const isMute = (r?: Pick<Render, 'what' | 'quality'> | null) => r?.what === 'preview' && !!r.quality?.checks.some(c => c.name === 'real voice' && !c.ok);
 export type TaskState = 'waiting' | 'working' | 'paused' | 'done' | 'failed' | 'stopped';
 /** How much of the plan of Claude is used, in percent. The times are seconds since 1970. */
 export interface Limit { five: number | null; fiveEnds: number | null; week: number | null; weekEnds: number | null; status: string }
@@ -200,7 +217,7 @@ export interface Home { needs: Need[]; latest: FileInfo[]; activity: Activity[];
 /** toured: the short tour was seen or closed once. */
 export interface Settings { name: string; tagline: string; you: string; toured: boolean }
 /** phone: this page is open on a phone, where only looking, yes and no, notes and messages to Claude are allowed. */
-export interface Status { phone: boolean; db: boolean; dbText: string; engine: { found: boolean; ffmpeg: boolean; busy: boolean; waiting: number }; settings: Settings; home: string; dbUrl: string; port: number; version: string; started: string; node: string }
+export interface Status { phone: boolean; db: boolean; dbText: string; engine: { found: boolean; ffmpeg: boolean; busy: boolean; waiting: number }; /** The folders are being read for the first time after the start, so videos can still be missing. */ reading: boolean; settings: Settings; home: string; dbUrl: string; port: number; version: string; started: string; node: string }
 export interface Found { kind: 'video' | 'idea' | 'note' | 'file' | 'channel'; id: string; title: string; text: string; channel: string; to: string; place?: string; path?: string; file?: Kind; mtime?: number }
 
 /** What YouTube accepts. */

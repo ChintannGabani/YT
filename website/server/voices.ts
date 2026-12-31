@@ -9,6 +9,7 @@ import path from 'node:path';
 import readline from 'node:readline';
 import { askFeelings, countFeelings, putFeelings } from '../../engine/src/feelings.ts';
 import * as T from '../../engine/src/takes.ts';
+import { bestOf, chooseBest } from './best-voices.ts';
 import { throwAway } from './bin.ts';
 import * as claude from './claude.ts';
 import { CLAUDE, ENGINE, SKILLS, SPEAKER, VIDEOS, elevenKey } from './config.ts';
@@ -21,7 +22,7 @@ import { probe } from './media.ts';
 import { ears, scanVideo } from './scan.ts';
 import { alone, videoDir } from './store.ts';
 import { Problem, move, slash, wait } from './util.ts';
-import { VOICE_TOOLS, creditsFor, unitFor, type Age, type BinItem, type ElevenAccount, type ElevenWay, type Sex, type VoiceLineRow, type VoicePage, type VoicePerson, type VoicePick, type VoicePlan, type VoiceTool, type VoiceTools, type VoiceTry } from '../shared/types.ts';
+import { VOICE_TOOLS, creditsFor, draws, unitFor, type Age, type BinItem, type ElevenAccount, type ElevenWay, type Sex, type VoiceLineRow, type VoicePage, type VoicePerson, type VoicePick, type VoicePlan, type VoiceTool, type VoiceTools, type VoiceTry } from '../shared/types.ts';
 
 const free: Work[] = [], paid: Work[] = [], failed = new Map<string, string>(), halted = new Map<string, string>(), PAID_AT_ONCE = 2;
 interface Work { video: string; key: string; who: string; tool: VoiceTool; voice: VoicePick; feeling: string; style: string; text: string; said: string; seed: number; price: number; /** Credits for one letter. */ unit: number; /** Who makes a paid line: Claude Code, or the website with a key. */ way: ElevenWay | null; now: boolean; again: boolean; /** It is being made, and a paid one is paid from here on. */ on: boolean; since: number; /** Made again by itself: the first try of this row. */ first?: string; /** No more tries after this one: you pressed Stop. */ last?: boolean }
@@ -65,7 +66,7 @@ export async function voicePage(id: string): Promise<VoicePage> {
     if (lines[l.key]) continue; const p = s.book.people[l.who], c = s.book.lines[l.key], say = T.sayIt(set, 'elevenlabs', l, p, c, fixes), chosen = s.chosen.get(l.key), all = by.get(l.key) ?? [], busy: VoiceLineRow['busy'] = {}, bad: VoiceLineRow['failed'] = {};
     for (const w of [...free, ...paid]) if (w.video === id && w.key === l.key && busy[w.tool] !== 'working') busy[w.tool] = w.on ? 'working' : 'waiting'; for (const t of VOICE_TOOLS) { const f = failed.get(nameOf({ video: id, key: l.key, tool: t })); if (f) bad[t] = f; }
     lines[l.key] = { key: l.key, who: l.who, text: l.text, id: l.id ?? '', feeling: say.feeling, ownFeeling: !!c?.feeling, flat: T.noFeeling(set, l, c), old: oldOf(set, l, chosen, p, c, fixes), say: c?.say ?? '', tries: all.map(t => tryRow(id, l, t, right)), chosen: chosen?.id ?? null, only: !!c?.only, mark: chosen && c?.ok === chosen.id ? 'ok' : chosen && c?.bad === chosen.id ? 'bad' : '', inFilm: !!chosen && !T.isNew(s, l.key), busy, failed: bad, asked: [...free, ...paid].filter(w => w.video === id && w.key === l.key).map(w => w.voice.id), letters: T.priceOf(say.said), price: creditsFor(T.priceOf(say.said), p?.voices?.elevenlabs, account) };
-    let r = people.get(l.who); if (!r) people.set(l.who, (r = { who: l.who, lines: 0, letters: 0, ...T.aboutPerson(set, l.who, box, p), feeling: p?.feeling ?? 'normal', use: p?.use ?? null, voices: p?.voices ?? {}, made: { libra: 0, maya: 0, elevenlabs: 0 }, ready: 0 }));
+    let r = people.get(l.who); if (!r) people.set(l.who, (r = { who: l.who, lines: 0, letters: 0, ...T.aboutPerson(set, l.who, box, p), feeling: p?.feeling ?? 'normal', use: p?.use ?? null, voices: p?.voices ?? {}, made: { libra: 0, maya: 0, elevenlabs: 0 }, ready: 0, best: bestOf(id, l.who) }));
     r.lines++; r.letters += [...l.text].length; if (chosen) r.ready++; for (const t of VOICE_TOOLS) { const mine = r.voices[t]?.id; if (mine && all.some(x => x.tool === t && x.voice === mine && !T.broken(x))) r.made[t]++; } counted.add(l.key);
   }
   const keys = [...counted], mine = free.filter(w => w.video === id), now = mine.find(w => w.on), left = secondsFor(mine);
@@ -88,8 +89,14 @@ export async function setPerson(id: string, who: string, p: Wish) {
 function oneVoice(lines: T.VoiceLine[], b: T.Book, who: string) { for (const l of lines) if (l.who === who && b.lines[l.key]?.pick && !b.lines[l.key].only) delete b.lines[l.key].pick; }
 /** The voices of ElevenLabs: with a key from their server, else the ones that Claude found. */
 export const elevenList = async (q: Parameters<typeof elevenVoices>[0]): ReturnType<typeof elevenVoices> => (elevenKey() && (await elevenAccount()).ok ? elevenVoices(q) : { voices: eleven.foundVoices(q), more: false });
-/** Claude looks for voices in ElevenLabs that fit: for one person, or for everybody who has none yet. */
-export async function findVoices(id: string, who: string, wish: string) { const { people } = await voicePage(id), some = who ? people.filter(p => p.who === who) : people.filter(p => !p.voices.elevenlabs); return eleven.find(some.length ? some : people, wish); }
+/** Claude looks for voices in ElevenLabs that fit: for one person, or for everybody who has none yet. Then it names the best three. */
+export async function findVoices(id: string, who: string, wish: string) { const { people, lines } = await voicePage(id), some = who ? people.filter(p => p.who === who) : people.filter(p => !p.voices.elevenlabs), r = await eleven.find((some.length ? some : people).map(p => ({ who: p.who, sex: p.sex, age: p.age, lines: Object.values(lines).filter(l => l.who === p.who).slice(0, who ? 5 : 2).map(l => l.text) })), wish); if (r.found) await bestVoices(id, who, wish).catch(() => 0); return r; }
+let comparing = false;
+/** Claude compares the voices that were found already with this person (or with everybody who has none yet) and names the best three. Gives back for how many people something fits. */
+export async function bestVoices(id: string, who: string, wish = ''): Promise<number> {
+  const { people, lines } = await voicePage(id), some = who ? people.filter(p => p.who === who) : people.filter(p => !p.voices.elevenlabs), voices = eleven.foundVoices({ search: '', sex: '', age: '' }); if (who && !some.length) throw new Problem('This person is not in the script any more.', 404); if (!voices.some(v => v.hindi)) throw new Problem('Let Claude find voices first.', 409); if (comparing) throw new Problem('Claude is comparing voices already. One moment.', 409);
+  comparing = true; try { return await chooseBest(id, videoDir(id), some, people, Object.values(lines), voices, settings().tools.elevenlabs.claude?.finder ?? 'sonnet', wish); } catch (e) { throw e instanceof Problem ? e : new Problem((e as Error).message, 502); } finally { comparing = false; changed('Voices'); }
+}
 /** Who has no voice in this tool yet gets one that fits. With "all" everybody speaks with this tool from now on, else only who had no tool at all. Gives back the people for whom nothing fits. */
 export async function castAll(id: string, tool: VoiceTool, all: boolean): Promise<string[]> {
   if (tool === 'elevenlabs') await mustWork(tool); const page = await voicePage(id), voices = tool === 'elevenlabs' ? (await elevenList({ where: 'mine', search: '', sex: '', age: '', page: 0 })).voices.filter(v => v.hindi) : settings().tools[tool].voices, need = page.people.filter(p => !p.voices[tool]), got = T.suggest(need, voices), without = need.filter(p => !got[p.who]).map(p => p.who);
@@ -183,7 +190,7 @@ class Helper {
 }
 let speaker: Helper | null = null, checker: Helper | null = null, speaking = false, checking = false, holds = '', checksOff = '', rest: NodeJS.Timeout | null = null, restCheck: NodeJS.Timeout | null = null;
 /** Making pictures needs all the power of this computer, so long lists of voices wait. One single line that you clicked goes on. */
-const engineWorks = () => !!jobs.working() || claude.working()?.kind === 'film';
+const engineWorks = () => !!jobs.working() || draws(claude.working()?.kind);
 const later = () => { if (rest) clearTimeout(rest); rest = setTimeout(() => { if (!speaking) { speaker?.end(); speaker = null; } }, 240_000); rest.unref(); };
 let crashes = 0;
 async function runFree() {

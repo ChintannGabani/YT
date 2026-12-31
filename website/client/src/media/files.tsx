@@ -8,7 +8,7 @@ import type { Item } from '../ui/menu.tsx';
 import type { FileInfo, Kit, Video } from '../../../shared/types.ts';
 
 const send = store.dispatch, e = api.endpoints;
-export const showInWindows = (path: string, place = 'videos') => run(send(e.showFile.initiate({ place, path })), 'Opened in Windows');
+export const showInWindows = (path: string, place = 'videos') => run(send(e.showFile.initiate({ place, path })), 'Opened in the file manager');
 /** Moves files to the bin at once; the message has an "Undo". */
 export async function binFiles(files: FileInfo[]) {
   const r = await run(send(e.dropFiles.initiate(files.map(f => f.path)))); if (!r) return false; for (const f of files) send(gone(f._id)); say(files.length === 1 ? `"${files[0].name}" is in the bin` : `${files.length} files are in the bin`, r.length === 1 ? { undo: r[0]._id } : { to: '/bin', toText: 'Open the bin' }); return true;
@@ -22,7 +22,7 @@ export function fileItems(f: FileInfo, list: FileInfo[] = [f], more: { video?: V
   const mine = f.place === 'videos', inVideo = mine && !!f.video, video = more.video ?? (inVideo ? api.endpoints.videos.select()(store.getState()).data?.find(v => v._id === f.video) : undefined), work = f.work;
   return [
     ...(more.look ? [] : [{ name: 'Open', icon: <Eye size={17} />, do: () => { send(show({ list, at: Math.max(0, list.findIndex(x => x._id === f._id)) })); } }]),
-    { name: 'Show in Windows folder', icon: <AppWindow size={17} />, do: () => void showInWindows(f.path, f.place) }, { name: 'Save a copy', icon: <Download size={17} />, do: () => { const a = document.createElement('a'); a.href = mediaUrl(f.place, f.path, f.mtime, true); a.download = f.name; a.click(); } }, { name: 'Copy the name', icon: <Clipboard size={17} />, do: () => { void copyText(f.name).then(() => say('Name copied')); } },
+    { name: 'Show in the file manager', icon: <AppWindow size={17} />, do: () => void showInWindows(f.path, f.place) }, { name: 'Save a copy', icon: <Download size={17} />, do: () => { const a = document.createElement('a'); a.href = mediaUrl(f.place, f.path, f.mtime, true); a.download = f.name; a.click(); } }, { name: 'Copy the name', icon: <Clipboard size={17} />, do: () => { void copyText(f.name).then(() => say('Name copied')); } },
     ...(video && !work && f.kind === 'image' ? [{ line: true }, { name: 'Use as YouTube thumbnail', icon: <Image size={17} />, do: () => void useAsThumbnail(video, f.path) }] : []),
     ...(video && !work && (f.kind === 'image' || f.kind === 'video') ? [...(f.kind === 'video' ? [{ line: true }] : []), { name: 'Use as cover on this website', icon: <BookImage size={17} />, do: () => void run(send(e.editVideo.initiate({ id: video._id, change: { cover: { path: f.path, t: f.kind === 'video' ? Math.round((f.media?.duration ?? 5) * 0.35) : null } } })), 'Cover changed') }] : []),
     ...(inVideo && !work ? [{ line: true }, { name: 'Rename', icon: <Pencil size={17} />, do: () => void renameFile(f) }, { name: 'Move or copy to…', icon: <FolderInput size={17} />, do: () => { send(open({ name: 'move', paths: [f.path] })); } }, { name: 'Delete', icon: <Trash2 size={17} />, bad: true, do: () => void binFiles([f]) }] : []),

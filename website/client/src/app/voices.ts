@@ -15,7 +15,9 @@ const more = api.injectEndpoints({ endpoints: b => ({
   saveKey: b.mutation<ElevenAccount, string>({ query: key => ({ url: '/voices/key', method: 'POST', body: { key } }), invalidatesTags: ['VoiceTools', 'Voices'] }),
   /** ElevenLabs through Claude Code: connect, stop the sign-in, disconnect, look again, or choose the way. */
   eleven: b.mutation<ElevenAccount, 'connect' | 'cancel' | 'disconnect' | 'look' | { way: ElevenWay }>({ query: w => (typeof w === 'string' ? { url: `/voices/eleven/${w}`, method: 'POST' } : { url: '/voices/eleven/way', method: 'POST', body: w }), invalidatesTags: ['VoiceTools', 'Voices'] }),
-  findVoices: b.mutation<{ found: number; note: string }, { id: string; who: string; wish: string }>({ query: ({ id, ...body }) => ({ url: at(id, 'find'), method: 'POST', body }), invalidatesTags: ['VoiceTools'] }),
+  findVoices: b.mutation<{ found: number; note: string }, { id: string; who: string; wish: string }>({ query: ({ id, ...body }) => ({ url: at(id, 'find'), method: 'POST', body }), invalidatesTags: ['VoiceTools', 'Voices'] }),
+  /** Claude compares the found voices with one person and names the best three. */
+  bestVoices: b.mutation<{ people: number }, { id: string; who: string }>({ query: ({ id, ...body }) => ({ url: at(id, 'best'), method: 'POST', body }), invalidatesTags: ['Voices'] }),
   setPerson: b.mutation<object, { id: string; who: string; use?: VoiceTool; voice?: NewVoice & { tool: VoiceTool }; sex?: Sex; age?: Age; feeling?: string }>({ query: ({ id, ...body }) => ({ url: at(id, 'person'), method: 'PATCH', body }), invalidatesTags: ['Voices', 'VoiceTools'] }),
   castAll: b.mutation<{ without: string[] }, { id: string; tool: VoiceTool; all: boolean }>({ query: ({ id, ...body }) => ({ url: at(id, 'cast'), method: 'POST', body }), invalidatesTags: ['Voices'] }),
   setLine: b.mutation<object, { id: string; key: string; feeling?: string | null; say?: string; pick?: string; how?: 'line' | 'person' }>({ query: ({ id, key, ...body }) => ({ url: at(id, `lines/${key}`), method: 'PATCH', body }), invalidatesTags: ['Voices'] }),
@@ -32,7 +34,7 @@ const more = api.injectEndpoints({ endpoints: b => ({
   voicesIntoFilm: b.mutation<{ put: number; ready: number; missing: number }, string>({ query: id => ({ url: at(id, 'use'), method: 'POST' }), invalidatesTags: ['Voices', 'Videos', 'Home', 'Files'] }),
   dropTry: b.mutation<BinItem, { id: string; key: string; take: string }>({ query: ({ id, key, take }) => ({ url: at(id, `lines/${key}/${take}`), method: 'DELETE' }), invalidatesTags: ['Voices', 'Bin'] }),
 }) });
-export const { useVoiceToolsQuery, useVoicesQuery, useVoiceLibraryQuery, useSaveKeyMutation, useElevenMutation, useFindVoicesMutation, useSetPersonMutation, useStopVoicesMutation, useVoicesIntoFilmMutation, useSaveWordMutation } = more;
+export const { useVoiceToolsQuery, useVoicesQuery, useVoiceLibraryQuery, useSaveKeyMutation, useElevenMutation, useFindVoicesMutation, useBestVoicesMutation, useSetPersonMutation, useStopVoicesMutation, useVoicesIntoFilmMutation, useSaveWordMutation } = more;
 export const voicesApi = more;
 /** Your own recording of one line. */
 export async function sendOwn(id: string, key: string, file: File) { const r = await fetch(`/api${at(id, `lines/${key}/own`)}?${new URLSearchParams({ name: file.name })}`, { method: 'POST', headers: { 'x-sutradhar': '1', 'content-type': 'application/octet-stream' }, body: file }); if (!r.ok) throw new Error(((await r.json().catch(() => ({}))) as { error?: string }).error ?? 'The recording could not be saved.'); }
