@@ -225,13 +225,15 @@ export const HELP: Record<HelpId, PageHelp> = {
   ], can: [
     { sort: 'see', icon: 'AudioLines', name: '“Spoken lines”', text: 'The second tab beside the video. Click on a line to hear it.' },
     { sort: 'change', icon: 'Camera', name: 'Thumbnail', text: 'Stop at a strong picture and press “Use this picture as thumbnail”.' },
+    { sort: 'see', icon: 'History', name: '“Versions”', text: 'Every new video gets the next number. Click on an older one: it starts at the same moment.' },
+    { sort: 'safe', icon: 'Undo2', name: '“Go back to version”', text: 'The film, the script and the video of then come back. The newer versions stay too.', pc: true },
     { sort: 'see', icon: 'CircleCheck', name: 'The green mark', text: 'The engine tests every video. Click on it to see how.' },
     { sort: 'change', icon: 'BookMarked', name: '“Remember it for every video”', text: 'This tick in a note makes it a rule.' },
     { sort: 'make', icon: 'Zap', name: '“Engine work”', text: 'Check, pictures, preview, final video: one click for each.', pc: true },
     { sort: 'change', icon: 'CalendarDays', name: '“Plan”', text: 'The day when it comes out, and a memo for yourself.', pc: true },
     { sort: 'change', icon: 'Milestone', name: 'The five steps', text: 'The thread at the top right. Click on a step to move the video.' },
     { sort: 'change', icon: 'Pencil', name: 'The title', text: 'Click on it to change it. The three dots have everything else.' },
-  ], tips: ['Watch the final video once from start to end, with headphones, before you say yes.'], keys: [['Space', 'Play or pause'], ['← →', '5 seconds back or on'], [', .', 'One picture back or on'], ['N', 'Note'], ['F', 'Full screen']] },
+  ], tips: ['Watch the final video once from start to end, with headphones, before you say yes.', 'The mark “Tells the old story”: the script was told new after this video. After your yes Claude makes the new film.'], keys: [['Space', 'Play or pause'], ['← →', '5 seconds back or on'], [', .', 'One picture back or on'], ['N', 'Note'], ['F', 'Full screen']] },
 
   'v-start': { name: 'Overview', icon: 'MonitorPlay', tone: 'violet', line: 'This video has no film yet. Here you see what comes next.', next: 'v-story', steps: [
     { icon: 'ArrowRight', do: 'Look at the first card', how: 'It says where the video stands. The yellow button does the next step.', pic: { row: 'Read the script and say yes', sub: '84 points', icon: 'ArrowRight' }, at: '.next' },

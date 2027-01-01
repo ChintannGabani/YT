@@ -87,7 +87,7 @@ The folders are the truth. MongoDB is a fast list of them, so everything can als
 | The story: script, Shorts, titles, card, old versions | `videos/<channel>/<video>/story/` |
 | What the checks said | `videos/<channel>/<video>/check/` |
 | Who speaks with which voice, your choices | `voice/voices.json` in the video |
-| Every try of a voice (not on GitHub), the chosen ones | `voice/takes/`, `voice/recorded/` |
+| Every try of a voice, the chosen ones (both not on GitHub) | `voice/takes/`, `voice/recorded/` |
 | The voice tools, their voices and feelings | `engine/settings/voice-tools.json` |
 | Hard words for every video | `engine/settings/pronunciation.json` |
 | Session number and chat of the website with Claude (not on GitHub) | `story/claude.json`, `story/talk.jsonl` |

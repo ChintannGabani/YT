@@ -5,6 +5,7 @@ import { TAU, clamp, css, hex, lerp, mixc, noise1, rnd, rng, shade, smooth } fro
 import { INK, curve, dab, fogTile, glowAt, oval, part, poly, sheet, type P2, type Sheet, type V3 } from './kit.ts';
 import { JOINTS, type Side } from './moves.ts';
 import { drawComic } from './comic/index.ts';
+import { mirrored } from './comic/mirror.ts';
 import { drawPerson, type Doing, type Drawn } from './people.ts';
 import type { Look, Pen } from './pen.ts';
 import type { PaintPlace, Painting, Tone } from './place.ts';
@@ -287,9 +288,10 @@ export class Stage {
       p = this.sheet(name);
     if (y0 >= this.H) return;
     const b = this.blank('layer-ground'),
-      n = 34,
+      n = 120, // few stripes give steps at the edge of a carpet
       line = (d: number) => clamp((d - from + 0.02) / 1.1) * (p.c.height - 2),
       at = (y: number) => (y - v.horizon) / (v.eye * v.k);
+    b.g.imageSmoothingQuality = 'medium';
     for (let i = 0; i < n; i++) {
       const a = lerp(y0, y1, i / n),
         e = lerp(y0, y1, (i + 1) / n),
@@ -367,16 +369,27 @@ export class Stage {
     return [(v.W / 2) * (1 - k) + (old.x - v.x) * v.k * depth, v.horizon - old.horizon * k, k];
   }
 
+  /** Where the cord of the receiver begins that this person holds. Only after the person is drawn. */
+  cordOf(a: Actor): P2 | null {
+    const f = this.figures.get(a.id);
+    if (!f?.drawn?.cord) return null;
+    const [mx, my, k] = this.moved(f.v, depthOf(a.z));
+    return [f.drawn.cord[0] * k + mx, f.drawn.cord[1] * k + my];
+  }
+
   /** Short shadows under the feet and long ones away from the lamp. */
-  private footShadows(g: Ctx, from: number) {
-    const l = this.main(),
+  private footShadows(to: Ctx, from: number) {
+    // all shadows go on one sheet of half the size, which is blurred once: a blur for each foot took half the time of a picture
+    const soft = this.blank('shadows', this.W / 2, this.H / 2),
+      g = soft.g,
+      l = this.main(),
       v = this.v,
       on = (x: number, z: number): P2 => {
         const d = depthOf(z);
         return [this.x(x, d), this.y(0, d)];
       };
     g.save();
-    g.filter = `blur(${4 * this.u}px)`;
+    g.scale(0.5, 0.5);
     for (const s of this.now.stools) {
       const [x, y] = on(s.at[0], s.at[2]);
       g.fillStyle = 'rgba(6,5,12,.7)';
@@ -399,10 +412,10 @@ export class Stage {
         for (const side of ['Left', 'Right'] as Side[]) {
           const f = b[`${side}Foot`],
             x = a.x + f[0],
-            z = a.z + f[2],
+            z = a.z + (a.look.comic ? 0 : f[2]), // a comic person is drawn flat, so a knee or foot to the front does not come nearer
             lifted = Math.max(0, f[1] - 0.09);
           if (l && !sits) {
-            const u = Math.sign(x - l.at[0]) || -1,
+            const u = (Math.sign(x - l.at[0]) || -1) * clamp(1 - (l.at[1] - 2.6) * 2, 0.3, 1), // a lamp at the ceiling makes short shadows
               p = [on(x - 0.1, z + 0.04), on(x + 0.16, z + 0.05), on(x + 0.16 + u * 2.1, z - 0.45), on(x - 0.12 + u * 2.3, z - 0.18)],
               e = g.createLinearGradient(p[0][0], 0, p[3][0], 0);
             e.addColorStop(0, `rgba(8,6,14,${0.8 * clamp(1 - lifted * 3) * clamp(l.power)})`);
@@ -418,6 +431,10 @@ export class Stage {
         }
     }
     g.restore();
+    to.save();
+    to.filter = `blur(${4 * this.u}px)`;
+    to.drawImage(soft.c, 0, 0, this.W / 2, this.H / 2, 0, 0, this.W, this.H);
+    to.restore();
   }
 
   // ---------------------------------------------------------------- people
@@ -469,6 +486,13 @@ export class Stage {
     if (things) for (const s of this.now.stools) all.push({ z: s.at[2], draw: () => this.stool(s.at, s.high) });
     for (const x of all.sort((p, q) => p.z - q.z)) x.draw();
     if (things) for (const f of this.now.fallen) this.lying(f);
+  }
+
+  /** People as a mirror on the back wall shows them. glass = depth of the mirror. The place cuts the picture to the glass (kamra.ts of Raaz Ka Naksha). */
+  reflected(glass: number, only?: (a: Actor) => boolean) {
+    const z = zOf(glass),
+      all = this.now.actors.filter(a => a.shown > 0.01 && a.z > z && (!only || only(a))).map(a => mirrored(a, z));
+    for (const a of all.filter(q => q !== null).sort((p, q) => p.z - q.z)) this.person(a);
   }
 
   /** The pen for a thing that stands or lies in the room. */
@@ -719,7 +743,9 @@ export class Stage {
       v = n.view,
       ids = n.look.split(','), // comic people: two of them can stand in one near picture
       a = n.actors.find(q => q.id === ids[0])!,
-      key = `${n.shot}|${n.look}`;
+      // the door opens, the light goes out: then it is another picture
+      now = Object.keys(n.place.things ?? {}).map(q => this.is(q).toFixed(1)),
+      key = `${n.shot}|${n.look}|${now}`;
     if (this.soft?.key !== key) {
       const wide = { ...v, k: v.k * 0.4, horizon: this.H * 0.5 + (v.horizon - this.H * 0.5) * 0.4 },
         all = n.actors;

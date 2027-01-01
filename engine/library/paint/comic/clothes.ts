@@ -1,10 +1,11 @@
 // Clothes of the comic people. The upper body is one shape from the neck to the hem; sleeves are sewn on without a line at the shoulder.
 import { clamp, css, lerp, noise1, shade, smooth } from '../../../src/util.ts';
+import type { Ctx } from '../../../src/draw.ts';
 import { Path2D, curve, oval, poly, tube, type P2, type Shape, type V3 } from '../kit.ts';
 import type { Side } from '../moves.ts';
 import type { Pen } from '../pen.ts';
 import { HEAD, neckOf, skinCol } from './face.ts';
-import { HAND, drawHand, type HandAt } from './hands.ts';
+import { HAND, HENNA, drawHand, type HandAt } from './hands.ts';
 import { comicOf, type Arm } from './poses.ts';
 import { cel, cone, edge, except, fading, limb, limbOf, outline, pen, shaded, thrown, within, type CelLook, type Limb } from './tools.ts';
 
@@ -72,9 +73,11 @@ export function formOf(p: Pen): Form {
       return [x + s * (Math.hypot(a * cy, d * sy) + wider) * k, y];
     },
     on: (across, up) => {
-      const [a, d, f] = ring(up),
-        w = clamp(across, -1, 1) * 1.35 * (c.back ? -1 : 1), // from behind, too, + is the same side of the paper
-        [x, y] = p.P(c.at(Math.sin(w) * a * c.dir, up, f + Math.cos(w) * d));
+      const [a, d, f] = ring(up);
+      let w = clamp(across, -1, 1) * 1.35;
+      // who turns round shows one side: what has gone out of sight lies on the edge of the body
+      if (c.round !== undefined) w = c.back ? Math.max(w, ((90 - c.round) * Math.PI) / 180) : Math.min(w, ((90 - c.round) * Math.PI) / 180);
+      const [x, y] = p.P(c.back ? c.at(-Math.sin(w) * a * c.dir, up, f - Math.cos(w) * d) : c.at(Math.sin(w) * a * c.dir, up, f + Math.cos(w) * d)); // from behind, too, + is the same side of the paper
       return [x, y];
     },
   };
@@ -117,16 +120,72 @@ const HOLE = 0.42;
 /** 1 = the upper arm goes across the chest, 0 = it hangs or goes to the side. */
 const crossing = (n: { a: P2; m: P2 }, s: Shoulder) => smooth(clamp((((n.a[0] - n.m[0]) * s.x) / (Math.hypot(n.m[0] - n.a[0], n.m[1] - n.a[1]) || 1) - 0.2) / 0.35));
 
+/** How far the legs go to this side of the paper (s) at the height y. Nothing when no leg is there. */
+function legEdge(p: Pen, s: 1 | -1, y: number, thigh: number, shank: number, down = 0.7): number | null {
+  const k = p.k * comicOf(p.b).size;
+  let out: number | null = null;
+  for (const side of ['Left', 'Right'] as Side[]) {
+    const [h, m, e] = [p.P(p.b[`${side}UpLeg`]), p.P(p.b[`${side}Leg`]), p.P(p.b[`${side}Foot`])];
+    // down = how much of the lower leg counts. A heel that flies up behind does not pull the cloth with it
+    for (const [a, b, r0, r1] of [[h, m, thigh, (thigh + shank) / 2], [m, mid(m, e, down), (thigh + shank) / 2, shank]] as [P2, P2, number, number][])
+      for (let i = 0; i <= 10; i++) {
+        const u = i / 10,
+          r = lerp(r0, r1, u) * k,
+          v = y - lerp(a[1], b[1], u);
+        if (Math.abs(v) >= r) continue;
+        const x = lerp(a[0], b[0], u) + s * Math.sqrt(r * r - v * v);
+        out = out === null ? x : s > 0 ? Math.max(out, x) : Math.min(out, x);
+      }
+  }
+  return out;
+}
+
+/** The edge of a long shirt when somebody walks: the thigh pushes the cloth to this side (s), and it swings back late. */
+function aside(p: Pen, q: P2, s: 1 | -1, up: number): P2 {
+  const c = comicOf(p.b);
+  if (c.walks < 0.01 || up > 0.03) return q;
+  const k = p.k * c.size,
+    low = clamp(-up / 0.42),
+    leg = legEdge(p, s, q[1], 0.096, 0.086, 0) ?? q[0],
+    x = s > 0 ? Math.max(q[0], leg) : Math.min(q[0], leg),
+    late = -c.dir * c.sideways * low * (c.run ? 0.03 : 0.012) * k + 0.012 * k * low * c.walks * Math.sin(c.step * Math.PI * 4 - 0.9);
+  return [lerp(q[0], x, c.walks) + late, q[1]];
+}
+
+/** Where the left side of the person is: on the paper (1 = right), and as a sign for `on` of the body. What is sewn or worn on one side
+ *  (the end of a sari, a pocket, a bag) has its place on the body. It never goes over to the other side when the person looks the other way. */
+const leftOf = (p: Pen) => {
+  const c = comicOf(p.b),
+    paper = c.back ? -1 : 1;
+  return { paper, across: paper * c.dir };
+};
+
+/** 1 = we see the body just from the side (only while somebody turns round), 0 = from the front or from behind. */
+const sideways = (p: Pen) => {
+  const a = comicOf(p.b).round;
+  return a === undefined ? 0 : smooth((a - 52) / 18) * smooth((128 - a) / 18);
+};
+
+/** Is this arm behind the body? The far one when it hangs, hands on the back, and while somebody turns round the one on the other side. */
+export function armHidden(p: Pen, side: Side): boolean {
+  const c = comicOf(p.b);
+  if (c.round !== undefined) return side !== (p.b[`${c.far}Arm`][2] > p.b[`${c.near}Arm`][2] ? c.far : c.near);
+  if (side === c.far) return c.pose.far.to[2] < 0.12 || c.back || !!c.pose.far.behind;
+  // from behind, a hand in the lap or before the chest is hidden by the body; a hand that goes out to a door is not
+  return !!c.pose.near.behind || (c.back && c.pose.near.to[2] >= 0.1 && Math.abs(p.b[`${side}Hand`][0] - p.b.Spine[0]) < 0.19 * c.size);
+}
+
 /** The upper body from the neck down to "hem". flare = how much wider it is there. vest = without sleeves: it ends at the arm hole. */
 function trunk(p: Pen, f: Form, hem: number, flare = 0, wider = 0, vest = false): Shape {
   const [A, B] = [shoulderOf(p, 'Left'), shoulderOf(p, 'Right')],
     [L, R] = A.x < 0 ? [A, B] : [B, A],
     k = f.k,
     down: P2[] = [];
-  const steps = [...(vest ? [] : [0.34, 0.31]), 0.22, 0.12, 0.01, -0.14, -0.28].filter(u => u > hem + 0.05).concat(hem + 0.012, hem);
+  // who walks: more points, because the thigh pushes the cloth
+  const steps = [...(vest ? [] : [0.34, 0.31]), 0.22, 0.12, 0.01, ...(comicOf(p.b).walks > 0.01 ? [-0.06, -0.12, -0.18, -0.24, -0.3, -0.36] : [-0.14, -0.28])].filter(u => u > hem + 0.05).concat(hem + 0.012, hem);
   const w = (u: number) => wider + (u < 0.05 ? flare * clamp((0.05 - u) / (0.05 - hem)) : 0);
-  for (const u of steps) down.push(f.edge(u, 1, w(u)));
-  const up = steps.map(u => f.edge(u, -1, w(u))).reverse(),
+  for (const u of steps) down.push(aside(p, f.edge(u, 1, w(u)), 1, u));
+  const up = steps.map(u => aside(p, f.edge(u, -1, w(u)), -1, u)).reverse(),
     [a, b] = [down[down.length - 1], up[0]],
     sag = (hem < -0.2 ? 0.014 : 0.006) * k;
   const low = [0.03, 0.3, 0.7, 0.97].map((q): P2 => [lerp(a[0], b[0], q), lerp(a[1], b[1], q) + sag * Math.sin(q * Math.PI) + 0.002 * k]);
@@ -134,7 +193,13 @@ function trunk(p: Pen, f: Form, hem: number, flare = 0, wider = 0, vest = false)
   const over = (s: Shoulder): P2[] => {
     const q = (x: number, y: number): P2 => [s.j[0] + s.x * x * s.r, s.j[1] + y * s.r],
       m = mid(s.neck, s.top, 0.5);
-    if (!vest) return [s.neck, [m[0], m[1] + 0.005 * k], s.top, q(0.72, -0.35), q(0.6, 0.3)];
+    // from the side: neck, chest or back, and no shoulder that sticks out
+    const flat = sideways(p),
+      on0 = (v: P2, up: number, less: number): P2 => mid(v, f.edge(up, s.x, less), flat);
+    if (!vest) return [s.neck, on0([m[0], m[1] + 0.005 * k], 0.475, -0.035), on0(s.top, 0.44, -0.022), on0(q(0.72, -0.35), 0.4, -0.01), on0(q(0.6, 0.3), 0.365, -0.002)];
+    // an arm behind the body, or the body from the side: the waistcoat ends where the shoulder ends, and the sleeve looks out behind it
+    if (flat > 0.5) return [s.neck, on0(m, 0.475, -0.033), on0(s.top, 0.44, -0.02), on0(s.top, 0.4, -0.008), on0(s.top, 0.34, 0.002), f.edge(0.28, s.x, 0.004)];
+    if (armHidden(p, s.side)) return [s.neck, mid(s.neck, s.top, 0.4), mid(s.neck, s.top, 0.76), q(0.02, -0.72), q(0.1, 0.1), f.edge(0.335, s.x, -0.014), f.edge(0.28, s.x, 0.002)];
     // the arm hole runs down to the place where the inner side of the arm begins; under a raised arm it stays at the armpit
     const n = armOf(p, s.side),
       l = Math.hypot(n.m[0] - n.a[0], n.m[1] - n.a[1]) || 1,
@@ -147,7 +212,7 @@ function trunk(p: Pen, f: Form, hem: number, flare = 0, wider = 0, vest = false)
       y = lerp(1.35, e[1], u);
     // an arm across the chest: the edge of the waistcoat goes along the upper side of the sleeve until the sleeve lies before it
     const on: P2 = [lerp(n.a[0], n.m[0], HOLE) - s.x * Math.abs(d[1]) * (w - 0.004 * k), lerp(n.a[1], n.m[1], HOLE) - Math.abs(d[0]) * (w - 0.004 * k)];
-    return [s.neck, [m[0], m[1] + 0.005 * k], mid(s.neck, s.top, 0.8), mid(q(-0.36 + 0.2 * x, -0.42), mid(s.top, on, 0.4), cross), mid(q(x * 0.86, y * 0.42), on, cross), q(x, y), q(x + 0.12, y + 0.35)];
+    return [s.neck, mid(s.neck, s.top, 0.36), mid(s.neck, s.top, 0.6), ...(cross > 0.5 ? [] : [mid(mid(s.neck, s.top, 0.76), q(-0.5, -0.62), 0.45)]), mid(q(-0.4 + 0.2 * x, -0.3), mid(s.top, on, 0.4), cross), mid(q(x * 0.86, y * 0.42), on, cross), q(x, y), q(x + 0.12, y + 0.35)];
   };
   const n = p.P(comicOf(p.b).at(0, comicOf(p.b).frame.neck, 0));
   return curve([[n[0], n[1] - 0.004 * k], ...over(R), ...down, ...low, ...up, ...over(L).reverse()], true, 0.85);
@@ -155,13 +220,15 @@ function trunk(p: Pen, f: Form, hem: number, flare = 0, wider = 0, vest = false)
 
 /** The body with its line. Where a sleeve is sewn on there is no line: the line of the sleeve goes on there. */
 function body(p: Pen, s: Shape, col: string | ReturnType<typeof shade>, o: CelLook = {}) {
-  const both = [shoulderOf(p, 'Left'), shoulderOf(p, 'Right')];
+  // from the side the chest and the back are the edge, not the shoulders
+  const both = sideways(p) > 0.5 ? [] : [shoulderOf(p, 'Left'), shoulderOf(p, 'Right')];
   except(p, both.map(q => [q.top[0], q.j[1] - q.r * 2.5, q.j[0] + q.x * q.r * 5, q.j[1] + q.r * 0.95]), () => outline(p, s, o.line ?? 1));
   cel(p, s, col, { ...o, line: 0 });
 }
 
 /** The side of the body before an arm that lies behind it: the line begins softly at the armpit. */
 export function sideLine(p: Pen, side: Side) {
+  if (outfitOf(p).kind === 'bandi' || sideways(p) > 0.5) return; // there the edge of the waistcoat, or the line round the body, is this line
   const s = shoulderOf(p, side),
     f = formOf(p);
   edge(p, [[s.j[0] + s.x * 0.3 * s.r, s.j[1] - 0.25 * s.r], [s.j[0] + s.x * 0.58 * s.r, s.j[1] + 0.35 * s.r], f.edge(0.34, s.x), f.edge(0.31, s.x), f.edge(0.26, s.x)], 0, 0.085 * f.k, 0.5);
@@ -252,20 +319,35 @@ export function armUnder(p: Pen, side: Side, o: ArmLook) {
   outline(p, sleeveOf(p, armOf(p, side), o.sleeve, p.k * comicOf(p.b).size).shape);
 }
 
+const underSari = (p: Pen, side: Side) => side === 'Left' && outfitOf(p).kind === 'saree';
+
 /** From where on an arm lies before scarf, sari and waistcoat. An arm that goes across the chest is before them nearly from the shoulder on. */
 export function overFrom(p: Pen, side: Side, usual: number): number {
-  return lerp(usual, usual < 0.5 ? HOLE : 0.1, crossing(armOf(p, side), shoulderOf(p, side)));
+  const k = crossing(armOf(p, side), shoulderOf(p, side));
+  // the sari lies on the left shoulder: an arm that comes up in front of it is seen whole, with its line
+  if (underSari(p, side)) return lerp(usual, -0.14, clamp(k * 1.7));
+  return lerp(usual, usual < 0.5 ? HOLE : 0.1, k);
 }
 
-/** Runs something only at the upper arm below the arm hole of a waistcoat. */
-export function belowHole(p: Pen, side: Side, from: number, run: () => void) {
+/** Runs something only at the upper arm below the arm hole of a waistcoat. From the side the whole arm lies before the body. */
+export function belowHole(p: Pen, side: Side, from: number, run: () => void, o?: ArmLook) {
+  // the end of a sari lies over the left shoulder, also over the sleeve
+  if (o && sideways(p) > 0.5 && !underSari(p, side)) {
+    if (outfitOf(p).kind === 'bandi') armUnder(p, side, o);
+    return run();
+  }
   const n = armOf(p, side),
     k = p.k * comicOf(p.b).size,
     l = Math.hypot(n.m[0] - n.a[0], n.m[1] - n.a[1]) || 1,
     d: P2 = [((n.m[0] - n.a[0]) / l) * 0.085 * k, ((n.m[1] - n.a[1]) / l) * 0.085 * k],
     a = mid(n.a, n.m, from);
   p.g.save();
-  p.g.clip(poly([[a[0] - d[1], a[1] + d[0]], [a[0] + d[1], a[1] - d[0]], [n.m[0] + d[1] + d[0], n.m[1] - d[0] + d[1]], [n.m[0] - d[1] + d[0], n.m[1] + d[0] + d[1]]]).path);
+  const way = poly([[a[0] - d[1], a[1] + d[0]], [a[0] + d[1], a[1] - d[0]], [n.m[0] + d[1] + d[0], n.m[1] - d[0] + d[1]], [n.m[0] - d[1] + d[0], n.m[1] + d[0] + d[1]]]).path;
+  // and all round the elbow: there the lower arm begins, also when it is folded back
+  way.moveTo(n.m[0] + 0.1 * k, n.m[1]);
+  way.arc(n.m[0], n.m[1], 0.1 * k, 0, Math.PI * 2);
+  p.g.clip(way);
+  if (o && from < 0.6 && underSari(p, side)) armUnder(p, side, o);
   run();
   p.g.restore();
 }
@@ -282,9 +364,40 @@ export function drawArm(p: Pen, side: Side, o: ArmLook, joined = true) {
     bent = Math.abs(Math.sin(low - way(n.a, n.m))),
     [, , r2, r3, r4] = n.r;
 
+  /** Henna from the hand up to the elbow: borders, a climbing plant, points. */
+  const henna = () => {
+    if (!p.look.wears?.includes('mehndi') || p.flat) return;
+    const g = p.g,
+      t: P2 = [-Math.sin(low), Math.cos(low)],
+      rad = (u: number) => (u < 0.4 ? lerp(r2, r3, u / 0.4) : lerp(r3, r4, (u - 0.4) / 0.6)),
+      q = (u: number, v: number): P2 => {
+        const c = mid(n.m, n.e, u),
+          r = rad(u) * v;
+        return [c[0] + t[0] * r, c[1] + t[1] * r];
+      };
+    within(p, cone(n.m, n.e, [r2, r3, r4]).shape, () => {
+      const line = (u: number, w: number) => pen(p, [q(u, -1.2), q(u + 0.02, 0), q(u, 1.2)], w, HENNA),
+        row = (u: number, size: number, off = 0) => {
+          g.fillStyle = HENNA;
+          for (let i = -3; i <= 3; i++) g.fill(oval(...q(u, (i + off) * 0.36), size * k, size * k).path);
+        };
+      for (const [u, w] of [[0.16, 2.6], [0.2, 1.2], [0.5, 1.2], [0.54, 2.4], [0.72, 1.2], [0.76, 2.4], [0.97, 2]] as const) line(u, w);
+      row(0.25, 0.0042);
+      row(0.29, 0.0042, 0.5);
+      row(0.63, 0.0062);
+      row(0.67, 0.0038, 0.5);
+      row(0.59, 0.0038, 0.5);
+      // a climbing plant between two borders
+      pen(p, Array.from({ length: 9 }, (_, i): P2 => q(0.32 + i * 0.02, 0.55 * Math.sin(i * 1.5))), 1.1, HENNA);
+      g.fillStyle = HENNA;
+      for (let i = 0; i < 4; i++) for (const v of [-0.62, 0.62]) g.fill(oval(...q(0.33 + i * 0.045, v), 0.0085 * k, 0.0045 * k, low + v).path);
+      for (let i = -1; i <= 1; i++) g.fill(poly([q(0.8, i * 0.62), q(0.865, i * 0.62 - 0.26), q(0.93, i * 0.62), q(0.865, i * 0.62 + 0.26)]).path);
+    });
+  };
   /** No line where the hand grows out of the arm, and the bangles there. */
   const wrist = () => {
     cel(p, tube([mid(n.m, n.e, 0.8), n.e, [n.e[0] + Math.cos(low) * 0.012 * k, n.e[1] + Math.sin(low) * 0.012 * k]], [r4 * 1.05, r4, r4 * 0.98], 3), skin, { line: 0, dark: 0 });
+    henna();
     for (const [i, col] of (o.bangles ?? []).entries()) {
       const at = mid(n.m, n.e, 0.93 - i * 0.055),
         d: P2 = [-Math.sin(low) * r4 * 1.22, Math.cos(low) * r4 * 1.22],
@@ -315,6 +428,7 @@ export function drawArm(p: Pen, side: Side, o: ArmLook, joined = true) {
     else for (const q of [0.92, 1.02]) pen(p, [at(0.03, (q - 1) * 0.3), at(0.0, (q - 1) * 0.5), at(-0.02, (q - 1) * 0.6)], 0.8, fold);
   };
 
+  const shawled = !!p.look.wears?.includes('shawl');
   if (o.part === 'lower') {
     // from the elbow on: it lies before the own upper arm, before scarf, sari and waistcoat
     const w = s.loose * k,
@@ -324,18 +438,25 @@ export function drawArm(p: Pen, side: Side, o: ArmLook, joined = true) {
       piece = (z: Limb, col: string | ReturnType<typeof skinCol>, dark: number) => {
         const [x, y, X, Y] = z.shape.box;
         if (o.on && !p.flat) within(p, o.on, () => fading(p, z.shape, n.m, 0.06 * k, 0.12 * k, g => thrown(p, g, z.shape, 0.42, 0.022 * k, 0.012 * k), 0.05 * k));
-        for (const e of z.sides) edge(p, e, 0.19 * size, 0.42 * size);
-        p.g.fillStyle = p.flat ?? css(col as string);
-        p.g.fill(z.shape.path);
-        if (!p.flat && X > x && Y > y) shaded(p, p.g, z.shape, dark, 0.02 * k, n.m);
+        for (const e of z.sides) edge(p, e, 0.19 * size, (bent > 0.5 ? 0.28 : 0.42) * size);
+        const fill = (g: Ctx) => {
+          g.fillStyle = p.flat ?? css(col as string);
+          g.fill(z.shape.path);
+          if (!p.flat && X > x && Y > y) shaded(p, g, z.shape, dark, 0.02 * k, n.m);
+        };
+        // at the elbow it grows out of the whole arm below it: no step in colour or shadow
+        if (p.flat) fill(p.g);
+        else if (shawled) fill(p.g); // it comes out of the edge of the shawl
+        else fading(p, z.shape, n.m, start * size, Math.min(start * size + 0.035 * k, (s.to > 1 ? q - 0.08 : 1) * size), fill);
       };
     if (size < 0.02 * k) return;
     // the elbow itself belongs to the whole arm: this part begins a little after it, with the same sides, colour and shadow
-    const cut = mid(n.m, n.e, 0.2);
+    const start = shawled ? 0.06 : bent > 0.5 ? 0.1 : 0.2,
+      cut = mid(n.m, n.e, start);
     p.g.save();
     p.g.clip(poly(([[0, -0.3], [1, -0.3], [1, 0.3], [0, 0.3]] as P2[]).map(([x, y]): P2 => [cut[0] + (Math.cos(low) * x - Math.sin(low) * y) * k, cut[1] + (Math.sin(low) * x + Math.cos(low) * y) * k])).path);
     if (s.to <= 1) piece(cone(n.m, n.e, [r2, r3, r4]), skin, 0.32);
-    else if (s.to < 1.97) cel(p, tube([mid(n.m, n.e, q - 0.1), mid(n.m, n.e, (q + 1) / 2), n.e], [own(q), own((q + 1) / 2), r4], 5), skin, { dark: 0.32, soft: 0.016 * k });
+    else if (s.to < 1.97) cel(p, tube([mid(n.m, n.e, q), mid(n.m, n.e, (q + 1) / 2), n.e], [own(q), own((q + 1) / 2), r4], 5), skin, { dark: 0.32, soft: 0.016 * k });
     o.thing?.(n.hand);
     if (!o.noHand) drawHand(p, n.arm.hand, n.hand, skin);
     if (s.to < 1.97) wrist();
@@ -393,27 +514,65 @@ export function drawArm(p: Pen, side: Side, o: ArmLook, joined = true) {
 }
 
 // ------------------------------------------------------------------ below the waist
+/** A shoe lies on heel, ball and toes of the foot: it rolls with the step. Seen from the front it is short and wide. */
 function shoe(p: Pen, side: Side, col: string) {
   const c = comicOf(p.b),
     k = p.k * c.size,
-    [x, y] = p.P(p.b[`${side}Foot`]),
-    [tx] = p.P(p.b[`${side}ToeBase`]),
-    d = Math.sign(tx - x) || 1,
-    long = clamp(Math.abs(tx - x) * 1.1, 0.05 * k, 0.125 * k),
-    f = y + 0.082 * k;
-  cel(p, curve([[x - d * 0.05 * k, y + 0.01 * k], [x + d * 0.045 * k, y + 0.012 * k], [x + d * (long * 0.75), f - 0.045 * k], [x + d * (long + 0.028 * k), f - 0.022 * k], [x + d * (long + 0.022 * k), f], [x - d * 0.052 * k, f], [x - d * 0.06 * k, f - 0.03 * k]], true, 0.8), col, { dark: 0.3 });
+    a = p.P(p.b[`${side}Foot`]),
+    { heel, ball, toe } = c.feet[side],
+    [H, B, T] = [p.P(heel), p.P(ball), p.P(toe)],
+    wide = Math.abs(T[0] - H[0]) / k;
+  if (c.walks > 0.3 ? c.sideways > 0.45 : wide > 0.1) {
+    const unit = (q: P2, r: P2): P2 => {
+        const l = Math.hypot(r[0] - q[0], r[1] - q[1]) || 1;
+        return [(r[0] - q[0]) / l, (r[1] - q[1]) / l];
+      },
+      e = unit(H, B),
+      // a foot that points half to us is shorter on the paper
+      z = clamp(Math.hypot(B[0] - H[0], B[1] - H[1]) / (0.17 * k), 0.55, 1),
+      // "up" is the side of the ankle
+      up = e[1] * (a[0] - H[0]) - e[0] * (a[1] - H[1]) > 0 ? 1 : -1,
+      n: P2 = [e[1] * up, -e[0] * up],
+      f = unit(B, T),
+      m: P2 = [f[1] * up, -f[0] * up],
+      q = (o: P2, u: number, v: number, d: P2 = e, w: P2 = n): P2 => [o[0] + (d[0] * u + w[0] * v) * k, o[1] + (d[1] * u + w[1] * v) * k];
+    const s = curve([q(a, -0.05 * z, -0.008), q(a, 0.047 * z, -0.01), q(B, -0.012 * z, 0.05), q(T, -0.01 * z, 0.034, f, m), q(T, 0.016 * z, 0.014, f, m), q(T, 0.004 * z, 0, f, m), B, H, q(H, -0.014 * z, 0.012), q(H, -0.008 * z, 0.045)], true, 0.75);
+    cel(p, s, col, { dark: 0.3, inside: () => pen(p, [q(H, -0.014, 0.014), q(B, 0, 0.013), q(T, 0.012, 0.011, f, m)], 0.9, FOLD) });
+    return;
+  }
+  const d = Math.sign(T[0] - H[0]) || c.dir,
+    low = Math.max(H[1], T[1]),
+    x = lerp(a[0], (H[0] + T[0]) / 2, 0.7),
+    w = Math.max(0.043, wide / 2) * k;
+  cel(p, curve([[a[0] - 0.045 * k, a[1] + 0.008 * k], [a[0] + 0.045 * k, a[1] + 0.008 * k], [x + w * 1.05, lerp(a[1], low, 0.62)], [x + w * (d > 0 ? 1.15 : 1), low - 0.012 * k], [x + w * 0.7, low], [x - w * 0.7, low], [x - w * (d < 0 ? 1.15 : 1), low - 0.012 * k], [x - w * 1.05, lerp(a[1], low, 0.62)]], true, 0.8), col, { dark: 0.3 });
+}
+
+/** Feet with sandals and the lower part of the legs, under a skirt or a sari. */
+function bareFeet(p: Pen, shoes: string) {
+  const c = comicOf(p.b),
+    k = p.k * c.size,
+    skin = skinCol(p);
+  for (const s of [c.far, c.near]) {
+    shoe(p, s, shoes);
+    const m = p.P(p.b[`${s}Leg`]),
+      e = p.P(p.b[`${s}Foot`]);
+    cel(p, limb(mid(m, e, 0.55), mid(m, e, 0.75), [e[0], e[1] + 0.014 * k], [0.04, 0.038, 0.037, 0.035, 0.034].map(v => v * k) as [number, number, number, number, number], true), s === c.far ? css(shade(skin, 0.86)) : skin, { dark: 0.3 });
+  }
 }
 
 function legs(p: Pen, col: string, shoes: string, r: [number, number, number, number, number]) {
   const c = comicOf(p.b),
-    k = p.k * c.size;
-  for (const s of [c.far, c.near]) {
+    k = p.k * c.size,
+    // the leg that is further away is darker and comes first. Softly: trousers do not change their colour when somebody looks the other way
+    ahead = (p.b[`${c.near}UpLeg`][2] - p.b[`${c.far}UpLeg`][2]) / (0.075 * c.size),
+    light = (s: Side) => 0.93 + 0.07 * clamp(s === c.near ? ahead : -ahead, -1, 1);
+  for (const s of ahead < -0.02 ? [c.near, c.far] : [c.far, c.near]) {
     shoe(p, s, shoes);
     const h = p.P(p.b[`${s}UpLeg`]),
       m = p.P(p.b[`${s}Leg`]),
       e = p.P(p.b[`${s}Foot`]);
     const cut = limb([h[0], h[1] - 0.02 * k], m, [e[0], e[1] + 0.036 * k], r.map(v => v * k) as [number, number, number, number, number], true);
-    cel(p, cut, s === c.far ? css(shade(col, 0.86)) : col, {
+    cel(p, cut, css(shade(col, light(s))), {
       dark: 0.36,
       soft: 0.028 * k,
       inside: () => {
@@ -432,17 +591,39 @@ function skirt(p: Pen, f: Form, col: string, border: string, wide: number, print
     mode = c.pose.legs ?? 'stand',
     floor = p.P([0, 0.02 * c.size, 0])[1],
     [hx] = p.P(p.b.Hips),
-    sway = (0.012 * noise1(p.t * 0.9, 4) + 0.045 * c.walks * Math.sin(c.step * Math.PI * 2)) * k,
+    sway = (0.012 * noise1(p.t * 0.9, 4) - 0.02 * c.dir * c.sideways * (1 + Math.sin(c.step * Math.PI * 4 - 0.6)) * (c.run ? 2 : 1)) * k,
     d = c.dir;
-  const W = 0.12;
+  const W = 0.12,
+    A = p.P(p.b.LeftFoot),
+    B = p.P(p.b.RightFoot),
+    [back0, front0] = [Math.min(A[0], B[0]), Math.max(A[0], B[0])],
+    // the knee pushes the cloth
+    push = (q: P2, s: 1 | -1): P2 => {
+      const x = c.walks > 0.01 ? (legEdge(p, s, q[1], 0.1, 0.07) ?? q[0]) : q[0];
+      return [lerp(q[0], s > 0 ? Math.max(q[0], x) : Math.min(q[0], x), c.walks), q[1]];
+    },
+    // the side of a skirt: from the hip to the hem, outside of hip and knee
+    flank = (s: 1 | -1, end: P2): P2[] => {
+      const a = f.edge(-0.12, s, 0.012);
+      if (c.walks < 0.01) return [f.edge(-0.02, s, 0.012), a, [lerp(f.edge(-0.12, s, 0.01)[0], end[0], 0.5), lerp(f.edge(-0.12, s)[1], floor, 0.52)]];
+      return [f.edge(-0.02, s, 0.012), push(a, s), ...[0.25, 0.5, 0.75].map(u => push([lerp(a[0], end[0], u), lerp(a[1], end[1], u)], s))];
+    },
+    // who walks: the hem goes with both feet and is held a little higher, so that the feet can be seen
+    half = wide * k * lerp(1, 0.86, c.walks),
+    from = lerp(hx - wide * k, Math.min(hx - half, back0 - 0.1 * k), c.walks) + sway,
+    to = lerp(hx + wide * k, Math.max(hx + half, front0 + 0.1 * k), c.walks) + sway,
+    rise = c.walks * (c.run ? 0.1 : 0.05) * k,
+    hemX = (u: number) => (u < 0 ? lerp(hx + sway, from, -u) : lerp(hx + sway, to, u)),
+    // a foot in the air lifts the cloth over it
+    hemY = (x: number) => floor - rise - c.walks * [A, B].reduce((n, q) => n + clamp((floor - q[1]) / k - 0.085, 0, 0.22) * 0.55 * Math.exp(-(((x - q[0]) / (0.13 * k)) ** 2)), 0) * k;
   let s: Shape, low: P2[];
   if (mode === 'stand') {
     low = [];
     for (let i = 0; i <= 10; i++) {
       const u = (i / 10) * 2 - 1;
-      low.push([hx + u * wide * k + sway * (1 + 0.4 * u), floor + 0.012 * k * Math.cos(u * 1.4) + (i % 2 ? 0.006 : -0.003) * k]);
+      low.push([hemX(u), hemY(hemX(u)) + 0.012 * k * Math.cos(u * 1.4) + (i % 2 ? 0.006 : -0.003) * k]);
     }
-    s = curve([f.edge(W, -1, 0.004), f.edge(W, 1, 0.004), f.edge(-0.02, 1, 0.012), f.edge(-0.12, 1, 0.012), [lerp(f.edge(-0.12, 1, 0.01)[0], low[10][0], 0.5), lerp(f.edge(-0.12, 1)[1], floor, 0.52)], ...low.slice().reverse(), [lerp(f.edge(-0.12, -1, 0.01)[0], low[0][0], 0.5), lerp(f.edge(-0.12, -1)[1], floor, 0.52)], f.edge(-0.12, -1, 0.012), f.edge(-0.02, -1, 0.012)], true, 0.8);
+    s = curve([f.edge(W, -1, 0.004), f.edge(W, 1, 0.004), ...flank(1, low[10]), ...low.slice().reverse(), ...flank(-1, low[0]).reverse()], true, 0.8);
   } else {
     // knees come to us: the lap is a soft round shape, and the cloth falls down from it
     const l = p.P(p.b.LeftLeg),
@@ -466,8 +647,8 @@ function skirt(p: Pen, f: Form, col: string, border: string, wide: number, print
       const top = f.on(0.2, W)[1];
       if (mode === 'stand') {
         // the pleats of the middle, and some long folds
-        for (let i = 0; i < 5; i++) pen(p, [[f.on(0.12, 0.08)[0] + (i - 2) * 0.012 * k * d, top + 0.03 * k], [hx + d * (0.03 + (i - 2) * 0.02) * k, lerp(top, floor, 0.5)], [hx + d * (0.03 + (i - 2) * 0.042) * k + sway, floor]], 1, i % 2 ? fold : FOLD);
-        for (const u of [-0.8, -0.55, 0.62, 0.85]) pen(p, [[hx + u * 0.13 * k, lerp(top, floor, 0.14)], [hx + u * 0.17 * k, lerp(top, floor, 0.55)], [hx + u * wide * k + sway, floor]], 0.9, fold);
+        for (let i = 0; i < 5; i++) pen(p, [[f.on(0.12, 0.08)[0] + (i - 2) * 0.012 * k * d, top + 0.03 * k], [hx + d * (0.03 + (i - 2) * 0.02) * k, lerp(top, floor, 0.5)], [lerp(hx + d * (0.03 + (i - 2) * 0.042) * k + sway, hemX(d * (0.2 + (i - 2) * 0.2)), c.walks), floor - rise]], 1, i % 2 ? fold : FOLD);
+        for (const u of [-0.8, -0.55, 0.62, 0.85]) pen(p, [[hx + u * 0.13 * k, lerp(top, floor, 0.14)], [hx + u * 0.17 * k, lerp(top, floor, 0.55)], [hemX(u), floor - rise]], 0.9, fold);
       } else {
         const l = p.P(p.b.LeftLeg),
           r = p.P(p.b.RightLeg);
@@ -541,11 +722,13 @@ export function dressOf(p: Pen): Dress {
     k = f.k,
     back = c.back,
     d = c.dir,
+    left = leftOf(p).across,
     print = p.look.print,
     neckAt = p.P(p.b.Neck);
   // ---- round the neck. Own measures: x + = to the side where the person looks, y = height over the hips (0.53 = where the neck begins)
   const W = neckOf(p) * HEAD * 1.18 + 0.008,
-    front = ((f.on(0, 0.46)[0] - neckAt[0]) * d) / k,
+    flat = sideways(p),
+    front = Math.min(0.97 * W, ((f.on(0, 0.46)[0] - neckAt[0]) * d) / k),
     at = (x: number, y: number): P2 => [neckAt[0] + d * x * k, neckAt[1] + (0.53 - y) * k],
     /** A line from a to b that bows down by "sag". */
     bow = (a: P2, b: P2, sag: number, n = 8): P2[] => Array.from({ length: n + 1 }, (_, i): P2 => at(lerp(a[0], b[0], i / n), lerp(a[1], b[1], i / n) - sag * 4 * (i / n) * (1 - i / n))),
@@ -578,6 +761,7 @@ export function dressOf(p: Pen): Dress {
         [[-W * 0.99, 0.555], [front - 0.013, 0.447], [front - lerp(0.062, 0.07, turned), 0.384], [-W - 0.026, 0.482], [-W - 0.016, 0.527], 0.016],
       ];
     for (const [side, end, tip, over, behind, sag] of leaves) {
+      if (side[0] > 0 && flat > 0.3) continue; // the leaf on the other side of the neck is not seen
       const inner = bow(side, end, sag),
         s = [...inner, ...bow(end, tip, -0.003, 4), ...bow(tip, over, -0.006), at(...behind)];
       // the band that stands at the neck, a little darker because it lies in the shadow of the leaf
@@ -654,7 +838,7 @@ export function dressOf(p: Pen): Dress {
             cel(p, oval(...q(0, -0.006), 0.005 * k, 0.005 * k), '#d8b25a', { line: 0.5, dark: 0 });
           }
           // the name on the chest
-          const t = f.on(-0.5, 0.352);
+          const t = f.on(-0.5 * left, 0.352);
           cel(p, poly([[t[0] - 0.034 * k, t[1] - 0.01 * k], [t[0] + 0.034 * k, t[1] - 0.01 * k], [t[0] + 0.034 * k, t[1] + 0.01 * k], [t[0] - 0.034 * k, t[1] + 0.01 * k]]), '#15161c', { line: 0.6, dark: 0 });
           pen(p, [[t[0] - 0.022 * k, t[1]], [t[0], t[1] + 0.001 * k], [t[0] + 0.022 * k, t[1]]], 1.4, '#e9dfc8');
         },
@@ -663,7 +847,7 @@ export function dressOf(p: Pen): Dress {
         front: () => {
           collar(css(shade(o.main, 1.06)));
           // shoulder straps
-          for (const s of ['Left', 'Right'] as Side[]) {
+          for (const s of flat > 0.3 ? [] : (['Left', 'Right'] as Side[])) {
             // they lie on the line from the neck to the shoulder
             const q = shoulderOf(p, s),
               i = mid(q.neck, q.top, 0.42),
@@ -690,7 +874,7 @@ export function dressOf(p: Pen): Dress {
           });
           buttons(0.38, -0.06, 5, css(shade(o.main, 1.35)));
           if (!back) {
-            const q = (u: number, v: number) => f.on(0.5 + u * 0.17, 0.3 + v);
+            const q = (u: number, v: number) => f.on((0.5 + u * 0.17) * left, 0.3 + v);
             pen(p, [q(-1, 0.02), q(0, 0.022), q(1, 0.02)], 1, FOLD);
             pen(p, [q(-1, 0.02), q(-1, -0.06), q(0, -0.08), q(1, -0.06), q(1, 0.02)], 0.9, FOLD);
           }
@@ -720,7 +904,11 @@ export function dressOf(p: Pen): Dress {
         lower: () => legs(p, o.second, o.shoes, [0.09, 0.08, 0.066, 0.06, 0.052]),
         upper: () => {
           const kurta = trunk(p, f, -0.4, 0.028);
-          body(p, kurta, o.main, { dark: 0.38, inside: () => longFolds(p, f, -0.4) });
+          // its line is seen only below the waistcoat
+          const [x, y] = f.on(0, 0.02);
+          const ends = (['Left', 'Right'] as Side[]).map(s => shoulderOf(p, s));
+          except(p, [...ends.map((q): [number, number, number, number] => [q.top[0], q.j[1] - q.r * 2.5, q.j[0] + q.x * q.r * 5, q.j[1]]), [x - 2 * k, Math.min(ends[0].j[1], ends[1].j[1]) - 0.2 * ends[0].r, x + 2 * k, y]], () => outline(p, kurta));
+          cel(p, kurta, o.main, { line: 0, dark: 0.38, inside: () => longFolds(p, f, -0.4) });
         },
         cover: 0.34,
         hole: back ? onlyAbove() : opening(0.452, 0.006),
@@ -740,14 +928,14 @@ export function dressOf(p: Pen): Dress {
                 pen(p, [f.on(s - 0.2, 0.075), f.on(s, 0.068), f.on(s + 0.17, 0.075)], 1.6, '#1a1013');
                 pen(p, [f.on(s - 0.2, 0.062), f.on(s, 0.055), f.on(s + 0.17, 0.062)], 0.8, FOLD);
               }
-              pen(p, [f.on(-0.62, 0.32), f.on(-0.5, 0.316), f.on(-0.38, 0.32)], 1.4, '#1a1013');
+              pen(p, [f.on(0.38 * left, 0.32), f.on(0.5 * left, 0.316), f.on(0.62 * left, 0.32)], 1.4, '#1a1013');
             },
           });
           if (back) return;
           // the kurta in the opening of the waistcoat, with its own strip of buttons and the shadow of the edge on it
           const m = f.on(0, 0.235),
             end: P2 = [((m[0] - neckAt[0]) * d) / k, 0.53 - (m[1] - neckAt[1]) / k],
-            near = bow([-W - 0.012, 0.516], end, 0.02),
+            near = bow([lerp(-W - 0.012, W * 0.3, flat), lerp(0.516, 0.51, flat)], end, 0.02),
             far = bow([W + 0.008, 0.514], end, 0.02),
             cut = poly([...near, ...far.reverse(), at(0, 0.53)]);
           cel(p, cut, o.main, {
@@ -783,7 +971,8 @@ export function dressOf(p: Pen): Dress {
               creases(p, f);
               if (c.pose.legs && c.pose.legs !== 'stand') return;
               longFolds(p, f, -0.44);
-              const low = [-1, -0.5, 0, 0.5, 1].map(u => [lerp(f.edge(-0.44, -1, 0.05)[0], f.edge(-0.44, 1, 0.05)[0], (u + 1) / 2), f.edge(-0.44, 1)[1]] as P2);
+              const [hemL, hemR] = [aside(p, f.edge(-0.44, -1, 0.05), -1, -0.44), aside(p, f.edge(-0.44, 1, 0.05), 1, -0.44)],
+                low = [-1, -0.5, 0, 0.5, 1].map(u => [lerp(hemL[0], hemR[0], (u + 1) / 2), hemL[1]] as P2);
               g.strokeStyle = o.third;
               g.lineWidth = 0.05 * k;
               g.stroke(curve(low, false).path);
@@ -804,7 +993,6 @@ export function dressOf(p: Pen): Dress {
           }
         },
         front: () => {
-          if (p.look.wears?.includes('bag')) bag(p, f);
           dupatta(p, f, o.second, o.third);
         },
       };
@@ -815,7 +1003,11 @@ export function dressOf(p: Pen): Dress {
         open: true,
         sleeve: { col: o.third, to: 0.62, loose: 0.008, cuff: o.second },
         bangles: p.look.wears?.includes('bangles') ? (veiled ? ['#c2352b', '#e2b04a', '#c2352b', '#e2b04a'] : ['#e2b04a', '#c2352b']) : undefined,
-        lower: () => skirt(p, f, o.main, o.second, o.kind === 'lehenga' || veiled ? 0.31 : 0.215, print),
+        lower: () => {
+          // who walks shows the feet under the hem
+          if (c.walks > 0.05) bareFeet(p, o.shoes);
+          skirt(p, f, o.main, o.second, o.kind === 'lehenga' || veiled ? 0.31 : 0.215, print);
+        },
         upper: () => {
           // skin at the waist, the blouse, and the cloth round the hips
           body(p, trunk(p, f, 0.06), shade(skinCol(p), 0.96), { dark: 0.36 });
@@ -832,7 +1024,9 @@ export function dressOf(p: Pen): Dress {
         front: () => {
           if (!back) {
             const m = f.on(0, 0.385);
-            pen(p, [[neckAt[0] - 0.05 * k, neckAt[1] + 0.0 * k], [m[0], lerp(neckAt[1], m[1], 0.66)], [neckAt[0] + 0.05 * k, neckAt[1] + 0.0 * k]], 1.8, '#d9a53c'); // a thin gold chain
+            // a thin gold chain; from the side only the half on this side of the neck
+            if (flat < 0.3) pen(p, [[neckAt[0] - 0.05 * k, neckAt[1] + 0.0 * k], [m[0], lerp(neckAt[1], m[1], 0.66)], [neckAt[0] + 0.05 * k, neckAt[1] + 0.0 * k]], 1.8, '#d9a53c');
+            else within(p, trunk(p, f, 0.1), () => pen(p, [[neckAt[0] - d * 0.05 * k, neckAt[1]], [neckAt[0], neckAt[1] + 0.035 * k], [lerp(neckAt[0], m[0], 0.9), lerp(neckAt[1], m[1], 0.72)]], 1.8, '#d9a53c'));
           }
           pallu(p, f, o.main, o.second, print);
         },
@@ -849,54 +1043,65 @@ function longFolds(p: Pen, f: Form, hem: number) {
 function pallu(p: Pen, f: Form, col: string, border: string, print?: string) {
   const c = comicOf(p.b),
     d = c.dir,
+    left = leftOf(p).across,
     k = f.k;
   if (c.back) {
     // from behind: it comes over the shoulder and falls down the back in one long piece
-    const [x, y] = p.P(p.b[`${c.near}Arm`]),
+    const [x, y] = p.P(p.b.LeftArm),
       low = p.P(c.at(0, -0.24, 0))[1],
       sway = 0.012 * k * noise1(p.t * 0.8, 9),
-      A = f.on(0.18, 0.2)[0],
-      s = curve([[x + 0.0 * k, y - 0.03 * k], [x + 0.075 * k, y - 0.045 * k], [lerp(x, A, 0.75), y + 0.05 * k], [A, f.on(0, 0.2)[1]], [A + 0.02 * k + sway, low], [x - 0.0 * k + sway, low + 0.02 * k], [x + 0.005 * k, f.on(0, 0.2)[1]]], true, 0.6);
+      // while somebody turns round we see less and less of it, and it lies along the edge of the back
+      t = c.round === undefined || d < 0 ? 0 : smooth((172 - c.round) / 40),
+      A = f.on(lerp(-0.18, -0.34, t) * left, 0.2)[0],
+      X = lerp(x, f.edge(0.2, -1, 0.012)[0], t),
+      up = lerp(x + 0.075 * k, (X + A) / 2 + 0.02 * k, t),
+      s = curve([[lerp(x, X, 0.4), y - 0.03 * k], [up, y - 0.045 * k], [lerp(X, A, 0.75), y + 0.05 * k], [A, f.on(0, 0.2)[1]], [A + 0.02 * k + sway, low], [X + sway, low + 0.02 * k], [X + 0.005 * k, f.on(0, 0.2)[1]]], true, 0.6);
     cel(p, s, col, { dark: 0.36, inside: g => {
       if (print) pattern(p, s, print, border, 0.075 * k);
-      for (const u of [0.25, 0.5, 0.75]) pen(p, [[lerp(x, x + 0.075 * k, u), y - 0.03 * k], [lerp(x, A, u), f.on(0, 0.2)[1]], [lerp(x, A + 0.02 * k, u) + sway, low]], 1, FOLD);
+      for (const u of [0.25, 0.5, 0.75]) pen(p, [[lerp(lerp(x, X, 0.4), up, u), y - 0.03 * k], [lerp(X, A, u), f.on(0, 0.2)[1]], [lerp(X, A + 0.02 * k, u) + sway, low]], 1, FOLD);
       g.fillStyle = border;
       g.fillRect(s.box[0] - 9, low - 0.05 * k, s.box[2] - s.box[0] + 18, 0.034 * k);
     } });
     return;
   }
-  const
-    q = shoulderOf(p, c.far),
+  // the cloth goes from the right hip up to the left shoulder
+  const q = shoulderOf(p, 'Left'),
     a = q.j,
-    top: P2 = [q.top[0] + d * 0.004 * k, q.top[1] - 0.005 * k],
+    top: P2 = [q.top[0] + 0.004 * k, q.top[1] - 0.005 * k],
     S = [
-      f.edge(0.1, -d, 0.008),
-      f.on(-0.55, 0.23),
-      f.on(-0.05, 0.36),
+      f.edge(0.1, -1, 0.008),
+      f.on(-0.55 * left, 0.23),
+      f.on(-0.05 * left, 0.36),
       [lerp(q.neck[0], q.top[0], 0.42), lerp(q.neck[1], q.top[1], 0.42) - 0.004 * k] as P2,
       top,
-      [a[0] + d * 0.6 * q.r, a[1] - 0.3 * q.r] as P2,
-      [a[0] + d * 0.42 * q.r, a[1] + 0.95 * q.r] as P2,
-      f.on(0.84, 0.27),
-      f.on(0.7, 0.17),
-      f.edge(0.05, d, 0.008),
-      f.on(0.3, 0.04),
-      f.edge(0.02, -d, 0.01),
+      [a[0] + 0.6 * q.r, a[1] - 0.3 * q.r] as P2,
+      [a[0] + 0.42 * q.r, a[1] + 0.95 * q.r] as P2,
+      f.on(0.84 * left, 0.27),
+      f.on(0.7 * left, 0.17),
+      f.edge(0.05, 1, 0.008),
+      f.on(0.3 * left, 0.04),
+      f.edge(0.02, -1, 0.01),
     ],
-    s = curve(S, true, 0.85);
+    flat = sideways(p);
+  // from the side the far shoulder is not seen: the cloth goes up along the chest
+  if (flat > 0 && d > 0) for (const [i, up] of [[3, 0.455], [4, 0.44], [5, 0.4], [6, 0.34]]) S[i] = mid(S[i], f.edge(up, 1, -0.004), flat);
+  const s = curve(S, true, 0.85);
+  p.g.save();
+  if (flat > 0) p.g.clip(trunk(p, f, -0.1, 0, 0.02).path);
   cel(p, s, col, {
     dark: 0.36,
     inside: g => {
       if (print) pattern(p, s, print, border, 0.075 * k);
-      for (const u of [0.18, 0.4, 0.62, 0.82]) pen(p, [mid(f.edge(0.1, -d), f.edge(0.02, -d), u), mid(f.on(-0.3, 0.31), f.on(0.4, 0.13), u), mid(top, [a[0] + d * 0.02 * k, a[1] + 0.02 * k], u)], 1, u > 0.5 ? FOLD : fold);
+      for (const u of [0.18, 0.4, 0.62, 0.82]) pen(p, [mid(f.edge(0.1, -1), f.edge(0.02, -1), u), mid(f.on(-0.3 * left, 0.31), f.on(0.4 * left, 0.13), u), mid(top, [a[0] + 0.02 * k, a[1] + 0.02 * k], u)], 1, u > 0.5 ? FOLD : fold);
       g.lineWidth = 0.042 * k;
       g.strokeStyle = border;
       g.stroke(curve(S.slice(0, 5), false, 0.85).path);
       g.lineWidth = 0.008 * k;
       g.strokeStyle = css(shade(border, 0.62));
-      g.stroke(curve(S.slice(0, 5).map(([x, y], i): P2 => [x + d * 0.012 * k * (i < 3 ? 1 : 0.4), y + 0.013 * k]), false, 0.85).path);
+      g.stroke(curve(S.slice(0, 5).map(([x, y], i): P2 => [x + 0.012 * k * (i < 3 ? 1 : 0.4), y + 0.013 * k]), false, 0.85).path);
     },
   });
+  p.g.restore();
 }
 
 /** The end of the sari that hangs down behind the shoulder and the far arm. */
@@ -906,13 +1111,15 @@ export function palluBehind(p: Pen) {
   const c = comicOf(p.b),
     f = formOf(p),
     k = f.k,
-    d = c.dir,
-    a = p.P(p.b[`${c.far}Arm`]),
+    a = p.P(p.b.LeftArm),
     low = p.P(c.at(0, -0.3, 0))[1],
-    sway = 0.02 * k * noise1(p.t * 0.8, 9) - d * 0.09 * k * c.walks;
-  const s = curve([[a[0] - d * 0.05 * k, a[1] - 0.02 * k], [a[0] + d * 0.035 * k, a[1]], [a[0] + d * 0.075 * k, lerp(a[1], low, 0.35)], [a[0] + d * 0.1 * k + sway, lerp(a[1], low, 0.75)], [a[0] + d * 0.11 * k + sway, low], [a[0] - d * 0.06 * k + sway, low + 0.02 * k], [a[0] - d * 0.09 * k, lerp(a[1], low, 0.5)]]);
-  cel(p, s, css(shade(o.main, 0.84)), { dark: 0.4, inside: g => { for (const u of [-0.03, 0.02, 0.06]) pen(p, [[a[0] + d * u * 0.5 * k, a[1]], [a[0] + d * u * k, lerp(a[1], low, 0.5)], [a[0] + d * u * 1.3 * k + sway, low]], 0.9, FOLD); g.fillStyle = o.second; g.fillRect(s.box[0] - 9, low - 0.045 * k, s.box[2] - s.box[0] + 18, 0.03 * k); } });
+    sway = 0.02 * k * noise1(p.t * 0.8, 9) - c.dir * (c.run ? 0.17 : 0.07) * k * c.walks * (1 + 0.35 * Math.sin(c.step * Math.PI * 4 - 1));
+  const s = curve([[a[0] - 0.05 * k, a[1] - 0.02 * k], [a[0] + 0.035 * k, a[1]], [a[0] + 0.075 * k, lerp(a[1], low, 0.35)], [a[0] + 0.1 * k + sway, lerp(a[1], low, 0.75)], [a[0] + 0.11 * k + sway, low], [a[0] - 0.06 * k + sway, low + 0.02 * k], [a[0] - 0.09 * k, lerp(a[1], low, 0.5)]]);
+  cel(p, s, css(shade(o.main, 0.84)), { dark: 0.4, inside: g => { for (const u of [-0.03, 0.02, 0.06]) pen(p, [[a[0] + u * 0.5 * k, a[1]], [a[0] + u * k, lerp(a[1], low, 0.5)], [a[0] + u * 1.3 * k + sway, low]], 0.9, FOLD); g.fillStyle = o.second; g.fillRect(s.box[0] - 9, low - 0.045 * k, s.box[2] - s.box[0] + 18, 0.03 * k); } });
 }
+
+/** Loose ends stay behind who walks, and jump with each step. In metres to the side of the paper. */
+const trail = (c: ReturnType<typeof comicOf>, walk: number, run: number) => -c.dir * c.sideways * (c.run ? run : walk) * (1 + 0.5 * Math.sin(c.step * Math.PI * 4 - 1.2));
 
 /** The part of the scarf that lies round the back of the neck. */
 function scarfBehind(p: Pen, k: number, col: string) {
@@ -927,19 +1134,21 @@ function dupatta(p: Pen, f: Form, col: string, border: string) {
     d = c.dir,
     k = f.k,
     n = p.P(p.b.Neck),
-    sway = 0.008 * k * noise1(p.t * 0.7, 13);
+    sway = 0.008 * k * noise1(p.t * 0.7, 13) + trail(c, 0.022, 0.06) * k;
   if (c.back) {
     cel(p, curve([[n[0] - 0.12 * k, n[1] + 0.02 * k], [n[0] - 0.05 * k, n[1] - 0.03 * k], [n[0] + 0.05 * k, n[1] - 0.03 * k], [n[0] + 0.12 * k, n[1] + 0.02 * k], [n[0] + 0.07 * k, n[1] + 0.12 * k], [n[0], n[1] + 0.16 * k], [n[0] - 0.07 * k, n[1] + 0.12 * k]]), col);
     return;
   }
+  // from the front both ends are equally far from the middle; who turns shows one of them more
+  const turned = smooth(Math.abs(Math.sin(c.yaw)) / 0.42);
   for (const s of [d, -d]) {
     const far = s === d,
-      x = far ? 0.2 : -0.6,
-      low = far ? 0.02 : -0.06,
+      x = far ? lerp(0.42, 0.2, turned) : lerp(-0.42, -0.6, turned),
+      low = s > 0 ? 0.02 : -0.06,
       a: P2 = [n[0] + s * 0.05 * k, n[1] - 0.045 * k],
       m = f.on(x * 0.92, 0.36),
       e = f.on(x, low),
-      w = (far ? 0.034 : 0.04) * k;
+      w = (far ? lerp(0.037, 0.034, turned) : lerp(0.037, 0.04, turned)) * k;
     const strip = curve(
       [
         [n[0] + s * 0.043 * k, n[1] - 0.052 * k],
@@ -973,17 +1182,162 @@ function dupatta(p: Pen, f: Form, col: string, border: string) {
   }
 }
 
+/** What is worn over any dress. under: before collar and scarf are drawn, over: after them. */
+export function wornUnder(p: Pen) {
+  if (p.look.wears?.includes('bag')) bag(p, formOf(p));
+}
+export function wornOver(p: Pen) {
+  if (p.look.wears?.includes('garland')) garland(p, formOf(p));
+  if (p.look.wears?.includes('shawl')) shawl(p, formOf(p));
+}
+
+/** A heavy shawl: one cloth over shoulders and upper arms, its two ends hang before the body to the hips. From behind it covers the whole back.
+ *  The cloth goes with the upper arms, the lower arms come out of it (index.ts draws them after it). */
+function shawl(p: Pen, f: Form) {
+  const c = comicOf(p.b),
+    k = f.k,
+    col = p.look.colors?.[4] ?? '#7a5a48',
+    trim = css(shade(col, 1.5)),
+    n = p.P(p.b.Neck),
+    sway = 0.006 * k * noise1(p.t * 0.6, 23) + trail(c, 0.02, 0.05) * k,
+    behind = c.back || (c.round !== undefined && Math.abs(c.round) > 62),
+    /** The line of the cloth over one arm: from the shoulder along its outer side, round the elbow, back to the body. */
+    wing = (side: Side) => {
+      const a = p.P(p.b[`${side}Arm`]),
+        m = p.P(p.b[`${side}ForeArm`]),
+        s = a[0] > n[0] + 0.02 * k || (Math.abs(a[0] - n[0]) <= 0.02 * k && side === c.far) ? 1 : -1,
+        l = Math.hypot(m[0] - a[0], m[1] - a[1]) || 1,
+        d: P2 = [(m[0] - a[0]) / l, (m[1] - a[1]) / l],
+        o: P2 = d[1] * s > 0 === s > 0 ? [s * Math.abs(d[1]), -s * d[0] * Math.sign(d[1] || 1)] : [s * Math.abs(d[1]), -Math.abs(d[0])],
+        r = (c.frame.woman ? 0.064 : p.look.build === 'big' ? 0.086 : 0.078) * k,
+        q = (u: number, v: number): P2 => [lerp(a[0], m[0], u) + o[0] * r * v, lerp(a[1], m[1], u) + o[1] * r * v];
+      return { s, a, edge: [q(0.96, 1.04), q(1.02, 0), q(0.93, -0.95)] as P2[], top: [[n[0] + s * 0.03 * k, n[1] - 0.05 * k], [n[0] + s * 0.08 * k, n[1] - 0.04 * k], [a[0] + s * 0.016 * k, a[1] - r * 0.84], q(0.1, 1.04), q(0.5, 1.08)] as P2[] };
+    },
+    wings = (['Left', 'Right'] as Side[]).map(wing).sort((x, y) => x.a[0] - y.a[0]);
+  const ends = (from: P2, to: P2, folds: [P2, P2][], borders: P2[][]): CelLook => ({
+    dark: 0.42,
+    inside: g => {
+      for (const [a, b] of folds) pen(p, [a, [lerp(a[0], b[0], 0.5) + 0.008 * k, lerp(a[1], b[1], 0.5)], b], 0.9, FOLD);
+      g.fillStyle = trim;
+      for (const [y, h] of [[0.06, 0.012], [0.038, 0.005]]) g.fillRect(Math.min(from[0], to[0]) - 0.1 * k, from[1] - y * k, Math.abs(to[0] - from[0]) + 0.2 * k, h * k);
+      for (const b of borders) pen(p, b, (0.022 * k) / p.line, trim);
+    },
+  });
+  const fringe = (a: P2, b: P2) => {
+    for (let i = 0; i <= 14; i++) {
+      const x = lerp(a[0], b[0], i / 14);
+      pen(p, [[x, a[1] - 0.002 * k], [x + sway * 0.3, a[1] + 0.014 * k], [x + sway * 0.6, a[1] + 0.028 * k]], 1.1, trim);
+    }
+  };
+  // from the side: one cloth down back and chest, the arm is a fold in it
+  if (c.round !== undefined && Math.abs(c.round) > 62 && Math.abs(c.round) < 122) {
+    const s = c.dir,
+      line = (x: number, out: number): P2[] => [0.43, 0.32, 0.18, 0.02, -0.14].map((up, i) => f.edge(up, x, i ? out : out - 0.03)),
+      low = f.edge(-0.3, 1, 0)[1],
+      a: P2 = [f.edge(-0.3, -s, 0.035)[0] + sway, low],
+      b: P2 = [f.edge(-0.3, s, 0.02)[0] + sway, low],
+      w = wing(c.near),
+      folds = [0.2, 0.45, 0.72].map((u): [P2, P2] => [[lerp(f.edge(0.3, -s)[0], f.edge(0.3, s)[0], u), f.edge(0.3, 1)[1]], [lerp(a[0], b[0], u), low]]);
+    cel(p, curve([[n[0] - s * 0.05 * k, n[1] - 0.05 * k], [n[0] + s * 0.03 * k, n[1] - 0.035 * k], ...line(s, 0.022), b, a, ...line(-s, 0.035).reverse()], true, 0.6), col, ends(a, b, folds, []));
+    fringe(a, b);
+    pen(p, [w.top[2], w.top[4], w.edge[0]], 1.3, FOLD);
+    pen(p, [w.edge[0], w.edge[1], w.edge[2]], (0.02 * k) / p.line, trim);
+    return;
+  }
+  if (behind) {
+    const [l, r] = wings,
+      low = f.edge(-0.3, 1, 0.02)[1],
+      a: P2 = [f.edge(-0.3, -1, 0.035)[0] + sway, low],
+      b: P2 = [f.edge(-0.3, 1, 0.035)[0] + sway, low],
+      folds = [0.15, 0.32, 0.5, 0.68, 0.85].map((u): [P2, P2] => [[lerp(l.a[0], r.a[0], u), lerp(l.a[1], r.a[1], u) + 0.02 * k], [lerp(a[0], b[0], u), low]]);
+    cel(p, curve([...l.top.slice().reverse(), ...r.top, ...r.edge, f.edge(0.0, 1, 0.03), b, a, f.edge(0.0, -1, 0.03), ...l.edge.slice().reverse()], true, 0.5), col, ends(a, b, folds, [r.edge, l.edge]));
+    fringe(a, b);
+    return;
+  }
+  const low = f.on(0, -0.32)[1];
+  // the far side first
+  for (const w of wings.sort((x, y) => (x.s === c.dir ? 0 : 1) - (y.s === c.dir ? 0 : 1))) {
+    const u = w.s * c.dir,
+      end = low + (u > 0 ? 0.03 : 0) * k,
+      foot: P2 = [f.on(u * 0.2, -0.3)[0] + sway, end],
+      out: P2 = [f.on(u * 0.92, -0.2)[0] + sway, end],
+      folds = [0.15, 0.4, 0.65, 0.9].map((v): [P2, P2] => [[lerp(n[0] + w.s * 0.05 * k, w.a[0], v), lerp(n[1], w.a[1], v) + 0.01 * k], [lerp(foot[0], out[0], v), end]]);
+    folds.push([[w.a[0], w.a[1] - 0.01 * k], [lerp(w.edge[0][0], w.edge[2][0], 0.4), lerp(w.edge[0][1], w.edge[2][1], 0.4)]]);
+    cel(p, curve([...w.top, ...w.edge, f.on(u * 0.95, 0.02), out, foot, f.on(u * 0.24, 0.05), f.on(u * 0.3, 0.25), [n[0] + w.s * 0.06 * k, n[1] + 0.03 * k]], true, 0.5), col, ends(foot, out, folds, [w.edge]));
+    fringe(foot, out);
+  }
+}
+
+/** Flowers on a string: both halves hang from the neck and meet before the belly. From behind only the part round the neck is seen. */
+function garland(p: Pen, f: Form) {
+  const c = comicOf(p.b),
+    k = f.k,
+    n = p.P(p.b.Neck),
+    sway = 0.008 * k * noise1(p.t * 0.7, 17) + trail(c, 0.02, 0.05) * k,
+    r = 0.0225 * k,
+    away = c.round === undefined ? 0 : Math.abs(c.round); // from the side only the half before the near shoulder is seen whole
+  const flowers = (pts: P2[], seed: number) => {
+    const dense: P2[] = [];
+    for (let i = 0; i < pts.length - 1; i++) for (let j = 0; j < 12; j++) dense.push([lerp(pts[i][0], pts[i + 1][0], j / 12), lerp(pts[i][1], pts[i + 1][1], j / 12)]);
+    dense.push(pts[pts.length - 1]);
+    let left = 0,
+      i = seed;
+    for (let j = 0; j < dense.length; j++) {
+      if (j) left -= Math.hypot(dense[j][0] - dense[j - 1][0], dense[j][1] - dense[j - 1][1]);
+      if (left > 0) continue;
+      left = r * 1.15;
+      cel(p, oval(...dense[j], r, r * 0.92), ['#e08a1e', '#e9a62a', '#e08a1e', '#f0e6d2'][i++ % 4], { line: 0.55, dark: 0.3, inside: g => { g.fillStyle = 'rgba(120,50,10,.35)'; g.fill(oval(...dense[j], r * 0.3, r * 0.28).path); } });
+    }
+  };
+  if (c.back || away > 114) {
+    flowers([[n[0] - 0.125 * k, n[1] + 0.005 * k], [n[0] - 0.08 * k, n[1] + 0.05 * k], [n[0], n[1] + 0.075 * k], [n[0] + 0.08 * k, n[1] + 0.05 * k], [n[0] + 0.125 * k, n[1] + 0.005 * k]], 0);
+    return;
+  }
+  const low = f.on(0.02, -0.13);
+  low[0] += sway;
+  for (const s of [c.dir, -c.dir]) {
+    const u = s * c.dir; // f.on counts to the side to which the person looks
+    flowers([[n[0] + s * 0.085 * k, n[1] - 0.02 * k], [n[0] + s * 0.108 * k, n[1] + 0.03 * k], f.on(u * 0.46, 0.3), f.on(u * 0.47, 0.17), f.on(u * 0.36, 0.03), f.on(u * 0.17, -0.08), low], s > 0 ? 0 : 2);
+  }
+}
+
 /** A cloth bag on a long strap: from the far shoulder to the near hip. */
 function bag(p: Pen, f: Form) {
   const c = comicOf(p.b),
-    d = c.dir,
+    { paper: d, across: left } = leftOf(p),
     k = f.k,
-    a = p.P(p.b[`${c.far}Arm`]),
+    a = p.P(p.b.LeftArm),
     top: P2 = [a[0] - d * 0.05 * k, a[1] - 0.035 * k],
-    e = f.edge(-0.06, -d, 0.01),
-    strap = [top, f.on(0.2, 0.32), f.on(-0.35, 0.13), e];
+    hangs = bagAt(p, f),
+    // behind the body the strap goes round its edge
+    e = hangs.far ? f.edge(0.02, hangs.at[0] > p.P(c.at(0, 0, 0))[0] ? 1 : -1, 0.03) : hangs.at,
+    strap = [top, f.on(0.2 * left, 0.32), f.on(-0.35 * left, 0.13), e];
+  p.g.save();
+  if (hangs.far) p.g.clip(trunk(p, f, -0.4, 0.02).path);
   cel(p, tube(strap, [0.011 * k, 0.012 * k, 0.012 * k, 0.011 * k], 3), '#8a4a2c', { dark: 0.2, line: 0.9 });
-  const [x, y] = e,
+  p.g.restore();
+  if (!hangs.far) bagItself(p);
+}
+
+/** It hangs at the right hip. Who turns to the left carries it round behind the body for a moment. */
+function bagAt(p: Pen, f: Form): { at: P2; far: boolean } {
+  const c = comicOf(p.b),
+    e = f.edge(-0.06, -leftOf(p).paper, 0.01);
+  if (c.round === undefined) return { at: e, far: false };
+  return { at: [p.P(c.at(-0.185, -0.06, 0))[0], e[1]], far: c.dir < 0 && Math.abs(Math.cos(c.yaw)) < 0.7 };
+}
+
+/** The bag when it is behind the body. */
+export function bagBehind(p: Pen) {
+  if (p.look.wears?.includes('bag') && bagAt(p, formOf(p)).far) bagItself(p);
+}
+
+function bagItself(p: Pen) {
+  const c = comicOf(p.b),
+    f = formOf(p),
+    k = f.k,
+    d = leftOf(p).paper,
+    [x, y] = bagAt(p, f).at,
     sway = 0.02 * Math.sin(c.step * Math.PI * 2) * c.walks * k,
     q = (u: number, v: number): P2 => [x - d * (0.01 - u) * k + sway * v * 4, y + v * k];
   cel(p, curve([q(-0.085, 0.0), q(0, -0.012), q(0.085, 0), q(0.095, 0.09), q(0.08, 0.175), q(0, 0.185), q(-0.08, 0.175), q(-0.095, 0.09)], true, 0.7), '#b5432f', {

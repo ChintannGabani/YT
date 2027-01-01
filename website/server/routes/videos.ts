@@ -2,7 +2,7 @@
 import { Router } from 'express';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { VIDEOS } from '../config.ts';
+import { SKILLS, VIDEOS } from '../config.ts';
 import { Activities, Files, Ideas, Notes, Versions, Videos, diary } from '../db.ts';
 import { throwAway, keepData } from '../bin.ts';
 import * as claude from '../claude.ts';
@@ -11,10 +11,12 @@ import * as speaking from '../voices.ts';
 import { frame } from '../media.ts';
 import { scanChannel, scanIdeas, scanVideo, storiesOf, storyHash, type FilmFile } from '../scan.ts';
 import { changeIdeas, changeNotes, patchMeta, readKit, videoDir, writeKit, type VideoMeta } from '../store.ts';
+import { putIntoFilm, readBook } from '../../../engine/src/takes.ts';
+import { changesInWords, changesOf, goBack, readVersions } from '../../../engine/src/versions.ts';
 import { addClick, isTale, setShorts, writeYes } from '../tale.ts';
 import { keepVersion } from '../texts.ts';
 import { Problem, day, exists, freePath, isFolderName, list, locate, move, newId, number, one, readJson, sha, slugify, text, today, walk, writeText } from '../util.ts';
-import { FOLDER_STAGES, LIMITS, UPLOAD_CHECKS, isMute, type Kit, type Numbers, type Script, type Timeline, type Video, type VideoPage, type YesStage } from '../../shared/types.ts';
+import { FOLDER_STAGES, LIMITS, UPLOAD_CHECKS, isMute, type FilmVersion, type Kit, type Numbers, type Script, type Timeline, type Video, type VideoPage, type YesStage } from '../../shared/types.ts';
 
 export const videos = Router();
 const idOf = (p: Record<string, string | string[]>) => `${p.channel}/${p.slug}`;
@@ -71,7 +73,7 @@ videos.post('/:channel/:slug/move', async (q, r) => {
   const v = channel === c && slug === s ? await need(id) : await moveVideo(id, `${channel}/${slug}`); if (`${channel}/${slug}` !== id) await diary('name', `Folder: ${id} to ${channel}/${slug}`, `${channel}/${slug}`); r.json(v);
 });
 /** A copy is a new video: it has its own conversation with Claude, no yes, no notes and no numbers from YouTube. */
-const NOT_COPIED = /^(cache|build|renders|export|approvals|reports|numbers|voice\/takes)(\/|$)|\.tmp$|^video\.json$|^notes\.jsonl$|^story\/(claude\.json|talk\.jsonl|yes\.json)$|^check\/people\.json$/;
+const NOT_COPIED = /^(cache|build|renders|export|approvals|reports|numbers|versions|voice\/takes)(\/|$)|\.tmp$|^video\.json$|^notes\.jsonl$|^story\/(claude\.json|talk\.jsonl|yes\.json)$|^check\/people\.json$/;
 videos.post('/:channel/:slug/copy', async (q, r) => {
   const id = idOf(q.params), v = await need(id), title = text(q.body.title, 200, 'The title').trim() || `${v.title} (copy)`, slug = await freeSlug(slugify(title)), to = `${v.channel}/${slug}`, dir = videoDir(id);
   for (const f of await walk(dir, rel => NOT_COPIED.test(rel))) { const dest = path.join(videoDir(to), f.rel); await fs.mkdir(path.dirname(dest), { recursive: true }); await fs.copyFile(path.join(dir, f.rel), dest); }
@@ -111,6 +113,24 @@ videos.patch('/:channel/:slug/script', async (q, r) => {
   // moves in the picture are tied to spoken words ("n2:बत्ती"): say which ones lost their word
   const lineId = at.length === 7 ? ((JSON.parse(next.replace(/^\ufeff/, '')) as FilmFile).scenes?.[at[1] as number]?.shots?.[at[3] as number]?.lines?.[at[5] as number]?.id ?? '') : '', lost = lineId ? [...new Set([...next.matchAll(new RegExp(`"${lineId.replace(/[^\w-]/g, '')}:([^"+\\-]+)`, 'g'))].map(m => m[1].trim()).filter(w => !value.includes(w)))] : [];
   await diary('text', `Script changed: "${value.slice(0, 60)}${value.length > 60 ? '…' : ''}"`, v._id); r.json({ hash: sha(next), lost });
+});
+
+// ------------------------------------------------------------------ versions: every video that was made, and the way back
+const KIND = { added: 'new', words: 'new words', voice: 'another voice', script: 'other picture', drawing: 'drawn better' } as const;
+videos.get('/:channel/:slug/versions', async (q, r) => {
+  const id = idOf(q.params); await need(id); const dir = videoDir(id), all = readVersions(dir), files = new Map((await Files.find({ video: id, kind: 'video' }).lean()).map(f => [f.path, f]));
+  r.json(await Promise.all(all.map(async (v, i): Promise<FilmVersion> => {
+    const p = `${id}/versions/v${v.n}/video.mp4`, f = files.get(p), st = await fs.stat(path.join(VIDEOS, p)).catch(() => null), names = namesOf(await readJson<FilmFile>(path.join(dir, 'versions', `v${v.n}`, 'film.json')).catch(() => null)), before = all[i - 1] ?? null, c = changesOf(before, v), at = new Map(v.shots.map(s => [s.id, s.start]));
+    return { n: v.n, at: v.at, what: v.what, tag: v.tag, silent: v.silent, seconds: v.seconds, size: v.size, passed: v.passed, why: v.why, words: changesInWords(before, v), like: v.like ?? null, path: p, mtime: st?.mtimeMs ?? 0, media: f?.media ?? null, shots: v.shots.map(({ id: s, start, dur }) => ({ id: s, start, dur })), lines: v.lines.map(l => ({ ...l, name: names.get(l.who) ?? l.who })),
+      changed: v.like ? [] : Object.entries(KIND).flatMap(([k, kind]) => c[k as keyof typeof KIND].map(s => ({ id: s, start: at.get(s) ?? 0, kind }))).sort((a, b) => a.start - b.start) };
+  })));
+});
+/** Film, script and video become those of an older version again. It gets the next number, so the newer ones stay too. */
+videos.post('/:channel/:slug/back', async (q, r) => {
+  const id = idOf(q.params), v = await need(id), dir = videoDir(id), n = number(q.body.version, 'The version') ?? 0, all = readVersions(dir); if (jobs.working()?.video === id) throw new Problem('The engine is working on this video. Wait or stop it first.', 409); claudeAway(id); noVoices(id);
+  if (!all.some(x => x.n === n)) throw new Problem('This version is not there any more.', 404); if (all.at(-1)!.n === n) throw new Problem('This is the newest version already.', 409);
+  for (const f of ['film.json', 'story/script.md']) await keepVersion('videos', `${id}/${f}`, await fs.readFile(path.join(dir, f), 'utf8').catch(() => ''), `before going back to version ${n}`);
+  const b = goBack(dir, n); if (Object.keys(readBook(dir).people).length) putIntoFilm(dir, SKILLS); if (v.tale) await addClick(id, `went back to version ${n} of the film. film.json and story/script.md are those of version ${n} again`); await scanVideo(id); await diary('film', `Back to version ${n}. It is version ${b.version.n} now`, id); r.json({ version: b.version.n });
 });
 
 // ------------------------------------------------------------------ texts for YouTube

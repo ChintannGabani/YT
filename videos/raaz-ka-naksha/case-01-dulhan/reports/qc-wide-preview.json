@@ -12,13 +12,13 @@
       "name": "frames",
       "ok": true,
       "level": "error",
-      "text": "21860 of 21860 frames"
+      "text": "25190 of 25190 frames"
     },
     {
       "name": "frame rate",
       "ok": true,
       "level": "error",
-      "text": "24.000333179373687 per second"
+      "text": "23.998399471571567 per second"
     },
     {
       "name": "format",
@@ -36,7 +36,7 @@
       "name": "length",
       "ok": true,
       "level": "error",
-      "text": "910.83 s, planned 910.83 s"
+      "text": "1049.65 s, planned 1049.58 s"
     },
     {
       "name": "black picture",
@@ -54,19 +54,19 @@
       "name": "living picture",
       "ok": false,
       "level": "warn",
-      "text": "something moves nearly all the time; the picture stands still from 2:54.0 to 2:56.3, 4:37.4 to 4:40.1, 7:54.5 to 7:56.5, 12:52.6 to 12:55.1, 15:07.3 to 15:09.8 (usual moment: 3.8% of the picture moves)"
+      "text": "something moves nearly all the time; the picture stands still from 2:22.1 to 2:24.9, 5:31.6 to 5:34.6, 6:15.4 to 6:25.1, 8:39.1 to 8:41.4, 9:45.4 to 9:48.5, 13:23.0 to 13:27.0 (usual moment: 3.9% of the picture moves)"
     },
     {
       "name": "loudness",
       "ok": true,
       "level": "error",
-      "text": "-14.1 LUFS, target -14"
+      "text": "-14.4 LUFS, target -14"
     },
     {
       "name": "peak",
       "ok": true,
       "level": "error",
-      "text": "-1.7 dB"
+      "text": "-0.9 dB"
     },
     {
       "name": "silence",
@@ -78,15 +78,15 @@
       "name": "voice is clear",
       "ok": true,
       "level": "warn",
-      "text": "voice is 12.1 dB above music and effects"
+      "text": "voice is 11.9 dB above music and effects"
     },
     {
       "name": "real voice",
       "ok": true,
       "level": "warn",
-      "text": "194 lines"
+      "text": "217 lines"
     }
   ],
   "passed": true,
-  "time": "2026-12-31T18:19:29.662Z"
+  "time": "2027-01-01T13:07:12.746Z"
 }

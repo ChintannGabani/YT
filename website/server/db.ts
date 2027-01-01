@@ -12,7 +12,7 @@ const S = Schema.Types, own = { versionKey: false as const, minimize: false, aut
 const channel = new Schema({ _id: String, name: String, about: String, color: String, language: String, format: String, handle: String, url: String, perWeek: Number, resting: Boolean, order: Number, box: Boolean, logo: String }, own);
 const video = new Schema({
   _id: String, channel: { type: String, index: true }, slug: String, title: String, subtitle: String, logline: String, language: String, format: String,
-  stage: { type: String, index: true }, byHand: Boolean, aside: Boolean, planned: { type: String, index: true }, published: String, youtube: String, memo: String, cover: any, main: any, renders: [any], duration: Number, has: any,
+  stage: { type: String, index: true }, byHand: Boolean, aside: Boolean, planned: { type: String, index: true }, published: String, youtube: String, memo: String, cover: any, main: any, renders: [any], duration: Number, has: any, oldFilm: Boolean, version: any,
   voices: any, scenes: Number, shots: Number, lines: Number, words: Number, scriptError: String, yes: any, kit: any, kitDone: Number, kitAll: Number, numbers: [any], runs: [any],
   notes: Number, notesOpen: Number, files: Number, size: Number, work: Number, changed: Number, made: Number, tale: any, parent: String, all: String,
 }, own);

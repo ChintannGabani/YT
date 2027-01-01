@@ -53,7 +53,7 @@ What makes a thing look real here: a second tone on the top, one edge light, one
 
 ## A new person: `box/people/*.json`
 
-`outfit` and `colors`, `hair`, `hairColor`, `beard`, `glasses`, `wear` (safa, veil, garland, jewels, necklace, earrings, gajra, cap, shawl, bag, apron, half), `height`, `build` (0.85 to 1.3), `skin`, `age` child, teen, adult, old. See `outfits.png`.
+`face` (see "Faces" in near-scenes.md), `outfit` and `colors`, `hair`, `hairColor`, `beard`, `glasses`, `wear` (safa, veil, garland, jewels, necklace, earrings, gajra, cap, shawl, bag, apron, half), `height`, `build` (0.85 to 1.3), `skin`, `age` child, teen, adult, old. See `outfits.png`.
 From far away we know people only by **colour and outline**. Two people of one case never share the main colour, except when that is the trick of the case.
 
 ## A new clue picture: `box/pieces/clues.ts`

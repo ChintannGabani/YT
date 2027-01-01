@@ -64,7 +64,7 @@ Tie every card and every mark to its word. A clue that appears one word late fee
 
 ## Actions
 
-People: `walk` (`to`, `via`, `speed` 1.45, `face`), `run`, `turn`, `look`, `act` (`value`, `dur`, `name` = thing in the hand), `mood`, `hold`, `sit`, `stand`, `show`, `hide`, `jump`.
+People: `walk` (`to`, `via`, `speed`, `face`; without `speed` 1.18 metres in a second when the shot has time, at most 1.45), `run` (3), `turn`, `look`, `act` (`value`, `dur`, `name` = thing in the hand), `mood`, `hold`, `sit`, `stand`, `show`, `hide`, `jump`.
 Doors on the way open and close by themselves, with sound. `"keep": true` in a walk keeps the act (a tray stays high).
 House: `door` (`to`, `value`), `lights` (`to`: group or "all", `value`: on, off, low, flicker), `crowd` (`value`, `mood`, `in`).
 Map: `rise`, `trail`, `thread`, `arrow`, `pin`, `marker`, `circle`, `cross`, `flag`, `spot`, `steps`, `ripple`, `question`, `tag`, `bubble`, `clear`.

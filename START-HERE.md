@@ -54,7 +54,8 @@ YouT/
 |---|---|
 | `film.json` | the script |
 | `renders/` | the finished videos |
-| `voice/` | the voices: `voices.json` (who speaks with which voice), `takes/` (every try, only on this computer), `recorded/` (the chosen sounds that the film uses). Easy to use on the website, tab **Voices** |
+| `versions/` | older versions of the video, to compare and to go back (only on this PC) |
+| `voice/` | the voices: `voices.json` (who speaks with which voice), `takes/` (every try, only on this computer), `recorded/` (the chosen sounds that the film uses, also only on this computer). Easy to use on the website, tab **Voices** |
 | `assets/` | things that only this video needs |
 | `story/` | the story from the story engine: `idea.json` (your own idea), `script.md` (the words), `shorts.md` (only when you ask for Shorts of this video), `titles.json`, `card.json` (the answer), `changes.md`, `old/` (versions before). The bride story also has `brief.md` (your 17 points) and `review.md` |
 | `check/` | what the checks said: `report.md` is the one page for you |

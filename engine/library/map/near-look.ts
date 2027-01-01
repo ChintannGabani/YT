@@ -21,6 +21,8 @@ const CLOTHES: Record<string, [string, (c: string[]) => (string | undefined)[]]>
   frock: ['frock', c => c],
   tshirt: ['shirt', c => c],
 };
+/** Hair of the map that has another name here. */
+const HAIR: Record<string, string> = { curly: 'messy', long: 'loose', pigtails: 'braids', high: 'short' };
 const BEARDS: Record<string, string> = { moustache: 'mustache', 'big-moustache': 'mustache', full: 'beard' };
 
 export const hasNearClothes = (outfit: string) => !!CLOTHES[outfit];
@@ -43,7 +45,7 @@ export function nearLook(l: Look): Near {
     age: l.age === 'teen' ? 'young' : l.age,
     build: (l.build ?? 1) >= 1.2 ? 'big' : (l.build ?? 1) <= 0.9 ? 'thin' : 'normal',
     skin: l.skin,
-    hair: l.hair === 'curly' ? 'messy' : (l.hair ?? (woman ? 'bun' : 'short')),
+    hair: l.hair ? (HAIR[l.hair] ?? l.hair) : woman ? 'bun' : 'short',
     hairColor: l.hairColor,
     beard: l.beard ? (BEARDS[l.beard] ?? l.beard) : undefined,
     outfit,

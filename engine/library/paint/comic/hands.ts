@@ -122,5 +122,21 @@ export function drawHand(p: Pen, kind: HandKind, h: HandAt, skin: string, narrow
     pen(p, [q(0.42, 0.13), q(0.33, 0.02), q(0.36, -0.13)], 0.7, 'rgba(110,44,34,.55)');
     pen(p, [q(0.32, 0.15), q(0.2, 0.05), q(0.06, 0.03)], 0.7, 'rgba(110,44,34,.55)');
   }
+  if (p.look.wears?.includes('mehndi') && !p.flat) {
+    // henna: dark finger tips, a flower in the middle of the hand
+    for (const f of [...fingers, thumb]) {
+      const [x, y, a, l1, bend, l2, r] = f,
+        A = (a * Math.PI) / 180,
+        B = ((a + bend) * Math.PI) / 180,
+        at = (u: number): P2 => q(x + Math.cos(A) * l1 + Math.cos(B) * l2 * u, y + Math.sin(A) * l1 + Math.sin(B) * l2 * u);
+      cel(p, tube([at(0.35), at(0.7), at(1)], [r * 0.86 * L, r * 0.88 * L, r * 0.7 * L], 4), HENNA, { line: 0, dark: 0 });
+    }
+    const [cx, cy] = kind === 'fist' ? [0.3, -0.02] : [0.27, -0.02];
+    p.g.fillStyle = HENNA;
+    p.g.fill(oval(...q(cx, cy), 0.045 * L, 0.045 * L).path);
+    for (let i = 0; i < 8; i++) p.g.fill(oval(...q(cx + Math.cos((i / 8) * 6.283) * 0.095, cy + Math.sin((i / 8) * 6.283) * 0.095), 0.024 * L, 0.024 * L).path);
+  }
   void shade;
 }
+/** The colour of henna on the skin after one night. */
+export const HENNA = 'rgba(112,32,18,.86)';

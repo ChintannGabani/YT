@@ -28,7 +28,7 @@ The engine (`engine/`) is common for all channels. Everything that makes this ch
 | New place, person, thing, clue picture; light; "looks bad" | [references/look-and-drawing.md](references/look-and-drawing.md) |
 | Narration, voices, a new voice tool, sounds, music | [references/voice-and-sound.md](references/voice-and-sound.md) |
 
-**Look at the sample pictures before you write a shot**: `box/samples/people.png`, `things.png`, `clues.png`, `acts.png`, `outfits.png`, `cards.png`, `near-poses.png`, and `place-<id>.png` (a plan in metres with every spot, door and crowd area). They save guessing. After a change in the box, draw them again: `node src/cli.ts samples raaz-ka-naksha`.
+**Look at the sample pictures before you write a shot**: `box/samples/people.png`, `things.png`, `clues.png`, `acts.png`, `outfits.png`, `cards.png`, `near-poses.png`, `near-turns.png` (everybody from all sides), `near-faces.png` (everybody's face, and all faces for new people), and `place-<id>.png` (a plan in metres with every spot, door and crowd area). They save guessing. After a change in the box, draw them again: `node src/cli.ts samples raaz-ka-naksha`.
 
 ## Make a video
 
@@ -40,7 +40,7 @@ Run commands in `engine/` with `node src/cli.ts <command>`.
 4. **Check.** `check <name>` finds wrong names, people outside of the picture, cut cards, impossible walks and clues that come after the answer. Fix every line it prints, warnings too, or know why not.
 5. **Stills.** `stills <name>`, then open the picture and look at it with the list below. Fix. Again.
 6. **First seconds.** `preview <name> --shot a,b,c` for the hook. For a new look, place or voice, show the user 10 to 20 seconds and wait for a yes before you make more. A full film before that yes was a real mistake here.
-7. **Preview.** `preview <name>`, look at one picture per second, listen with `listen <name>`. The user watches.
+7. **Preview.** `preview <name> --why "what is new, one simple sentence"`. Every full preview stays as a version, and `versions <name>` shows what changed. Look at one picture per second, listen with `listen <name>`. The user watches.
 8. **Final.** `final <name>`, look again, then the user approves. `export <name>` makes the upload folder. Never run `approve` without their yes.
 
 ## Is the picture good?
@@ -48,12 +48,16 @@ Run commands in `engine/` with `node src/cli.ts <command>`.
 Look at real frames and ask, shot by shot:
 
 - Do I know in one second **where** I am and **whom** to look at? If not: nearer, or a tag, a spot, less crowd.
+- Cover the people: **do I still know the place**? A hospital must be a hospital. Never put a scene into a borrowed room.
 - Is there a **light idea**? Night with warm windows, a power cut with only the fire, one lamp in a dark room. Flat light everywhere is the boring version.
 - Does something **move for a reason** in every shot: a person, a door, a trail, a card, the camera?
 - Is the speaker near enough that we see the mouth? On the map size `person` or `group`, better a near scene.
 - Has every line an act, a mood and a look? **Near scene: one hand works, the other rests, head and chest look the same way, nothing shakes** (rules in near-scenes.md).
 - Does every arm grow out of the body, with one line from the neck over the shoulder to the elbow? Is every person the same on the map and near? The user rejected both mistakes on 31 December 2026.
 - Does every collar go round the neck, with a shadow under the chin and no edge across the skin? Are folded hands one clear pair? Does anything in the background hop, or is there a thing that nobody can name? (Marked in red by the user on 31 December 2026; rules in near-scenes.md, "Neck, collar, folded hands" and "Guests in the background".)
+- **Does everybody walk like a real person?** Look at 6 pictures of each walk and run: feet stay on the ground, legs go where the person goes, arms against the legs, cloth goes with the knees. Is the walk long enough to be seen (2 seconds)? Is every mood readable in a small face? (Rules in near-scenes.md, "Walking and running" and "Faces"; the user said yes to this look on 1 January 2027.)
+- **Does a turn look like a turn?** Stop at single pictures in the middle of every turn and every raised arm, large. Is the body as thick as a body, is the elbow under the shoulder, is the sari end, pocket and bag still on the same side of the person? (The user rejected all three on 1 January 2027; near-scenes.md, "Turning round".)
+- **Do people do something with their hands that belongs to the story?** Open the door, take the telephone, press the switch, give the phone (`touch`, `take`, `put`, `give`; near-scenes.md, "Hands and things"). Is the hand really on the thing? Does the listener look at the speaker?
 - Does a card or the caption lie on the thing that matters? Move the card to the other side.
 - Three shots with the same camera size in a row? Change one: wide, then close.
 - Would a stranger stop scrolling at the first picture?

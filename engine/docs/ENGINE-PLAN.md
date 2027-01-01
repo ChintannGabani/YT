@@ -234,6 +234,7 @@ The user asked for it before the story engine: one local admin panel for all cha
 The user's decision: ElevenLabs, Libra and Maya 2 are three equal choices. First listen to the whole script free, then decide. It is built: the page "Voices" on the website and `studio voice`. Kokoro is removed completely.
 
 - **One person = one tool = one voice** in the whole video and its Shorts. Another tool is another voice, so a person who changes in the middle sounds like somebody else. The page asks "only this line, or the whole person?" when a choice would break this. The user can still allow one line.
+- **No voice and no video goes to GitHub** (the user, 1 January 2027: with many videos the repo gets too big). Voices and film of a video are made on the same PC, normally the office PC. Only who speaks with which voice (`voices.json`) is in Git.
 - **Every try is kept** (`voice/takes/`). Compare, go back, nothing that cost credits is lost.
 - **The words are the name of a sound** (person + words, without commas and signs). So the voices can be made from the script before the film exists, a Short uses the same sound as the long video, and a changed word never gets an old voice by mistake.
 - **Credits are safe:** a click for every order, a question with the total for a list, never twice after a double click, never by itself after a restart, only voices that the user chose. The key lies in `website/.env`.
@@ -371,6 +372,79 @@ The user read the finished bride script line by line and sent a brief with nine 
 - **What was followed stands on the website too** (story page, under the rules: "Followed from the beginning to the end"), the open threads first. Before, it was only in `check/report.md`, and no test noticed that.
 - **The bride story after three rounds and a last reading:** 17 of the user's 26 points kept, 8 half, 1 open (Mama's silence), 85 points, 2 stop signs, 2,054 words, 18.6 minutes counted. Point by point: `videos/raaz-ka-naksha/case-01-dulhan/story/review-26.md`. We stopped there on purpose.
 - Tests: `tests/story-rules.test.ts` (46), website `tests/stories.test.ts` (25).
+
+## 13s. Real steps and stronger faces for the comic people (1 January 2027)
+
+The user: "how people is walking its weird in our walking or runnin need to fix that", and faces, hands, cloth and places shall become more real.
+
+- **What was wrong (seen in single pictures):** the chest faced us while the person went to the side, so the legs moved towards us and the feet slid; both steps were different; feet never rolled; women moved like chess pieces; a run was the same walk, only faster; on the map almost three short steps in a second.
+- **Now:** `library/paint/comic/gait.ts` works out every moment of a step for walk and run: foot, knee, hip, arm. Map and near scene use the same code, also for the sound of each step. No recordings: the user rejected them for this channel ("like rubber").
+- **The stride fits the way:** everybody makes whole steps, so a walk begins and ends with both feet next to each other.
+- **The floor of the map is seen from above, the people almost from the side.** Legs take 0.5 of the slope instead of 0.73, else people look as if they climb. So on a way towards us or away a foot still moves a little on the paper; to the side it stands still.
+- **Faces:** brows, lids, cheeks and mouth move about one and a half times as much; small faces get bigger eyes and thinner lines.
+- Tests: four new ones in `tests/comic.test.ts`. Clip for the user: `test-samples/raaz-look/walk-before-and-now.mp4` (only on the office PC). **Approved** by the user on 1 January 2027: "okay it look good now". Next: more real places.
+- All shots of all films are drawn again at the next preview, because shared drawing code changed.
+
+## 13t. A place must feel like itself: the hospital (1 January 2027)
+
+The user: "if hospital then it should feel like hosptal current it not". True: no hospital existed. The hospital scenes of the first long film stood on the map of the wedding house, on its blue sofa.
+
+- **New near place `aspatal`** (`box/paint/aspatal.ts` of Raaz Ka Naksha): chairs before the operation theatre, door with the red lamp, long corridor with a nurse, window with rain, counter with the telephone. Switches: `lal-batti`, `andhera`, `ghadi` (the clock shows the true time of the case). Eleven spots. **Approved** by the user on 1 January 2027: "ohh it look good now".
+- **New rules** in `near-scenes.md`, "A place must feel like itself": never borrow a room, cover the people and still know the place, six things that make a place real.
+- **Two new sounds:** `tubes` (old lamps hum) and `monitor` (a machine beeps behind a door).
+- **Repaired on the way, for every film:** the check refused sherwani, lehenga and turban in near scenes, although the comic people can wear them; the shadow of somebody who sits lay away from the body; lamps at the ceiling made shadows as long as a lantern on the ground.
+- **Near scenes are drawn about one third faster:** all foot shadows are blurred once together, not each one alone. Gate 698 to 412 ms for a large picture. The shadows look the same. The floor is put together from 120 stripes instead of 34, so the edge of a carpet has no steps any more.
+- Tests: two new ones in `tests/near.test.ts`. Clip: `test-samples/raaz-look/hospital.mp4` (only on the office PC).
+- **Still missing for the bride story:** the passage with the fuse box, the lane with the van, the yard of the hospital with the neem tree.
+
+## 13u. People who live: standing, speaking, changing a pose, using their hands (1 January 2027)
+
+The user, after the list of four points: "okay do all 1 to 4 all all fix we can do that do". For the comic people of Raaz Ka Naksha, near and on the map.
+
+- **Standing and listening** (`library/paint/comic/life.ts`): weight on one leg, feet planted, uneven blinking, small jumps of the eyes. Who listens looks at the speaker and nods a little at the end of a sentence; an explicit `look` of the script is stronger.
+- **Speaking:** every part of a sentence gets one strong word (`speechOf`: negation, question, number, name, long word; never a small word). Hand, brows and head go with it. Small on purpose: the head 3.5 degrees.
+- **Changing a pose** (`passing` in `comic/poses.ts`): body, working hand, other hand, small overshoot. Sitting down jumped 23 cm in one picture before, now it takes 0.85 seconds.
+- **Hands and things:** new actions `touch`, `take`, `put`, `give` (`HAND_ACTIONS` in `library/paint/check.ts`, `reach()` in `scene.ts`). A place lists in `touch` what hands can use. The hand arrives after 0.62 seconds, only then the door opens and the sound comes. The check measures how many centimetres are missing to the thing. New pose `call`, new things `receiver` and `phone`.
+- **Hospital:** the door of the operation theatre opens into a lit room, the switch makes it dark, the telephone has a receiver with a cord.
+- **Repaired on the way:** black patch at folded arms; the background of a near picture did not change when the light went out.
+- `studio show near --channel raaz-ka-naksha` prints places, spots, things to touch and actions of the near scenes.
+- Tests: nine in `tests/living.test.ts`. Clip: `test-samples/raaz-look/people-before-and-now.mp4` (only on the office PC). **Waits for the user's yes.**
+- All shots of all films are drawn again at the next preview, because shared drawing code changed.
+
+### After the first look of the user (1 January 2027, 13:40)
+
+The user marked three faults in this clip: "cloth look with hand", "character like change postion 360 then like collapsed character", "hand with mobile looks bad very bad". Repaired for all people, near and on the map:
+
+- **Waistcoat and arm** (`trunk` in `comic/clothes.ts`): no deep arm hole before a hanging arm, round end on the shoulder, no stray line in the sleeve.
+- **A real turn** (`shownAt` in `paint/scene.ts`, `Moment.round` in `comic/poses.ts`, new file `comic/side.ts`): the body goes through its true angle in 0.9 seconds, the head leads. Side of the face and half from behind are own drawings. The old trick (squeeze the picture to 56 %) is gone.
+- **Phone** (pose `call`): elbow before the ribs, lower arm up, phone seen from its edge. `phoning()` turns the person so that the phone is at the visible ear.
+- **Found on the way:** sari end, pocket, name plate, bag, scarf and ponytail went over to the other side when somebody looked the other way; the darker trouser leg too. Now everything has its fixed side (`leftOf`).
+- Tests: six in `tests/turning.test.ts`; five of them fail on the code before. Clip: `test-samples/raaz-look/three-repairs.mp4` (only on the office PC). **Approved** the same day: "okay its good now".
+
+**For all new people too** (the user: "this issue now will for next all video and all new character"). 24 invented people were drawn from all sides. The three faults stayed away. Found and repaired: the veil was gone from behind (`veilBehind` in `comic/face.ts`), hair looked out of a veil, long hair looked short, a bob had no drawing, bag only with a kameez, the garland of the groom was not drawn at all (`wornUnder`, `wornOver` in `comic/clothes.ts`). New sheet `near-turns.png` (everybody from all sides, `samples raaz-ka-naksha near-turns`), a warning of `check` for worn things that nobody would see, two more tests. Still without a drawing: apron, gajra, muffler, own dresses for children, a suit.
+
+## 13v. The bride's room (1 January 2027)
+
+The user said yes to the repaired people, and with it to the next place. New near place `kamra` in `box/paint/kamra.ts` of Raaz Ka Naksha.
+
+- **What makes it her room:** mirror table with bulbs, henna hands and mango leaves, green cupboard with the old red dress of Nani, family photos, bed with gifts, window to the party, clock. The mirror shows who sits before it.
+- **For the story:** the door opens to the garden, the phone rings and can be taken, dress, sweets and bangles can be gone, the power can fail (then the moon shines in). Thirteen spots, listed in the file.
+- **Shared tools for the next rooms** in `box/paint/kaam.ts`: wall sheet, clock, a door that swings, chains of bulbs, points on the floor.
+- **New to wear, for every person:** `mehndi` (henna to the elbow, `comic/hands.ts`, `comic/clothes.ts`) and `shawl` (one cloth over shoulders and arms, from all sides).
+- **Repaired on the way:** somebody behind a shut door was drawn in front of it, here and in the hospital.
+- Clip: `test-samples/raaz-look/kamra.mp4` (only on the office PC). **Accepted** together with the faces on 1 January 2027: "okay now i can start visual make right ?".
+- **After the first look of the user** (screenshot of mother and bride: "what us this ss1 same smae face is there ?"): all women had one face, all men too. Now nine faces (`comic/faces.ts`), given by name when a film is loaded (`giveFaces` in `film.ts`), so nobody in a film has the face of somebody else; `face` in `box/people` for the regular people; lines and grey strands for about fifty years. The mirror showed her face although she sat with her back to it: now a real reflection (`comic/mirror.ts`, `Stage.reflected`). Hands in the lap are hidden from behind. Guests have different faces too. Sheet `near-faces.png`, tests in `tests/faces.test.ts`.
+- **Next:** passage with the fuse box, lane with the van, yard of the hospital with the neem tree.
+
+## 13w. Versions of a video (1 January 2027)
+
+The user asked: "we can do version vise video version if any issue come in video then version wise we can check ?" and said yes: "okay do that so if an chage after film ful make then we can do and make new version".
+
+- **Every full preview and every final is kept** as version 1, 2, 3, with its `film.json` and its script (`src/versions.ts`, command `versions`). What changed is counted from the shots: new, taken out, new words, another voice, other picture, drawn better.
+- **Website, tab "Overview", card "Versions":** an older version opens at the same moment (same shot, as far in). Chips jump to the changed places. "Go back to version 1" makes a new version out of the old one, so nothing is lost.
+- **A change after the film is finished** leads to the next version by itself: new words in the script: yes, voices for the new lines, "Make version 3" by Claude. Changed film or voices: "Make the preview". This counts after the final too.
+- **Limits:** five previews stay, finals always, only on the PC where they were made. Going back does not undo better drawings of people and places.
+- **A video whose story was told new** is marked as old (`filmIsOld` in `src/takes.ts`), so nobody watches or makes the old story by mistake.
 
 ## 14. Still open
 

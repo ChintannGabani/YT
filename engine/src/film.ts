@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { CharacterDNA, Drawing, FilmSpec, Format, VoiceProfile } from './types.ts';
 import type { Person } from '../library/map/scene.ts';
+import { giveFaces } from '../library/paint/comic/faces.ts';
 import { SKILLS, loadChannel, usesBox, type Channel } from './channel.ts';
 import { fixesOf, sayWords, type Fixes } from './takes.ts';
 import { ROOT, StudioError, didYouMean, readJson } from './util.ts';
@@ -97,6 +98,8 @@ export function loadFilm(name: string, opts: { format?: Format; drawing?: Drawin
     if (!base && !entry.look) throw new StudioError(`Cast "${id}": give "person" (from the box of the channel) or "look".`);
     const look = { outfit: 'kurta', ...base?.look, ...entry.look } as Person['look']; people[id] = { ...base, name: entry.name ?? base?.name ?? id, look: { ...look, name: entry.name ?? base?.name ?? id } };
   }
+
+  if (channel?.people === 'comic') giveFaces(Object.values(people), Object.values(channel.box.people)); // nobody in a film has the face of somebody else
 
   const named = { ...readJson<Record<string, VoiceProfile | string>>(path.join(ROOT, 'settings', 'voices.json')), ...channel?.voices };
   const lookup = (v: string | VoiceProfile, who: string): VoiceProfile => {

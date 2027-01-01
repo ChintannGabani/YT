@@ -6,9 +6,9 @@ import { AMBIENCE, SFX } from '../../src/audio/sfx.ts';
 import { didYouMean } from '../../src/util.ts';
 import { ACTS, NOT_YET, WALKS } from './acts.ts';
 import { POSES, hasPose } from './comic/index.ts';
-import { BEARDS, HAIR, OUTFITS, PRINTS, WEARS } from './people.ts';
+import { BEARDS, COMIC, HAIR, OUTFITS, PRINTS, WEARS } from './people.ts';
 import { MOODS, type Look } from './pen.ts';
-import { timesOf } from './place.ts';
+import { timesOf, type Touch } from './place.ts';
 import { Scenes, type PaintActor, type PaintBox, type PaintCamera, type Person, type ShotPlan, type Track } from './scene.ts';
 import { THINGS } from './things.ts';
 import { CAMERA_MOVES, SIZES, depthOf, sx, sy } from './view.ts';
@@ -28,6 +28,14 @@ export const PERSON_ACTIONS: Record<string, string> = {
   stand: 'stands up',
   hold: '"value": a thing for the hand, or "none". "hand": "left" for the left hand. A doll shows a person: "putla:meera"',
   drop: 'lets go what is in the hands; it falls and lies there in the next shots too. "hand": only this hand, "dur": seconds until its flame is dead (2), "value": "burns" = the flame stays',
+};
+
+/** Hands and things. Only the comic people of a map channel can do this. All of them need "who" and "to". */
+export const HAND_ACTIONS: Record<string, string> = {
+  touch: 'a hand goes to something of the place and comes back: "to": a name of its list "touch" (door, switch). Eyes first, after 0.6 seconds it happens. "dur": so long the hand stays there.',
+  take: 'the same, and the thing stays in the hand: "to": a name of "touch" that gives something, or "pocket" with "value": a thing',
+  put: 'the same, back again: "to": a name of "touch", or "pocket"',
+  give: 'gives what is in the hand to another person: "to": a person who stands 0.7 to 1.3 metres away; both hands meet after 0.6 seconds',
 };
 
 /** The place, the camera, the words, the sounds. */
@@ -165,13 +173,13 @@ export function checkPaint(film: Film, tl: Timeline | null, err: Say, warn: Say)
   for (const [id, p] of Object.entries(film.people as unknown as Record<string, Person>)) {
     const l: Look = p.look,
       w = `cast "${id}"`;
-    known(w, 'Outfit', l.outfit, OUTFITS);
+    known(w, 'Outfit', l.outfit, l.comic ? COMIC.outfits : OUTFITS);
     known(w, 'Build', l.build, ['thin', 'normal', 'big']);
     known(w, 'Age', l.age, ['child', 'young', 'adult', 'old']);
-    known(w, 'Hair', l.hair, HAIR);
+    known(w, 'Hair', l.hair, l.comic ? COMIC.hair : HAIR);
     known(w, 'Beard', l.beard, BEARDS);
     known(w, 'Print', l.print, PRINTS);
-    for (const x of l.wears ?? []) known(w, 'Worn thing', x, WEARS);
+    for (const x of l.wears ?? []) known(w, 'Worn thing', x, l.comic ? COMIC.wears : WEARS);
     for (const c of [l.skin, l.hairColor, ...(l.colors ?? [])])
       if (c !== undefined && !/^#[0-9a-f]{6}$/i.test(c)) err(w, `Colour "${c}" must look like #c0504d.`);
   }
@@ -216,12 +224,12 @@ export function checkPaint(film: Film, tl: Timeline | null, err: Say, warn: Say)
         known(`${w} › line "${l.id}"`, 'Mood', l.mood, MOODS);
         act(`${w} › line "${l.id}"`, l.gesture);
       }
-      (sh.actions ?? []).forEach((q, i) => action(`${w} › action ${i + 1} (${q.do})`, q as Act, { spots, names, camera }));
+      (sh.actions ?? []).forEach((q, i) => action(`${w} › action ${i + 1} (${q.do})`, q as Act, { spots, names, camera, touch: place.touch ?? {} }));
     }
   }
-  function action(w: string, a: Act, o: { spots: string[]; names: string[]; camera(w: string, c: PaintCamera): void }) {
+  function action(w: string, a: Act, o: { spots: string[]; names: string[]; touch: Record<string, Touch>; camera(w: string, c: PaintCamera): void }) {
     keys(w, a, 'action');
-    const all = [...Object.keys(PERSON_ACTIONS), ...Object.keys(PLACE_ACTIONS)],
+    const all = [...Object.keys(PERSON_ACTIONS), ...Object.keys(HAND_ACTIONS), ...Object.keys(PLACE_ACTIONS)],
       to = a.to as unknown;
     if (!all.includes(a.do)) {
       err(w, `Unknown action.${ONLY_CLAY[a.do] ?? didYouMean(a.do, all)} See: studio show actions --channel ${ch!.id}`);
@@ -230,7 +238,7 @@ export function checkPaint(film: Film, tl: Timeline | null, err: Say, warn: Say)
     if (a.at === undefined) err(w, 'The action needs "at" (when it happens).');
     if (a.who) known(w, 'Person', a.who, cast);
     const ofPlace = !a.who && ['turn', 'show', 'hide', 'move', 'door'].includes(a.do);
-    if (PERSON_ACTIONS[a.do] && !a.who && !ofPlace) err(w, 'Say who does it: "who".');
+    if ((PERSON_ACTIONS[a.do] || HAND_ACTIONS[a.do]) && !a.who && !ofPlace) err(w, 'Say who does it: "who".');
     if (ofPlace) {
       if (!a.name) err(w, `Say what: "name". This place has: ${o.names.join(', ') || 'nothing that changes'}.`);
       else known(w, 'Thing of the place', a.name, o.names);
@@ -256,6 +264,14 @@ export function checkPaint(film: Film, tl: Timeline | null, err: Say, warn: Say)
       const lamp = to ?? a.name ?? a.who;
       if (lamp === undefined) err(w, 'Say which lamp: "to".');
       else known(w, 'Lamp', lamp, [...o.names, ...cast, ...Object.keys(THINGS).filter(n => THINGS[n].light)]);
+    }
+    if (HAND_ACTIONS[a.do]) {
+      if (!comic) err(w, `Only the comic people of a map channel can do "${a.do}" until now.`);
+      else if (to === undefined) err(w, 'The action needs "to".');
+      else if (a.do === 'give') known(w, 'Person', to, cast);
+      else known(w, 'Thing to touch', to, [...Object.keys(o.touch), ...(a.do === 'touch' ? [] : ['pocket'])]);
+      if (a.do === 'take') thing(w, a.value);
+      if (a.do === 'take' && to !== 'pocket' && o.touch[String(to)] && !o.touch[String(to)].gives) err(w, `One cannot take "${to}" away. Write "touch".`);
     }
     if (a.do === 'camera') o.camera(w, a as unknown as PaintCamera);
     if (['time', 'word', 'letter'].includes(a.do)) {
@@ -309,7 +325,7 @@ function inPicture(s: Scenes, tl: Timeline, warn: Say) {
     for (const a of p.shot.actions as unknown as Act[]) {
       const tr = p.tracks.find(q => q.id === a.who),
         t = Math.min(D, a.t + 0.4);
-      if (!tr || !['act', 'mood', 'look', 'hold', 'turn'].includes(a.do) || told.has(tr.id) || a.t > D || !visible(tr, t)) continue;
+      if (!tr || !['act', 'mood', 'look', 'hold', 'turn', 'touch', 'take', 'put', 'give'].includes(a.do) || told.has(tr.id) || a.t > D || !visible(tr, t)) continue;
       const { spec } = s.camera(p, t),
         kind = s.kind(p, t),
         hidden = kind === 'stage' ? outside(tr, t) : kind === 'face' ? !(tr.look.comic && s.metres(spec, p.place) > 1) && ![spec.look].flat().includes(tr.id) : !tr.look.ghost;
@@ -326,6 +342,16 @@ function inPicture(s: Scenes, tl: Timeline, warn: Say) {
         t = Math.min(D, c.t + 0.6);
       if (tr && !visible(tr, t) && !visible(tr, D * 0.9)) warn(w, `The camera looks at "${tr.id}", who is not there.`);
     }
+    // a hand must get there, and a thing of the wall must be next to the person
+    for (const tr of p.tracks)
+      for (const r of tr.reaches) {
+        if (r.on > D) {
+          warn(w, `"${tr.id}" does "${r.what}" too late: the hand is there only at ${r.on.toFixed(1)} s, after the shot.`);
+          continue;
+        }
+        const far = s.misses(p, tr, r);
+        if (far > 0.05) warn(w, `The hand of "${tr.id}" does not reach ${r.what === 'give' || r.what === 'get' ? 'the other hand' : `"${r.name}"`}: ${Math.round(far * 100)} cm are missing. Stand nearer${r.what === 'give' || r.what === 'get' ? ' together' : ' (the places have spots for it)'}.`);
+      }
     const there = p.tracks.filter(q => visible(q, D / 2));
     for (let i = 0; i < there.length; i++)
       for (let j = 0; j < i; j++) {
@@ -382,6 +408,7 @@ export function lifeOf(s: Scenes, p: ShotPlan): Life[] {
     ] as [{ t: number; dur?: number }[], number][])
       for (const k of keys) if (k.t >= 0) put(k.t, (k.dur ?? 0) + long);
   }
+  for (const tr of p.tracks) for (const r of tr.reaches) put(r.t0, r.off - r.t0 + 0.5);
   for (const f of p.fallen) if (f.t >= 0) put(f.t, 2);
   for (const keys of Object.values(p.states)) for (const k of keys) if (k.t >= 0) put(k.t, (k.dur ?? 0) + 0.8);
   p.cams.forEach((c, i) => {

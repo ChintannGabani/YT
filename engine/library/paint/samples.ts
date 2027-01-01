@@ -7,6 +7,7 @@ import type { Ctx } from '../../src/draw.ts';
 import { loadFonts } from '../../src/text.ts';
 import { ensureDir, hashStr } from '../../src/util.ts';
 import { ACTS, WALKS, bendOf, poseOf, sizeOf, type Pose } from './acts.ts';
+import { FACE_NAMES } from './comic/faces.ts';
 import { POSES, comicBody, drawComic } from './comic/index.ts';
 import { sheet, type P2, type V3 } from './kit.ts';
 import { loadMove, openBody, stepAt, type Side } from './moves.ts';
@@ -129,6 +130,67 @@ function person(g: Ctx, look: Look, act: string, x: number, y: number, k: number
   });
 }
 
+/** From the front round to the back, over both sides, and with a phone at the ear: [name, pose, angle, angle of the turn]. */
+const ROUND: [string, string, number, number?][] = [
+  ['front', 'stand', 5],
+  ['side', 'stand', 90, 90],
+  ['half back', 'stand', 132, 132],
+  ['back', 'stand', 180],
+  ['left', 'stand', -70, -70],
+  ['phone', 'call', 22],
+  ['talks', 'explain', -34],
+];
+
+/** Everybody of a channel from all sides. Look at it after every new person, dress, hat or hair: does something disappear, stick out or change its side? */
+export function drawTurnSamples(ch: Channel): string[] {
+  loadFonts();
+  const people = Object.entries(paintedLooks(ch.box.people, 'comic')).map(([id, p]) => ({ id, look: p.look as unknown as Look })),
+    k = 165;
+  return [
+    cells(path.join(ch.dir, 'samples', 'near-turns.png'), 'the same people from all sides', people.flatMap(p => ROUND.map(r => `${p.id}: ${r[0]}`)), ROUND.length * 2, 200, 350, (g, i, x, y) => {
+      const { look } = people[Math.floor(i / ROUND.length)],
+        [, act, turn, round] = ROUND[i % ROUND.length],
+        pose = POSES[act],
+        size = sizeOf(look),
+        dir = turn < 0 ? -1 : 1,
+        P = (q: V3): P2 => [x + 100 + q[0] * k, y + 312 - q[1] * k],
+        b = comicBody(pose, { look, size, turn, round, T: 1.3, seed: 3, talk: 0 }),
+        face = { mood: 'calm' as Mood, yaw: 0, pitch: pose.pitch ?? 0, tilt: pose.tilt ?? 0, eye: [0.2 * dir, 0] as [number, number], lids: 1, open: 0, round: 0 };
+      drawComic({ g, P, k, line: 1.1, light: [x + 700, y - 300], b, look, face, t: 1.3, dir, size }, { hands: { Left: 'rest', Right: 'rest' }, held: { Left: null, Right: act === 'call' ? { name: 'phone' } : null }, lag: 0 });
+    }),
+  ];
+}
+
+/** Faces, large: everybody of the channel, then every face that a new person can get, as a woman and as a man with the same hair and skin. Only the face tells them apart. */
+export function drawFaceSamples(ch: Channel): string[] {
+  loadFonts();
+  const own = Object.entries(paintedLooks(ch.box.people, 'comic')).map(([id, p]) => ({ id: `${id}: ${(p.look as unknown as Look).face ?? '?'}`, look: p.look as unknown as Look })),
+    plain = (sex: 'f' | 'm') =>
+      FACE_NAMES.map(face => ({
+        id: `"face": "${face}"`,
+        look: { face, sex, age: 'adult', skin: '#c98d5e', comic: true, outfit: sex === 'f' ? 'saree' : 'kurta', hair: sex === 'f' ? 'bun' : 'short', wears: sex === 'f' ? ['bindi', 'earrings'] : [], colors: sex === 'f' ? ['#2f7a8a', '#f0c14b', '#235f6d'] : ['#d9b25a', '#f1e8d6'] } as Look,
+      })),
+    gap = (n: number) => Array.from({ length: (FACE_NAMES.length - (n % FACE_NAMES.length)) % FACE_NAMES.length }, () => null),
+    all = [...own, ...gap(own.length), ...plain('f'), ...plain('m')],
+    k = 480;
+  return [
+    cells(path.join(ch.dir, 'samples', 'near-faces.png'), 'faces: our people, then all faces', all.map(q => q?.id ?? ''), FACE_NAMES.length, 200, 240, (g, i, x, y) => {
+      const q = all[i];
+      if (!q) return;
+      const size = sizeOf(q.look),
+        b = comicBody(POSES.stand, { look: q.look, size, turn: 20, T: 1.3, seed: 3, talk: 0 }),
+        high = b.Head[1],
+        P = (v: V3): P2 => [x + 96 + v[0] * k, y + 108 - (v[1] - high) * k];
+      g.save();
+      g.beginPath();
+      g.rect(x, y, 200, 214);
+      g.clip();
+      drawComic({ g, P, k, line: 1.9, light: [x + 700, y - 900], b, look: q.look, face: { mood: 'calm', yaw: 0, pitch: 0, tilt: 0, eye: [0.1, 0], lids: 1, open: 0, round: 0 }, t: 1.3, dir: 1, size }, { hands: { Left: 'rest', Right: 'rest' }, held: { Left: null, Right: null }, lag: 0 });
+      g.restore();
+    }),
+  ];
+}
+
 /** The comic people of a channel (near scenes): every pose, each time another person. */
 export function drawComicSamples(ch: Channel): string[] {
   loadFonts();
@@ -148,7 +210,7 @@ export function drawComicSamples(ch: Channel): string[] {
         size = look.sex === 'f' ? 0.94 : 1,
         t = 1.3,
         P = (q: V3): P2 => [x + 140 + q[0] * k, y + 398 - q[1] * k],
-        b = comicBody(pose, { look, size, turn: 34, T: t, seed: 3, talk: 0, metres: 0, walks: 0, seat: 0.46 });
+        b = comicBody(pose, { look, size, turn: 34, T: t, seed: 3, talk: 0, seat: 0.46 });
       g.fillStyle = 'rgba(24,20,30,.35)';
       g.beginPath();
       g.ellipse(x + 140, y + 398, 0.32 * k, 0.05 * k, 0, 0, 7);

@@ -49,7 +49,7 @@ Run commands in `engine/` with `node src/cli.ts <command>`.
 4. **Check.** `check <name>` finds wrong names, ways that are blocked, a speaker whose face is outside of the picture, walks and cards that need more time than the shot has, the same camera twice, a rule that comes too late, too few near shots, a missing vote. Fix every line, warnings too, or know why not.
 5. **Stills.** `stills <name>`, open the picture, look at it with the list below. Fix. Again.
 6. **First seconds.** `preview <name> --shot a1,a2,a3`. For a new look, place or voice show the user 10 to 20 seconds and wait for a yes before you make more.
-7. **Preview.** `preview <name>` (`--draft` when there is no voice yet). Look at one picture per second, listen with `listen <name>`. The user watches.
+7. **Preview.** `preview <name> --why "what is new, one simple sentence"` (`--draft` when there is no voice yet). Look at one picture per second, listen with `listen <name>`. The user watches.
 8. **Final.** `final <name>`, look again, then the user approves. `export <name>` makes the upload folder. Never run `approve` without their yes.
 
 ## Is the picture good?

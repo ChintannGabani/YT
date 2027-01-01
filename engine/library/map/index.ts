@@ -28,7 +28,8 @@ export class MapRenderer {
   private enter(i: number) {
     if (this.now === i) return; this.now = i; const p = this.scenes.plans[i], { shot } = p, short = this.tl.format === 'short', near = Math.min(this.W, this.H) / 1080;
     const look = (cam: Cam, t: number): MarkView => ({ t, cam, u: near * cam.w / this.W, big: (short ? 1.4 : 1.24) * Math.min(1.12, Math.max(1, Math.pow(15 / cam.w, 0.16))), skin: this.skin, who: id => { const q = p.people.find(z => z.id === id); if (!q) return null; const a = this.scenes.actor(q, t, null); if (!a || (a.alpha ?? 1) < 0.3) return null; const sit = a.pose.seat; return { x: a.x, y: a.y, z: a.z, top: a.z + (sit !== undefined ? sit / V + tall(q.look) * 0.56 / V : tall(q.look) * 0.98 / V) }; } });
-    this.stage.prepare(this.scenes.view(i, (id, t) => { const l = this.line(shot, t, id); return l ? { line: l, open: this.mouth(l, shot.start + t - l.start).open, say: sayAt(shot.start + t - l.start, l.end - shot.start - t) } : null; }, t => HudLayer.shift(p.huds, t, this.tl.format), {
+    this.stage.prepare(this.scenes.view(i, (id, t) => { const l = this.line(shot, t, id), T = shot.start + t; if (l) return { line: l, open: this.mouth(l, T - l.start).open, say: sayAt(T - l.start, l.end - T), T };
+      const heard = shot.lines.find(q => q.who !== id && T >= q.start && T < q.end + 1.6 && p.people.some(z => z.id === q.who)); return heard ? { line: heard, open: 0, hears: true, T } : null; }, t => HudLayer.shift(p.huds, t, this.tl.format), {
       floor: (c, D, t, cam) => floorMarks(c, D, p.marks, look(cam, t)), above: (c, D, t, cam) => aboveMarks(c, D, p.marks, look(cam, t)), air: { ...this.film.channel!.air, ...(p.scene.place.air as Record<string, number> | undefined) } }));
   }
 

@@ -3,7 +3,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
-import { isNear, loadChannel } from '../src/channel.ts';
+import { COMIC } from '../library/paint/people.ts';
+import type { Look } from '../library/paint/pen.ts';
+import { paintingsOf } from '../library/paint/place.ts';
+import { AMBIENCE, SFX } from '../src/audio/sfx.ts';
+import { isNear, loadChannel, paintedLooks } from '../src/channel.ts';
 import { checkFilm } from '../src/checks.ts';
 import { makeRenderer } from '../src/drawing.ts';
 import { filmDir, loadFilm } from '../src/film.ts';
@@ -63,9 +67,31 @@ test('a scene is near when its place is a painted place of the box', () => {
   );
 });
 
-test('every painted place of the channel has a name, spots and a note', () => {
-  const near = loadChannel(CHANNEL).box.paint;
-  for (const id of ['gate', 'manch']) assert.ok(near[id]?.name && near[id].note && Object.keys(near[id].spots).length > 3, id);
+test('every painted place of the channel is complete: name, spots, light, lamps, sounds and painted sheets', () => {
+  const { paint, marks } = loadChannel(CHANNEL).box;
+  for (const id of ['gate', 'manch', 'aspatal']) assert.ok(paint[id], `${id} is gone`);
+  for (const [id, p] of Object.entries(paint)) {
+    assert.ok(p.name && p.note && p.tones.night, id);
+    assert.ok(Object.keys(p.spots).length > 3, id);
+    for (const [name, q] of Object.entries(p.spots))
+      assert.ok(q.note && (/out|outside/.test(name) || (q.x >= p.reach[0] - 0.5 && q.x <= p.reach[1] + 0.5)), `${id}: ${name}`);
+    for (const q of [...(p.sounds ?? []), ...(p.noises ?? [])]) {
+      const name = typeof q === 'string' ? q : q.name;
+      assert.ok(AMBIENCE[name] || SFX[name], `${id}: sound ${name}`);
+    }
+    const sheets = paintingsOf(id, p, marks[id], {}, true);
+    assert.ok(Object.keys(sheets).length >= 4, id);
+  }
+});
+
+test('everybody of the box may stand in a near scene: the check knows the clothes that the map gives them', () => {
+  const { box } = loadChannel(CHANNEL);
+  for (const [id, q] of Object.entries(paintedLooks(box.people, 'comic'))) {
+    const l = q.look as unknown as Look;
+    assert.ok(COMIC.outfits.includes(l.outfit ?? ''), `${id}: outfit ${l.outfit}`);
+    if (l.hair) assert.ok(COMIC.hair.includes(l.hair), `${id}: hair ${l.hair}`);
+    for (const x of l.wears ?? []) assert.ok(COMIC.wears.includes(x), `${id}: wears ${x}`);
+  }
 });
 
 test('the film is cut into two smaller films, and people who are only on the map need no painted look', () => {
@@ -109,4 +135,29 @@ test('both kinds of pictures are drawn, also in the middle of the dive', () => {
       seen.add([...d].reduce((a, b) => a + b, 0).toString());
     }
   assert.ok(seen.size >= 8, 'every moment has its own picture');
+});
+
+test('who stands behind a door is seen only while it is open', () => {
+  const look = (type: string, at: string, open: number) => {
+    const film = loadFilm(NAME, {});
+    film.spec.scenes = [
+      {
+        id: 'door',
+        place: { type, time: 'night' },
+        actors: [{ who: 'guard', at }],
+        shots: [{ id: 'one', seconds: 1, camera: { look: [-1, 0], size: 'wide', move: 'static' }, actions: [{ at: 0, do: 'move', name: 'darwaza', value: open, dur: 0 }] }],
+      },
+    ] as never;
+    const c = makeRenderer(film, buildTimeline(film, null, false), 'preview', quiet).render(12);
+    return c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+  };
+  const differs = (a: Uint8ClampedArray, b: Uint8ClampedArray) => {
+    let n = 0;
+    for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 30) n++;
+    return n;
+  };
+  for (const [type, behind] of [['kamra', 'outside'], ['aspatal', 'inside']]) {
+    assert.equal(differs(look(type, behind, 0), look(type, 'out-left', 0)), 0, `${type}: somebody is seen through the shut door`);
+    assert.ok(differs(look(type, behind, 1), look(type, 'out-left', 1)) > 300, `${type}: nobody is seen through the open door`);
+  }
 });

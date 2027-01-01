@@ -102,6 +102,36 @@ export const flameAt = ([x, y]: P2, k: number, a: number, down = 0.192): P2 => [
 
 const small = (p: Pen) => p.k * p.size;
 
+/** The receiver of an old telephone. (x, y) = its middle, turn = how far its upper end leans, flip = to which side ear and mouth piece point. */
+export function drawReceiver(p: Pick<Pen, 'g' | 'flat'> & { line: number }, [x, y]: P2, long: number, turn: number, flip = 1) {
+  const { g, flat } = p,
+    q = (u: number, v: number): P2 => [u * long * flip, v * long],
+    look = { flat, line: p.line, soft: long * 0.05, rim: long * 0.02, lit: 0.7 },
+    red = '#a8281f';
+  g.save();
+  g.translate(x, y);
+  g.rotate(turn);
+  part(g, tube([q(0, -0.45), q(-0.085, -0.25), q(-0.1, 0), q(-0.085, 0.25), q(0, 0.45)], [0.065, 0.06, 0.058, 0.06, 0.065].map(r => r * long), 6), red, look);
+  for (const s of [-1, 1]) part(g, curve([q(-0.07, s * 0.33), q(-0.06, s * 0.5), q(0.07, s * 0.53), q(0.13, s * 0.49), q(0.13, s * 0.36), q(0.06, s * 0.33)], true, 0.6), shade(red, 0.88), look);
+  g.restore();
+}
+
+/** A mobile phone. (x, y) = its middle, turn = how far its upper end leans. "lit": we see the screen. */
+export function drawPhone(p: Pick<Pen, 'g' | 'flat'> & { line: number }, [x, y]: P2, long: number, turn: number, lit = false, /** At the ear we see it more from its edge. */ slim = 1) {
+  const { g, flat } = p,
+    w = long * 0.24 * slim;
+  g.save();
+  g.translate(x, y);
+  g.rotate(turn);
+  const body = curve([[-w, -long * 0.46], [-w * 0.86, -long * 0.5], [w * 0.86, -long * 0.5], [w, -long * 0.46], [w, long * 0.46], [w * 0.86, long * 0.5], [-w * 0.86, long * 0.5], [-w, long * 0.46]], true, 0.3);
+  part(g, body, '#23262c', { flat, line: p.line, soft: long * 0.05, rim: long * 0.02, lit: 0.8 });
+  if (lit && !flat) {
+    g.fillStyle = '#cfe8ff';
+    g.fillRect(-w * 0.82, -long * 0.42, w * 1.64, long * 0.84);
+  }
+  g.restore();
+}
+
 /** A gold sandal of a bride, seen from the side: heel on the left, toes on the right. (x, y) = the ground under its heel, long = its length on the paper.
  *  cotton: 0 = one sees a little white inside, 1 = the cotton is pulled out. */
 export function drawSandal(p: Pick<Pen, 'g' | 'flat'> & { line: number }, [x, y]: P2, long: number, turn = 0, cotton = 0) {
@@ -406,6 +436,11 @@ export const THINGS: Record<string, HandThing> = {
         { soft: 5 },
       );
     },
+  },
+  receiver: {
+    note: 'receiver of an old telephone. It is taken from a telephone of the place: "take"',
+    hand: 'fist',
+    draw: (p, _h, at) => drawReceiver(p, p.P(at), 0.2 * p.k, 0.25),
   },
   jholi: {
     note: 'cloth bag that hangs from the hand',

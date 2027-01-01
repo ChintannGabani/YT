@@ -9,7 +9,8 @@ import { probe, thumb } from './media.ts';
 import { alone, readChannelMeta, readIdeas, readKit, readMeta, readNotes, videoDir } from './store.ts';
 import { parentOf, readYes, shortsOn, taleInfo } from './tale.ts';
 import { exists, isFolderName, readJson, same, sha, walk, type Walked } from './util.ts';
-import { voiceCount } from '../../engine/src/takes.ts';
+import { filmIsOld, voiceCount } from '../../engine/src/takes.ts';
+import { versionNow } from '../../engine/src/versions.ts';
 import { COLORS, LIMITS, UPLOAD_CHECKS, type Channel, type FileInfo, type Format, type Kind, type Kit, type Media, type Quality, type Render, type Run, type Video, type Yes, type YesStage } from '../shared/types.ts';
 
 // ------------------------------------------------------------------ what a file is
@@ -25,7 +26,7 @@ export const ears: { voice: (id: string) => void } = { voice: () => {} };
 function roleOf(p: string): string {
   if (p === 'film.json') return 'script'; if (p === 'video.json' || p === 'upload/kit.json') return 'website data'; if (p === 'notes.jsonl') return 'notes';
   if (/^upload\/thumbnails\//.test(p)) return 'thumbnail'; if (/^upload\/subtitles\//.test(p) || /\.srt$|\.vtt$/i.test(p)) return 'subtitles'; if (p.startsWith('upload/')) return 'upload';
-  if (/^renders\/[^/]*-final(-\d+)?\.\w+$/.test(p)) return 'final video'; if (/^renders\/.*preview.*\.(mp4|mov|webm)$/i.test(p)) return 'preview'; if (/^renders\/stills/.test(p)) return 'pictures of all shots'; if (/^renders\/.*\.(jpe?g|png|webp)$/i.test(p)) return 'picture';
+  if (p.startsWith('versions/')) return /\.mp4$/i.test(p) ? 'older version' : 'work file'; if (/^renders\/[^/]*-final(-\d+)?\.\w+$/.test(p)) return 'final video'; if (/^renders\/.*preview.*\.(mp4|mov|webm)$/i.test(p)) return 'preview'; if (/^renders\/stills/.test(p)) return 'pictures of all shots'; if (/^renders\/.*\.(jpe?g|png|webp)$/i.test(p)) return 'picture';
   if (p.startsWith('export/')) return 'upload folder'; if (p.startsWith('voice/recorded/')) return 'recorded voice'; if (p.startsWith('voice/')) return 'voice source'; if (p.startsWith('reports/') || p.startsWith('approvals/')) return 'report'; if (isWork(p)) return 'work file';
   if (/\.(md|txt)$/i.test(p)) return 'story'; return '';
 }
@@ -75,6 +76,7 @@ export function makeKit(saved: Partial<Kit> | null, film: FilmFile | null, title
   const y = film?.youtube, t = saved?.title ?? y?.title ?? film?.title ?? title;
   return { title: t, titles: saved?.titles?.length ? saved.titles : t ? [t] : [], description: saved?.description ?? y?.description ?? '', hashtags: saved?.hashtags ?? [], tags: saved?.tags ?? y?.tags ?? [], thumbnail: saved?.thumbnail ?? null, pinned: saved?.pinned ?? '', checks: saved?.checks ?? {}, saved: saved?.saved ?? null };
 }
+const versioned = (files: { rel: string }[]) => files.some(f => f.rel.startsWith('versions/'));
 const kitParts = (k: Kit) => [k.title.trim().length > 0 && k.title.length <= LIMITS.title, k.description.trim().length > 0, k.hashtags.length > 0, k.tags.length > 0, !!k.thumbnail, ...UPLOAD_CHECKS.map(c => !!k.checks[c.id])];
 
 export const scanVideo = (id: string) => alone(`scan:${id}`, () => readVideo(id));
@@ -94,7 +96,7 @@ async function readVideo(id: string): Promise<VideoRow | null> {
   const renders: Render[] = rows.filter(r => r.kind === 'video' && r.path.startsWith(`${id}/renders/`) && !r.name.includes('.part.')).map(r => ({
     path: r.path, name: r.name, what: (/-final(-\d+)?\.\w+$/.test(r.name) ? 'final' : /preview/i.test(r.name) ? 'preview' : 'other') as Render['what'], tag: /-((?:wide|short)(?:-ink)?)-/.exec(r.name)?.[1] ?? '', size: r.size, mtime: r.mtime, media: r.media, quality: reports.get(r.name) ?? null,
   })).sort((a, b) => b.mtime - a.mtime);
-  const newest = (w: Render['what']) => renders.find(r => r.what === w) ?? null, final = newest('final'), preview = newest('preview'), main = final ?? preview ?? renders[0] ?? null;
+  const newest = (w: Render['what']) => renders.find(r => r.what === w) ?? null, made = newest('final'), preview = newest('preview'), version = film || versioned(shown) ? versionNow(dir, SKILLS) : null, final = made && preview && version && preview.mtime > made.mtime + 1000 ? null : made, main = final ?? preview ?? renders[0] ?? null;      // a preview that is newer than the final is the film of today
   const runs = (await fsp.readFile(path.join(dir, 'reports', 'history.jsonl'), 'utf8').catch(() => '')).split('\n').filter(Boolean).flatMap(l => { try { return [JSON.parse(l) as Run]; } catch { return []; } });
 
   // your yes: from the engine when there is a script, else from the website
@@ -102,7 +104,7 @@ async function readVideo(id: string): Promise<VideoRow | null> {
   for (const s of ['story', 'preview', 'final'] as YesStage[]) {
     const f = shown.filter(x => (s === 'story' ? x.rel === 'approvals/story.json' : x.rel.startsWith(`approvals/${s}-`))).sort((a, b) => b.mtime - a.mtime)[0], a = f ? await readJson<{ time: string }>(path.join(dir, f.rel)).catch(() => null) : null, own = meta.yes?.[s];
     let state: Yes = 'no', at: string | null = null;
-    if (a) { at = a.time; const since = s === 'story' ? when('film.json') : (s === 'final' ? final : preview)?.mtime ?? 0; state = since > Date.parse(a.time) + 1500 ? 'changed' : 'yes'; }
+    if (a) { at = a.time; const since = s === 'story' ? when('film.json') : (s === 'final' ? made : preview)?.mtime ?? 0; state = (s === 'final' && made && !final) || since > Date.parse(a.time) + 1500 ? 'changed' : 'yes'; }
     else if (own) { at = own.at; state = own.hash === (s === 'story' ? storyHash(story) : String((s === 'final' ? final : preview)?.mtime ?? '')) ? 'yes' : 'changed'; }
     yes[s] = { state, at };
   }
@@ -117,10 +119,10 @@ async function readVideo(id: string): Promise<VideoRow | null> {
   const row: VideoRow = {
     _id: id, channel, slug, title, subtitle: film?.subtitle ?? '', logline: film?.logline ?? '', language: film?.language ?? '', format: film?.format ?? (main?.media && main.media.height > main.media.width ? 'short' : 'wide'),
     stage: meta.stage ?? auto, byHand: !!meta.stage, aside: meta.aside ?? sleeps, planned: meta.planned ?? null, published: meta.published ?? null, youtube: meta.youtube ?? '', memo: meta.memo ?? '', cover, main, renders, duration: length,
-    has: { story: stories.length > 0, script: !!film || !!scriptError, stills: stills.length > 0, preview: !!preview, final: !!final, upload: has(/^export\//), voice: has(/^voice\/recorded\/.+\.(wav|flac|mp3|ogg)$/i) }, voices: film || tale ? voiceCount(dir, SKILLS) : null,
+    has: { story: stories.length > 0, script: !!film || !!scriptError, stills: stills.length > 0, preview: !!preview, final: !!final, upload: has(/^export\//), voice: has(/^voice\/recorded\/.+\.(wav|flac|mp3|ogg)$/i) }, voices: film || tale ? voiceCount(dir, SKILLS) : null, oldFilm: !!film && filmIsOld(dir, SKILLS), version,
     scenes: film?.scenes?.length ?? 0, shots: shots.length, lines: lines.length, words: film ? lines.reduce((n, l) => n + wordsOf(l.text ?? ''), 0) : wordsOf(story), scriptError,
     yes, kit, kitDone: parts.filter(Boolean).length, kitAll: parts.length, numbers: [...(meta.numbers ?? [])].sort((a, b) => a.date.localeCompare(b.date)), runs,
-    notes: notes.length, notesOpen: notes.filter(n => !n.done).length, files: rows.length, size: shown.reduce((n, f) => n + f.size, 0), work: all.reduce((n, f) => n + (isWork(f.rel) ? f.size : 0), 0),
+    notes: notes.length, notesOpen: notes.filter(n => !n.done).length, files: rows.length, size: shown.reduce((n, f) => n + (version && f.rel === `versions/v${version.n}/video.mp4` ? 0 : f.size), 0), work: all.reduce((n, f) => n + (isWork(f.rel) ? f.size : 0), 0),
     changed: Math.max(st.birthtimeMs, ...shown.map(f => f.mtime)), made: meta.made ? Date.parse(meta.made) : Math.round(st.birthtimeMs), tale, parent, all: [title, film?.title, film?.subtitle, film?.logline, slug, ...lines.map(l => l.text), story].filter(Boolean).join('\n').slice(0, 80_000),
   };
   const old = await Videos.findById(id).lean(); if (old && same(old, row)) { if (filesNew) changed('Files'); return row; }

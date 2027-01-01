@@ -1,9 +1,9 @@
 // Reads the scenes of a film: who stands where, walks, looks, holds and says what, and where the camera stands.
 // A scene goes on from shot to shot: people stay where they walked to, a lamp that is out stays out.
 import type { ActionSpec, SceneSpec, TimedLine, TimedShot, Timeline } from '../../src/types.ts';
-import { StudioError, clamp, didYouMean, hashStr, lerp, noise1, smooth } from '../../src/util.ts';
+import { StudioError, clamp, didYouMean, hashStr, lerp, noise1, rnd, smooth } from '../../src/util.ts';
 import { ACTS, NOT_YET, bendOf, carry, dips, goalAt, other, poseOf, sizeOf, walkOf } from './acts.ts';
-import { CHANGE, POSES, changing, comicBody, mixPose, poseName, type Pose } from './comic/index.ts';
+import { CHANGE, FASTEST_WALK, POSES, accentAt, blinkAt, changing, comicBody, footfalls, glanceAt, hearingAt, mixPose, mostOf, passing, phaseAt, poseName, strideFor, wholeSteps, type Manner, type Pose, type Reaching, type Steps } from './comic/index.ts';
 import { add, ease, mid, sub, type P2, type V3 } from './kit.ts';
 import { UPPER, blend, contacts, copy, hand, loadMove, openBody, reach, stepAt, type Body, type Side } from './moves.ts';
 import type { Doing, HandKind, Held } from './people.ts';
@@ -112,6 +112,22 @@ export interface Track {
   shown: Key<number>[];
   lamp: Key<number>[];
   lines: TimedLine[];
+  /** Comic people: in which hand a thing is, and hands on their way to something. */ grip: Key<Side | null>[];
+  reaches: Reach[];
+}
+
+/** A hand goes to a thing (t0 to on), stays there (until off) and comes back. */
+export interface Reach {
+  t0: number;
+  on: number;
+  off: number;
+  /** The point in the room at a moment of the shot. */ at: (t: number) => V3;
+  side: Side;
+  hand: Reaching['hand'];
+  what: 'touch' | 'take' | 'put' | 'give' | 'get';
+  /** The thing belongs to the place. */ place?: boolean;
+  name: string;
+  sound?: [string, number];
 }
 
 export interface Card {
@@ -139,6 +155,7 @@ export interface ShotPlan {
   /** Things that somebody let fall. */ fallen: Fallen[];
   /** Worked out when somebody asks for them the first time. */ stools?: { at: V3; high: number }[];
   follow: Map<string, Follow[]>;
+  eyes: Map<string, Key<{ v: Where | null; own: boolean }>[]>;
   steady: Map<string, V3>;
 }
 
@@ -189,8 +206,17 @@ export interface Actor {
 
 export type Talk = (who: string, t: number) => { line: TimedLine; open: number; round?: number } | null;
 
+/** Seconds for a hand on its way to a thing, and back. */
+const REACHING = 0.62,
+  BACK = 0.55;
+
 const RAMP = 0.35,
-  TURNING = 0.42;
+  TURNING = 0.42,
+  /** Comic people turn more quietly: eyes first, then the head, then the chest. */ TURNING_COMIC = 0.62,
+  /** From us to the back or round again: the head first, then the body, two small steps. */ TURNING_ROUND = 0.9;
+/** Does one see the back at this angle? */
+const fromBehind = (v: number) => Math.abs(v) > 110;
+const timeOf = (was: number, v: number) => (fromBehind(was) === fromBehind(v) ? TURNING_COMIC : TURNING_ROUND);
 /** Metres after so many seconds of a walk: it begins and ends softly. */
 function along(w: Walk, t: number): number {
   const L = Math.hypot(w.to[0] - w.from[0], w.to[1] - w.from[1]),
@@ -212,6 +238,16 @@ export const degreesTo = (dx: number, dz: number, most = 62) => {
 function recorded(w: Walk, metres: number, size: number): number {
   const sideways = Math.abs(w.to[0] - w.from[0]) > Math.abs(w.to[1] - w.from[1]);
   return (sideways ? metres / Math.max(0.5, Math.abs(Math.sin(w.turn / 57.3))) : metres) / size;
+}
+
+/** The steps of a comic person on a walk: everybody makes whole steps, and a foot on the ground stays where it is. */
+function comicSteps(tr: { look: Look; size: number }, w: Walk): { stride: number; run: boolean; manner: Manner; way: number; skirt: boolean } {
+  const dx = w.to[0] - w.from[0],
+    dz = w.to[1] - w.from[1],
+    run = w.move === 'run' || w.speed > FASTEST_WALK * tr.size,
+    manner: Manner = w.move === 'walk-old' ? 'tired' : w.move === 'walk-careful' || w.move === 'creep' ? 'careful' : tr.look.age === 'old' ? 'old' : 'normal',
+    skirt = ['saree', 'lehenga', 'nightie'].includes(tr.look.outfit ?? '') || !!tr.look.wears?.includes('ghunghat');
+  return { run, manner, skirt, stride: wholeSteps(Math.hypot(dx, dz), strideFor(w.speed, tr.size, { run, manner, skirt })).stride, way: (Math.atan2(dx, dz) * 180) / Math.PI };
 }
 
 /** The foot of the long stick is put forward again after so many metres. It flies during the first part of the way. */
@@ -269,10 +305,12 @@ export class Scenes {
           fallen: down,
           follow: new Map(),
           steady: new Map(),
+          eyes: new Map(),
         };
         for (const a of wanted) this.enter(p, a, people);
         for (const tr of p.tracks) tr.lines = shot.lines.filter(l => l.who === tr.id);
         for (const a of shot.actions as unknown as Action[]) this.act(p, a);
+        for (const tr of p.tracks) this.phoning(tr);
         this.plans.push(p);
         last = p.tracks.map(tr => this.ending(p, tr));
         states = Object.fromEntries(Object.entries(p.states).map(([k, v]) => [k, [{ t: -1, v: this.state(p, k, shot.dur) }]]));
@@ -308,6 +346,8 @@ export class Scenes {
         shown: [{ t: -1, v: 1 }],
         lamp: [{ t: -1, v: 1 }],
         lines: [],
+        grip: [{ t: -1, v: null }],
+        reaches: [],
       };
       p.tracks.push(tr);
     }
@@ -408,11 +448,11 @@ export class Scenes {
         this.walk(p, who(), a, t);
         break;
       case 'turn':
-        if (tr) put(tr.turns, { t, v: this.facing(p, tr, (a.to ?? a.value ?? 'viewer') as string | number, t) });
+        if (tr) put(tr.turns, { t, v: this.sameSide(tr, t, this.facing(p, tr, (a.to ?? a.value ?? 'viewer') as string | number, t)) });
         else state(`${a.name}:turn`, Number(a.value ?? 1), a.dur ?? 0.5);
         break;
       case 'look':
-        put(who().looks, { t, v: a.to === undefined || a.to === 'ahead' ? null : (a.to as unknown as Where) });
+        put(who().looks, { t, v: a.to === undefined || a.to === 'ahead' ? (this.comic ? 'ahead' : null) : (a.to as unknown as Where) });
         break;
       case 'act':
         put(who().acts, { t, v: this.actName(p, a.value ?? a.name) });
@@ -431,6 +471,12 @@ export class Scenes {
         put((a.hand as string) === 'left' ? q.left : q.right, { t, v: n });
         break;
       }
+      case 'touch':
+      case 'take':
+      case 'put':
+      case 'give':
+        this.reach(p, who(), a, t);
+        break;
       case 'drop': {
         const q = who(),
           one = a.hand as string | undefined;
@@ -508,7 +554,26 @@ export class Scenes {
     const old = tr.walks[tr.walks.length - 1];
     if (old && old.t1 > t) tr.walks[tr.walks.length - 1] = { ...old, t1: t, to: [from[0], from[1]] };
     tr.walks.push({ t0: t, t1: t + L / speed + RAMP, from: [from[0], from[1]], to: [X, Z], move: way.move, speed, turn });
-    put(tr.turns, { t: Math.max(0, t - 0.12), v: turn });
+    // who turns the back to us turns first and then goes
+    const v = this.sameSide(tr, t, turn);
+    put(tr.turns, { t: Math.max(0, t - (this.comic && fromBehind(v) !== fromBehind(now(tr.turns, t)!.v) ? 0.4 : 0.12)), v });
+  }
+
+  /** Who phones turns a little aside, so that the hand with the phone is at the ear that we see. A "turn" or a walk of the script is stronger. */
+  private phoning(tr: Track) {
+    if (!tr.look.comic) return;
+    for (const [i, k] of [...tr.acts].entries()) {
+      if (k.t < 0 || poseName(k.v) !== 'call') continue;
+      const off = tr.acts[i + 1]?.t ?? Infinity,
+        hand = now(tr.grip, k.t + 0.3)!.v,
+        was = now(tr.turns, k.t)!.v,
+        side = hand === 'Right' ? 1 : -1;
+      if (!hand || fromBehind(was) || was >= -0.5 === side > 0) continue;
+      if (tr.turns.some(q => q.t > k.t - 0.5 && q.t < Math.min(off, k.t + 0.6))) continue;
+      const back = off < Infinity && !tr.turns.some(q => q.t > k.t && q.t <= off + 0.3);
+      tr.turns.push({ t: Math.max(0, k.t - 0.1), v: side * 30 }, ...(back ? [{ t: off, v: was }] : []));
+      tr.turns.sort((a, b) => a.t - b.t);
+    }
   }
 
   /** How a person stands at the end of a shot: so the next shot begins. */
@@ -533,6 +598,8 @@ export class Scenes {
       shown: keep(tr.shown),
       lamp: keep(tr.lamp),
       lines: [],
+      grip: keep(tr.grip),
+      reaches: [],
     };
   }
 
@@ -548,8 +615,20 @@ export class Scenes {
     return [lerp(w.from[0], w.to[0], k), lerp(w.from[1], w.to[1], k), ease(t, w.t0, w.t0 + 0.28) * (1 - ease(t, w.t1 - 0.34, w.t1)), d, w];
   }
 
+  /** Who turns fully away turns over the side to which they look already. */
+  private sameSide(tr: Track, t: number, v: number): number {
+    return this.comic && Math.abs(v) > 164 ? Math.abs(v) * (now(tr.turns, t)!.v >= -0.5 ? 1 : -1) : v;
+  }
+
   private turnAt(tr: Track, t: number): number {
     let a = tr.turns[0].v;
+    if (tr.look.comic) {
+      // always over the front or the side, never over the back: so the side to which the person looks never jumps
+      tr.turns.forEach((k, i) => {
+        if (k.t <= t && k.t >= 0) a += (k.v - a) * ease(t, k.t, k.t + timeOf(tr.turns[Math.max(0, i - 1)].v, k.v));
+      });
+      return a;
+    }
     for (const k of tr.turns)
       if (k.t <= t && k.t >= 0) {
         let d = k.v - a;
@@ -652,25 +731,207 @@ export class Scenes {
 
   /** A comic person: from one calm pose softly to the next one. */
   private comicOf(p: ShotPlan, tr: Track, t: number, talk: number): Bodily {
-    const [x, z, moving, metres] = this.stands(tr, t),
+    const [x, z, moving, metres, w] = this.stands(tr, t),
+      way = w && moving > 0.001 ? comicSteps(tr, w) : null,
+      steps: Steps | undefined = way ? { phase: phaseAt(metres, way.stride, way.run), stride: way.stride, run: way.run, way: way.way, much: moving, manner: way.manner, skirt: way.skirt } : undefined,
       key = now(tr.acts, t)!,
-      old = before(tr.acts, t),
-      ends = ACTS[key.v]?.ends;
+      keys = tr.acts.filter(k => k.t <= t + 1e-6),
+      T = p.shot.start + t,
+      line = tr.lines.find(l => T >= l.start - 0.5 && T <= l.end + 0.5),
+      turn = this.turnAt(tr, t),
+      shown = this.shownAt(tr, t),
+      near = this.nearAt(tr, t),
+      grip = now(tr.grip, t)!.v,
+      mine = grip ? (grip === near ? 'near' : 'far') : null;
+    /** A thing stays in the hand that took it, whatever this hand does next and wherever the person turns. */
+    const sameHand = (q0: Pose): Pose => {
+      let q = q0;
+      if (!mine || !q.holds) return q;
+      const ear = q[q.holds];
+      if (ear.over) {
+        // at the ear on the far side the hand is nearer to the head and half hidden by it
+        const right = this.facingAt(tr, t) ?? (near === 'Right' ? 1 : 0),
+          k = grip === 'Right' ? right : 1 - right;
+        q = { ...q, [q.holds]: { ...ear, to: [ear.to[0] * lerp(0.12, 1, k), ear.to[1], ear.to[2]] as V3 } };
+      }
+      if (q.holds === mine) return q;
+      const one = q[q.holds!],
+        arm = one.over ? { ...one, over: undefined } : one,
+        rest = q.holds === 'near' ? q.far : q.near;
+      return { ...q, holds: mine, near: mine === 'near' ? arm : rest, far: mine === 'near' ? rest : arm };
+    };
     // who stands and speaks opens one hand
     const pose = (act: string): Pose => {
       const n = poseName(act),
-        own = POSES[n];
+        own = sameHand(POSES[n]);
       if (talk < 0.01 || !['stand', 'wait', 'behind'].includes(n)) return own;
       return mixPose(own, POSES[n === 'behind' ? 'explain' : 'talk'], talk);
     };
-    let q = pose(key.v);
-    if (ends !== undefined && t - key.t > ends) q = mixPose(q, pose('stand'), changing(t - key.t - ends));
-    else if (old && key.t >= 0 && t - key.t < CHANGE) q = mixPose(pose(old.v), q, changing(t - key.t));
+    // every pose grows out of what the body did before, also when that was not finished yet
+    const at = (i: number): Pose => {
+      const k = keys[i],
+        ends = ACTS[k.v]?.ends,
+        own = pose(k.v),
+        since = t - k.t,
+        q = i > 0 && since < CHANGE ? passing(at(i - 1), own, since) : own;
+      return ends !== undefined && since > ends ? passing(q, pose('stand'), since - ends) : q;
+    };
+    let q = at(keys.length - 1);
     if (moving > 0.001) q = mixPose(q, { ...POSES.stand, holds: q.holds }, moving);
     const held = now(tr.right, t)!.v || now(tr.left, t)!.v;
-    if (held && !q.holds) q = { ...q, holds: 'near', near: { ...q.near, hand: 'hold' } };
-    const b = comicBody(q, { look: tr.look, size: tr.size, turn: this.turnAt(tr, t), T: p.shot.start + t, seed: tr.seed, talk, metres, walks: moving, seat: p.place.seat });
+    if (held && !q.holds) {
+      const s = mine ?? 'near';
+      q = { ...q, holds: s, [s]: { ...q[s], hand: 'hold' } };
+    }
+    const r = tr.reaches.find(k => t > k.t0 && t < k.off + BACK);
+    if (r) q = { ...q, holds: r.side === near ? 'near' : 'far' };
+    const mood = now(tr.moods, t)!.v,
+      ran = Math.max(0, ...tr.walks.filter(k => k.move === 'run' && t > k.t0).map(k => 1 - Math.max(0, t - k.t1) / 4));
+    const b = comicBody(q, {
+      look: tr.look,
+      size: tr.size,
+      turn: fromBehind(turn) ? (shown.angle < 0 ? -130 : 130) : turn, // from behind only the side counts to which they turned
+      round: shown.round ? shown.angle : undefined,
+      T,
+      seed: tr.seed,
+      talk,
+      steps,
+      seat: p.place.seat,
+      life: tr.look.ghost ? 0 : 1,
+      accent: accentAt(line, T, tr.seed).hand,
+      breath: 1 + (['scared', 'shock', 'cry'].includes(mood) ? 0.9 : 0) + 1.3 * ran,
+      facing: mine && q.holds ? undefined : this.facingAt(tr, t),
+      reach: r ? { side: r.side, to: this.local(p, t, r.at(t), x, z), much: smooth((t - r.t0) / (r.on - r.t0)) * (1 - smooth((t - r.off) / BACK)), hand: r.hand } : undefined,
+    });
     return { b, hands: { Left: 'rest', Right: 'rest' }, head: { pitch: q.pitch, tilt: q.tilt }, mood: q.mood, act: moving > 0.5 ? 'walk' : key.v, moving, foot: null, x, z, raise: 0 };
+  }
+
+  /** The angle at which a comic person is drawn: a little to the side, or from behind. "round" = they turn round just now and pass the side for a moment. */
+  private shownAt(tr: Track, t: number): { angle: number; round: boolean } {
+    const most = mostOf(this.stands(tr, t)[2]),
+      on = (v: number) => (fromBehind(v) ? (v < 0 ? -180 : 180) : clamp(v, -most, most));
+    let angle = on(tr.turns[0].v),
+      until = -1;
+    tr.turns.forEach((k, i) => {
+      if (k.t < 0 || k.t > t) return;
+      const was = tr.turns[Math.max(0, i - 1)].v,
+        dur = timeOf(was, k.v);
+      if (dur === TURNING_ROUND || k.t < until) until = Math.max(until, k.t + dur);
+      angle += (on(k.v) - angle) * ease(t, k.t, k.t + dur);
+    });
+    return { angle, round: t < until };
+  }
+
+  /** Which hand is nearer to us. */
+  private nearAt(tr: Track, t: number): Side {
+    const { angle, round } = this.shownAt(tr, t),
+      // the same rule as in the drawing (comic/poses.ts), else a thing would jump to the other hand for a few pictures
+      turn = round || fromBehind(angle) ? angle : this.turnAt(tr, t);
+    return turn >= -0.5 !== Math.abs(turn) > (round ? 90 : 110) ? 'Right' : 'Left';
+  }
+
+  /** 1 = the right hand is nearer to us, 0 = the left one, between them while the person turns. */
+  private facingAt(tr: Track, t: number): number | undefined {
+    if (!tr.turns.some((k, i) => k.t >= 0 && t > k.t - 0.3 && t < k.t + timeOf(tr.turns[Math.max(0, i - 1)].v, k.v) + 0.3)) return undefined;
+    let sum = 0;
+    for (let i = -6; i <= 6; i++) sum += this.nearAt(tr, t + i * 0.045) === 'Right' ? 1 : 0;
+    return smooth(sum / 13);
+  }
+
+  private busy = false;
+  /** A point of the room as the person sees it: metres from their feet. A comic person is drawn flat, so a thing that lies deeper in the room is moved to where we see it. */
+  private local(p: ShotPlan, t: number, [X, Y, Z]: V3, x: number, z: number): V3 {
+    const D = depthOf(Z) / depthOf(z);
+    let eye = x;
+    if (!this.busy) {
+      // the camera itself asks for the bodies of the people, so this question is asked only once
+      this.busy = true;
+      const [W, H] = this.tl.format === 'short' ? [1080, 1920] : [1920, 1080];
+      eye = this.view(p, t, W, H, 0).x;
+      this.busy = false;
+    }
+    return [(X - eye) * D + eye - x, EYE - (EYE - Y) * D, 0.12];
+  }
+
+  /** So many metres are missing between the fingers and the thing when they should be there. */
+  misses(p: ShotPlan, tr: Track, r: Reach): number {
+    const a = this.person(p, tr, r.on, null),
+      [X, Y] = this.local(p, r.on, r.at(r.on), a.x, a.z),
+      e = a.body[`${r.side}Hand`];
+    return Math.max(0, Math.hypot(e[0] - X, e[1] - Y) - 0.125 * tr.size);
+  }
+
+  /** "touch", "take", "put", "give": the eyes go there, the hand follows, and only then something happens. */
+  private reach(p: ShotPlan, tr: Track, a: Action, t: number) {
+    const w = `Shot "${p.shot.id}"`,
+      to = String(a.to ?? ''),
+      on = t + REACHING,
+      off = on + (a.dur ?? 0.25),
+      [x, z] = this.stands(tr, on),
+      what = a.do as Reach['what'],
+      other = p.tracks.find(q => q.id === to && q !== tr),
+      spot = p.place.touch?.[to],
+      turn = this.turnAt(tr, on),
+      back = Math.abs(turn) > 110,
+      sideOf = (dx: number, flip = back): Side => (dx >= 0 !== flip ? 'Left' : 'Right'),
+      holding = now(tr.right, t)?.v ?? now(tr.left, t)?.v ?? null,
+      has = (q: Track, v: string | null) => {
+        put(q.right, { t: on, v });
+        if (!v) put(q.left, { t: on, v });
+      };
+    if (what === 'give') {
+      if (!other) throw new StudioError(`${w}: "give" needs "to", a person who is here.${to ? ` "${to}" is not.` : ''}`);
+      if (!holding) throw new StudioError(`${w}: "${tr.id}" has nothing in the hand that could be given. Write "hold" for this person first.`);
+      const [X, Z] = this.stands(other, on),
+        side = sideOf(X - x),
+        theirs = sideOf(x - X, Math.abs(this.turnAt(other, on)) > 110),
+        at = (): V3 => [(x + X) / 2, 1.08 * Math.min(tr.size, other.size), (z + Z) / 2];
+      if (now(tr.grip, t)!.v === null) tr.grip = [{ t: -1, v: side }];
+      tr.reaches.push({ t0: t, on, off: on + 0.12, at, side, hand: 'hold', what, name: holding, sound: ['cloth', -12] });
+      other.reaches.push({ t0: t + 0.16, on, off: on + 0.2, at, side: theirs, hand: 'hold', what: 'get', name: holding });
+      has(tr, null);
+      has(other, holding);
+      put(other.grip, { t: on, v: theirs });
+      put(tr.looks, { t: Math.max(0, t - 0.15), v: to });
+      put(other.looks, { t: t + 0.1, v: at() as unknown as Where });
+      put(other.looks, { t: on + 0.5, v: null });
+      return;
+    }
+    const pocket = to === 'pocket';
+    if (!spot && !pocket)
+      throw new StudioError(
+        `${w}: there is nothing to touch with the name "${to}".${didYouMean(to, Object.keys(p.place.touch ?? {}))} Here: ${[...Object.keys(p.place.touch ?? {}), ...(what === 'touch' ? [] : ['pocket'])].join(', ') || 'nothing'}.`,
+      );
+    const near: Side = (turn >= -0.5) === !back ? 'Right' : 'Left',
+      side = pocket ? near : sideOf(spot!.at[0] - x),
+      at = (u: number): V3 => {
+        if (!pocket) return spot!.at;
+        const [X, Z] = this.stands(tr, u);
+        return [X + (near === 'Left' ? 1 : -1) * 0.17 * tr.size, 0.86 * tr.size, Z];
+      },
+      thing = what === 'touch' ? null : pocket ? this.thing(p, a.value ?? a.prop ?? holding) : (spot!.gives ?? null);
+    if (what !== 'touch' && !thing) throw new StudioError(`${w}: one cannot ${what} anything at "${to}".${pocket ? ' Say what: "value".' : ''}`);
+    if (what === 'put' && !holding) throw new StudioError(`${w}: "${tr.id}" has nothing in the hand that could be put down.`);
+    if (what === 'take') {
+      has(tr, thing);
+      put(tr.grip, { t: on, v: side });
+    }
+    if (what === 'put') {
+      if (now(tr.grip, t)!.v === null) tr.grip = [{ t: -1, v: side }];
+      has(tr, null);
+    }
+    tr.reaches.push({ t0: t, on, off, at, side: what === 'put' ? (now(tr.grip, t)!.v ?? side) : side, hand: what === 'touch' ? (spot!.hand ?? 'flat') : 'hold', what, name: to, place: !pocket, sound: pocket ? ['cloth', -11] : spot!.sound });
+    if (spot) {
+      const then = what === 'touch' ? spot.then : { name: to, value: what === 'take' ? 1 : 0, dur: 0 };
+      if (then) {
+        const keys = (p.states[then.name] ??= [{ t: -1, v: 0 }]),
+          v = what === 'touch' && then.other !== undefined && Math.abs(this.state(p, then.name, on) - then.value) < 0.01 ? then.other : then.value;
+        put(keys, { t: on, v, dur: then.dur ?? 0.4 });
+      }
+      // the eyes are there before the hand
+      put(tr.looks, { t: Math.max(0, t - 0.2), v: [spot.at[0], spot.at[2], spot.at[1]] as unknown as Where });
+      put(tr.looks, { t: off + 0.25, v: null });
+    }
   }
 
   /** The body with its hands. "talk" = how much the person speaks with the hands now. */
@@ -830,6 +1091,14 @@ export class Scenes {
         run = w.move === 'run',
         rounds = (t: number, at: number) => Math.floor((recorded(w, along(w, t), tr.size) - at) / round),
         knocks = (t: number) => Math.floor((along(w, t) + 0.3) / STICK - STICK_FLIES);
+      if (tr.look.comic) {
+        const c = comicSteps(tr, w),
+          falls = footfalls(Math.hypot(w.to[0] - w.from[0], w.to[1] - w.from[1]), c.stride, c.run);
+        for (let t = Math.max(0, w.t0) + beat; t < Math.min(w.t1, p.shot.dur); t += beat)
+          for (const d of falls) if (along(w, t) >= d && along(w, t - beat) < d) out.push({ t, x: this.stands(tr, t)[0], what: 'foot', run: c.run });
+        if (w.t1 < p.shot.dur) out.push({ t: w.t1 - 0.08, x: w.to[0], what: 'foot', run: false });
+        continue;
+      }
       for (let t = Math.max(0, w.t0) + beat; t < Math.min(w.t1, p.shot.dur); t += beat) {
         const x = this.stands(tr, t)[0],
           put = (what: 'foot' | 'stick') => out.push({ t, x, what, run });
@@ -885,11 +1154,24 @@ export class Scenes {
     // who walks looks where the way goes, also when the body is turned to us
     if (!comic && look.free && q.moving > 0) look.yaw = lerp(look.yaw, clamp(this.turned(p, tr, t) - turn, -58, 58), q.moving);
     // a comic head follows its chest: it turns less than that of a doll, and it does not shake
+    const other = comic && !line ? this.heard(p, tr, T) : null,
+      hears = hearingAt(other, T, tr.seed),
+      nods = ['scared', 'shock', 'angry', 'cry', 'sleep', 'stare'].includes(feel) ? 0 : hears.nod,
+      says = comic ? accentAt(line, T, tr.seed) : null,
+      // who turns round moves the head first
+      shown = comic ? this.shownAt(tr, t) : null,
+      soon = comic ? this.shownAt(tr, t + 0.2) : null,
+      ahead = !shown || !soon ? 0 : shown.round || soon.round ? clamp(soon.angle - shown.angle, -36, 36) : Math.abs(turn) < 110 ? 0.55 * clamp(this.turnAt(tr, t + 0.2) - this.turnAt(tr, t), -32, 32) : 0,
+      // and looks nowhere else until they stand again
+      looks = shown?.round ? 1 - smooth((Math.abs(shown.angle) - 26) / 50) : 1;
+    // most people blink when they turn the head, but not when they have just done it
+    const since = look.turned ?? 1e9,
+      turnBlink = comic && since < 0.24 && [-0.6, -0.4, -0.2, 0, 0.2, 0.4].every(d => blinkAt(T - since + d, tr.seed) > 0.9) ? 1 - 0.95 * Math.sin(Math.PI * (since / 0.24)) ** 2 : 1;
     const own = comic
       ? {
-          yaw: clamp(look.yaw * 0.9 + noise1(T * 0.35, tr.seed), -44, 44),
-          pitch: clamp(look.pitch * 0.45, -9, 11) + (q.head.pitch ?? 0) + nod * 0.32 + 0.7 * noise1(T * 0.4, tr.seed + 3),
-          tilt: (q.head.tilt ?? 0) + noise1(T * 0.3, tr.seed + 5) + (said ? noise1(T * 0.7, tr.seed + 6) : 0),
+          yaw: clamp(look.yaw * 0.9 * looks + ahead + noise1(T * 0.35, tr.seed), -44, 44),
+          pitch: clamp(look.pitch * 0.45, -9, 11) + (q.head.pitch ?? 0) + nod * 0.13 + says!.nod + nods + 0.7 * noise1(T * 0.4, tr.seed + 3),
+          tilt: (q.head.tilt ?? 0) + says!.tilt + noise1(T * 0.3, tr.seed + 5) + (said ? noise1(T * 0.7, tr.seed + 6) : 0),
         }
       : {
           yaw: this.faceTo(p, tr, t, turn, clamp(look.yaw + (q.head.yaw ?? 0) + 3 * noise1(T * 0.6, tr.seed), -64, 64)),
@@ -901,8 +1183,9 @@ export class Scenes {
       was: mood.t >= 0 && was && !fromAct ? was.v : undefined,
       come: clamp((t - mood.t) / 0.25),
       ...own,
-      eye: look.free && q.eyes ? [q.eyes[0] * dir, q.eyes[1]] : look.eye,
-      lids: this.lids(T, tr.seed, fear),
+      eye: look.free && q.eyes ? [q.eyes[0] * dir, q.eyes[1]] : comic && !tr.look.ghost ? (glanceAt(T, tr.seed).map((e, i) => e + look.eye[i]) as P2) : look.eye,
+      lids: !comic || tr.look.ghost ? this.lids(T, tr.seed, fear) : fear > 0.5 ? 1 : Math.min(blinkAt(T, tr.seed), turnBlink),
+      brows: comic ? Math.max(says!.brows, hears.brows) : undefined,
       open: said?.open ?? 0,
       round: said?.round ?? 0,
     };
@@ -960,10 +1243,52 @@ export class Scenes {
     };
   }
 
+  /** Where somebody looks when the script says nothing: at the person who speaks, a moment after they begin; who speaks looks at the one they talk with. */
+  private attention(p: ShotPlan, tr: Track): Key<{ v: Where | null; own: boolean }>[] {
+    const had = p.eyes.get(tr.id);
+    if (had) return had;
+    const t0 = p.shot.start,
+      mine = new Set(this.tl.shots.filter(q => q.scene === p.scene).map(q => q.id)),
+      there = (q: Track, t: number) => this.value(q.shown, t) > 0.5,
+      heard: Key<Where | null>[] = [{ t: -1, v: null }];
+    let partner: string | null = null;
+    for (const l of this.tl.lines) {
+      const t = l.start - t0;
+      if (!mine.has(l.shot) || t > p.shot.dur) continue;
+      const at = Math.max(0, t),
+        others = p.tracks.filter(q => q !== tr && there(q, at));
+      if (l.who === tr.id) {
+        const [x] = this.stands(tr, at),
+          way = (q: Track) => Math.abs(this.stands(q, at)[0] - x),
+          next = others.filter(q => !q.look.ghost && way(q) < 3.6).sort((a, b) => way(a) - way(b))[0];
+        put(heard, { t: Math.max(-1, t - 0.15), v: others.some(q => q.id === partner) ? partner : (next?.id ?? null) });
+      } else if (others.some(q => q.id === l.who)) {
+        partner = l.who;
+        put(heard, { t: Math.max(-1, t + 0.18 + 0.25 * rnd(tr.seed)), v: l.who });
+      } else continue;
+      put(heard, { t: Math.max(-1, l.end - t0 + 3.2), v: null });
+    }
+    // what the script says is always stronger
+    const out: Key<{ v: Where | null; own: boolean }>[] = [];
+    for (const t of [...new Set([...heard, ...tr.looks].map(k => k.t))].sort((a, b) => a - b)) {
+      const said = now(tr.looks, t)?.v ?? null,
+        v = said ?? now(heard, t)?.v ?? null,
+        last = out[out.length - 1];
+      if (!last || JSON.stringify(last.v.v) !== JSON.stringify(v)) out.push({ t, v: { v, own: said !== null } });
+    }
+    p.eyes.set(tr.id, out);
+    return out;
+  }
+
   private lids(T: number, seed: number, fear: number) {
     const every = 2.6 + (seed % 5) * 0.37,
       u = (T + seed * 0.7) % every;
     return u < 0.14 && fear < 0.5 ? 0.08 : 1;
+  }
+
+  /** The line that somebody else here speaks now (or has just ended): this person listens to it. */
+  private heard(p: ShotPlan, tr: Track, T: number): TimedLine | null {
+    return p.shot.lines.find(l => l.who !== tr.id && p.tracks.some(q => q.id === l.who) && T >= l.start && T < l.end + 1.6) ?? null;
   }
 
   /** Small movements of the head with the words. */
@@ -983,9 +1308,9 @@ export class Scenes {
     q: { b: Body; x: number; z: number },
     turn: number,
     dir: number,
-  ): { yaw: number; pitch: number; eye: P2; free: boolean } {
+  ): { yaw: number; pitch: number; eye: P2; free: boolean; /** Seconds since the head began to turn. */ turned?: number } {
     const of = (v: Where | null): { yaw: number; pitch: number; eye: P2; free: boolean } => {
-      if (v === null || v === undefined) return { yaw: 0, pitch: 0, eye: [0.22 * dir, 0], free: true };
+      if (v === null || v === undefined || v === 'ahead') return { yaw: 0, pitch: 0, eye: [0.22 * dir, 0], free: true };
       if (v === 'viewer') return { yaw: clamp(-turn * 0.92, -60, 60), pitch: 0, eye: [clamp(-turn / 200, -0.3, 0.3), 0.02], free: false };
       if (v === 'up' || v === 'down')
         return { yaw: 0, pitch: v === 'up' ? -20 : 22, eye: [0.2 * dir, v === 'up' ? 0.7 : -0.7], free: false };
@@ -993,7 +1318,7 @@ export class Scenes {
         return { yaw: clamp((v === 'left' ? -66 : 66) - turn, -58, 58), pitch: 0, eye: [v === 'left' ? -0.6 : 0.6, 0], free: false };
       const person = p.tracks.find(z => z.id === v),
         [X, Z] = person ? this.stands(person, t) : this.spot(p, v),
-        high = person ? 1.35 * person.size : 1.2,
+        high = person ? 1.35 * person.size : ((Array.isArray(v) ? (v as number[])[2] : undefined) ?? 1.2),
         dx = X - q.x,
         a = degreesTo(dx, Z - q.z, 72),
         up = Math.atan2(high - q.b.Head[1], Math.max(0.4, Math.abs(dx))) * 57.3;
@@ -1004,6 +1329,31 @@ export class Scenes {
         free: false,
       };
     };
+    if (tr.look.comic) {
+      const keys = this.attention(p, tr),
+        mood = now(tr.moods, t)!.v,
+        act = now(tr.acts, t)!.v,
+        // who only listens turns the head a part of the way, the eyes do the rest. Sad people hardly lift the head
+        part = (['sad', 'cry', 'sleep', 'dream'].includes(mood) || ['read', 'pray', 'cry', 'call', 'kneel'].includes(act) ? 0.3 : 0.62) * (1 - 0.8 * this.stands(tr, t)[2]),
+        one = (k: Key<{ v: Where | null; own: boolean }>) => {
+          const q = of(k.v.v);
+          return k.v.own || q.free ? q : { ...q, yaw: q.yaw * part, pitch: q.pitch * part };
+        },
+        key = now(keys, t)!,
+        old = before(keys, t),
+        b = one(key);
+      if (!old || key.t < 0) return { ...b, turned: 1e9 };
+      const a = one(old),
+        e = smooth((t - key.t) / 0.1),
+        h = smooth((t - key.t - 0.08) / 0.56);
+      return {
+        yaw: lerp(a.yaw, b.yaw, h),
+        pitch: lerp(a.pitch, b.pitch, h),
+        eye: [lerp(a.eye[0], b.eye[0], e), lerp(a.eye[1], b.eye[1], e)],
+        free: b.free,
+        turned: Math.abs(a.yaw - b.yaw) > 14 ? t - key.t : 1e9,
+      };
+    }
     const key = now(tr.looks, t)!,
       old = before(tr.looks, t),
       b = of(key.v);
@@ -1071,8 +1421,10 @@ export class Scenes {
 
   /** What kind of picture this is: the place, one face, or a near drawing of the place. */
   kind(p: ShotPlan, t: number): 'stage' | 'face' | 'detail' {
-    const { spec } = this.camera(p, t);
+    const { spec, t0, t1 } = this.camera(p, t);
     if (typeof spec.look === 'string' && p.place.details?.[spec.look]) return 'detail';
+    // a hand goes to a door or a telephone: then the place must be sharp and stand where it really is
+    if (this.comic && p.tracks.some(q => [spec.look].flat().includes(q.id) && q.reaches.some(k => k.place && k.off > t0 && k.t0 < t1))) return 'stage';
     if (this.comic && spec.size === 'half' && this.group(p, spec).length > 1) return 'face';
     return this.metres(spec, p.place) <= (this.comic ? COMIC_NEAR : 1) && typeof spec.look === 'string' && p.tracks.some(q => q.id === spec.look) ? 'face' : 'stage';
   }

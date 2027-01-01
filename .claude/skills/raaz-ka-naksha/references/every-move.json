@@ -23,6 +23,23 @@
         { "id": "window", "camera": { "at": "passage", "size": "room" }, "lines": [{ "who": "pihu", "text": "मास्टर जी, बत्ती तो इसी डिब्बे से जाती है ना?" }, { "who": "master", "text": "हाँ पीहू। और ये डिब्बा… कमरे से दस कदम दूर है।" }], "actions": [{ "at": "L2:दस", "do": "arrow", "from": "bride-in", "to": "fuse" }] },
         { "id": "memory", "seconds": 3, "camera": { "at": "bride", "size": "room" }, "actions": [{ "at": 0, "do": "grade", "value": "memory" }, { "at": 0.4, "do": "walk", "who": "dulhan", "to": "bride-out" }] },
         { "id": "back", "seconds": 3, "camera": { "at": "bride", "size": "room" }, "actions": [{ "at": 0.4, "do": "rewind", "dur": 1.4 }, { "at": 2, "do": "flash" }] }
+      ] },
+    { "id": "haath", "place": { "type": "aspatal", "time": "night" },
+      "actors": [{ "who": "guard", "at": "counter", "face": "right" }, { "who": "master", "at": "at-door" }, { "who": "pihu", "at": "switch" }],
+      "shots": [
+        { "id": "door", "seconds": 4.5, "camera": { "look": [3, 0], "size": "full" }, "actions": [{ "at": 0.5, "do": "touch", "who": "master", "to": "darwaza" }, { "at": 1.7, "do": "walk", "who": "master", "to": "inside" }] },
+        { "id": "phone", "seconds": 6, "camera": { "look": "guard", "size": "half" }, "actions": [
+          { "at": 0.1, "do": "move", "name": "ghanti", "value": 1, "dur": 0 }, { "at": 0.1, "do": "sfx", "name": "phone" }, { "at": 0.8, "do": "take", "who": "guard", "to": "telephone" }, { "at": 1.4, "do": "move", "name": "ghanti", "value": 0, "dur": 0 },
+          { "at": 1.5, "do": "act", "who": "guard", "value": "call" }, { "at": 1.9, "do": "turn", "who": "guard", "to": "left" }, { "at": 4, "do": "turn", "who": "guard", "to": "right" }, { "at": 4.4, "do": "put", "who": "guard", "to": "telephone" }, { "at": 5, "do": "act", "who": "guard", "value": "stand" } ] },
+        { "id": "switch", "seconds": 4, "camera": { "look": "pihu", "size": "half" }, "actions": [{ "at": 0.5, "do": "touch", "who": "pihu", "to": "bijli" }, { "at": 2.4, "do": "touch", "who": "pihu", "to": "bijli" }] },
+        { "id": "give", "seconds": 5, "camera": { "look": ["guard", "pihu"], "size": "half" }, "actors": [{ "who": "guard", "at": [0, 0.1], "face": "right", "hold": "phone", "act": "stand" }, { "who": "pihu", "at": [0.95, 0.1], "face": "left" }, { "who": "master", "at": [-3, 0] }],
+          "actions": [{ "at": 0.8, "do": "give", "who": "guard", "to": "pihu" }, { "at": 2.2, "do": "act", "who": "pihu", "value": "call" }] }
+      ] },
+    { "id": "kamra", "place": { "type": "kamra", "time": "night" },
+      "actors": [{ "who": "pihu", "at": "mirror" }, { "who": "master", "at": "at-door" }],
+      "shots": [
+        { "id": "knock", "seconds": 4, "camera": { "look": [-1.1, 0], "size": "full" }, "actions": [{ "at": 0.8, "do": "touch", "who": "master", "to": "darwaza" }, { "at": 2.6, "do": "touch", "who": "master", "to": "darwaza" }] },
+        { "id": "table", "seconds": 4, "camera": { "look": "pihu", "size": "half" }, "actions": [{ "at": 0.5, "do": "take", "who": "pihu", "to": "phone" }, { "at": 1.4, "do": "act", "who": "pihu", "value": "call" }, { "at": 2.8, "do": "put", "who": "pihu", "to": "phone" }] }
       ] }
   ]
 }

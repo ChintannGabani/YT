@@ -46,6 +46,16 @@ export interface Detail {
   draw(s: Stage): void;
 }
 
+/** Something that a hand can touch: a door, a switch, a telephone. Stand near it: an arm is 0.6 metres long. */
+export interface Touch {
+  /** Where the fingers go: x, height, z. */ at: V3;
+  note: string;
+  /** How the hand looks there. */ hand?: 'stop' | 'flat' | 'point' | 'hold' | 'fist';
+  /** What changes when the hand is there: a thing of the place. "other": the next touch turns it back. */ then?: { name: string; value: number; dur?: number; other?: number };
+  /** One can take this thing here, and put it back. */ gives?: string;
+  /** [sound, loudness] at that moment. */ sound?: [string, number];
+}
+
 export interface PaintPlace {
   name: string;
   note: string;
@@ -57,6 +67,7 @@ export interface PaintPlace {
   tones: Record<string, Record<string, Tone>>;
   lamps?: PlaceLamp[];
   /** Names that a film can use with show, hide, turn and move, and what they do. */ things?: Record<string, string>;
+  /** What hands can touch here. */ touch?: Record<string, Touch>;
   /** The bowl with colour on the ground, in metres: there the brush of the act "paint" dips in. */ bowl?: V3;
   /** People sit on painted furniture of the place, so no stool is drawn under them. */ seats?: boolean;
   /** How high this furniture is, in metres. */ seat?: number;

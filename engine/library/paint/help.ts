@@ -2,7 +2,7 @@
 import type { Channel } from '../../src/channel.ts';
 import type { Format } from '../../src/types.ts';
 import { ACTS, WALKS } from './acts.ts';
-import { PERSON_ACTIONS, PLACE_ACTIONS } from './check.ts';
+import { HAND_ACTIONS, PERSON_ACTIONS, PLACE_ACTIONS } from './check.ts';
 import { BEARDS, HAIR, OUTFITS, PRINTS, WEARS } from './people.ts';
 import { MOODS } from './pen.ts';
 import { timesOf } from './place.ts';
@@ -23,6 +23,7 @@ export const PAINT_LISTS = (ch: Channel, rows: Rows, note: Notes): Record<string
       `  ${id}   from ${p.reach[0]} to ${p.reach[1]} metres`,
       ...Object.entries(p.spots).map(([k, s]) => `    spot    ${k.padEnd(20)}x ${s.x}${s.z ? `, z ${s.z}` : ''}. ${s.note ?? ''}`),
       ...Object.entries(p.things ?? {}).map(([k, s]) => `    thing   ${k.padEnd(20)}${s}`),
+      ...Object.entries(p.touch ?? {}).map(([k, t]) => `    touch   ${k.padEnd(20)}${t.note}`),
       ...Object.entries(p.details ?? {}).map(([k, d]) => `    near    ${k.padEnd(20)}camera "look": ${d.note}`),
     ].join('\n');
   return {
@@ -34,7 +35,7 @@ export const PAINT_LISTS = (ch: Channel, rows: Rows, note: Notes): Record<string
     moods: () => `  ${MOODS.join(', ')}`,
     outfits: () =>
       `  outfit: ${OUTFITS.join(', ')}\n  hair:   ${HAIR.join(', ')}\n  beard:  ${BEARDS.join(', ')}\n  wears:  ${WEARS.join(', ')}\n  print:  ${PRINTS.join(', ')}`,
-    actions: () => `  people (with "who")\n${rows(PERSON_ACTIONS)}\n\n  the place, the camera, words and sounds\n${rows(PLACE_ACTIONS)}`,
+    actions: () => `  people (with "who")\n${rows(PERSON_ACTIONS)}${ch.people === 'comic' ? `\n\n  hands and things ("who" and "to")\n${rows(HAND_ACTIONS)}` : ''}\n\n  the place, the camera, words and sounds\n${rows(PLACE_ACTIONS)}`,
     camera: () =>
       `  look:    a person, a spot, a list of persons, [x] or [x, height] in metres, or a near picture of the place (see "spots")\n  size:\n${rows(Object.fromEntries(Object.entries(SIZES).map(([k, s]) => [k, `${s.metres} m high. ${s.note}`])))}\n                    or metres: 1.4\n  move:\n${rows(CAMERA_MOVES)}\n  amount:  how much of the move, 1 = usual\n  side:    left or right: where the person stands in the picture\n  profile: true = a face from near stays seen from the side`,
     hours: () => rows(Object.fromEntries(Object.entries(box.paint).map(([k, p]) => [k, timesOf(p).join(', ')]))),

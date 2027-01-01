@@ -41,6 +41,7 @@ The user rejected the figures before them: arms like a cross or crossed wrongly,
 | `gasp`, `afraid`, `cry` | hand at the throat; one fist at the chest, the other hand at the belly; hand at the eye |
 | `think`, `hips`, `behind`, `wait` | listens and doubts; is angry; old man or policeman listens; hands before the belly |
 | `salute`, `stand`, `sit`, `kneel` | guard greets; nothing; bride on the chair with the hands in her lap |
+| `call` | speaks on the telephone: the hand with the phone at the ear, the other one rests |
 
 ## Arm and body are one piece
 
@@ -48,13 +49,36 @@ The user rejected the shoulders of the first comic people (31 December 2026: "ha
 
 1. **One line round body and sleeve.** From the neck over the shoulder down the arm in one stroke. No line, no dark edge and no shadow between shoulder and chest. Only a short fold at the armpit says where the arm begins.
 2. **The shoulder is round and slopes down from the neck.** Not a ball on top, not a corner.
-3. **The chest turns only a little (26 degrees at most), the head turns more.** A body from the side hides one shoulder, and then the arm seems to come out of the chest.
-4. **Cloth lies on the shoulder, the arm comes out from under it.** Sari end, scarf and waistcoat go over the shoulder. The lower arm is before all of them. The edge of a waistcoat follows the sleeve.
-5. **The elbow is seen.** It hangs down or goes to the side. An arm that points straight at us becomes a short stub: move the hand to the side or across the chest.
+3. **Who stands and speaks turns the chest only a little (26 degrees at most), the head turns more.** A body that stays from the side hides one shoulder, and then the arm seems to come out of the chest. Only who turns round passes the side (next section).
+4. **Cloth lies on the shoulder, the arm comes out from under it.** Sari end, scarf and waistcoat go over the shoulder. The lower arm is before all of them. A waistcoat reaches on both sides nearly to the end of the shoulder, and its end there is round. Before an arm that hangs behind the body it has no deep arm hole and no line lies in the white sleeve.
+5. **The elbow is seen, and it is under the shoulder.** It hangs down or goes to the side. An elbow as high as the shoulder makes a stump (the user on the first phone pose: "hand with mobile looks bad very bad"): bring the wrist lower and further to the front, then the upper arm goes down and the lower arm comes up. An arm that points straight at us becomes a short stub: move the hand to the side or across the chest.
 6. **Not two fists at the chest.** One hand at the chest, the other at the belly or down.
 7. **A thing in the hand is held to the side (`show`), against the empty background.** `read` is for a paper before the chest.
 
 New pose or new clothes? Draw all people with it, large, looking left and right (`samples raaz-ka-naksha near-poses`), and look at the shoulders before anything else. The test "an arm grows out of the body" in `engine/tests/comic.test.ts` finds an edge at the shoulder by itself.
+
+## Turning round, and the side on which things are
+
+The user rejected a person who got narrow while turning (1 January 2027: "character like change postion 360 then like collapsed character"). Since then a turn is a real turn.
+
+- **From us to the back in 0.9 seconds:** first the head, then the body, two small steps. For some pictures we see the person really from the side (`comic/side.ts`: side of the face, then half from behind). Nobody is squeezed, ever. You write only `{ "do": "turn", "who": "maa", "to": "away" }`. A walk away from us turns first by itself.
+- **They turn over the side to which they look.** Before a turn to the left, let the person look left.
+- **What is worn on one side stays on that side of the body**, whichever way the person looks: sari end on the left shoulder, pocket on the left chest, name plate on the right chest, bag at the right hip. A new piece of clothing asks `leftOf` in `comic/clothes.ts`, never the direction of the look.
+- **Hands that change their work pass the side of the body first.** The engine does it when somebody turns to the other side.
+- **New person, hair, hat or clothes? Run `samples raaz-ka-naksha near-turns`** and look at `box/samples/near-turns.png`: everybody from the front, the side, half behind, behind, with a phone and talking. Does something disappear, stick out or change its side? (1 January 2027: the veil of the bride was gone from behind, and nobody had looked.) The tests in `engine/tests/turning.test.ts` and `faces.test.ts` find equal faces, squeezed bodies, jumps and clothes that change the side.
+
+## Faces
+
+- **Two people never have the same face.** The user saw mother and bride side by side and asked: "same same face is there?" (1 January 2027). There were different clothes and hair, but one face for all women.
+- Nine faces (`library/paint/comic/faces.ts`, pictures in `box/samples/near-faces.png`): oval, round, long, square, heart, soft, sharp, broad, narrow. They change width, jaw, chin, eyes, brows, nose, lips and the parting of the hair.
+- **New people get a free face by themselves**, from their name. The same name keeps its face in other clothes (bride in red, bride in the old dress). Only when the story needs a certain face, write `"face": "sharp"` into the look. Regular people of the box always have `face` written down.
+- **Age is seen too:** somebody with `"age": "adult"` and grey in `hairColor` (mother `#4a403a`, father `#8a817a`) gets the lines of about fifty years and grey strands. A bride has dark hair and no lines.
+- In a small face on the map nobody has narrow or tired eyes: they would look shut. The engine opens them by itself.
+- Two people who stand side by side need three differences: face, hair or age, main colour.
+
+## Mirrors
+
+A mirror shows the other side: who looks at us is seen **from behind** in it, who looks into it shows the **face**. Never copy the person as we see them. In the code of a place: `s.reflected(depth of the glass, …)`, cut to the glass (`inMirror` in `kamra.ts`). In the room of the bride: spot `in-mirror`, camera `"look": [2.3, 0]`, size full, then her face is in the mirror.
 
 ## Neck, collar, folded hands
 
@@ -68,6 +92,66 @@ The user marked these in red on 31 December 2026 ("coller of the shirt look weir
 6. No gap between ear, hair and neck. Drops of sweat run at the temple when somebody wears a cap.
 
 New clothes with a collar (`engine/library/paint/comic/clothes.ts`): give them `behind: nape(colour)`, `hole: opening(…)` and `front: collar(…)` or `band(…)`. Never draw skin over a collar.
+
+## Walking and running
+
+The code is `engine/library/paint/comic/gait.ts`, for the map and the near scenes alike. Nothing is recorded, every moment of a step is worked out.
+
+- **A foot on the ground stays where it is.** Heel down, foot rolls flat, body goes over it, heel up, toes push off, leg swings through. A test measures it (under 2 cm).
+- **The legs go where the walk goes**, to the side too. The chest turns up to 46 degrees with them, the face stays visible.
+- **Long quiet steps**, about two in a second. On the map a walk without `"speed"` takes its time when the shot has time; else it is as fast as before.
+- **A run is not a fast walk:** moment in the air, heel up behind, high knee, body leans, elbows bent, fists. Above about 2.3 metres in a second a walk becomes a run by itself.
+- **Arms swing against the legs**, softly (about 17 degrees). Not wider: it looks like a sleepwalker.
+- **Cloth goes with the legs:** the thigh pushes the long shirt, the knee pushes the sari, the feet show under the hem, scarf, plait and sari end stay behind.
+- Old people make shorter steps and lean forward. In a near scene `"style": "careful"` or `"tired"` works too.
+- Give a walk at least 2 seconds and 2 metres in the picture. A run needs 3 metres.
+
+## Standing, listening, speaking
+
+Since 1 January 2027 nobody stands like a statue. The engine does all of this by itself, on the map too; you write nothing (`engine/library/paint/comic/life.ts`).
+
+- **Who stands rests on one leg**, and changes the leg every few seconds. The feet stay on their place. Everybody has an own time.
+- **People blink unevenly**, sometimes twice, and the eyes make small jumps.
+- **Who listens looks at the person who speaks**, and nods a little at the end of a sentence. Who speaks looks at the partner.
+- **Every part of a sentence has one strong word.** On this word the open hand goes out a little, the brows go up, the head nods 3 degrees. Not more: the user rejected heads that shake.
+- **A new pose comes in order:** eyes, head, the hand that works, the other hand, then it settles softly.
+
+What you still decide:
+
+- `look` in the script is stronger than the look of the engine. Somebody who hides something looks away: `{ "do": "look", "who": "mama", "to": "right" }`. `"to": "ahead"` takes it back: then the person looks nowhere by itself.
+- The strong word comes from the sentence. Write one important word in each part (नहीं, किसने, a name, a number), then the hand knows where to go.
+- Give a new pose 0.9 seconds before the cut. Sitting down and standing up need the same.
+
+## Hands and things
+
+Four actions, only in near scenes. All of them need `"who"` and `"to"`.
+
+| `do` | What happens | `to` |
+|---|---|---|
+| `touch` | the hand goes to something of the place and comes back (door, switch); the next `touch` turns it back | a name of the list `touch` of the place |
+| `take` | the same, and the thing stays in the hand | a name of `touch` that gives something, or `pocket` with `"value": "phone"` |
+| `put` | back to its place | the same name, or `pocket` |
+| `give` | both hands meet, the thing changes its owner | a person 0.7 to 1.3 m away |
+
+```json
+"actors": [{ "who": "aarav", "at": "counter" }],
+"actions": [
+  { "at": 0.6, "do": "take", "who": "aarav", "to": "telephone" },
+  { "at": 1.4, "do": "act", "who": "aarav", "value": "call" }
+]
+```
+
+- **The eyes go first, the hand arrives after 0.6 seconds.** Only then the door opens, the light goes out, the sound comes. Write no `show` or `move` for it, the touch does it.
+- **Stand right.** Every thing has a spot in front of it (`node src/cli.ts show near --channel raaz-ka-naksha` prints all spots and things, and the list below). `check` says how many centimetres are missing.
+- **One thing at a time.** First take, then speak. A walk begins when the hand is back (about 1.2 seconds after the touch).
+- **Show the hand.** Size `half` or `full`. Who phones (`act` `call`) turns a little aside by itself, so that the phone is at the ear that we see, and turns back after it. Your own `turn` within half a second of the `act` is stronger.
+- Small things that lie on the floor: still no picking up. Show them near, cut, and the person holds them.
+
+## Faces
+
+- Every mood must be readable without a word, also small on the map. `happy`: eyes narrow, cheeks up. `angry`: brows down in the middle. `sly`: one brow up. `shock`: big eyes, open mouth.
+- A small face shows more than a large one (bigger eyes and brows, thinner lines). Without that, women on the map looked as if they wore sunglasses.
+- Change the mood at the word that hurts, not at the beginning of the line.
 
 ## Guests in the background
 
@@ -129,8 +213,22 @@ A line without these three is two dolls that wait. More rules for the words:
 |---|---|---|---|
 | `gate` | wedding gate at night, guard, red chair, camera on the wall | `cctv` | |
 | `manch` | stage with the gold chair of the bride | `sandal` | `andhera` 0 to 1 (power cut), `sandal`, `rui` 0 to 1 (cotton comes out) |
+| `aspatal` | hospital at night: chairs before the operation theatre, long corridor, counter with the telephone | none | `lal-batti` (red lamp, burns from the start), `andhera` 0 to 1, `ghadi` (time on the clock in hours: 22.75) |
+| `kamra` | room of the bride: mirror table with bulbs (the mirror shows who sits before it), green cupboard with an old red dress, door to the garden, bed with gifts, window to the party | none | `darwaza`, `ghanti` (phone rings), `andhera` 0 to 1 (power cut: the moon shines in, faces stay visible), `ghadi`; gone with value 1: `phone`, `joda` (old red dress), `mithai` (sweets), `chudi` (box of bangles) |
 
 Spots are in the file of the place, under `spots`.
+
+What hands can use (`touch`):
+
+| Place | Name | Spot to stand on | What it does |
+|---|---|---|---|
+| `aspatal` | `darwaza` | `at-door` | the door of the operation theatre opens into the bright room; the next touch shuts it. Walk `"to": "inside"` goes through |
+| `aspatal` | `bijli` | `switch` | the switch: dark, and light again |
+| `aspatal` | `telephone` | `counter` | gives the receiver with its cord. It rings with `{ "at": 0.1, "do": "move", "name": "ghanti", "value": 1, "dur": 0 }` and `{ "at": 0.1, "do": "sfx", "name": "phone" }`; value 0 when it is taken |
+| `kamra` | `darwaza` | `at-door` | the door to the garden opens; the next touch shuts it. Who stands at `outside` is seen only while it is open |
+| `kamra` | `phone` | `mirror` | the phone on the table: `take` and `put`. It rings like the telephone of the hospital |
+
+A new place gets such a list too: what does a hand do there every day? A door and a switch are the first two. Shared tools for a new room (wall sheet, clock, a door that swings, chains of bulbs, points on the floor) are in `box/paint/kaam.ts`. Pattern: `touch` in `aspatal.ts` (`at` in metres, `hand`, and `then` for what changes or `gives` for what one can take).
 
 Power cut: `andhera` to 1 in 0.12 s, half a second later to 0.7, so the eye gets used to the dark and sees the shape that runs. The light comes back with a flicker: 0.35, 0.8, 0.
 
@@ -149,10 +247,33 @@ What makes it rich and not flat:
 - Dark at the edges, warm light where the people stand. `gloom: 0.45` for a feast, 1 only for horror.
 - Flowers come from `phool.ts` (`flower`, `garland`, `hanging`). Never use `shadowBlur` for many small things: it hung for a minute.
 - One strong colour for each place: red for the stage, blue night and gold for the gate.
+- Lines on the floor (tiles, joints, a painted arrow) are sharpest when they are drawn live with `depthOf` (`tiles` in `aspatal.ts`), not in the floor sheet.
+- Many soft shadows: draw them all on one small sheet and blur it once. A blur for every shadow took half the time of a picture.
+
+### A place must feel like itself
+
+The user, 1 January 2027: "if hospital then it should feel like hospital, current it not". The hospital of the first long film was a sofa of the wedding house. So:
+
+1. **Never borrow a room.** A scene stands in its own place. When the place is missing, draw it before the film, or write the scene for a place that exists.
+2. **Cover the people with your hand.** Do you still know in one second where you are? If not, the place is not ready.
+3. **Six things make a place real.** Hospital as the example:
+   - its own light (cold tubes, one of them flickers) and its own wall (oil paint, cream above and green below, marks of trolleys);
+   - signs that everybody knows, in Hindi (ऑपरेशन थिएटर, वार्ड 1, कृपया शांति बनाए रखें);
+   - the things that stand there every day (steel chairs, drip, wheelchair, red fire bottle, files, one telephone);
+   - a floor that behaves like the real one (polished stone gives lamps and walls back);
+   - somebody who belongs there and works, far behind (a nurse goes through the corridor);
+   - its own sound (lamps hum, far away a machine beeps, the clock ticks).
+4. **A view into the depth:** a corridor, a window, an open door. A flat wall behind people looks like a stage.
+5. **Clocks and calendars tell the truth of the case.** Set `ghadi` in every shot that shows the clock.
+6. **Look at a real photo or remember a real one** before you draw: which colour has the wall, what hangs there, what stands on the floor? Ten true small things are better than one big decoration.
 
 ## A new person, near
 
-Write the person once in `box/people/*.json`; the near look is made from it. `"paint": { "look": { … } }` only for what should be different near. Then draw the person large, to both sides, from the front and from behind, and look at neck, collar, shoulders and hands. One thing that nobody else has: cap, ponytail and bag, bald head with glasses, purple sari, red veil.
+Write the person once in `box/people/*.json`; the near look is made from it. `"paint": { "look": { … } }` only for what should be different near. Then draw the person from all sides (`samples raaz-ka-naksha near-turns`), and look at neck, collar, shoulders, hands and back. Body, turn, phone and walk come from the engine, so a new person has them without any work.
+
+Drawn for everybody, with every dress: bag, bangles, bindi, cap, earrings, garland, ghunghat, glasses, mehndi (henna to the elbow), nosepin, safa, shawl (its colour is the fifth of `colors`), veil. Hair: bald, bob, braid, bun, curly, long, loose, messy, ponytail, short, side. **Not drawn yet: apron, gajra, muffler, and an own dress for a child** (a frock becomes a small salwar kameez, and a suit becomes a sherwani). `check` says "Nobody will see …" when somebody wears something that is missing. Then draw it first, or leave it out of the story.
+
+ One thing that nobody else has: cap, ponytail and bag, bald head with glasses, purple sari, red veil.
 
 ## What other films teach
 
@@ -174,7 +295,7 @@ The user showed three films for this look (31 December 2026). We look and learn,
 - **The background.** Look at it for two seconds as a video: does anything hop, or is there a thing that nobody can name?
 - **The same person everywhere.** Put the map picture and the next near picture side by side: same face, same clothes?
 - Head on the neck, hair there, face and body to the same side?
-- Take a picture in the middle of a pose change too, not only at its end.
+- Take a picture in the middle of a pose change too, not only at its end. The same for every `touch`, `take`, `put` and `give`: is the hand really on the thing?
 - A caption never has one word alone; the words are the words of the script.
 - After a change of drawing code `preview` draws the shots again by itself, on the map too (since 31 December 2026).
 - Is somebody cut in half at the edge? Is the clue behind the words?

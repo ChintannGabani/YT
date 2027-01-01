@@ -53,6 +53,7 @@ export interface Drawn {
   R: number;
   sweat: P2[];
   hands: Record<Side, P2>;
+  /** Where the cord of a telephone receiver begins. */ cord?: P2;
 }
 
 export const OUTFITS = ['kambal', 'kurta', 'shirt', 'uniform', 'vest', 'coat', 'sweater', 'saree', 'kameez', 'nightie', 'frock', 'school', 'bandi'];
@@ -60,6 +61,14 @@ export const HAIR = ['none', 'bald', 'short', 'messy', 'boy', 'bun', 'braid', 'b
 export const BEARDS = ['none', 'stubble', 'mustache', 'beard', 'white-beard'];
 export const WEARS = ['monkeycap', 'veil', 'glasses', 'bindi', 'nosepin', 'earrings', 'ribbons', 'muffler', 'shawl', 'bangles', 'cap', 'bag', 'ghunghat'];
 export const PRINTS = ['stripes', 'checks', 'flowers', 'dots'];
+/** What only the comic people can wear. They get their clothes from the look on the map, so names of the map are fine for them too. */
+export const COMIC = {
+  outfits: [...OUTFITS, 'sherwani', 'lehenga'],
+  hair: [...HAIR, 'side', 'long', 'curly', 'bob'],
+  wears: [...WEARS, 'safa', 'garland', 'jewels', 'necklace', 'gajra', 'maangtika', 'mehndi'],
+  /** What of it is really drawn. The rest is known, but nobody sees it: then the check says so. */
+  drawn: ['bag', 'bangles', 'bindi', 'cap', 'earrings', 'garland', 'ghunghat', 'glasses', 'mehndi', 'nosepin', 'safa', 'shawl', 'veil'],
+};
 
 /** What was agreed for the clothes: colours when the person has none. [cloth, second cloth, third, fourth, scarf, shoes] */
 const USUAL: Record<string, string[]> = {

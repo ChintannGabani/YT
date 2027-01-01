@@ -15,9 +15,9 @@ import { hasNearClothes } from '../library/map/near-look.ts';
 import { MapRenderer } from '../library/map/index.ts';
 import { ACTS } from '../library/paint/acts.ts';
 import { paintGuests } from '../library/paint/comic/crowd.ts';
-import { MOST, POSES, comicBody, comicOf, drawComic, hasPose, mixPose, poseName } from '../library/paint/comic/index.ts';
+import { MOST, POSES, comicBody, comicOf, drawComic, footfalls, hasPose, mixPose, phaseAt, poseName, strideFor, wholeSteps } from '../library/paint/comic/index.ts';
 import { limb } from '../library/paint/comic/tools.ts';
-import type { V3 } from '../library/paint/kit.ts';
+import { sheet, type V3 } from '../library/paint/kit.ts';
 import type { Look, Pen } from '../library/paint/pen.ts';
 import { Scenes, type PaintBox } from '../library/paint/scene.ts';
 
@@ -28,7 +28,7 @@ const box = loadChannel(CHANNEL).box,
   looks = Object.entries(people).map(([id, q]) => [id, q.look as unknown as Look] as const);
 const far = (a: V3, b: V3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 const at = (look: Look, act: string, turn: number, more = {}) =>
-  comicBody(POSES[act], { look, size: 1, turn, T: 2.2, seed: 3, talk: 0, metres: 0, walks: 0, ...more });
+  comicBody(POSES[act], { look, size: 1, turn, T: 2.2, seed: 3, talk: 0, ...more });
 
 test('only the channel that asks for them has the comic people', () => {
   assert.equal(loadChannel(CHANNEL).people, 'comic');
@@ -67,7 +67,7 @@ test('from one pose to the next nothing jumps', () => {
   for (let i = 1; i < names.length; i++) {
     let was: ReturnType<typeof at> | null = null;
     for (let k = 0; k <= 12; k++) {
-      const b = comicBody(mixPose(POSES[names[i - 1]], POSES[names[i]], k / 12), { look: l, size: 1, turn: 30, T: 1, seed: 3, talk: 0, metres: 0, walks: 0 });
+      const b = comicBody(mixPose(POSES[names[i - 1]], POSES[names[i]], k / 12), { look: l, size: 1, turn: 30, T: 1, seed: 3, talk: 0 });
       if (was) for (const j of ['Hips', 'Head', 'LeftHand', 'RightHand'] as const) assert.ok(far(b[j], was[j]) < 0.16, `${names[i - 1]} to ${names[i]}: ${j} jumps ${far(b[j], was[j]).toFixed(2)} m`);
       was = b;
     }
@@ -291,4 +291,84 @@ test('guests in the background stand on their feet and have their own beat', () 
   }
   const beats = all.filter(q => q.does === 'dance').map(q => q.round.toFixed(3));
   assert.equal(new Set(beats).size, beats.length, 'two dancers have the same beat');
+});
+
+// ------------------------------------------------------------------ walking and running
+const going = (look: Look, metres: number, o: { stride: number; run?: boolean; way?: number }) =>
+  comicBody(POSES.stand, {
+    look, size: 1, turn: o.way ?? 90, T: 1, seed: 3, talk: 0,
+    steps: { phase: phaseAt(metres, o.stride, !!o.run), stride: o.stride, run: !!o.run, way: o.way ?? 90, much: 1 },
+  });
+
+test('a foot on the ground stays where it is, in a walk and in a run', () => {
+  for (const [, l] of looks)
+    for (const [run, stride, way] of [[false, 1.35, 90], [false, 1.1, -90], [false, 1.3, 40], [true, 2.2, 90]] as const)
+      for (const side of ['Left', 'Right'] as const) {
+        let was: number | null = null,
+          stood = 0;
+        for (let i = 0; i <= 200; i++) {
+          const m = (i / 200) * stride * 1.5,
+            b = going(l, m, { stride, run, way }),
+            ball = comicOf(b).feet[side].ball,
+            u = (phaseAt(m, stride, run) + (side === 'Left' ? 0 : 0.5)) % 1,
+            flat = u > 0.11 && u < (run ? 0.18 : 0.35);
+          // the room moves with the person: where the foot is in the room
+          const x = ball[0] + m * Math.sin((way * Math.PI) / 180);
+          if (flat && was !== null) {
+            assert.ok(Math.abs(x - was) < 0.02, `${l.name} ${run ? 'run' : 'walk'} ${way}: the ${side} foot slides ${(x - was).toFixed(3)} m`);
+            stood++;
+          }
+          was = flat ? (was ?? x) : null;
+        }
+        assert.ok(stood > 5);
+      }
+});
+
+test('an arm swings against the leg of its side, and the knees bend to the front', () => {
+  const l = looks[0][1];
+  for (const run of [false, true]) {
+    const stride = run ? 2.2 : 1.35,
+      b = going(l, (0 - PASSING_AT(run)) * stride + stride, { stride, run }); // the left heel comes down
+    assert.ok(b.LeftFoot[0] > b.RightFoot[0] + 0.3, 'the left foot is before the right one');
+    assert.ok(b.LeftHand[0] - b.LeftArm[0] < b.RightHand[0] - b.RightArm[0] - 0.25, 'the left hand is behind the right one');
+    for (let i = 0; i < 20; i++) {
+      const q = going(l, (i / 20) * stride, { stride, run });
+      for (const s of ['Left', 'Right'] as const) {
+        const [h, k, f] = [q[`${s}UpLeg`], q[`${s}Leg`], q[`${s}Foot`]],
+          u = (h[1] - k[1]) / (h[1] - f[1] || 1);
+        if (u > 0 && u < 1) assert.ok(k[0] > h[0] + (f[0] - h[0]) * u - 0.01, 'the knee bends to the front');
+        assert.ok(Math.min(...Object.values(comicOf(q).feet[s]).map(p => p[1])) > -0.006, 'no foot goes through the floor');
+      }
+    }
+  }
+});
+const PASSING_AT = (run: boolean) => phaseAt(0, 1, run);
+
+test('everybody makes whole steps at a human pace, and each step has one sound', () => {
+  for (const len of [0.8, 2.1, 5, 9.7]) {
+    const s = wholeSteps(len, strideFor(1.3, 1)),
+      end = phaseAt(len, s.stride, false),
+      begin = phaseAt(0, s.stride, false);
+    assert.ok(Math.abs(((end - begin) * 2) % 1) < 1e-6 || Math.abs((((end - begin) * 2) % 1) - 1) < 1e-6 || Math.abs((((end - begin) * 2) % 1) + 1) < 1e-6, 'the walk ends with both feet next to each other');
+    assert.equal(footfalls(len, s.stride, false).length, s.steps);
+  }
+  const beat = (v: number, run = false) => (2 * v) / strideFor(v, 1, { run });
+  assert.ok(beat(1.3) > 1.7 && beat(1.3) < 2.2, `${beat(1.3).toFixed(2)} steps a second`);
+  assert.ok(beat(3.3, true) > 2.4 && beat(3.3, true) < 3.2, `${beat(3.3, true).toFixed(2)} steps a second`);
+  // an old person makes shorter steps
+  assert.ok(strideFor(1.1, 1, { manner: 'old' }) < strideFor(1.1, 1) * 0.8);
+});
+
+test('a small face on the map still has open eyes', () => {
+  for (const [id, l] of looks.filter(([, q]) => q.sex === 'f' && !q.wears?.includes('ghunghat'))) {
+    const k = 250,
+      { c, g } = sheet(160, 160),
+      b = comicBody(POSES.stand, { look: l, size: 1, turn: 24, T: 1.3, seed: 3, talk: 0 }),
+      h = b.Head;
+    drawComic({ g, P: q => [80 + (q[0] - h[0]) * k, 80 - (q[1] - h[1]) * k], k, line: 1, light: [-900, -900], b, look: l, face: { mood: 'calm', yaw: 0, pitch: 0, tilt: 0, eye: [0, 0], lids: 1, open: 0, round: 0 }, t: 1.3, dir: 1, size: 1 }, { hands: { Left: 'rest', Right: 'rest' }, held: { Left: null, Right: null }, lag: 0 });
+    const d = g.getImageData(40, 30, 80, 70).data;
+    let white = 0;
+    for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 200 && Math.min(d[i], d[i + 1], d[i + 2]) > 150) white++;
+    assert.ok(white > 4, `${id}: only ${white} light points in the eyes`);
+  }
 });

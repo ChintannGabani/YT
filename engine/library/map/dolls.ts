@@ -7,6 +7,7 @@ import { V, type P2, type P3 } from './iso.ts';
 import { INK, type Brush } from './kit.ts';
 import { COMIC_TALL } from './tall.ts';
 import type { Look as NearLook } from '../paint/pen.ts';
+import type { TimedLine } from '../../src/types.ts';
 
 export interface Look {
   name?: string; sex?: 'm' | 'f'; age?: 'child' | 'teen' | 'adult' | 'old'; height?: number; build?: number;         // height in metres, build 0.85 thin .. 1.3 heavy
@@ -19,8 +20,12 @@ export type Mood = 'calm' | 'happy' | 'laugh' | 'sad' | 'worried' | 'angry' | 's
 export interface Pose {
   yaw: number;                                    // 0 = looks at the viewer, 90° (in radians) = to the right of the picture, 180° = away
   head?: number; nod?: number; tilt?: number; step?: number | null; stride?: number; act?: string; mouth?: number; mood?: Mood; blink?: number; hold?: string; t?: number; seed?: number; seat?: number; look?: [number, number]; hand?: 'l' | 'r';
-  // only for the comic people (comic.ts), who go softly from one pose to the next: the act without "talk", the act before and the seconds since then, how much they speak, walk and sit (0 to 1)
-  base?: string; was?: string; since?: number; say?: number; walks?: number; sits?: number;
+  // only for the comic people (comic.ts), who go softly from one pose to the next: the act without "talk", the act before the last changes and these changes with the seconds since then, how much they speak, walk and sit (0 to 1)
+  base?: string; was?: string; changes?: { act: string; since: number }[]; say?: number; walks?: number; sits?: number;
+  // what makes them alive (../paint/comic/life.ts): the line they speak or hear, and the second of the film
+  line?: TimedLine; hears?: TimedLine; T?: number; alive?: boolean;
+  // their walk: its length and speed in metres of the model, how far they have come, and if they run
+  way?: { len: number; v: number; gone: number; run?: boolean };
 }
 /** Height on the sheet, in sheet metres. People are drawn a little larger than real, so their faces can be read. */
 export const tall = (l: Look) => (l.height ?? (l.age === 'child' ? 1.12 : l.age === 'teen' ? 1.5 : l.sex === 'f' ? 1.6 : 1.72)) * (l.near ? COMIC_TALL : 0.8);

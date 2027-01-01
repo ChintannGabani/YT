@@ -6,6 +6,7 @@ import { TAU, clamp, noise1, rng } from '../../../src/util.ts';
 import type { P2 } from '../kit.ts';
 import type { Look, Pen } from '../pen.ts';
 import type { Stage } from '../stage.ts';
+import { FACE_NAMES } from './faces.ts';
 import { drawComic } from './index.ts';
 import { POSES, comicBody, mixPose, type Arm, type Pose } from './poses.ts';
 
@@ -82,7 +83,7 @@ function paint(look: Look, does: Does, turn: number, k: number, still: Pose, see
       g = c.getContext('2d'),
       u = n > 1 ? i / (n - 1) : 0,
       pose = poseAt(does, u, still),
-      b = comicBody(pose, { look, size, turn, T: 0, seed, talk: 0, metres: 0, walks: 0 }),
+      b = comicBody(pose, { look, size, turn, T: 0, seed, talk: 0 }),
       dir: 1 | -1 = turn >= 0 ? 1 : -1;
     // the knees give way a little with the beat, but the feet stay where they are
     const sink = does === 'dance' ? 0.035 * Math.abs(Math.cos(u * Math.PI)) : 0;
@@ -132,7 +133,7 @@ export function paintGuests(plan: GuestPlan): Guest[] {
         old = r() < 0.16,
         side = q.n > 1 ? i / (q.n - 1) - 0.5 : 0,
         does: Does = dancing ? (r() < 0.68 ? 'dance' : 'clap') : i % 3 === 0 ? 'talk' : 'listen',
-        look = { ...base, sex: woman ? 'f' : 'm', age: old ? 'old' : 'adult', skin: SKIN[Math.floor(r() * SKIN.length)], hair: woman ? ['bun', 'loose', 'braid'][Math.floor(r() * 3)] : 'short', beard: woman ? undefined : ['none', 'mustache', 'beard', 'none'][Math.floor(r() * 4)], comic: true } as Look,
+        look = { ...base, face: FACE_NAMES[(f * 4 + m * 2) % FACE_NAMES.length], sex: woman ? 'f' : 'm', age: old ? 'old' : 'adult', skin: SKIN[Math.floor(r() * SKIN.length)], hair: woman ? ['bun', 'loose', 'braid'][Math.floor(r() * 3)] : 'short', beard: woman ? undefined : ['none', 'mustache', 'beard', 'none'][Math.floor(r() * 4)], comic: true } as Look,
         still = [POSES.wait, POSES.stand, POSES.behind][Math.floor(r() * (woman ? 2 : 3))],
         // people of a group look at each other
         turn = (side <= 0 ? 1 : -1) * (10 + r() * 24);

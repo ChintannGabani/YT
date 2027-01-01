@@ -44,6 +44,8 @@ export interface Video {
   cover: { path: string; t: number | null } | null; main: Render | null; renders: Render[]; duration: number | null;
   has: { story: boolean; script: boolean; stills: boolean; preview: boolean; final: boolean; upload: boolean; voice: boolean };
   voices: { lines: number; ready: number } | null;   // spoken lines, and how many of them have a sound for the film
+  oldFilm: boolean;                // the story was told new after this film was made: film.json and the preview still tell the old one
+  version: { n: number; script: boolean; film: boolean; voices: boolean } | null;      // the newest version, and what got newer after it was made
   scenes: number; shots: number; lines: number; words: number; scriptError: string | null;
   yes: Record<YesStage, { state: Yes; at: string | null }>; kit: Kit; kitDone: number; kitAll: number; numbers: Numbers[]; runs: Run[];
   notes: number; notesOpen: number; files: number; size: number; work: number; changed: number; made: number;
@@ -55,6 +57,8 @@ export interface VideoPage extends Video { stories: string[]; pictures: FileInfo
 export interface ScriptLine { id: string; who: string; name: string; text: string; at: (string | number)[]; start: number | null; end: number | null }
 export interface ScriptShot { id: string; beat: string; start: number | null; dur: number | null; lines: ScriptLine[] }
 export interface Script { path: string; hash: string; title: string; subtitle: string; logline: string; scenes: { id: string; title: string; shots: ScriptShot[] }[]; people: { id: string; name: string }[]; error: string | null }
+/** A video that was made earlier or now, with the film and the script of then (engine/src/versions.ts). The last one is the film of today. */
+export interface FilmVersion { n: number; at: string; what: 'preview' | 'final'; tag: string; silent: boolean; seconds: number; size: number; passed: boolean; why: string; words: string; like: number | null; path: string; mtime: number; media: Media | null; shots: { id: string; start: number; dur: number }[]; lines: Timeline['lines']; changed: { id: string; start: number; kind: string }[] }
 export interface Timeline { tag: string; duration: number; shots: { id: string; start: number; dur: number }[]; lines: { id: string; who: string; name: string; text: string; start: number; end: number; shot: string }[] }
 
 // ------------------------------------------------------------------ voices (the page "Voices"; the files are explained in engine/src/takes.ts)

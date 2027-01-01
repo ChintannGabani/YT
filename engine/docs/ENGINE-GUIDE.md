@@ -70,12 +70,16 @@ The samples show the look of each channel: `500-gawah` (map), `kori-mitti-paint`
 | `studio voice my-film` | the voices of a film: list, feelings, hard words, add, use (section 5) |
 | `studio preview my-film` | small quick video with real voice and sound |
 | `studio final my-film` | full 1080p video, then inspected |
+| `studio versions my-film` | every full preview and every final that was made, as version 1, 2, 3, with what changed. `studio versions my-film 1 3` shows the difference of two, shot by shot |
+| `studio back my-film 1` | film, script and video become those of version 1 again. It gets the next number, so nothing is lost. Only the user decides this |
 | `studio review my-film` | opens a page where you watch and write notes at the exact moment |
 | `studio note my-film "text" --shot s3` | save a note. Add `--always` to remember it for every film |
 | `studio listen my-film` | speech recognition finds lines that are hard to understand |
 | `studio approve my-film story` | also `preview` and `final` |
 | `studio export my-film` | makes the upload folder. Works only after you approve the final |
 | `studio clean my-film` | deletes old cached shots to free space |
+
+**Versions** (`src/versions.ts`): `videos/<channel>/<film>/versions/v<n>/` holds `video.mp4`, `film.json`, `script.md` and `version.json`. `preview my-film --why "the door is easier to see"` keeps your sentence with it. Five previews stay (two when less than 4 GB are free), finals always. The same video again makes no new version. Several previews of one work of Claude on the website are one version (`STUDIO_WORK`). The voices are not copied: every sound stays in `voice/takes/`. People and places that were drawn better later stay better when you go back; only the old video shows them as they were. Git ignores the folder.
 
 Options for `stills`, `preview` and `final`: `--format short` makes a vertical version of the same film, `--shot s3,s4` makes only those shots, `--draft` (preview only) skips the voice, `--large` (preview only) draws the preview in the full size of the final film, and `--drawing ink` draws the film as an ink comic (see "Drawing style").
 
@@ -237,7 +241,7 @@ Every spoken line is a sound file. Three tools can make it, and you choose for e
 |---|---|---|
 | `voice/voices.json` | who speaks with which tool and voice, the feeling of a line, what you chose | yes |
 | `voice/takes/` | every sound that was made, so nothing that cost credits is lost | no, it stays on the computer that made it |
-| `voice/recorded/` | the chosen sounds, the film uses these. `chosen.json` says which tool and voice made each one | yes |
+| `voice/recorded/` | the chosen sounds, the film uses these. `chosen.json` says which tool and voice made each one | no, since 1 January 2027 (only the old bride film is there) |
 
 In the terminal:
 
@@ -474,6 +478,7 @@ A film of the map channel can have both kinds of pictures. A scene whose `place.
 - Captions and the end card always look like those of the map.
 - A person needs a second look for near scenes: `"paint": { "look": { … } }` in `box/people/*.json`. In a channel with `"people": "comic"` it is made from the map look by itself (`library/map/near-look.ts`); then `paint.look` only changes single things.
 - Guests in the background: `paintGuests` and `showGuests` in `library/paint/comic/crowd.ts` (pattern: `gate.ts` of Raaz Ka Naksha).
+- Hands: `touch`, `take`, `put`, `give` with `"who"` and `"to"`. The place says in `touch` what hands can use (`Touch` in `library/paint/place.ts`, pattern: `aspatal.ts`). `studio show near --channel <channel>` prints places, spots, things and actions.
 - A painted place can say how dark its edges are (`gloom`, 1 = horror, 0.45 = a feast) and that it has its own seats (`seats: true`).
 - How to write them: `../.claude/skills/raaz-ka-naksha/references/near-scenes.md`. Example: `videos/raaz-ka-naksha/bhola-ka-jhooth`.
 

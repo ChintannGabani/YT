@@ -1,6 +1,6 @@
 # YouTube animation project: summary and full chats
 
-Last updated on 1 January 2027, 09:55 (Indian time). Start with [the current films](#films-on-this-pc), [the workflow](#how-one-script-becomes-a-video) or [open decisions](#3-what-is-waiting). The dated chats follow Part 1.
+Last updated on 1 January 2027, 18:57 (Indian time). Start with [the current films](#films-on-this-pc), [the workflow](#how-one-script-becomes-a-video) or [open decisions](#3-what-is-waiting). The dated chats follow Part 1.
 
 | Part | When | Where | What |
 |---|---|---|---|
@@ -32,6 +32,7 @@ Last updated on 1 January 2027, 09:55 (Indian time). Start with [the current fil
 | 26 | 31 December 2026, from 11:27 | office PC (Ubuntu), the second chat of Part 12 | Is VoiceStudio like ElevenLabs? Test page with five feelings; its main voice is not allowed in videos that earn; advice: do not install it |
 | 27 | 31 December 2026, from 13:14 | office PC (Ubuntu), the chat of Part 25 | How to make the voices of the bus story, while Claude makes the bride film; the PC ran out of memory in the middle of the film: the reason, the repair, and where to go on; then the card of Claude shows a stopped work and its second part as one work; the bride preview and the bus voices are ready, and everything is pushed |
 | 28 | 1 January 2027, 00:10 to 01:11 | home laptop, a work started on the website | The tea story of Kal Subah Se is written; it waits for the yes |
+| 29 | 1 January 2027, from 09:59 | office PC (Ubuntu), the chat of Part 27 | The work from home is pulled, read and tested on Linux; who works where (office: voices and film, home: story and code); no voice and no video into Git; then real steps for walking and running and stronger faces in Raaz Ka Naksha, the first real place: the hospital; then living people and hands that open a door, take the telephone, press a switch; then repairs: waistcoat at the arm, a real turn with a side view, the phone at the ear; then the bride's room, and an own face for everybody |
 
 **How this file is kept up to date:** the user wants every new chat added here each time, by date and time. The rule is number 10 in `../CLAUDE.md`. New chats go at the end, and Part 1 is corrected at the same time.
 
@@ -71,7 +72,7 @@ YouT/
 
 **Focus since 30 December, 10:31: the visuals.** The user: "visual it very bad very very bad in all channel". This counts for all three looks (map, clay, toon), also for the map look that got a yes on 27 December. No long film in any of them until the user likes a new look. First the user asks questions, then we plan. Claude asked for one YouTube link for each channel with a look the user likes (Question 320). At 10:37 the user allows big changes in the engine. AI video was looked at and is out: paid is too expensive (11:05), and the free way was tested and rejected (11:57). **The decision: "we can only video by script code and engine".** So Claude made a test film only with code (Question 324, ₹0). Watch [before-and-now.mp4](../../test-samples/code-look/before-and-now.mp4): first the old horror scene, then the same moment in the new way. People follow recordings of a real person, places are painted, the lamp gives real light and shadow. **At 12:32 the user said yes to this look for the horror channel: "wow its look good now i like this new look for horror video".** The same day it became a real part of the engine, the drawing style `paint` (Question 325), see [The second channel](#the-second-channel-horror). The map channel and the what-if channel keep their old looks until the user says what comes next. **At 15:02: no story now, the work stays with the pictures** (Question 326). Claude's proposal: a test of 10 to 15 seconds for Kal Subah Se in the same new way, in bright morning colours. It waits for the user's yes. **At 15:24 the user chose Raaz Ka Naksha as the next focus; horror waits.** Claude's proposal (Question 329): two kinds of pictures in one film, the map for places, clues and routes, and near painted scenes when people talk. First a fast test of 20 seconds (Question 332: one place, two people, no guides and no full test run before the yes): map, down to the gate, Bhola and Pihu near, back to the map. The user said yes at 15:34, "fast 2 to 2.5 hour max" for everything, and the `500-gawah` map stays as it is. **The test is ready since 15:57** (Question 333): [map-and-near.mp4](../../test-samples/raaz-look/map-and-near.mp4), 24 seconds, no voice. How it works: a scene of a map film whose place is a painted place of the box (`box/paint/gate.ts`) is drawn near, `src/near.ts` puts both drawings together and lets the camera dive between them. New in the painted look: guard cap, pockets, ponytail, bag, `gloom` (how dark the edges are). New times, counted from the test (Questions 334 and 335): the full 15-minute bride film about 5 hours without voices (about 3 of them only the PC), not 8 to 10. **At 16:06 the user ordered a full small film in this look:** "okay make 60 to 90 second video for raaz ka naksa and with full fix script enhance" (Question 336). It is `bhola-ka-jhooth`: 80 seconds, 20 shots, map and near scenes, true to the facts of the bride case, without its answer: [bhola-ka-jhooth.mp4](../../test-samples/raaz-look/bhola-ka-jhooth.mp4). New for it: the wedding stage as second painted place (`box/paint/manch.ts`), the picture of the gate camera, the sandal from very near, near looks for Master ji, Maa and the veiled bride, guests that dance, the rules in the skill (`references/near-scenes.md`) and `tests/near.test.ts`. **It waits for the user's yes to film and script.** No voice yet: only words on the screen. Reasons and numbers: [RND.md](RND.md), section 6g.
 
-**Before that: the first long video, "केस 01: ग़ायब दुल्हन".** **Overtaken on 1 January 2027: the user watched the film and rejected its story. The text is told new since then. Its yes of 1 January 2027, 07:43, belongs to the text before the 26 points: **the text of 09:36 waits for a new yes.** Then the voices, price first. Section 3, point 0b. What follows here is about the old text and its film.** **The old script had the user's yes since 30 December, 20:27, and since 23:14 all voices are in it (194 of 194 lines, ElevenLabs, 15 people).** **The film has its first full preview (office PC, 31 December 2026): the user started it on the website at 12:51, and at 14:33 the full memory of the PC closed VS Code and the website (Question 398).** `film.json` is ready (69 scenes, 186 shots, 14 min 50 s), the three Shorts have a preview, and 95 of the 186 shots of the long preview were saved. **The user pressed "Go on with the film" at 15:11, and at 15:18 the whole preview was there** (186 shots, 15 min 11 s, with voices, 960 x 540), without a full memory (Question 401). **Claude on the website finished at 16:18: the long preview (15 min 11 s) and the three Shorts are ready, and now the user watches.** It found and repaired small places in four more rounds, the last preview is from 16:05. Open from its report: the loudest sound of the long film is 0.2 dB over the limit (the final must pass this check), nearly no movement at 2:54, 7:54 and 15:07, listen to 6:54 (Pihu) and 8:46 (Riya), where the speech check missed the first words; the car of the groom is the van of the caterer without flowers, and the groom has no turban. **No final before the user's yes to the preview.** The memory fault of the engine is repaired (`ENGINE-PLAN.md` 13o). **No new place was drawn:** Claude Code does not let the Claude of the website write into `.claude/skills/…/box/`, so the film uses the three old places (wedding house 95 shots, stage 81, gate 10), and the hospital stands in a room of the wedding house. New people stand in `film.json`, that works. Before it came the look sample `500-gawah` (35 seconds, wide); the user said yes to this look on 27 December and wants long videos in this style. On 28 December the script was written through the new story engine: three Shorts and the first version (12.9 minutes) in [case-01-dulhan/story](../../videos/raaz-ka-naksha/case-01-dulhan/story/script.md), 99 points by the old check. No film before the yes (chat or website). On 29 December the stricter check gave a copy of it 77 points and one stop sign. **Repaired in the night to 30 December (00:55 to 01:38, on the website, 15 weak places): now 89 points by the strict check, no stop sign, 14.7 minutes (the limit is 15).** Three small doubts are open in the report: Dadi does not notice the smaller mehndi, nobody picks up the buzzing purse, one phone in the hospital. 3 of 4 test viewers guessed the answer early, all 4 like the end.
+**Before that: the first long video, "केस 01: ग़ायब दुल्हन".** **Overtaken on 1 January 2027: the user watched the film and rejected its story. The text is told new since then. Its yes of 1 January 2027, 07:43, belongs to the text before the 26 points: the text of 09:36 waits for a new yes. Then the voices, price first. Section 3, point 0b. What follows here is about the old text and its film.** **The old script had the user's yes since 30 December, 20:27, and since 23:14 all voices are in it (194 of 194 lines, ElevenLabs, 15 people).** **The film has its first full preview (office PC, 31 December 2026): the user started it on the website at 12:51, and at 14:33 the full memory of the PC closed VS Code and the website (Question 398).** `film.json` is ready (69 scenes, 186 shots, 14 min 50 s), the three Shorts have a preview, and 95 of the 186 shots of the long preview were saved. **The user pressed "Go on with the film" at 15:11, and at 15:18 the whole preview was there** (186 shots, 15 min 11 s, with voices, 960 x 540), without a full memory (Question 401). **Claude on the website finished at 16:18: the long preview (15 min 11 s) and the three Shorts are ready, and now the user watches.** It found and repaired small places in four more rounds, the last preview is from 16:05. Open from its report: the loudest sound of the long film is 0.2 dB over the limit (the final must pass this check), nearly no movement at 2:54, 7:54 and 15:07, listen to 6:54 (Pihu) and 8:46 (Riya), where the speech check missed the first words; the car of the groom is the van of the caterer without flowers, and the groom has no turban. **No final before the user's yes to the preview.** The memory fault of the engine is repaired (`ENGINE-PLAN.md` 13o). **No new place was drawn:** Claude Code does not let the Claude of the website write into `.claude/skills/…/box/`, so the film uses the three old places (wedding house 95 shots, stage 81, gate 10), and the hospital stands in a room of the wedding house. New people stand in `film.json`, that works. Before it came the look sample `500-gawah` (35 seconds, wide); the user said yes to this look on 27 December and wants long videos in this style. On 28 December the script was written through the new story engine: three Shorts and the first version (12.9 minutes) in [case-01-dulhan/story](../../videos/raaz-ka-naksha/case-01-dulhan/story/script.md), 99 points by the old check. No film before the yes (chat or website). On 29 December the stricter check gave a copy of it 77 points and one stop sign. **Repaired in the night to 30 December (00:55 to 01:38, on the website, 15 weak places): now 89 points by the strict check, no stop sign, 14.7 minutes (the limit is 15).** Three small doubts are open in the report: Dadi does not notice the smaller mehndi, nobody picks up the buzzing purse, one phone in the hospital. 3 of 4 test viewers guessed the answer early, all 4 like the end.
 
 **Second script, from the user's own idea** (written by the website from 29 December, 23:34, to 30 December, 00:55): "चार दोस्तों ने एक ही बस पकड़ी, फिर तीन शहरों में कैसे पहुँचे?" in `videos/raaz-ka-naksha/char-doston-ne-ek-hi/story/`. About 14 minutes, 9 speakers, three Shorts (45 to 47 seconds), three repair rounds, report 84 points and no stop sign (counting check 92). In the last viewer test 4 of 4 guessed Tara's reason before the answer (the run before: 0 of 4), and three small holes are open in the report. **Repaired five times on the office website on 31 December (94 points, 14.2 minutes), and the user said yes on the same day at 13:19.** **All 210 lines (script and Shorts) were made with Libra from 16:30 to 17:41, free.** Nobody has listened to them yet, and they are not in the film: that needs "Use in the film" on the page "Voices". Until then they are only on the office PC (`voice/takes/` is not in Git). No film yet. Its last line promises a fair case next, the bride video promises a house case: the order of the videos is open. A test title got more clicks than the user's own: "बस रास्ते में रुकी ही नहीं… फिर तीन दोस्त उतरे कैसे?".
 
@@ -112,7 +113,7 @@ idea → story engine: script, report (user says yes) → film.json → check �
 
 **What the map drawing has** (`engine/library/map/` and the box): a camera that moves over the model, lamps with real shadows, power cuts, 75 things, 16 outfits, people who walk, point, talk and sit, clue cards, suspects, a time line, lists, stamps, pins, red threads, trails, footprints and ghosts of people. Every card and mark is shown once in `references/every-move.json` and `box/samples/cards.png`. Times in a script can follow a spoken word, so a picture appears on the word.
 
-**Home laptop, 31 December 2026, 20:46 to 20:53, after the pull:** engine 137 of 137, website 101: 100 pass, 1 is skipped (the sign-in window), both typechecks without an error. **The whole bride film was drawn on the laptop too (20:56 to 23:48, 172 minutes with the lip movement for 194 lines, 186 shots, about 1.2 GB of memory).** **Office PC, 31 December 2026, 15:15:** engine 137: 136 pass, 1 is skipped (only for Windows). Five are new, for the memory (`tests/memory.test.ts`). **Office PC (Linux), 31 December 2026, 09:45 to 09:50, after the pull:** engine 132: 131 pass, 1 is skipped (only for Windows), website 88: 87 pass, 1 is skipped (the sign-in window), both typechecks without an error. Four shots with the comic people were drawn on Linux and look right. **Automatic tests, 31 December 2026, 05:05, home laptop:** engine 132 of 132 (17 are for the comic people, `engine/tests/comic.test.ts`: glued arms, collar round the neck, folded hands, every person in every pose, guests that stand on their feet). The website was not changed in this round and its tests were not run again. **Before:** 84 in the engine (one only for Windows; ten are new for the clay drawing) and 70 in the website, all passing in the office on 29 December (19:32 to 19:46). The exam has ten test stories. The engine tests needed more than 9 GB of memory because of one old test; since 29 December about 1.2 GB. **On the home laptop, 30 December 2026, 00:14, with the third channel:** engine 95 of 95 (11 are new, for the cartoon drawing), website 72: 71 pass, 1 is skipped (the sign-in window). The exam has eleven test stories. Five pictures of `kori-mitti` are pixel for pixel the same as before. **On the home laptop, 30 December 2026, 08:45, before the push:** engine 95 of 95, website 82: 81 pass, 1 is skipped (the sign-in window), both typechecks without an error. **In the office (Linux), 30 December 2026, 14:39 to 14:57, with the painted look:** engine 110 tests: 109 pass, 1 is skipped (only for Windows), website 83 tests: 82 pass, 1 is skipped (the sign-in window of Windows), run in a copy with an own small test database, because the MongoDB on this PC asks for a login, both typechecks without an error. **The same day, 16:29 to 16:43, with the near scenes, before the push:** engine 115 tests: 114 pass, 1 is skipped, website 82 pass. 12 pictures of `500-gawah`, `kori-mitti` and `pehla-cup` are pixel for pixel the same as before. **On the home laptop (Windows), 30 December 2026, 20:06 to 20:11, after the pull:** engine 115 of 115, website 83: 82 pass, 1 is skipped (the sign-in window), both typechecks without an error. The painted look and the near scenes work on Windows too (tests only, no film was drawn there yet).
+**Office PC (Linux), 1 January 2027, 18:45, with the versions of a video:** website 112: 111 pass, 1 is skipped (the sign-in window), both typechecks without an error; engine: 223: 222 pass, 1 is skipped (only for Windows). One test was too strict and is repaired: it did not know that Riya sits under the closed veil in place of the bride (`tests/faces.test.ts`). **15:55, with the repair of the old film:** website 110: 109 pass, 1 is skipped (the sign-in window); engine only the voice tests (14 of 14). **15:24, with the bride's room, own faces and the mirror:** engine 215: 214 pass, 1 is skipped (only for Windows). **13:30, with living people and hands:** engine 200: 199 pass, 1 is skipped. **10:00 to 10:06, after the pull:** engine 186: 185 pass, 1 is skipped (only for Windows), website 109: 108 pass, 1 is skipped (the sign-in window), both typechecks without an error. **Home laptop, 31 December 2026, 20:46 to 20:53, after the pull:** engine 137 of 137, website 101: 100 pass, 1 is skipped (the sign-in window), both typechecks without an error. **The whole bride film was drawn on the laptop too (20:56 to 23:48, 172 minutes with the lip movement for 194 lines, 186 shots, about 1.2 GB of memory).** **Office PC, 31 December 2026, 15:15:** engine 137: 136 pass, 1 is skipped (only for Windows). Five are new, for the memory (`tests/memory.test.ts`). **Office PC (Linux), 31 December 2026, 09:45 to 09:50, after the pull:** engine 132: 131 pass, 1 is skipped (only for Windows), website 88: 87 pass, 1 is skipped (the sign-in window), both typechecks without an error. Four shots with the comic people were drawn on Linux and look right. **Automatic tests, 31 December 2026, 05:05, home laptop:** engine 132 of 132 (17 are for the comic people, `engine/tests/comic.test.ts`: glued arms, collar round the neck, folded hands, every person in every pose, guests that stand on their feet). The website was not changed in this round and its tests were not run again. **Before:** 84 in the engine (one only for Windows; ten are new for the clay drawing) and 70 in the website, all passing in the office on 29 December (19:32 to 19:46). The exam has ten test stories. The engine tests needed more than 9 GB of memory because of one old test; since 29 December about 1.2 GB. **On the home laptop, 30 December 2026, 00:14, with the third channel:** engine 95 of 95 (11 are new, for the cartoon drawing), website 72: 71 pass, 1 is skipped (the sign-in window). The exam has eleven test stories. Five pictures of `kori-mitti` are pixel for pixel the same as before. **On the home laptop, 30 December 2026, 08:45, before the push:** engine 95 of 95, website 82: 81 pass, 1 is skipped (the sign-in window), both typechecks without an error. **In the office (Linux), 30 December 2026, 14:39 to 14:57, with the painted look:** engine 110 tests: 109 pass, 1 is skipped (only for Windows), website 83 tests: 82 pass, 1 is skipped (the sign-in window of Windows), run in a copy with an own small test database, because the MongoDB on this PC asks for a login, both typechecks without an error. **The same day, 16:29 to 16:43, with the near scenes, before the push:** engine 115 tests: 114 pass, 1 is skipped, website 82 pass. 12 pictures of `500-gawah`, `kori-mitti` and `pehla-cup` are pixel for pixel the same as before. **On the home laptop (Windows), 30 December 2026, 20:06 to 20:11, after the pull:** engine 115 of 115, website 83: 82 pass, 1 is skipped (the sign-in window), both typechecks without an error. The painted look and the near scenes work on Windows too (tests only, no film was drawn there yet).
 
 ### Films on this PC
 
@@ -123,7 +124,7 @@ The finished videos are on the home laptop. The office PC has the previews of `5
 | [500-gawah](../../videos/raaz-ka-naksha/500-gawah/film.json) | Raaz Ka Naksha, look sample | wide, final |
 | [look-test](../../videos/raaz-ka-naksha/look-test/film.json) | Raaz Ka Naksha, test of map and near painted scenes in one film, 24 s, no voice. The first test | wide, preview in full size (office PC). A copy is in `test-samples/raaz-look/` |
 | [bhola-ka-jhooth](../../videos/raaz-ka-naksha/bhola-ka-jhooth/film.json) | Raaz Ka Naksha, "भोला का झूठ", 1 min 20 s, map and near scenes, no voice. **Made again on 31 December 2026 with the new comic people** (the first version was rejected, Question 375), and **a second time the same night, 04:00** (new shoulders and arms, the same guard on the map, Question 377). **The user: "okay new version look good"** (Question 378), then six more places marked in red: neck, collars, folded hands, bouncing guests (Question 379). These are repaired in the engine; **only six shots are drawn new, the full film waits until the user says "make it"** | wide, preview in full size (home laptop). In `test-samples/raaz-look/`: first `bhola-ka-jhooth.mp4`, second `bhola-ka-jhooth-new.mp4`, **newest `bhola-ka-jhooth-new-2.mp4`**; side by side: `bhola-old-new.mp4` (first and second), `bhola-last-and-new.mp4` (second and third), **`bhola-before-and-fixed.mp4`** (third and the repair of 05:00, only the six shots, 22 seconds). The old film and the side-by-side film are also in the `renders/` folder of the video, so the website shows them in the list under the player (Question 376) |
-| [case-01-dulhan](../../videos/raaz-ka-naksha/case-01-dulhan/film.json) | Raaz Ka Naksha, **the first long film**, "केस 01: ग़ायब दुल्हन", 15 min 11 s, 69 scenes, 186 shots, all voices | wide, preview 960 x 540 (office PC, 31 December, 16:05; home laptop, 23:48). 88 MB, not in Git |
+| [case-01-dulhan](../../videos/raaz-ka-naksha/case-01-dulhan/film.json) | Raaz Ka Naksha, **the first long film**, "केस 01: ग़ायब दुल्हन", **the new story**, 17 min 29 s, 61 scenes, 220 shots, 217 of 217 voices | wide, preview 960 x 540, version 2 (office PC, 1 January 2027, 18:37). 99 MB, not in Git. The film of the old story (15 min 11 s) is in the bin on the office PC and still on the home laptop |
 | [short 1](../../videos/raaz-ka-naksha/case-01-dulhan-short-1/film.json), [short 2](../../videos/raaz-ka-naksha/case-01-dulhan-short-2/film.json), [short 3](../../videos/raaz-ka-naksha/case-01-dulhan-short-3/film.json) | the three Shorts of the bride film, with voices | upright, preview (office PC, 31 December) |
 | [kori-mitti-paint](../../videos/mitti-ke-putle/kori-mitti-paint/film.json) | Mitti Ke Putle (horror), look sample in the painted look (approved), 35.5 s, no voice yet | wide, preview in full size (office PC). A copy is in `test-samples/horror-look/` |
 | [kori-mitti](../../videos/mitti-ke-putle/kori-mitti/film.json) | the same story in the old clay look, 29.5 s, only for comparing | wide, preview. A copy is in `test-samples/horror-look/` |
@@ -133,7 +134,7 @@ The finished videos are on the home laptop. The office PC has the previews of `5
 **Removed because the user did not like them:** the Codex cut `my-film-30s-cinema`, the samples `daav-pench-30s`, `kuan-10s` and `kuan-1min`. Do not make them again.
 
 
-**Working on another computer.** Follow [OFFICE-SETUP.md](OFFICE-SETUP.md): programs, exact versions, first message for Claude, daily steps. **All work up to 1 January 2027, 09:55, is on GitHub (`main`)**, pushed from the home laptop: 27 story rules and 9 lessons with the new checks, Case 1 told new (script only, it needs a new yes before voices), Shorts only when the user asks, the button "Copy full story", the script of the tea story. Before that, on 31 December, evening, from the office PC: the memory repair, the works in parts, the prompts for repairs, the script of the bride film, the bus story with the user's yes. Before that the home laptop pushed on 31 December in the early morning (new comic people), and the office on 30 December, evening: the painted look, the near scenes of Raaz Ka Naksha, the film `bhola-ka-jhooth`. The push before it came from the home laptop on 30 December, 08:50: the three channels, both stories, the website. The one before that came from the office on 29 December, 19:52. The office PC was switched off after this push, so nothing more came from there that evening. The folders were moved on 26 December (`engine/films/` is now `videos/stories/`, `engine/engine/` is now `engine/src/`), see `ENGINE-PLAN.md`.
+**Working on another computer.** Follow [OFFICE-SETUP.md](OFFICE-SETUP.md): programs, exact versions, first message for Claude, daily steps. **All work up to 1 January 2027, evening, is on GitHub (`main`)**, pushed from the office PC: the new bride film (`film.json`, no video, no voices), real walking, own faces, living hands, hospital and bride's room, versions of a video (list: [For the home laptop, after the next pull](#for-the-home-laptop-after-the-next-pull)). The push before it, 09:55, came from the home laptop: 27 story rules and 9 lessons with the new checks, Case 1 told new (script only, it needs a new yes before voices), Shorts only when the user asks, the button "Copy full story", the script of the tea story. Before that, on 31 December, evening, from the office PC: the memory repair, the works in parts, the prompts for repairs, the script of the bride film, the bus story with the user's yes. Before that the home laptop pushed on 31 December in the early morning (new comic people), and the office on 30 December, evening: the painted look, the near scenes of Raaz Ka Naksha, the film `bhola-ka-jhooth`. The push before it came from the home laptop on 30 December, 08:50: the three channels, both stories, the website. The one before that came from the office on 29 December, 19:52. The office PC was switched off after this push, so nothing more came from there that evening. The folders were moved on 26 December (`engine/films/` is now `videos/stories/`, `engine/engine/` is now `engine/src/`), see `ENGINE-PLAN.md`.
 
 ### The second channel: horror
 
@@ -170,6 +171,18 @@ The finished videos are on the home laptop. The office PC has the previews of `5
 
 ### For the office PC, after the next pull
 
+**New from home, pulled in the office on 1 January 2027, 09:59** (one push of 09:56, 185 files). The older lists stand below.
+
+| What | State | Read |
+|---|---|---|
+| **The bride film is rejected** ("very very bad", not understandable), and the story is told new | 18 scenes, 217 lines, about 18.6 minutes counted. **Yes to the script on 1 January 2027, 15:58; the new film has its first preview since 18:37, the user watches.** The three old Shorts belong to the old text: no yes to them, no final | "What is waiting", points 0 and 0b |
+| **27 story rules, the tracer, 9 lessons** | fixed for every next story of every channel | `ENGINE-PLAN.md` 13p and 13r, [STORY-ENGINE.md](STORY-ENGINE.md) |
+| **Shorts only when the user asks** | switch for each video, off for all | point 0a, `ENGINE-PLAN.md` 13q |
+| **Website:** button "Copy full story", table of the rules on the page "Story" | works | Question 413 |
+| **Tea story `kal-subah-se-jab-koi`** (Kal Subah Se) | written before the new rules, 9 people speak, waits for the user | Question 425 |
+| **Sample `gayab-parcel`** | an idea and two scenes, only a proof of the rules | point 0c |
+| **The 210 Libra voices of the bus story** | still only on this PC, not in the film. Wait with them: the bus story shall be told new | point 1b |
+
 **The user opens the office PC on 31 December 2026 or later and wants to go on there.** Everything below was made on the home laptop after the push of 30 December, 18:19. If you read this in the office, it has arrived.
 
 **Which chat made what** (the office cannot open these chats, so everything important stands in this file):
@@ -187,7 +200,7 @@ The finished videos are on the home laptop. The office PC has the previews of `5
 | **New people in the near scenes of Raaz Ka Naksha** (comic people). The same person stands on the map and in the near scene | the user, 31 December: "okay new version look good", wanted in every next video | Questions 375 to 378, [near-scenes.md](../../.claude/skills/raaz-ka-naksha/references/near-scenes.md) |
 | **Neck, collars, folded hands, turban, guests in the background** built new for all 14 people of the channel | repaired on 31 December, 05:00, shown as a clip of six shots. **Waits for the user's look** | Question 379 |
 | **Film `bhola-ka-jhooth`** (80 seconds) | only six shots are drawn with the last repair. **The full film only when the user says so** | "Films on this PC" above, point 1e in "What is waiting" |
-| **Bride story `case-01-dulhan`** | **told new on 1 January 2027, waits for the yes to the script** (section 3, point 0). The old text, its yes, its 194 voices and its film belong to the version that the user rejected: `story/old/script-05.md`. No old line is used again, so all voices will be new | Questions 369 to 374, 411, 414 |
+| **Bride story `case-01-dulhan`** | **told new on 1 January 2027, yes to the script at 15:58, new preview at 18:37, waits for the yes to the film** (section 3, points 0 and 1f). The old text, its yes, its 194 voices and its film belong to the version that the user rejected: `story/old/script-05.md`. No old line is used again, all 217 voices are new | Questions 369 to 374, 411, 414 |
 | **Bus story `char-doston-ne-ek-hi`** | repaired on 31 December on the office website: **94 points** (85 before), 14.2 minutes, no stop sign, **yes of the user at 13:19**, all 210 lines made with Libra, not yet in the film | "Second script" above |
 | **Website** | 19 bugs repaired, "Next step" says the right order, voice suggestions by sex, age and role, "Which one fits best?", old and new video in the list under the player | Questions 354, 360, 368, 369, 376 |
 
@@ -250,6 +263,37 @@ waits for me.
 7. **Not without the user's word:** no ElevenLabs connection on the office PC. (Libra and Maya 2 are installed there since 31 December 2026.)
 
 ### For the home laptop, after the next pull
+
+**New from the office on 1 January 2027, 09:59 to the evening.** If you read this at home, it has arrived. The older lists stand below.
+
+| What | State | Read |
+|---|---|---|
+| **New bride film** (`case-01-dulhan/film.json`: 61 scenes, 220 shots, 17 min 29 s) | first preview of the new story, version 2, 18:37. **The user watches it in the office.** Video and voices are only on the office PC | section 3, point 1f |
+| **Near scenes of Raaz Ka Naksha:** real steps for walking and running, stronger faces, a face of its own for everybody, living people and hands that take, give, open and press, a real turn with a side view, a mirror | approved by the user (Questions 441 to 447), the own faces came after that (Question 448 and later) | [near-scenes.md](../../.claude/skills/raaz-ka-naksha/references/near-scenes.md), `ENGINE-PLAN.md` 13s to 13v |
+| **Real places:** the hospital (`box/paint/aspatal.ts`) and the bride's room (`box/paint/kamra.ts`) | the hospital is approved | the same |
+| **Versions of a video:** every full preview and every final is kept as version 1, 2, 3; card "Versions" on the tab "Overview"; commands `versions` and `back` | works | `ENGINE-PLAN.md` 13w, Question 458 |
+| **Old film:** a video whose story was told new no longer shows its old film under "Watch it" | works | Question 455 |
+| **Rule of the user:** no voice and no video into Git. Office: voices and film. Home: story, script, people, code | decided | Questions 430 to 434 |
+
+**Do this once at home, in this order**
+
+1. `git pull` in `YouT`. If Git stops because of local files: look at them first, never "force" or "reset".
+2. No new packages: no `npm ci`, no new Python packages.
+3. Close the website and open it again with `OPEN-WEBSITE.cmd`.
+4. Run the tests: `npm.cmd test` and `npm.cmd run typecheck` in `engine` and in `website`. In the office: engine 223 (222 pass, 1 skipped), website 112 (111 pass, 1 skipped). **The new walking, faces, hands and places were never drawn on Windows.** If something fails there, repair it before new work.
+5. **Do not make the voices of the bride film again at home.** The laptop has no sound for the new lines, so the page "Voices" will say that they are missing. All 217 are finished on the office PC, and ElevenLabs would take the credits a second time.
+6. To watch the film at home: copy `videos/raaz-ka-naksha/case-01-dulhan/renders/case-01-dulhan-wide-preview.mp4` (99 MB) from the office PC by USB stick.
+7. Notes on the film are in `notes.jsonl` of the video and come with Git. Repairs of script and people can be made at home, the new preview is made in the office.
+
+**First message for a new Claude chat at home**
+
+```
+Read YouT/engine/CLAUDE.md and Part 1 of YouT/engine/docs/PROJECT-CONTEXT.md.
+I pulled the work from my office PC of 1 January 2027. Do the list
+"For the home laptop, after the next pull" with me, step by step. Ask me before you
+delete or install something. Then tell me in simple English what is new and what
+waits for me.
+```
 
 **New from the office on 31 December 2026, 09:43 to 18:00.** If you read this at home, it has arrived. The older lists stand below.
 
@@ -331,6 +375,8 @@ Then tell me in simple English what works and what waits for me.
 
 **The user wants no mismatch between the home laptop and the office PC** (28 December 2026). So: `git pull` before work, save the chat and push after work, one PC at a time.
 
+**Who does what (the user's plan of 1 January 2027, 10:45, Question 436; it turns the plan of Question 431 around):** office PC = voices (Libra, Maya 2, free) and the film, because it is the stronger PC: small preview of the 15-minute film about 30 minutes, full size about 2 h 45 min (calculated), laptop 2 h 52 min for the small one (measured). Home laptop = story, script, introduction of people, screenplay, code, single pictures and short test clips. Voices and film are made on the same PC. ElevenLabs is not connected in the office: only the user may press the button. **No voice and no video goes to GitHub, only code and texts** (Question 434), also no new test clips. Google Drive or a USB stick for a video.
+
 **Checked on 28 December:** `.gitignore` needs no more changes. Code, scripts, papers, reports, fonts and the exact versions of the tools come from GitHub. All file names and line endings work on Windows and Ubuntu. The same script gives the same video on both: `500-gawah` has 843 frames, 35.13 seconds and nine spoken lines.
 
 What is still different:
@@ -342,7 +388,7 @@ What is still different:
 | Database, history and Claude chats of the website | each PC has its own | nothing. Stories, notes and reports are in the folders and come with GitHub. **Never one database for both PCs:** the website deletes a video from the list when its folder is missing on that PC |
 | `website/.env` (login for Atlas, and the ElevenLabs key when the user sets one) | only in the office | stays there, never in Git. Each PC needs its own |
 | Libra and Maya 2 | on both: home laptop since 30 December, office PC since 31 December 2026. Never in Git | nothing to do. Maya 2 works only in the office, the home laptop has too little RAM |
-| Every try of a voice (`voice/takes/`) | on the PC that made it | the chosen sounds and the user's choices (`voice/recorded/`, `voice/voices.json`) come with GitHub |
+| All voices: every try (`voice/takes/`) and, since 1 January 2027, the chosen sounds (`voice/recorded/`) | on the PC that made them | **never into Git** (the user, Question 434: they get too many). Only the choices (`voice/voices.json`) come with GitHub. The 221 sounds of the old bride film came before this rule and are still there |
 | Kokoro | deleted on both PCs (home: 29 December, 21:40) | nothing |
 | ElevenLabs in Claude | the chat at home has it (plugin). The website has its own connection, not made on any PC yet | press "Connect ElevenLabs" on the page "Voices", once on each PC. Not on the office PC for now (the user's wish) |
 | FFmpeg | 9.1 at home, 4.4.2 in the office | nothing, all tests and checks pass with both |
@@ -373,23 +419,24 @@ What is still different:
 
 **Do not start any of these without a yes.**
 
-**0. The way of telling (1 January 2027, Question 411). The user watched the bride film and rejected story and script: "very very bad", not understandable, "fast forwarded".** Cause: too many people, places and times, and the talking people carry the story instead of the storyteller. The story engine itself asked for this ("The narrator never speaks more than six lines alone", many turns and clues). At 00:49 the user sent an own brief with 17 points and a second version of the script ([brief.md](../../videos/raaz-ka-naksha/case-01-dulhan/story/brief.md)), so the draft `new-way.md` is overtaken. **Done in the night (Question 414): 1. the 17 points are fixed rules of the story engine for all channels, tested; 2. the bride story is told new after them: 18:58 counted, 13 people, 0 stop signs, three new Shorts. It waits for the user's yes to the script.** Everything is checked on paper only: [review.md](../../videos/raaz-ka-naksha/case-01-dulhan/story/review.md) (all 17 points, people, clues, scene by scene, tests, what is open), [changes.md](../../videos/raaz-ka-naksha/case-01-dulhan/story/changes.md) (ten short points). After the yes: voices (all 226 lines and the 25 of the Shorts are new; ElevenLabs costs the full price again since 1 January, say it first; Libra and Maya 2 are free), then measure the real length (the user wants about 15 minutes, the text is longer), then cut only storyteller lines, then a new `film.json`. The bus story has the same fault (storyteller 18% of the words, 9 speakers, 30 clock times): **no film of it before it is told new.** The tea story `kal-subah-se-jab-koi` (written on the website on 1 January, 00:10 to 01:04, 155 lines) also came before the new rules, which were first saved at 01:26, and has the same fault: people talk before we know who they are. **The script of Case 1 is the only one that was changed (Question 416). Claude suggests: first the user reads Case 1, then the other two are told new, only after a yes.** **The 221 old ElevenLabs recordings are kept** (`voice/recorded/`, also on GitHub): they fit all 194 lines of the old script (`story/old/script-05.md`) and 0 of the 226 new ones (Question 417). The page "Voices" says about 9,800 credits for the new main script at full price. **The page "Voices" listed the old Shorts; repaired on 1 January, 07:40 (Question 419):** `better()` in `engine/src/takes.ts` now also compares the words, so a story that is told new wins over its old film (test in `voices.test.ts`). The page shows 251 lines, all without a recording, about 10,900 credits. The `film.json` of the long video and of the three Shorts stay old until the yes to the script. No final of the old bride film.
+**0. The way of telling (1 January 2027, Question 411). The user watched the bride film and rejected story and script: "very very bad", not understandable, "fast forwarded".** Cause: too many people, places and times, and the talking people carry the story instead of the storyteller. The story engine itself asked for this ("The narrator never speaks more than six lines alone", many turns and clues). At 00:49 the user sent an own brief with 17 points and a second version of the script ([brief.md](../../videos/raaz-ka-naksha/case-01-dulhan/story/brief.md)), so the draft `new-way.md` is overtaken. **Done in the night (Question 414): 1. the 17 points are fixed rules of the story engine for all channels, tested; 2. the bride story is told new after them: 18:58 counted, 13 people, 0 stop signs, three new Shorts. Yes to the script on 1 January 2027, 15:58, the new film is there since 18:37 (point 1f).** Everything is checked on paper only: [review.md](../../videos/raaz-ka-naksha/case-01-dulhan/story/review.md) (all 17 points, people, clues, scene by scene, tests, what is open), [changes.md](../../videos/raaz-ka-naksha/case-01-dulhan/story/changes.md) (ten short points). After the yes: voices (all 226 lines and the 25 of the Shorts are new; ElevenLabs costs the full price again since 1 January, say it first; Libra and Maya 2 are free), then measure the real length (the user wants about 15 minutes, the text is longer), then cut only storyteller lines, then a new `film.json`. The bus story has the same fault (storyteller 18% of the words, 9 speakers, 30 clock times): **no film of it before it is told new.** The tea story `kal-subah-se-jab-koi` (written on the website on 1 January, 00:10 to 01:04, 155 lines) also came before the new rules, which were first saved at 01:26, and has the same fault: people talk before we know who they are. **The script of Case 1 is the only one that was changed (Question 416). Claude suggests: first the user reads Case 1, then the other two are told new, only after a yes.** **The 221 old ElevenLabs recordings are kept** (`voice/recorded/`, also on GitHub): they fit all 194 lines of the old script (`story/old/script-05.md`) and 0 of the 226 new ones (Question 417). The page "Voices" says about 9,800 credits for the new main script at full price. **The page "Voices" listed the old Shorts; repaired on 1 January, 07:40 (Question 419):** `better()` in `engine/src/takes.ts` now also compares the words, so a story that is told new wins over its old film (test in `voices.test.ts`). The page shows 251 lines, all without a recording, about 10,900 credits. The `film.json` of the long video and of the three Shorts stay old until the yes to the script. No final of the old bride film.
 
 **0a. Shorts only when the user asks (1 January 2027, Question 420).** The user: "if i tell then only short make for that else not". Every video has a switch, `"shorts": true` in its `video.json`, and it is off for all videos now. On: the button "Make Shorts" on the website (Overview or Story), or the user says it in the chat, then `write shorts-on <video>`. Without it: no `shorts.md`, no Shorts lines on the page "Voices", no small films, and nobody asks about them. The Shorts texts of Case 1, the bus story and the tea story are kept and wait.
 
-**0b. Case 1 waits for a new yes** (1 January 2027, Question 421). The user said yes at 07:43 and then sent a master brief with 26 points ([brief-26.md](../../videos/raaz-ka-naksha/case-01-dulhan/story/brief-26.md)). The script is repaired after it: the same 18 scenes, 217 lines, 2,054 words, 18.6 minutes counted. [review-26.md](../../videos/raaz-ka-naksha/case-01-dulhan/story/review-26.md) has every point: 17 kept, 8 half, 1 open (Mama's silence), and two stop signs for the user to decide. The three rounds of repair are used up: change nothing more without the user's word. After the yes: voices, all lines are new, price first (ElevenLabs by the count of the text before about 9,800 credits, count it again; Libra and Maya 2 are free), then the real length, then a new `film.json`. The preview that is there belongs to the old text, so it must not get a yes.
+**0b. Case 1 has its yes (1 January 2027, 15:58), its voices and its new preview (18:37): see point 1f. What follows is from before.** (Question 421) The user said yes at 07:43 and then sent a master brief with 26 points ([brief-26.md](../../videos/raaz-ka-naksha/case-01-dulhan/story/brief-26.md)). The script is repaired after it: the same 18 scenes, 217 lines, 2,054 words, 18.6 minutes counted. [review-26.md](../../videos/raaz-ka-naksha/case-01-dulhan/story/review-26.md) has every point: 17 kept, 8 half, 1 open (Mama's silence), and two stop signs for the user to decide. The three rounds of repair are used up: change nothing more without the user's word. After the yes: voices, all lines are new, price first (ElevenLabs by the count of the text before about 9,800 credits, count it again; Libra and Maya 2 are free), then the real length, then a new `film.json`. The preview that is there belongs to the old text, so it must not get a yes.
 
 **0c. The sample `gayab-parcel`** (Raaz Ka Naksha) is the proof that a new chat uses the rules by itself: an idea and two scenes, no full script. The user decides if it becomes a story or goes.
 
-**0b. Voices of Kal Subah Se (1 January 2027, Question 412).** The user asked if all its videos have only one man's voice. Today: no, a storyteller and up to 5 people of the lane. Claude suggests only one man's voice, who also says the words of the people; **waits for the yes**, then change `voice-and-sound.md`, `case-writing.md` and `SKILL.md` of the skill `kal-subah-se`.
+**0d. Voices of Kal Subah Se (1 January 2027, Question 412).** The user asked if all its videos have only one man's voice. Today: no, a storyteller and up to 5 people of the lane. Claude suggests only one man's voice, who also says the words of the people; **waits for the yes**, then change `voice-and-sound.md`, `case-writing.md` and `SKILL.md` of the skill `kal-subah-se`.
 
 **Waiting for the user**
 
-1. **The bride script has the user's yes** (30 December, 20:27, on the website; 89 points). **The voices are done** (30 December, 23:14: 194 of 194 lines are in the film, the 27 lines of the Shorts too). Nobody has judged the lines one by one yet. **The first full preview and the three Shorts are ready since 31 December, 16:18 (office PC). Next: the user watches them, then notes or the yes, then the final.** Open question: shall Claude draw the hospital and the other missing places? Then all 186 shots are drawn again, about 30 minutes. How it came: on 31 December, 12:49, the user said the 5 hours are okay and wants it whole and perfect, with every missing place and person (Question 394); the user started it with "Make the film" on the website of the office PC at 12:51. Missing before the start: Nani, nurse, Samdhi ji, driver, and about five near places. The weekly Claude limit was at 91 % on 28 December, 02:00, and starts new on 31 December, 22:30: make the film after that. On the office PC the website showed another state on 28 December, 11:14: 63 %, new on 30 December, 01:30.
-1b. **The voices of the second script** (`char-doston-ne-ek-hi`, 94 points, yes of the user on 31 December, 13:19). All 210 lines are made with Libra. Next: the user listens ("Listen in order"), then "Use in the film", then a push, so that the home laptop gets them too. After that the film. On 1 January, 07:38, the user missed them on the home laptop: they are still only in the office (`voice/takes/` is not in Git). Claude advised to wait, because the bus story shall be told new and then these recordings do not fit. Open: which video comes first.
+1. **(Overtaken on 1 January 2027 by points 0 and 0b: the user rejected this text, its film and its Shorts.)** **The old bride script had the user's yes** (30 December, 20:27, on the website; 89 points). **The voices are done** (30 December, 23:14: 194 of 194 lines are in the film, the 27 lines of the Shorts too). Nobody has judged the lines one by one yet. **The first full preview and the three Shorts are ready since 31 December, 16:18 (office PC). Next: the user watches them, then notes or the yes, then the final.** Open question: shall Claude draw the hospital and the other missing places? Then all 186 shots are drawn again, about 30 minutes. How it came: on 31 December, 12:49, the user said the 5 hours are okay and wants it whole and perfect, with every missing place and person (Question 394); the user started it with "Make the film" on the website of the office PC at 12:51. Missing before the start: Nani, nurse, Samdhi ji, driver, and about five near places. The weekly Claude limit was at 91 % on 28 December, 02:00, and starts new on 31 December, 22:30: make the film after that. On the office PC the website showed another state on 28 December, 11:14: 63 %, new on 30 December, 01:30.
+1b. **The voices of the second script** (`char-doston-ne-ek-hi`, 94 points, yes of the user on 31 December, 13:19). All 210 lines are made with Libra. They stay on the office PC, no voice goes to GitHub (1 January 2027, Question 434). The story shall be told new first, then the office PC makes the voices and the film. On 1 January, 07:38, the user missed them on the home laptop: they are still only in the office (`voice/takes/` is not in Git). Claude advised to wait, because the bus story shall be told new and then these recordings do not fit. Open: which video comes first.
 1c. **The button "Open in VS Code" on the website** opens only an empty chat. Shall it copy the command for the terminal, like the new copy icon (Question 313)?
 1d. **The first real horror story in the painted look.** Claude's proposal of 30 December (Question 325): the idea "कुम्हार की ताक पर आज एक पुतले का रंग उतर गया" from the list of the channel, about 3 minutes, only in the two places that are ready. **Not now** (the user, 30 December, 15:02: "no current dot work on story"). Write no story until the user asks for it.
 1e. **The yes to the new people in `bhola-ka-jhooth`** (Raaz Ka Naksha, 80 seconds, Question 375). The user rejected the first people on 30 December, 23:45 (hands, heads, rubber bodies, shaking, captions). On 31 December they were drawn new as calm comic people: `engine/library/paint/comic/`, switched on by `"people": "comic"` in the channel.json of Raaz Ka Naksha only; the horror channel is unchanged. Rules: [near-scenes.md](../../.claude/skills/raaz-ka-naksha/references/near-scenes.md), all poses: `box/samples/near-poses.png`. The user's favourite example is "Kala Kavach". **Answer of the user: "little bit better now", but the joint of arm and body was weird and the guard on the map was another man (Question 377).** Repaired the same night: body and sleeve have one line, cloth lies on the shoulder, and everybody with a `paint.look` is drawn as the same person on the map (`engine/library/map/comic.ts`; `check` warns when somebody has none; at that time only 5 people had it). **The user on 31 December, about 04:10: "okay new version look good", and asked for the same in every next video (Question 378).** Now everybody of the channel gets the new look by itself (`engine/library/map/near-look.ts`), and neck, collars, folded hands, turban and guests in the background are built new for all people (Question 379, `clothes.ts`, `face.ts`, `hands.ts`, `crowd.ts`). **Do not make the full film before the user says so.** After that word: voices for five people and the story-teller (the user chooses), then the final, then the first scene of the bride film. **No long film before the yes.**
+1f. **More real places** (Raaz Ka Naksha). The new walking, running and faces are approved (1 January 2027, Questions 441 and 442: "okay it look good now"). Then the user: "if hospital then it should feel like hosptal current it not" (Question 443). The **hospital** is drawn (`box/paint/aspatal.ts`) and **approved** (Question 444: "ohh it look good now"): picture `test-samples/raaz-look/hospital-before-and-now.png`, clip `hospital.mp4` (only on the office PC). Then the user said "okay do all 1 to 4 all all fix" (Question 445): **living people and hands are built** (standing on one leg, listeners look at the speaker, hand, head and brows on the strong word, soft change of a pose; new actions `touch`, `take`, `put`, `give` with door, switch and telephone of the hospital; near and on the map). Clip old and new: `test-samples/raaz-look/people-before-and-now.mp4` (only on the office PC). The user found three faults in it (Question 446): waistcoat at the arm, a turning person looked squeezed, hand with the phone. **All three are repaired** for everybody, near and on the map (`library/paint/comic/side.ts` is new: head from the side and half from behind; rules in `references/near-scenes.md`). Clip: `test-samples/raaz-look/three-repairs.mp4` (only on the office PC). **Approved** (Question 447: "okay its good now"). It holds for every new person too: tried with 24 invented people, sheet `box/samples/near-turns.png`. **The bride's room is drawn** (`box/paint/kamra.ts`, 1 January 2027, 15:02; also new for everybody: henna `mehndi` and `shawl`): clip `test-samples/raaz-look/kamra.mp4` (only on the office PC). The user saw mother and bride with the same face (Question 448): now **nobody in a film has the face of somebody else** (nine faces, `library/paint/comic/faces.ts`, sheet `box/samples/near-faces.png`), the mirror shows the back of her head, and grey hair brings the lines of fifty years. **Room and faces are accepted** (Question 449: "okay now i can start visual make right ?"). The full bride film cannot start yet: the script needs its yes (three small repairs are proposed), then voices only for the lines that the repairs change: **all 217 lines of the new script have an ElevenLabs sound already** (216 made on 1 January, about 11:00 to 11:31, only on the office PC; corrected at Question 453), and since 15:51 all are in the film (the user pressed "Use in the film"). **Old film, repaired at Question 455 (1 January 2027, 15:58):** the website did not notice that `film.json` and the preview still told the old story ("Watch it"). Now every video has `oldFilm` (`filmIsOld` in `engine/src/takes.ts`): no "Watch it", no "Make the preview", no yes for such a video, and Claude gets the order to build `film.json` new. The old bride preview is in the bin of the website (`videos/_bin`). The three old Shorts still have theirs. **The new bride film has its first full preview (1 January 2027, 18:37):** Claude on the website made it from 15:58 to 18:37 (the user said yes to the script without the three repairs): 61 scenes, 220 shots, 17 min 29 s, all 217 voices, the technical check passed. Version 1 is from 18:22, version 2 (the repaired shots) from 18:37. **Now the user watches.** Simple in it, from the report of Claude there: the yellow purse is only a yellow pin, the car is only a picture card, the hospital garden is a corner of the wedding garden; people stand nearly still at 2:22, 5:31, 8:39, 9:45 and 13:23; 6:15 to 6:25 is black on purpose. **Versions of a video** (Question 458, ENGINE-PLAN.md 13w): complete since 18:42, engine and website (`src/versions.ts`, `src/version-marks.ts`, commands `versions` and `back`, card "Versions" on the tab "Overview"). Tried on the live page with the two versions of the bride film. **The user does this on the website** (Question 452: "i wil on this from website"): do not work on `case-01-dulhan` in the chat, and look at its state before you say anything about it. Next: the passage with the fuse box, the lane with the van, the hospital yard, and daylight. Rules: `near-scenes.md`, "A place must feel like itself"; "Standing, listening, speaking" and "Hands and things"; decision: ENGINE-PLAN.md, 13t (steps and faces: 13s, living people and hands: 13u, the bride's room: 13v). **Not pushed yet**, like all work of 1 January from the office.
 2. **Voices.** The system works: on 30 December the home laptop made all 221 lines of the bride story with ElevenLabs through Claude Code (5,423 credits, half price). The user wants no more building for voice (29 December, 15:48). **`bhola-ka-jhooth`:** on 31 December, 20:43, Libra was chosen for all five speakers on the home laptop (`voice/voices.json`), no line is made yet. Not on the office PC for now: "Connect ElevenLabs". Libra and Maya 2 are on both PCs (office since 31 December: all big files match their checksums, two test lines with each tool, words right; Libra starts in 11 seconds and needs about 13 seconds for a short line, Maya 2 starts in 59 seconds and needs about 20 seconds; most memory 2.1 and 4.1 GB). Maya 2 starts from the website only when 4.7 GB are free: close Chrome tabs when the page says so. Waiting for: the user's choice for each person. Feelings, word check and hard words are built (section 1); the first real lines show how good they are, see [PENDING.md](PENDING.md), point 3.
    **Next focus (the user, 29 December, 15:53):** train the engine for scripts that fit the voice, and for better pictures and animation. Claude's advice: first the script, then the visual. The script part is built since 29 December (order of 16:31: own idea, points 1 to 4). Left: 3 to 5 links of Hindi story videos from the user, a first complete story of another kind. The visual part ([PENDING.md](PENDING.md), point 4) is the main work since 30 December: the painted look of the horror channel is built, see [The second channel](#the-second-channel-horror).
 3. **Channel name.** The handle "Raaz Ka Naksha" is taken on YouTube. The names of the people are also only drafts.
@@ -398,7 +445,7 @@ What is still different:
 6. **GitHub.** Push only when the user asks. The repo is public: the channel ideas (also `ideas.json` from the website) and the bride story with its answer are visible since 28 December, and ask before the family voice recordings of `my-film-30s` go up (Git ignores them now). On 28 December, 17:38, the user decided that the whole folder `test-samples/` goes to GitHub, so it is no longer in `.gitignore`. The family voice tests in `test-samples/voice-test/` are public since 29 December, by the user's decision. The user can make the repo private in the GitHub settings.
 7. **Website, what the user thinks.** Name, logo and look are Claude's choice and can change. Not there: automatic upload to YouTube. **The 19 bugs of Question 354 and a silent-preview bug are repaired** (30 December, Question 360; all 85 website tests pass, website restarted 21:10). Not run with the real Claude yet: "Let Claude repair it" (notes) and a long film. **Voice suggestions repaired** (Question 369): sex and age strict, storytellers first only for the narrator, 210 Hindi voices of ElevenLabs found for the bride story. The user chose an own ElevenLabs voice for all 15 people (22:30), all 221 feelings are set, and all 221 lines are made (23:07, 5,423 credits). At 23:14 the user pressed "Use in the film": 194 of 194 lines are in it. Next: the look. Claude offered to make only the first scene "चालीस सेकंड" (about 40 seconds) with the real voices, and waits for the yes; the whole film comes after that (Question 374). **One voice for two people gets a question and a warning** (Question 371), no hard block. Pushed on 31 December.
 8. **Later work:** a check page before upload, an engine that learns, and (new, 30 December) more accurate stories, camera and voice, in [PENDING.md](PENDING.md).
-9. **Database on the office PC.** The website there uses the user's own MongoDB Atlas (cloud). **On 29 December, 12:20, Atlas refused the connection. At 12:31 it worked again,** after the user added one address. The office uses two internet lines, so this PC goes out with two different addresses, and both must be on the list in Atlas. The second one was still refused at 12:35, so the connection can fail sometimes. Only the user can add them: "Database & Network Access", "IP Access List", "Add IP Address", "Confirm". Not in this file: the two addresses (Claude finds them again when it asks an address service about ten times). The address with the password is only in `website/.env` on that PC, never in Git. The home laptop keeps its local MongoDB. Do not use the same address on both computers: each has its own files, and the lists would mix. Videos stay in the folders; lists, script texts, notes and old versions are in Atlas.
+9. **Database on the office PC.** The website there uses the user's own MongoDB Atlas (cloud). **On 29 December, 12:20, Atlas refused the connection. At 12:31 it worked again,** after the user added one address. The office uses two internet lines, so this PC goes out with two different addresses, and both must be on the list in Atlas. The second one was still refused at 12:35, so the connection can fail sometimes. Only the user can add them: "Database & Network Access", "IP Access List", "Add IP Address", "Confirm". **On 1 January 2027 both addresses had changed (only the last number), and Atlas refused again.** Claude told the user to add the two ranges with `/24` instead of single addresses. A few minutes later the website was connected again. Not in this file: the two addresses (Claude finds them again when it asks an address service about ten times). The address with the password is only in `website/.env` on that PC, never in Git. The home laptop keeps its local MongoDB. Do not use the same address on both computers: each has its own files, and the lists would mix. Videos stay in the folders; lists, script texts, notes and old versions are in Atlas.
 
 **Feedback on the older films, in order of priority**
 
@@ -14413,3 +14460,939 @@ The tea story script is ready and waits for your yes. It runs about 11 minutes.
 I did one more repair round than the engine allows. Three small gaps are left, and each needs only one line. No pictures, voices or film are made yet.
 
 (That session could not save this chat itself; Main3 added it before the push. The script was written before the 27 rules.)
+
+---
+
+# Part 29: 1 January 2027, from 09:59 (office PC, Ubuntu, the chat of Part 27)
+
+## Question 426 (1 January 2027, 09:59)
+
+**User:**
+
+> git the pull and read project context file
+
+**Claude:**
+
+Pull and reading are done. Engine and website tests are still running on Linux; I give you the full summary when they finish.
+
+## Question 427 (1 January 2027, 10:03)
+
+**User:**
+
+> does pull done ?
+
+**Claude:**
+
+**Yes, the pull is done.** This PC now has everything you pushed from home at 09:56, and I read the context file.
+
+**What is new from home:**
+- **Bride story:** you rejected the old film, so the story is written new. It waits for your yes.
+- **27 story rules:** they come from your points and count for every next story.
+- **Shorts:** they are made only when you ask for them.
+- **Tea story:** the script is written, but before the new rules.
+
+**Tests on this PC:** all engine tests pass. The last website tests are still running, with no error until now.
+
+**One thing worries me in the new bride script.** You said the old film was hard to understand. There the storyteller had 33% of the words. In the new script he has only 11%, and still 15 people speak. So it can be hard to follow again.
+
+My suggestion: hear the first two minutes before you say yes. I can make them with the free Libra voices in about 10 minutes, without pictures.
+
+Should I make this two-minute voice sample of the new bride script with Libra?
+
+**After the answer:** the last website tests finished too: 108 pass, 1 skipped, 0 fail.
+
+## Question 428 (1 January 2027, 10:07)
+
+**User:**
+
+> means did you pull then code come from home ?
+
+**Claude:**
+
+**Yes. The code you pushed from home this morning (09:56) is now on this office PC.** I checked GitHub again at 10:08: nothing is missing here.
+
+**What came:** 185 files. The engine code, the website code, the new bride script, the tea story, the 27 story rules and the context file with your chats from home.
+
+**What does not come with a pull:** finished videos and voice tries. They stay on the PC where they were made.
+
+To see the new things on the website, start it in the Ubuntu Terminal: go to `YouT/website` and run `npm run dev`.
+
+## Question 429 (1 January 2027, 10:09)
+
+**User:**
+
+> can you start website from hear?
+
+**Claude:**
+
+**Yes, and I started it: [http://localhost:4401](http://localhost:4401).** But your videos do not show yet, because the database does not let this PC in.
+
+**Why:** the internet address of your office has changed since yesterday. Your database (MongoDB Atlas) only lets in addresses that are on its list. Nothing is lost.
+
+**You have to do this once, I can't do it for you:**
+
+1. Open [cloud.mongodb.com](https://cloud.mongodb.com) and sign in.
+2. Go to "Database & Network Access", then "IP Access List".
+3. Press "Add IP Address", write `(first address range, left out)`, and press "Confirm".
+4. Do the same with `(second address range, left out)`. Your office uses two internet lines, so both are needed.
+5. Wait one minute and press F5 on the website. It connects by itself.
+
+The `/24` at the end allows all 256 addresses that begin the same way. So it still works when only the last number changes, like today. The password is still needed to get in.
+
+**Good to know:** the website now runs by itself, so closing VS Code does not stop it. Please don't run `npm run dev` too, because it would stop with an error. When you want to close it, write "stop the website" here. After a PC restart it must be started again.
+
+Write "done" when you have added both, and I check it.
+
+## Question 430 (1 January 2027, 10:18)
+
+**User:**
+
+> what thjinsg is not just come from github so we can not on work on that on that part we work at home so we can hear do in mroe stuff work
+
+**Claude:**
+
+**Nothing important is missing. We can do all the work here.** I checked this PC now: the engine, the drawing, Libra and Maya 2 are ready. The website has its database again too, so your videos show. Press F5.
+
+**These things stay at home, because GitHub does not carry them:**
+
+| Only at home | Does it stop us here? |
+|---|---|
+| **Your chats with Claude** about the new bride story and the tea story | No. The scripts and your decisions are here, and Claude reads them from the files |
+| **The ElevenLabs connection** | Only for new ElevenLabs voices. You did not want it on this PC. Libra and Maya 2 work here, free |
+| **Some finished videos**, for example the newest Bhola film | No. Copies to watch are in `YouT/test-samples`, and we can draw the film again here |
+
+**The other way round:** the 210 Libra voices of the bus story are only on this office PC.
+
+So today we can go on with the bride story, the most important one. The first step is still the two-minute voice sample: you hear if the new script is easy to follow, before you say yes to it.
+
+Should I make the first two minutes of the new bride script with the free Libra voices now?
+
+## Question 431 (1 January 2027, 10:28)
+
+**User:**
+
+> okay so from now what we do like at office we just focus on the code script and code and accuracy in video and script story building and screen [aly in video and character introduction and all we do hear and video and voice we make at from home right  so video and voice no9t tranfarable from gihub because of that right is that good to do ?
+
+**Claude:**
+
+**Yes, that is a good plan.** Only one thing is different: voices can go through GitHub. When you press "Use in the film" on the page "Voices", the chosen voices go up with the next push. Only voice tries and finished videos stay on one PC.
+
+| Office PC | Home PC |
+|---|---|
+| Story, script, how people are introduced | Voices, also ElevenLabs |
+| Code of the engine and the website | The full film |
+| Screenplay: which shot, which place, which camera | Watching it and writing down what is bad |
+| Single pictures and short test clips | |
+
+**Why short test clips here too:** I can't see from the code alone if a picture is right. They take only minutes.
+
+**The full film at home is slow, but it works:** the bride film took about 3 hours on your laptop last night. So start it before you sleep. This office PC is much faster, so if you are in a hurry, we can draw it here.
+
+**The rule for both PCs:** pull before you start, push when you stop.
+
+**First work here, I suggest the bride script.** In the new version the storyteller has only 11% of the words, so people and places can be unclear again. I would write only the first two minutes better, with a clear introduction for each person, and show you before and after. Your script stays as it is until you say yes.
+
+Should I write this before and after for the first two minutes of the bride script?
+
+## Question 432 (1 January 2027, 10:31)
+
+**User:**
+
+> or we can push the voices and video also in github what is limitation of github for transfetr ?
+
+**Claude:**
+
+**Voices: yes, push them. Videos: better not.**
+
+**The limits of GitHub** ([file sizes](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github), [repo limits](https://docs.github.com/en/repositories/creating-and-managing-repositories/repository-limits)):
+
+| What | Limit |
+|---|---|
+| One file | 100 MB, a bigger file is refused |
+| One push | 2 GB |
+| The whole repo | best under 1 GB. Ours has about 400 MB already |
+
+**Our files:**
+
+| What | Size | GitHub? |
+|---|---|---|
+| All 221 voices of the old bride film | 18 MB | Yes, they are there already |
+| Bride film, small preview | 85 MB | Only just fits |
+| Bride film in full size | about 2 GB (my estimate from the Bhola film) | No |
+
+**Why not even the small videos:** Git keeps every old version forever. After five or six new versions of the preview, the repo would be over 1 GB, and every new copy of it gets slow. Your repo is also public, so everybody could watch your film before you upload it.
+
+**My suggestion:**
+- **Voices:** press "Use in the film", then push. Only the good ones go up, not every try.
+- **Videos:** put them on Google Drive (15 GB free, private) or a USB stick.
+
+With your plan you need this only rarely: you make and watch the film at home. Here I only need your notes, for example "at 3:20 the hand is wrong", and I can draw that one picture again on this PC.
+
+My question from before is still open: should I write the first two minutes of the bride script better, and show you before and after?
+
+## Question 433 (1 January 2027, 10:38)
+
+**User:**
+
+> okay voice we can push so remove from git ignore
+
+**Claude:**
+
+**Done. Voice tries are no longer in `.gitignore`.** With the next push, all voices you make go to GitHub, and the other PC gets them with a pull. You don't need "Use in the film" for that any more.
+
+**What goes up first:** the 210 lines of the bus story, 22 MB. Then you can listen to them at home too.
+
+**What still stays out:** finished videos, passwords, and your family's voice recordings.
+
+**Good to know:** the repo is public, so other people can hear these voices too. And Git keeps every try, also bad ones: about 22 MB for each script with Libra. That is fine for many scripts.
+
+I also set that two voice lists are joined, if both PCs made voices for the same video. Still, the rule stays: pull first, push at the end.
+
+Nothing is pushed yet.
+
+Should I push now: the bus story voices, this change, and today's context file?
+
+## Question 434 (1 January 2027, 10:40)
+
+**User:**
+
+> no no no voice or video need to be push revert it we cant do like that way because in future if there are multiple video or recorf then it big very bug make so dont we just push code whataver right
+
+**Claude:**
+
+**You are right, and it is changed back. No voice and no video goes to GitHub, only code and texts.**
+
+| Goes to GitHub | Stays on the PC |
+|---|---|
+| Code, scripts, stories, settings | Finished videos |
+| The list of who speaks with which voice | All voices, tries and also the chosen ones |
+
+**One thing is stricter than before:** until today, the chosen voices of a film ("Use in the film") went up. Now they stay out too, because you said no voices. It fits your plan: you make voices and film at home.
+
+**Please remember:** ElevenLabs voices cost credits and are then only on your home PC. Copy them to a USB stick or Google Drive now and then.
+
+**Already on GitHub from before:** the 221 old bride voices (18 MB) and our test clips in `test-samples` (232 MB, more than half of the repo). I did not remove them. Taking them out of the folder would not make the repo smaller, because Git keeps old versions.
+
+**My suggestion:** new test clips should stay out too. They are the biggest part, and they would grow with every test.
+
+Nothing is pushed yet.
+
+Should I also keep new test clips out of GitHub, and then push the code and the context file?
+
+## Question 435 (1 January 2027, 10:41)
+
+**User:**
+
+> voices and video else all thinsg can be pushable and safe right ?
+
+**Claude:**
+
+**Yes. Everything except voices and videos can be pushed.** I checked all files now:
+
+- **Secrets:** I found no password, no key and no private mail address. Your database login is in `website/.env`, and Git never takes that file.
+- **Size:** the biggest file is 7 MB, far below the limit of 100 MB. Code and text are tiny. Only our sample pictures are a bit bigger, 71 MB together.
+
+**But "safe" does not mean "private".** Your repo is public, so everybody can read your scripts with the solution, your channel ideas, and our chats in the context file.
+
+**My suggestion: make the repo private.** It is free, and pull and push work on both PCs like before. Only you can do it:
+
+1. Open [your repo settings](https://github.com/ChintannGabani/YT/settings).
+2. Go down to "Danger Zone".
+3. Press "Change visibility" and choose "Private".
+
+What somebody has already copied stays with them, but nobody new can see it.
+
+Should I now keep new test clips out of GitHub too, and push the code and the context file?
+
+## Question 436 (1 January 2027, 10:43)
+
+**User:**
+
+> or we can do like make video from hear in office pc and else fixes we can from home pc right ?
+
+**Claude:**
+
+**Yes, and this is better than the plan before.** This office PC is the stronger one:
+
+| The 15-minute bride film | Office PC | Home laptop |
+|---|---|---|
+| Small preview | about 30 minutes | 2 h 52 min (measured last night) |
+| Full size | about 2 h 45 min | not measured, surely much longer |
+| Memory | 24 GB | 8 GB, only just enough |
+
+The office times are calculated from our shorter films.
+
+**So the new plan is:**
+
+- **Office:** voices and the film. They must be made on the same PC, because voices don't go through GitHub.
+- **Home:** story, script, how people are introduced, code, and small test pictures.
+
+**Two things to know:**
+
+1. **ElevenLabs is not connected here,** because you did not want it. Libra and Maya 2 are ready here and free. If you want ElevenLabs for a film, press "Connect ElevenLabs" here once.
+2. **To watch the film at home,** put it on a USB stick or Google Drive.
+
+The bride script still needs your yes before we make its voices and film. You can read it at home and write me what is not good.
+
+I also set that new test clips stay out of GitHub, like all videos and voices. I saved this plan in the context file, but your home PC gets it only after a push.
+
+Should I push the code and the context file now?
+
+## Question 437 (1 January 2027, 10:46)
+
+**User:**
+
+> voice also but what if i want to use elevanlab then ? i need to connect mcp right ? and mcp connect then anyoine can see mcp from the claude .ai web account right ?
+
+**Claude:**
+
+**Yes, you need to connect it once. And no, other people cannot see it on the claude.ai website, if you use our button.**
+
+There are two ways to connect, and they are different:
+
+| How you connect | Who can see it |
+|---|---|
+| **Our website: page "Voices", button "Connect ElevenLabs"** | Only this PC. It is saved in a file of your Ubuntu user, not in the Claude account |
+| **The claude.ai website: Settings, Connectors** | Everybody who signs in with the same Claude account. **Don't use this way** |
+
+I checked our code and the [Claude Code guide](https://code.claude.com/docs/en/mcp): our button uses the private way ("local").
+
+**What others can still notice:**
+- Somebody who uses this PC with your Ubuntu user can see the connection.
+- The voices you make are listed in your ElevenLabs account. So only people with that login see them.
+- Making voices uses a bit of your Claude limit. Others with the same Claude account see the percent go up, but not why.
+- On a company network, the company may see that this PC opens elevenlabs.io.
+
+**How to connect, when you want it:** open a video, page "Voices", press "Connect ElevenLabs", and sign in to ElevenLabs in the browser tab. The same place has a button to disconnect.
+
+**My suggestion: not yet.** ElevenLabs costs the full price since today, about 9,800 credits for the bride script. Every line that changes later costs again. So first the script must be good and have your yes. Until then, Libra is free for testing.
+
+Nothing is pushed yet. Should I push the code and the context file now?
+
+## Question 438 (1 January 2027, 10:49)
+
+**User:**
+
+> okay so fro this chat if i connect mcp elevanlab then it doesnt show in claude.ai web account where actual acount login there thre are not visible like what is mcp connect with claude code ? and whata bout other pc session same account does that visble for all ?
+
+**Claude:**
+
+**Right. If you connect ElevenLabs here in Claude Code, it does not show on the claude.ai website. Other PCs with the same account don't see it either.**
+
+**What does "connect MCP" mean?** MCP is like a plug: it lets Claude use another tool, here ElevenLabs. The question is only where the plug is saved:
+
+| Where you connect | claude.ai website | Other PCs, same account |
+|---|---|---|
+| **Claude Code on this PC** (this chat, or our website button) | Not visible | Not visible |
+| **On claude.ai, under "Connectors"** | Visible to all | Visible to all |
+
+**You can see the second kind already:** Gmail, Figma, Google Drive and vidIQ from the claude.ai account also show up in Claude Code on this PC. ElevenLabs must not be added there.
+
+That is also why your home laptop and this PC each need their own connection.
+
+**This chat:** it is saved only on this PC. It would show on claude.ai only if somebody turns on "Remote Control" in Claude Code. I checked: it was never on in this chat. So don't turn it on if Claude Code asks you.
+
+**If you connect one day, use our website button.** It always takes the private way, so nothing can go wrong there.
+
+Should I push the code and the context file now?
+
+## Question 439 (1 January 2027, 11:00)
+
+**User:**
+
+> what if i click this ? it go in github how ?
+
+(The picture shows the page "Voices": the list of words with "Sounds fine" and "Repair", and below it the button "Use in the film".)
+
+**Claude:**
+
+**No, nothing goes to GitHub when you click it.** "Use in the film" only copies the good voices into another folder on this same PC. Then the film uses them when it is made.
+
+| Folder on this PC | What is inside | GitHub |
+|---|---|---|
+| `voice/takes` | every try | No |
+| `voice/recorded` | the chosen voices, after your click | No, since today |
+
+**How something goes to GitHub:** only when you tell me "push". No button on the website does it. And since today Git leaves both voice folders out, so your voices stay here even then.
+
+**I was not clear before:** I said "Use in the film" sends the voices to GitHub. That was the old way: the click copied them, and the next push took them along. This is changed now.
+
+**Should you click it now?** If this is the bus story, you don't need to. Its script should be written new first, and then these voices don't fit any more. The click breaks nothing and costs nothing.
+
+**The two buttons above it** are for one word that maybe sounds wrong. Play it first:
+- **"Sounds fine":** the word is okay, don't ask me again.
+- **"Repair":** you write how the word should sound, and it is then right in every video.
+
+Nothing of today is pushed yet. When you want it, just write "push".
+
+## Question 440 (1 January 2027, 11:05)
+
+**User:**
+
+> okay so i want to work on story gayap dulhan first so that is ready script story right for make voice again and video ?
+
+**Claude:**
+
+**Almost, but not yet. Please make no voices now.** I read the whole new script (18 scenes, 217 lines, about 18 and a half minutes).
+
+**What is good now:** the start with the cold hand, each person is introduced before he matters, and the end in the hospital. The story itself can stay.
+
+**What is still weak:** the part where everything is solved, from 11:20 to 17:20. In these 6 minutes the storyteller says nothing, and the story jumps 4 times from now into the past. Nobody says it aloud. That is what you did not like in the old film: "where to start, where to stop".
+
+**I would repair only three things:**
+
+1. **The storyteller comes back** at each jump, with one short line.
+2. **Mama's reason:** why he does not tell his sister that Kavya is safe.
+3. **Nani's old red dress:** who takes it out of the trunk.
+
+Example for the first one:
+
+> **Now:** the picture changes, and Kavya just speaks: "नानी का आज रात दिल का ऑपरेशन है…"
+>
+> **New:** **कथावाचक:** रात के साढ़े आठ बजे थे। माँ कमरे से निकलीं ही थीं कि अस्पताल से फ़ोन आया।
+
+That is about 8 to 10 new lines. All other lines stay.
+
+**Then the way to the video:**
+
+| Step | Who |
+|---|---|
+| 1. Repair these places | Me, now |
+| 2. Read the script and say yes | You |
+| 3. Choose the voices. Libra is free, ElevenLabs costs about 9,800 credits | You |
+| 4. Draw the missing hospital and write the new film | Me |
+| 5. Small preview, then you watch | This PC, about 30 minutes |
+
+The old film can't be used any more, because it belongs to the old script.
+
+Should I repair these three things in the script now and show you before and after?
+
+## Question 441 (1 January 2027, 11:24)
+
+**User:**
+
+> can we make visually more better like that we have in raaz ka naksha that is good but even we have to need more accurate more realistsic ai animation and work place prople charater and face expression and movemant hand postion and cloth and all we can do more realistic right if you want then see the youtube video who make scripted animation so visually more it can generated perfect right check all the stuf hear like how people is walking its weird in our walking or runnin need to fix that
+
+**Claude:**
+
+Yes, it can look more real with our own code, and the first big step is done: **walking and running are new.**
+
+**Please watch this 25-second clip:** [walk-before-and-now.mp4](../../test-samples/raaz-look/walk-before-and-now.mp4). The old look is above, the new one below.
+
+**Walking and running**
+- Before, the body looked at us while the person went to the side, so the feet were sliding. Women moved like chess pieces. A run was only a faster walk.
+- Now the heel comes down, the foot rolls, the knee bends, and the foot stays on the ground. A run has high knees, bent arms and a short moment in the air.
+
+**The other things you asked for**
+
+| Part | Result |
+|---|---|
+| Faces | Stronger now: happy, angry, sly, shock and sad are easy to tell apart. On the map, women's eyes looked like black sunglasses; that is repaired. |
+| Clothes | Long shirt, sari, scarf and hair now move with the legs. |
+| Hands | They swing against the legs in a walk and become fists in a run. I checked the other hand positions and left them as they are. |
+| Places | Not changed yet. This is the next step. |
+
+This works for all people in every Raaz Ka Naksha video, on the map and in near scenes. 189 of 190 engine tests pass, and 1 is skipped because it is only for Windows.
+
+- **One small weak point:** when somebody walks straight towards us or away on the map, the foot still moves a little.
+- **YouTube:** I cannot play YouTube videos here. I used the normal step rules of animators ([Adobe guide](https://www.adobe.com/creativecloud/animation/discover/animation-walk-cycle)). If you have a video whose look you like, send me 2 or 3 screenshots.
+
+Nothing is pushed to GitHub.
+
+Is the new walking and running good, so that I keep it and go on with the places?
+
+## Question 442 (1 January 2027, 11:52)
+
+**User:**
+
+> okay it look good now toy update the dkill right ?
+
+**Claude:**
+
+Yes, the skill is updated, so every new Raaz Ka Naksha video uses the new look by itself.
+
+| Where | What is in it |
+|---|---|
+| Engine code | The new steps, faces and clothes. They work without any extra word in the script. |
+| [near-scenes.md](../../.claude/skills/raaz-ka-naksha/references/near-scenes.md) | The rules for walking, running and faces |
+| [map-and-shots.md](../../.claude/skills/raaz-ka-naksha/references/map-and-shots.md) | The new walking speed on the map |
+| [SKILL.md](../../.claude/skills/raaz-ka-naksha/SKILL.md) | The check before you see a video: "Does everybody walk like a real person?" I added this just now, it was missing. |
+
+Your yes to this look is saved too.
+
+It is only on this office PC for now. Your home laptop gets it after a push.
+
+Next are the places. I would start with the wedding gate: more real light, shadow and wall surface. You get one picture, old and new, before I change anything else.
+
+Should I start with the wedding gate now?
+
+## Question 443 (1 January 2027, 12:04)
+
+**User:**
+
+> okay its good and tell me we can more enhance the visuall thenwheta we can do and accracy can increase for visula like we can make place more accurately in video means should somehow it should look realistsivc place like if hospital then it should feel like hosptal current it not and else what we can fix ?
+
+**Claude:**
+
+Yes, we can make the visuals better, and you are right about the hospital. We never had one: in the old bride film, the hospital scene was on the **blue sofa of the wedding house**.
+
+So I made a real hospital, drawn only by code:
+
+- [Picture: old and new together](../../test-samples/raaz-look/hospital-before-and-now.png)
+- [Clip, 14 seconds](../../test-samples/raaz-look/hospital.mp4)
+
+It has a long corridor with a nurse walking, steel chairs, an operation door with a red lamp, Hindi signs, a shining floor and a clock that shows the right story time. It also has quiet hospital sounds. I cannot hear them, so please listen once.
+
+**What else we can fix, most important first:**
+
+1. **Four more real places for the bride story:** the bride's room, the passage with the fuse box, the back lane with the van, and the hospital yard.
+2. **Daylight:** all near places are only night now, but the story also has a morning.
+3. **Hands that do real things:** open a door, pick up a phone.
+4. **People who stand still:** small natural movement, so they do not look stiff.
+
+I also fixed three things for all videos of this channel:
+
+- The carpet at the wedding gate has clean edges now.
+- The shadow of a sitting person is in the right place.
+- Scenes with people near the camera draw faster, about 40% at the gate.
+
+The engine tests pass. The new rule is in the skill: every scene gets its own real place, never a borrowed room. Nothing is pushed yet.
+
+The hospital took me about 25 minutes, so the four places should take about 2 hours.
+
+Is the hospital good, and should I make the four other places for the bride story in the same way?
+
+## Question 444 (1 January 2027, 12:32)
+
+**User:**
+
+> ohh it look good now tell me what else we can accurate increase the animation ? more? in this skill ?
+
+**Claude:**
+
+Yes, we can improve a lot more. I checked the code and some frames. The weakest part now is that **people only move when they walk or make a gesture**. A person who just stands moves only about 3 millimetres, from breathing. The legs and feet do not move at all, so they look like a statue.
+
+These are the four things to fix, most important first:
+
+| | Now | Better |
+|---|---|---|
+| 1. **Standing and listening** | Frozen, like a statue | Moves weight from one leg to the other, looks at the speaker, nods, reacts with the face |
+| 2. **Speaking** | One hand pose for the whole line | Hand, head and eyebrows move on the strong word |
+| 3. **Changing a pose** | The body slides from one pose to the next | Eyes go first, then the head, then the hand, and the body settles softly |
+| 4. **Hands and things** | A hand can only hold a thing | Opens a door, picks up a phone, presses a switch, gives a thing to another person |
+
+Example: the mother gets the phone call in the hospital. Now she would only stand there with a sad face. After this, she hears the ring, looks at the phone, picks it up, and her face changes while she listens. The father turns to her.
+
+I suggest doing 1, 2 and 3 together first, because every scene in every video of this channel gets better from them. Then hands and things, then the four other places for the bride story.
+
+I must keep it calm. You rejected "rubber" bodies and shaking heads before, so the movements will be small and slow.
+
+The new walk took me about 30 minutes, so I expect 30 to 45 minutes for 1, 2 and 3. You then get a short clip, old and new together, before it goes into any film.
+
+I saved your yes to the hospital.
+
+Should I start with 1, 2 and 3 now?
+
+## Question 445 (1 January 2027, 12:44)
+
+**User:**
+
+> okay do all 1 to 4 all all fix we can do that do
+
+**Claude:**
+
+All 4 points are built. Please watch this clip (36 seconds): [people-before-and-now.mp4](../../test-samples/raaz-look/people-before-and-now.mp4)
+
+**First part, 15 seconds:** old people on top, new people below. Same scene, same voices of the bride story.
+
+1. **Standing:** people rest on one leg, then on the other. They blink like real people.
+2. **Listening:** who listens looks at the person who speaks.
+3. **Speaking:** hand, eyebrows and head move a little on the strong word, for example on "नहीं".
+4. **Changing a pose:** it comes softly now, no jump.
+
+I kept it small and slow, because you did not like rubber bodies and shaking heads before.
+
+**Second part, 20 seconds, all new:** hands really use things. Maa opens the door and walks in. Aarav takes the telephone, holds it to the ear and puts it back. The nurse switches the light off and on. She gives her phone to Maa. This part has no voices, only sounds.
+
+Points 1 to 4 work in every scene of Raaz Ka Naksha, also on the map. The hands can use things only in the hospital until now. Each new place will get its own door and switch.
+
+The skill has the new rules, so Claude uses them in every next script. All tests pass (199, and one is only for Windows). Nothing is pushed yet.
+
+Do you like the new people and hands? If yes, I keep them for all next films and draw the bride's room next.
+
+## Question 446 (1 January 2027, 13:43)
+
+**User:**
+
+> still there are some issue see screen shot frist ss cloth look with hand also lok second image iff character like change postion 360 then like collapsed character and third ss look hand with mobile looks bad very bad fix
+> 
+> (3 screenshots, not saved here)
+
+**Claude:**
+
+All three are fixed, for every person in Raaz Ka Naksha, not only in this clip.
+
+Watch this (27 seconds, old above, new below): [three-repairs.mp4](../../test-samples/raaz-look/three-repairs.mp4)
+
+1. **Cloth at the arm:** the waistcoat now goes up to the shoulder. The deep cut beside the arm is gone.
+2. **Turning round:** nobody gets squeezed thin now. The person turns like a real body: front, side, back. I had to draw a new side view of the head and body for this.
+3. **Phone at the ear:** the elbow hangs down, the hand holds the lower half of the phone, and the phone is at the ear that we can see.
+
+I found one more mistake while fixing this: the sari end, pocket and bag jumped to the other side when a person looked the other way. Now they stay on their side.
+
+All engine tests pass. Videos that are already made keep the old people until you make them again.
+
+Are the three things good now? If yes, I draw the bride's room next.
+
+## Question 447 (1 January 2027, 14:34)
+
+**User:**
+
+> okay its good now so this issue now will for next all video and all new character taht appear in next video for that all thinsg type of issue solve right all
+
+**Claude:**
+
+Yes. In Raaz Ka Naksha, these three problems are fixed for all next videos and all new characters. The sleeve, the turning and the phone hand come from the common engine, so a new person gets them without extra work. I tried it with 24 invented people, and the three problems did not come back.
+
+Some clothes are not drawn yet: apron, gajra, muffler and children's own clothes. If a story uses one of them, the check now warns us before we make the video.
+
+You said yes, so I also made the next place, the **bride's room**. Watch this (19 seconds, no voices): [kamra.mp4](../../test-samples/raaz-look/kamra.mp4)
+
+- The mirror shows the bride.
+- The phone rings, and a hand takes it.
+- There is a knock, and the door opens to the party.
+- The light goes out, and the moon shines in.
+- New for everybody: henna on the hands, and a shawl.
+
+All engine tests pass, except one that is only for Windows. Nothing is pushed to GitHub yet.
+
+Is the bride's room good? If yes, I draw the passage with the fuse box next.
+
+## Question 448 (1 January 2027, 15:04)
+
+**User:**
+
+> what us this ss1 same smae face is there ?
+> 
+> (1 screenshots, not saved here)
+
+**Claude:**
+
+You are right, it was my mistake. I had one face for all women, and only the hair, skin and clothes were different. So the mother and the bride looked like the same person.
+
+There was a second mistake in the same picture. The bride sits with her back to the mirror, so the mirror must show the back of her head. I had drawn her face there.
+
+Both are fixed. See the same shot, old and new: [faces-before-and-now.png](../../test-samples/raaz-look/faces-before-and-now.png)
+
+- **Own face for everybody:** there are now nine different faces for women and nine for men. Eyes, nose, lips, chin and hair parting are different. See all faces: [near-faces.png](../../.claude/skills/raaz-ka-naksha/box/samples/near-faces.png)
+- **Age:** the mother now looks about fifty, with some grey hair and lines in her face.
+- **Mirror:** it works like a real mirror. When the bride looks into it, we see her face in it.
+
+This is for all next Raaz Ka Naksha videos too. A new character gets a free face automatically. Only if one video has more than nine women or nine men can two of them look similar.
+
+New clip of the room (24 seconds, no voices): [kamra.mp4](../../test-samples/raaz-look/kamra.mp4)
+
+All engine tests pass, except one that is only for Windows. Nothing is pushed to GitHub yet.
+
+Are the faces and the bride's room good now? If yes, I draw the passage with the fuse box next.
+
+## Question 449 (1 January 2027, 15:38)
+
+**User:**
+
+> okay now i can start visual make right ?
+
+**Claude:**
+
+Not the full bride video yet. Please do not press "Make the film" for it now.
+
+The drawing part is ready: people, faces, hands, walking, the hospital and the bride's room. I take your "okay" as the yes for the faces and the room.
+
+Three things are still missing, in this order:
+
+1. **Your yes to the new script.** The film file on this PC still has the old story, the one you rejected. Only 5 of its 194 lines are in the new script.
+2. **New voices.** The new script has 217 lines, so the old voices do not fit.
+3. **Three places:** the passage with the fuse box, the back lane with the van, and the hospital yard. The hospital and the room took me about 30 to 40 minutes each, so I expect about 2 hours for all three.
+
+Before your yes, I suggest three small repairs in the script:
+
+- One storyteller line at each jump in time, so nobody gets lost.
+- Mama says why he stays silent while everybody searches for the bride. This is one of the 2 warnings that are still open in the script report.
+- We hear who brings Nani's old red dress.
+
+After that you read the script and say yes. Then you make the voices, and then you start the film on the website.
+
+Should I make these three repairs in the bride script now, and then draw the three places?
+
+## Question 450 (1 January 2027, 15:39)
+
+**User:**
+
+> okay make whataver we fix on taht basis we can make right ?
+
+**Claude:**
+
+(No final answer. Claude began to read the story rules and the script, then the user stopped it, see the next question.)
+
+## Question 451 (1 January 2027, 15:39)
+
+**User:**
+
+> no stop
+
+**Claude:**
+
+Stopped. The bride script is unchanged, and I have not started drawing the three places.
+
+I had only read the story rules, the script and its report. The website may now show a small note that I read the rules.
+
+The faces, the mirror and the bride's room from before are still there.
+
+What should I do now: only the script repairs, only the three places, or something else?
+
+## Question 452 (1 January 2027, 15:40)
+
+**User:**
+
+> i wil on this from website
+
+**Claude:**
+
+Okay, you do it on the website, and I do not touch the bride video meanwhile. The website is running: http://localhost:4401
+
+1. Open the bride video, tab **Story**. In the box **Talk with Claude**, choose **Change the story**, paste this and press **Send**:
+
+```
+Make only these three repairs. Keep everything else as it is.
+1. One short storyteller line at each jump in time or place, so nobody gets lost.
+2. Mama says why he did not tell his sister that Kavya is at the hospital. Show that he tried the simple way first.
+3. We hear how Kavya got Nani's old red dress, which was in the trunk.
+```
+
+2. Read the new script. If it is good, press **Yes, it is good**.
+3. Open the tab **Voices** and make the voices.
+4. Only then start the film: **Make the film** or **Go on with the film**. Claude on the website may also draw the three missing places then.
+
+The website uses the files on this PC, so the new faces, hands, mirror, hospital and bride's room are already in it.
+
+Before you say yes to the film, check the preview for two things: the fuse box, the back lane and the hospital yard look like real places, and the story is the new one.
+
+## Question 453 (1 January 2027, 15:42)
+
+**User:**
+
+> but scroipt story voice all change we need to make full video ?
+
+**Claude:**
+
+No, not everything. Only the pictures must be made new.
+
+| Part | What is needed |
+|---|---|
+| **Story and script** | The new story is already written. Only three small repairs, no new story. |
+| **Voices** | Already there: all 217 lines of the new script have an ElevenLabs voice, 216 of them made this morning. |
+| **Film** | Yes, new. The film file still has the old story. |
+
+**I was wrong before:** I told you to make the voices. You do not need to make all of them again. After the three repairs, only new or changed lines need a voice, about 50 credits for a line. All other lines keep their voice.
+
+Do the three repairs **before** the film. If a line changes later, its voice and its pictures must be made again.
+
+So the order on the website is:
+
+1. **Story:** send the three repairs, read the script, press **Yes, it is good**.
+2. **Voices:** make only the missing lines, then press **Use in the film**. This button is important: the new voices are made, but they are not in the film yet.
+3. **Story:** press **Go on with the film**. Claude then makes the new film up to the preview.
+
+## Question 454 (1 January 2027, 15:47)
+
+**User:**
+
+> and visual and changes in the charcetr fix something all it do direct so also as per what we do fixed place charcter and all also change withotu any issue ?
+
+(sent a moment later)
+
+> or need to create from 0
+
+**Claude:**
+
+You do not start from 0. But I cannot promise "without any issue".
+
+**Comes by itself.** The website uses the same folder, so everything we fixed is used in the new film:
+- own face for each person, hands, clothes, walking, turning, mirror
+- the stage, the gate, the bride's room, the hospital and the map of the house
+
+**Must be made new by Claude on the website:**
+- **All scenes of the film**, because the story is new. The people and places above are used again.
+- **Three places:** the passage with the fuse box, the back lane with the flower car, the hospital yard in the morning.
+- **The look of the pandit.** He is new in this story.
+
+**Where a problem can come:**
+- The three new places. You have not seen them yet.
+- Small Kavya in Nani's red sari. I have not tested a sari on a child.
+- Faces, hands and walking are in the engine, and Claude on the website cannot change the engine. If you see a mistake there, send me a screenshot here and I fix it.
+
+So watch the preview before you say yes to the final.
+
+My suggestion: I draw the three places here first and you look at them. Then the film has fewer surprises. It takes about 1.5 to 2 hours, because the hospital and the bride's room took about 30 to 40 minutes each. You can do the story repairs on the website at the same time.
+
+Should I draw these three places now, without touching your script or the film?
+
+## Question 455 (1 January 2027, 15:51)
+
+**User:**
+
+> it show direct watch it  in website like after scroipt and visual update even and voice also update even on watch it click show old video so need to delete taht video in website
+> 
+> (1 screenshots, not saved here)
+
+**Claude:**
+
+You were right. The old video is out of the website, and the wrong button is fixed.
+
+- **Old video:** it is in the **Bin** of the website now. You can bring it back or delete it there for always.
+- **Button "Watch it":** it was a mistake of the website. It did not notice that this video still tells the old story. Now it does, for every video. Without this fix the next button would be "Make the preview", and the engine would make the **old** story again.
+
+All website tests pass, and I looked at the pages: the button says **Read the script** now.
+
+Your next steps:
+
+1. Press **Read the script**. The three small repairs are not in the script yet. If you want them, send them first.
+2. Press **Yes, it is good**.
+3. If the repairs changed lines, make these voices and press **Use in the film** again.
+4. Press **Make the film**. Claude then builds the new film from the new script.
+
+**Do not pay the 56 credits yet** (button "The other 1 lines"). This line has a voice already, but the computer did not understand it. Listen first, it is Kavya's line: "फिर वो अंदर गईं… और बाहर मेरे सिवा कोई नहीं था।" If it sounds good, you do not need a new one.
+
+The three old Shorts of this video also tell the old story. I did not delete them.
+
+Should I move these three old Shorts to the bin too?
+
+## Question 456 (1 January 2027, 15:59)
+
+**User:**
+
+> okay what you did like we can do version vise video version if any issue come in video then version wise we can check ?
+
+**Claude:**
+
+Yes, we can do that, and it is a good idea. For the video it does not exist yet.
+
+**Today:**
+- **Script:** has versions already. The bride story has 12 old scripts saved.
+- **Video:** no versions. Each new preview overwrites the last one, so you cannot compare.
+
+**My suggestion:** every new preview gets its own number: version 1, 2, 3.
+
+Example: in version 2 a hand looks wrong. You open version 1 at the same second and see if it was good there. If yes, we know that the last change made the mistake, and you can go back to version 1.
+
+With each version we keep:
+- the video
+- its script and film file, so that going back really works
+- one short line: what was changed
+
+**Space:** a 15-minute preview is about 90 MB, and this PC has 56 GB free. I would keep the last 5 versions of each video, and the final always. They stay only on this PC, not on GitHub.
+
+It takes me about 30 to 45 minutes, this is an estimate. Please wait with **Make the film** until it is ready, because my work restarts the website and would stop Claude in the middle. Story repairs by Claude on the website also have to wait.
+
+Should I build these video versions now?
+
+## Question 457 (1 January 2027, 16:00)
+
+**User:**
+
+> what you did change in website for now to fix this ?
+
+**Claude:**
+
+I fixed one thing: the website now knows when a video still tells the **old story**. Video versions are not built yet.
+
+**How it knows:** it compares the lines of the film with the lines of the script. If less than half of the film lines are still in the script, the film is old.
+
+**What changed on the website:**
+
+| Before | Now |
+|---|---|
+| Button "Watch it" opened the old video | The button shows the real next step, now **Read the script** |
+| After your yes: "Go on with the film" | **Make the film**, and Claude is told to build it new from the new script |
+| The engine could make the old story again | It stops and says "This film still tells the old story" |
+| You could say yes to the old video | No yes button, only the mark "Tells the old story" |
+| Overview showed pictures of the old film | These pictures are hidden there |
+
+I also moved the old bride video to the **Bin**.
+
+**Not changed:** your script, your voices, and the film file. It works for every video, not only the bride story.
+
+In the code, the check is `filmIsOld` in [takes.ts](../../engine/src/takes.ts), and the next step is decided in [next.ts](../../website/shared/next.ts). All 110 website tests were run: 109 pass, 1 is skipped. Nothing is pushed to GitHub yet.
+
+## Question 458 (1 January 2027, 16:01)
+
+**User:**
+
+> okay do that so if an chage after film ful make then we can do and make new version ahndel hear right
+
+**Claude:**
+
+Yes. Video versions are built. Saving works now. The website page for it is ready too, but I put it in after the bride film is finished.
+
+**Why later:** you pressed "Make the film" at 15:58, and Claude is working on it. Putting in the page restarts the website and would stop that work. I do it by myself when the film is ready, as long as this chat and the PC stay open.
+
+**What works already:** every new preview and every final is kept as version 1, 2, 3. The preview of this bride film will be **version 1**.
+
+**What you get on the website (tab Overview, card "Versions"):**
+- Click on an older version: it opens at the **same moment**, so you see the difference.
+- You see what changed, for example "0:03 other picture". Click on it to jump there.
+- **Go back to version 1** brings back its film, script and video. The newer versions stay too.
+
+**When you change something after the film is finished:** change the script, say yes, and make the voices for the new lines. Then the button says **Make version 2**. This also works after the final video.
+
+**Good to know:**
+- The last 5 previews stay, the finals always. Only on this PC, not on GitHub.
+- The three small story repairs are not in this film, because you started it before them. They can become version 2.
+
+**Tested:** I made a small test film in a copy, compared two versions and went back. All website tests pass there. The full engine test is not finished: I stopped it because the memory of the PC was nearly full while Claude draws. I run it after the film.
+
+**Claude, 18:50, when the film was ready (no new question):**
+
+The new bride film is ready, and the card "Versions" is on the website now.
+
+**Watch it here:** open the bride video, tab **Overview**, press **Watch it**. It is 17 minutes 29 seconds long, all 217 lines have their voices, and the technical check passed. If something is wrong, stop there and write a note. If it is good, press "Yes, it is good".
+
+**You will see two versions, not one.** Claude drew the whole film, found 15 weak shots, and drew these again. So version 1 is the first try, and **version 2 is the newest**. Next time, one work of Claude makes only one version.
+
+**Three things in the film are simple.** Look at them and tell me if they are good enough:
+- the yellow purse is only a yellow pin
+- the car is only a picture card
+- the hospital garden is a corner of the wedding garden
+
+At 6:15 the screen is black for 10 seconds. This is on purpose, as in the script.
+
+**Tests:** all pass, except one website test and one engine test that are always skipped on this PC. One engine test failed first: it said Riya has the face of Kavya. The film is right: Riya sits under the closed veil there, and nobody sees her face. So I repaired the test, not the film.
+
+I did not watch the whole film myself. I only looked at two sheets of its pictures. Nothing is pushed to GitHub yet.
+
+## Question 459 (1 January 2027, 18:51)
+
+**User:**
+
+> update project context file and push the code
+
+**Claude:**
+
+Done. The project context file is updated, and the code is on GitHub.
+
+**In the push:** all work of today, for example the new walking, the own faces, the hospital, the bride's room, the script of the new bride film, and the card "Versions" on the website. No video, no voice, no password.
+
+**At home, one thing is important:** do **not** make the voices of the bride film again. The page "Voices" on the laptop will say that they are missing. They are finished, but only on this office PC. Making them again costs ElevenLabs credits a second time.
+
+**First steps at home:**
+1. Get the latest code with `git pull`.
+2. Close the website and open it again with `OPEN-WEBSITE.cmd`.
+3. Tell Claude there: "Read Part 1 of the project context file and do the list for the home laptop." The list is ready in the file.
+
+To watch the new film at home, take the video with you on a USB stick. It is 99 MB: `YouT/videos/raaz-ka-naksha/case-01-dulhan/renders/case-01-dulhan-wide-preview.mp4`.
+
+**Tested before the push:** I copied exactly the pushed files into an empty folder and ran all tests there. All pass, two are always skipped on this PC. The new drawing was never tried on Windows, so the tests at home come first.
+
+**One question:** 220 old voice files of the old bride story are still on GitHub, from before your rule "no voices". On this PC they are already gone. I did not delete them from GitHub.
+
+Should I delete these 220 old voice files from GitHub with the next push?

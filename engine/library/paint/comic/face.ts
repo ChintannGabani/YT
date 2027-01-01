@@ -4,6 +4,9 @@
 import { clamp, css, lerp, mixc, noise1, rnd, shade } from '../../../src/util.ts';
 import { curve, inner, oval, tube, type P2, type Shape } from '../kit.ts';
 import { toLight, type Mood, type Pen } from '../pen.ts';
+import { traitsOf, type Traits } from './faces.ts';
+import { comicOf } from './poses.ts';
+import { BEHIND, QUARTER, SIDE, quarterHead, sideHead } from './side.ts';
 import { cel, outline, pen, within } from './tools.ts';
 
 type XY = readonly [number, number];
@@ -17,8 +20,10 @@ export const TURN = 42;
 
 interface FaceOf {
   /** Inner and outer end of the brows, up +. */ brow: [number, number];
+  /** Only the far brow goes up: doubt, a plan. */ one?: number;
   eye: number;
   /** -1 sad to 1 happy. */ smile: number;
+  /** The cheeks push the lower lids up: a real smile, or narrow angry eyes. */ cheek?: number;
   gape?: number;
   tears?: boolean;
   frown?: boolean;
@@ -26,28 +31,35 @@ interface FaceOf {
 
 const MOODS: Record<Mood, FaceOf> = {
   calm: { brow: [0, 0], eye: 0.94, smile: 0.08 },
-  happy: { brow: [0.012, 0.02], eye: 0.82, smile: 0.95 },
-  laugh: { brow: [0.02, 0.022], eye: 0.4, smile: 1, gape: 0.5 },
-  sad: { brow: [0.046, -0.03], eye: 0.76, smile: -0.6 },
-  worried: { brow: [0.05, -0.022], eye: 1.02, smile: -0.5 },
-  angry: { brow: [-0.03, 0.022], eye: 0.84, smile: -0.5, frown: true },
-  shock: { brow: [0.054, 0.036], eye: 1.34, smile: -0.15, gape: 0.42 },
-  sly: { brow: [-0.012, 0.03], eye: 0.72, smile: 0.5 },
-  cry: { brow: [0.056, -0.032], eye: 0.52, smile: -0.85, tears: true },
+  happy: { brow: [0.022, 0.03], eye: 0.86, smile: 1, cheek: 0.7 },
+  laugh: { brow: [0.034, 0.036], eye: 0.1, smile: 1.15, gape: 0.6, cheek: 1 },
+  sad: { brow: [0.066, -0.046], eye: 0.66, smile: -0.9 },
+  worried: { brow: [0.07, -0.026], eye: 1.04, smile: -0.7 },
+  angry: { brow: [-0.05, 0.036], eye: 0.74, smile: -0.85, frown: true, cheek: 0.45 },
+  shock: { brow: [0.084, 0.066], eye: 1.42, smile: -0.1, gape: 0.62 },
+  sly: { brow: [-0.022, 0.018], one: 0.046, eye: 0.62, smile: 0.7, cheek: 0.3 },
+  cry: { brow: [0.08, -0.05], eye: 0.46, smile: -1.05, tears: true, cheek: 0.5 },
   sleep: { brow: [0, 0], eye: 0, smile: 0 },
-  scared: { brow: [0.066, -0.004], eye: 1.3, smile: -0.55, gape: 0.12 },
-  stare: { brow: [-0.008, 0.004], eye: 1.1, smile: -0.05 },
-  grin: { brow: [-0.012, 0.02], eye: 0.9, smile: 1, gape: 0.18 },
-  dream: { brow: [0.014, 0.004], eye: 0.5, smile: 0.4 },
+  scared: { brow: [0.092, 0.006], eye: 1.4, smile: -0.8, gape: 0.2 },
+  stare: { brow: [-0.018, 0.0], eye: 1.18, smile: -0.2 },
+  grin: { brow: [-0.018, 0.034], eye: 0.8, smile: 1.15, gape: 0.24, cheek: 0.6 },
+  dream: { brow: [0.03, 0.01], eye: 0.44, smile: 0.45 },
 };
 
 function moodNow(p: Pen): FaceOf {
+  const q = feeling(p),
+    up = p.face.brows ?? 0;
+  // a strong word lifts the brows and opens the eyes a little, whatever the mood is
+  return up ? { ...q, brow: [q.brow[0] + 0.034 * up, q.brow[1] + 0.04 * up], eye: q.eye * (1 + 0.1 * up) } : q;
+}
+
+function feeling(p: Pen): FaceOf {
   const { mood, was, come = 1 } = p.face,
     b = MOODS[mood];
   if (!was || come >= 1) return b;
   const a = MOODS[was],
     m = (x: number, y: number) => lerp(x, y, come);
-  return { ...b, brow: [m(a.brow[0], b.brow[0]), m(a.brow[1], b.brow[1])], eye: m(a.eye, b.eye), smile: m(a.smile, b.smile), gape: m(a.gape ?? 0, b.gape ?? 0) };
+  return { ...b, brow: [m(a.brow[0], b.brow[0]), m(a.brow[1], b.brow[1])], eye: m(a.eye, b.eye), smile: m(a.smile, b.smile), gape: m(a.gape ?? 0, b.gape ?? 0), one: m(a.one ?? 0, b.one ?? 0), cheek: m(a.cheek ?? 0, b.cheek ?? 0) };
 }
 
 // ------------------------------------------------------------------ where everything lies
@@ -59,12 +71,15 @@ export interface Geo {
   /** 0 = from the front, 1 = half from the side. */ w: number;
   dir: 1 | -1;
   back: boolean;
+  /** The head while somebody turns round: its true angle, 0 = to us, 180 = away (side.ts). */ round?: number;
   light: P2;
   woman: boolean;
+  /** What makes this face different from others. */ own: Traits;
 }
 
 export function geo(p: Pen, mid: P2, yaw: number): Geo {
   const { look: l, face } = p,
+    own = traitsOf(l),
     woman = l.sex === 'f',
     child = l.age === 'child',
     R = HEAD * p.k * p.size * (child ? 1.12 : woman ? 1.02 : 1),
@@ -82,15 +97,17 @@ export function geo(p: Pen, mid: P2, yaw: number): Geo {
     return [mid[0] + u * dir * R, mid[1] - v * R];
   };
   // a woman and a child have a smaller jaw
-  const jaw = (woman ? 0.92 : child ? 0.95 : 1.07) * (l.jaw ? lerp(1, l.jaw, 0.6) : 1) * (l.build === 'big' ? 1.07 : l.build === 'thin' ? 0.96 : 1);
+  const jaw = (woman ? 0.92 : child ? 0.95 : 1.07) * (l.jaw ? lerp(1, l.jaw, 0.6) : 1) * own.jaw * (l.build === 'big' ? 1.07 : l.build === 'thin' ? 0.96 : 1);
   // young people have big eyes and a short lower face
   const short = child ? 0.88 : l.age === 'young' ? (woman ? 0.92 : 0.96) : woman ? 0.97 : 1,
-    less = (y: number) => (y < -0.03 ? -0.03 + (y + 0.03) * short : y);
+    lower = short * own.long,
+    less = (y: number) => (y < -0.03 ? -0.03 + (y + 0.03) * (y < -0.56 ? 1 : lower) : y);
   const slim = (x: number, y: number) => {
-    const k = clamp((-0.1 - y) / 0.25);
-    if (y < -0.52 || !k) return x;
-    const m = 0.045 * w;
-    return m + (x - m) * lerp(1, jaw, k);
+    const k = clamp((-0.1 - y) / 0.25),
+      m = 0.045 * w,
+      X = m + (x - m) * own.wide;
+    if (y < -0.52 || !k) return X;
+    return m + (X - m) * lerp(1, jaw, k) * lerp(1, own.chin, clamp((-0.38 - y) / 0.08));
   };
   return {
     q: (a, b) => {
@@ -108,7 +125,26 @@ export function geo(p: Pen, mid: P2, yaw: number): Geo {
     back: false,
     light: toLight(p, mid),
     woman,
+    own,
   };
+}
+
+/** The line of the hair of this person: a parting at the side, or a higher forehead. */
+function hairLine(h: Geo): Two[] {
+  const o = h.own;
+  if (h.woman) {
+    // points 4 to 7 are the parting and the hair to both sides of it
+    const x = o.part > 0 ? 0.115 * o.part : 0.145 * o.part,
+      go: Record<number, [number, number]> = { 4: [0.2, o.part > 0 ? 0.3 : -0.1], 5: [1, -0.1], 6: [0.62, o.part > 0 ? -0.1 : 0.22], 7: [0.18, o.part > 0 ? -0.22 : 0.25] };
+    return COMBED.map(([a, b], i): Two => {
+      const q = go[i];
+      if (q) return [[a[0] + x * q[0], a[1] + 0.13 * Math.abs(o.part) * q[1] + 0.035 * o.high], [b[0] + x * q[0] * 0.8, b[1] + 0.13 * Math.abs(o.part) * q[1] + 0.035 * o.high]];
+      return i > 16 && i < 22 ? [[a[0], a[1] + 0.02 * o.high], [b[0], b[1] + 0.02 * o.high]] : [a, b];
+    });
+  }
+  // a high forehead goes back more at the temples than in the middle
+  const lift: Record<number, number> = { 4: 0.05, 5: 0.07, 6: 0.035, 7: 0.045, 8: 0.075, 9: 0.05 };
+  return SHORT.map(([a, b], i): Two => [[a[0], a[1] + (lift[i] ?? 0) * o.high], [b[0], b[1] + (lift[i] ?? 0) * o.high]]);
 }
 
 const line = (h: Geo, t: readonly Two[], feature = false): P2[] => t.map(([a, b]) => (feature ? h.f(a, b) : h.q(a, b)));
@@ -138,6 +174,12 @@ const CONTOUR: readonly Two[] = [
   [[-0.17, 0.475], [-0.2, 0.478]],
 ];
 
+/** Where the eyes lie. */
+const eyeAt = (h: Geo, far: boolean): Two => {
+  const [a, b] = far ? EYE.far : EYE.near,
+    o = h.own.apart * 0.011 * (far ? 1 : -1);
+  return [[a[0] + o, a[1]], [b[0] + o * 0.6, b[1]]];
+};
 const EYE = {
   near: [[-0.146, 0], [0.004, 0]] as Two,
   far: [[0.146, 0], [0.202, 0.002]] as Two,
@@ -243,33 +285,42 @@ export function behind(p: Pen, h: Geo) {
     hair = styleOf(p),
     R = h.R;
   if (l.wears?.includes('ghunghat') || l.wears?.includes('veil')) return;
-  const sway = 0.012 * Math.sin(p.t * 1.3) + 0.01 * noise1(p.t * 0.7, 5);
+  const c = comicOf(p.b),
+    // from the front a tail hangs always on the same side; who turns the head lets it go behind the neck to the other side
+    one = h.dir,
+    // who walks: the hair stays behind and swings with each step
+    sway = 0.012 * Math.sin(p.t * 1.3) + 0.01 * noise1(p.t * 0.7, 5) - c.walks * (c.run ? 0.13 : 0.03) * (1 + 0.6 * Math.sin(c.step * Math.PI * 4 - 1.4));
   if (hair === 'bun') {
     const [x, y] = h.q([-0.06, -0.06], [-0.44, -0.075]);
     cel(p, oval(x, y, R * 0.155, R * 0.15), col, { inside: () => pinStripes(p, x, y, R * 0.15) });
   }
   if (hair === 'ponytail') {
-    const pts = [h.q([-0.1, 0.3], [-0.4, 0.2]), h.q([-0.33, 0.05], [-0.55, 0.1]), h.q([-0.44 + sway, -0.32], [-0.61 + sway, -0.24]), h.q([-0.4 + sway * 2, -0.66], [-0.56 + sway * 2, -0.62]), h.q([-0.36 + sway * 3, -0.92], [-0.46 + sway * 3, -0.9])];
+    const pts = [h.q([-0.1 * one, 0.3], [-0.4, 0.2]), h.q([-0.33 * one, 0.05], [-0.55, 0.1]), h.q([-0.44 * one + sway, -0.32], [-0.61 + sway, -0.24]), h.q([-0.4 * one + sway * 2, -0.66], [-0.56 + sway * 2, -0.62]), h.q([-0.36 * one + sway * 3, -0.92], [-0.46 + sway * 3, -0.9])];
     cel(p, tube(pts, [0.06 * R, 0.1 * R, 0.115 * R, 0.085 * R, 0.012 * R], 6), col, { inside: () => flow(p, pts, R * 0.05) });
   }
-  if (hair === 'loose') {
-    const s = shape(h, [[[-0.36, 0.2], [-0.42, 0.25]], [[-0.43, -0.2], [-0.5, -0.15]], [[-0.45, -0.7], [-0.5 + sway, -0.75]], [[-0.36, -1.12], [-0.4 + sway, -1.15]], [[-0.1, -1.05], [-0.16, -1.08]], [[0.1, -1.05], [0.05, -0.9]], [[0.36, -1.12], [0.16, -0.7]], [[0.45, -0.7], [0.2, -0.4]], [[0.43, -0.2], [0.24, 0]], [[0.36, 0.2], [0.22, 0.25]]]);
+  const fall = fallOf(hair);
+  if (fall) {
+    const s = shape(h, [[[-0.36, 0.2], [-0.42, 0.25]], [[-0.43, -0.2], [-0.5, -0.15]], [[-0.45, -0.7 * fall], [-0.5 + sway, -0.75 * fall]], [[-0.36, -1.12 * fall], [-0.4 + sway, -1.15 * fall]], [[-0.1, -1.05 * fall], [-0.16, -1.08 * fall]], [[0.1, -1.05 * fall], [0.05, -0.9 * fall]], [[0.36, -1.12 * fall], [0.16, -0.7 * fall]], [[0.45, -0.7 * fall], [0.2, -0.4 * fall]], [[0.43, -0.2], [0.24, 0]], [[0.36, 0.2], [0.22, 0.25]]]);
     cel(p, s, col);
   }
   if (hair === 'braid' || hair === 'braids') {
-    const pts = [h.q([-0.2, -0.2], [-0.36, -0.12]), h.q([-0.36, -0.5], [-0.46, -0.45]), h.q([-0.4 + sway, -0.85], [-0.48 + sway, -0.85]), h.q([-0.38 + sway * 2, -1.25], [-0.44 + sway * 2, -1.25])];
+    const pts = [h.q([-0.2 * one, -0.2], [-0.36, -0.12]), h.q([-0.36 * one, -0.5], [-0.46, -0.45]), h.q([-0.4 * one + sway, -0.85], [-0.48 + sway, -0.85]), h.q([-0.38 * one + sway * 2, -1.25], [-0.44 + sway * 2, -1.25])];
     cel(p, tube(pts, [0.1 * R, 0.085 * R, 0.07 * R, 0.03 * R], 6), col, { inside: () => flow(p, pts, R * 0.04) });
   }
 }
 
-const styleOf = (p: Pen) => p.look.hair ?? (p.look.sex === 'f' ? 'bun' : 'short');
-const lighter = (col: string) => css(mixc(col, '#b9a08c', 0.3), 0.55);
+export const styleOf = (p: Pen) => (p.look.hair === 'long' ? 'loose' : (p.look.hair ?? (p.look.sex === 'f' ? 'bun' : 'short')));
+/** What hangs down behind: bun, tail, plait or open hair. Under a veil nobody sees it. */
+export const tailOf = (p: Pen) => (p.look.wears?.some(w => w === 'veil' || w === 'ghunghat') ? '' : styleOf(p));
+/** Open hair: how far it falls. A bob ends at the jaw, so everything below the ears gets shorter. 0 = the hair is not open. */
+export const fallOf = (hair: string) => (hair === 'loose' ? 1 : hair === 'bob' ? 0.45 : 0);
+export const lighter = (col: string) => css(mixc(col, '#b9a08c', 0.3), 0.55);
 
-function pinStripes(p: Pen, x: number, y: number, r: number) {
+export function pinStripes(p: Pen, x: number, y: number, r: number) {
   for (const k of [-0.5, 0.05, 0.55]) pen(p, [[x - r * 0.75, y + k * r * 0.7], [x, y + (k - 0.35) * r], [x + r * 0.75, y + k * r * 0.7]], 0.8, lighter(hairCol(p)));
 }
 
-function flow(p: Pen, pts: P2[], off: number) {
+export function flow(p: Pen, pts: P2[], off: number) {
   for (const k of [-0.8, 0, 0.8]) pen(p, pts.map(([x, y], i): P2 => [x + k * off * (i === pts.length - 1 ? 0.2 : 1), y]), 0.8, lighter(hairCol(p)));
 }
 
@@ -281,19 +332,22 @@ export const neckOf = (p: Pen) => (p.look.sex === 'f' ? 0.172 : p.look.age === '
 export function neck(p: Pen, h: Geo, base: P2, open: boolean, pit: P2 = base, hole?: Shape) {
   const R = h.R,
     n = neckOf(p) * R,
-    [jx, jy] = h.back ? h.q([0, -0.2], [0, -0.2]) : h.q([0, -0.3], [-0.098, -0.3]),
+    away = h.round !== undefined && h.round > SIDE ? clamp((180 - h.round) / 60) : 0, // from the side the neck stands under the back half of the head
+    plain = h.back || (h.round ?? 0) > SIDE,
+    [jx, jy] = away ? [h.mid[0] - h.dir * 0.11 * away * R, h.mid[1] + 0.24 * R] : h.back ? h.q([0, -0.2], [0, -0.2]) : h.q([0, -0.3], [-0.098, -0.3]),
     lean = base[0] - jx,
+    skin = open && !plain && !h.back, // the skin of an open neckline goes on from the neck
     wide = open ? 1.25 : 1.3, // it goes straight down; in an open dress the skin of the neckline lies over its end
     low = hole ? 0.62 : 0.3,
     D = h.dir;
   // the side next to us goes up behind the ear: no gap between ear, hair and neck
-  const ear = (x: number): P2[] => (h.back || x !== -D ? [] : [h.q([-0.29, 0.02], [-0.35, 0.02]), h.q([-0.27, -0.2], [-0.335, -0.2])]);
+  const ear = (x: number): P2[] => (plain || x !== -D ? [] : [h.q([-0.29, 0.02], [-0.35, 0.02]), h.q([-0.27, -0.2], [-0.335, -0.2])]);
   const s = curve([
     ...ear(-1),
     [jx - n, jy - R * 0.16],
     [jx - n * 0.97 + lean * 0.3, lerp(jy, base[1], 0.42)],
     [base[0] - n * 1.16, lerp(jy, base[1], 0.86)],
-    ...(open && !h.back ? [[lerp(base[0], pit[0], 0.6) - n * 0.92, base[1] + R * 0.1], [pit[0], base[1] + R * low], [lerp(base[0], pit[0], 0.6) + n * 0.92, base[1] + R * 0.1]] as P2[] : [[base[0] - n * wide, base[1] + R * 0.12], [base[0], base[1] + R * low], [base[0] + n * wide, base[1] + R * 0.12]] as P2[]),
+    ...(skin ? [[lerp(base[0], pit[0], 0.6) - n * 0.92, base[1] + R * 0.1], [pit[0], base[1] + R * low], [lerp(base[0], pit[0], 0.6) + n * 0.92, base[1] + R * 0.1]] as P2[] : [[base[0] - n * wide, base[1] + R * 0.12], [base[0], base[1] + R * low], [base[0] + n * wide, base[1] + R * 0.12]] as P2[]),
     [base[0] + n * 1.16, lerp(jy, base[1], 0.86)],
     [jx + n * 0.97 + lean * 0.3, lerp(jy, base[1], 0.42)],
     [jx + n, jy - R * 0.16],
@@ -301,7 +355,7 @@ export function neck(p: Pen, h: Geo, base: P2, open: boolean, pit: P2 = base, ho
   ]);
   p.g.save();
   if (hole) p.g.clip(hole.path);
-  if (open && !p.flat && !h.back) {
+  if (skin && !p.flat) {
     // the skin goes on in the neckline: no line and no shadow at the end of the neck
     p.g.save();
     p.g.beginPath();
@@ -312,7 +366,15 @@ export function neck(p: Pen, h: Geo, base: P2, open: boolean, pit: P2 = base, ho
     p.g.fillStyle = css(shade(skinCol(p), 0.95));
     p.g.fill(s.path);
   } else cel(p, s, shade(skinCol(p), 0.94), { dark: 0.3 });
-  if (p.flat || h.back) return p.g.restore();
+  if (!p.flat && plain && !h.back) {
+    // the head throws its shadow on the neck
+    const jaw = curve([[jx - n * 2, jy - R * 0.3], [jx + n * 2, jy - R * 0.3], [jx + n * 2, jy + R * 0.16], [jx, jy + R * 0.14], [jx - n * 2, jy + R * 0.05]]);
+    within(p, s, () => {
+      p.g.fillStyle = 'rgba(58,26,40,.36)';
+      p.g.fill(jaw.path);
+    });
+  }
+  if (p.flat || plain) return p.g.restore();
   const man = !h.woman && p.look.age !== 'child',
     ink = (a: number) => `rgba(52,20,24,${a})`,
     // the muscle begins behind the ear and ends at the pit; the one of the other side is short, we look along it
@@ -350,6 +412,7 @@ export function head(p: Pen, h: Geo): HeadOut {
     col = hairCol(p),
     m = moodNow(p),
     out: HeadOut = { mouth: h.f([0, -0.3], [0.14, -0.3]), sweat: l.wears?.includes('cap') || l.wears?.includes('safa') ? [h.f([-0.27, 0.04], [-0.128, 0.045]), h.f([0.285, 0.045], [0.262, 0.06]), h.f([-0.2, -0.27], [-0.08, -0.28])] : [h.f([-0.2, 0.2], [-0.05, 0.22]), h.f([0.2, 0.22], [0.2, 0.2]), h.f([-0.27, -0.02], [-0.12, -0.06])] }; // under a cap the forehead is not seen
+  if (h.round !== undefined && h.round > SIDE && h.round < BEHIND) return h.round < QUARTER ? sideHead(p, h, h.round) : quarterHead(p, h, h.round);
   if (h.back) {
     backOfHead(p, h, hair, col);
     return out;
@@ -363,7 +426,7 @@ export function head(p: Pen, h: Geo): HeadOut {
       if (p.flat) return;
       planes(p, h, skin);
       // shadow of the hair on the forehead
-      const top = hair === 'bald' ? null : line(h, h.woman ? COMBED : SHORT);
+      const top = hair === 'bald' ? null : line(h, hairLine(h));
       if (top) {
         g.fillStyle = 'rgba(70,28,30,.26)';
         g.fill(curve(top.map(([x, y]): P2 => [x - h.light[0] * R * 0.012, y + R * 0.028])).path);
@@ -372,7 +435,7 @@ export function head(p: Pen, h: Geo): HeadOut {
   });
   if (p.flat) {
     ear(p, h, -1, skin);
-    if (hair !== 'none') cel(p, shape(h, h.woman ? COMBED : hair === 'bald' ? RING_NEAR : SHORT), col);
+    if (hair !== 'none') cel(p, shape(h, !h.woman && hair === 'bald' ? RING_NEAR : hairLine(h)), col);
     if (l.wears?.includes('cap')) cap(p, h);
     if (l.wears?.includes('safa')) safa(p, h);
     if (l.wears?.includes('ghunghat')) ghunghat(p, h);
@@ -399,7 +462,7 @@ function mainHair(p: Pen, h: Geo, hair: string, col: string) {
   const R = h.R,
     light = lighter(col);
   if (!h.woman) {
-    const pts = line(h, SHORT);
+    const pts = line(h, hairLine(h));
     if (hair === 'messy' || hair === 'boy') for (let i = 22; i < 27; i++) pts[i] = [pts[i][0], pts[i][1] - R * 0.035 * (i % 2 ? 1 : -0.3)];
     cel(p, curve(pts, true, 0.9), col, {
       dark: 0.3,
@@ -413,16 +476,20 @@ function mainHair(p: Pen, h: Geo, hair: string, col: string) {
     });
     return;
   }
-  cel(p, shape(h, COMBED, false, 0.95), col, {
+  const edge = hairLine(h),
+    px = edge[5][0][0] - 0.03, // how far the parting is from its usual place
+    py = edge[5][0][1] - 0.385;
+  cel(p, shape(h, edge, false, 0.95), col, {
     dark: 0.3,
     inside: () => {
       // the parting, and the way of the comb to both sides
-      pen(p, [h.q([0.03, 0.385], [0.115, 0.385]), h.q([0.02, 0.47], [0.07, 0.48]), h.q([0.0, 0.56], [0, 0.56])], 1.2, css(mixc(skinCol(p), col, 0.35)));
+      pen(p, [h.q([0.03 + px, 0.385 + py], [0.115 + px * 0.8, 0.385 + py]), h.q([0.02 + px * 0.9, 0.47], [0.07 + px * 0.7, 0.48]), h.q([px * 0.7, 0.56], [px * 0.5, 0.56])], 1.2, css(mixc(skinCol(p), col, 0.35)));
       for (let i = 0; i < 5; i++) {
         const u = i / 4;
-        pen(p, [h.q([0 - 0.02 * i, 0.4 + 0.02 * i], [0.08 - 0.02 * i, 0.4 + 0.025 * i]), h.q([-0.2, 0.32 + 0.05 * u], [-0.13 - 0.05 * u, 0.28 + 0.12 * u]), h.q([-0.335, 0.05 + 0.12 * u], [-0.33, -0.05 + 0.2 * u])], 0.85, light);
+        pen(p, [h.q([px - 0.02 * i, 0.4 + py + 0.02 * i], [0.08 + px * 0.8 - 0.02 * i, 0.4 + py + 0.025 * i]), h.q([-0.2, 0.32 + 0.05 * u], [-0.13 - 0.05 * u, 0.28 + 0.12 * u]), h.q([-0.335, 0.05 + 0.12 * u], [-0.33, -0.05 + 0.2 * u])], 0.85, light);
       }
-      for (const u of [0, 1]) pen(p, [h.q([0.06, 0.41 + 0.04 * u], [0.14, 0.4 + 0.03 * u]), h.q([0.22, 0.32 + 0.06 * u], [0.23, 0.31 + 0.05 * u]), h.q([0.33, 0.08 + 0.1 * u], [0.28, 0.17 + 0.05 * u])], 0.8, light);
+      if (h.own.lines > 0.2) for (const k of [0, 1]) for (const s of [-1, 1]) if (s < 0 || h.w < 0.6) pen(p, [h.q([0.14 * s, 0.315 + 0.03 * k], [s < 0 ? -0.0 : 0.22, 0.31 + 0.03 * k]), h.q([0.26 * s, 0.2 + 0.05 * k], [s < 0 ? -0.13 : 0.265, 0.2 + 0.05 * k]), h.q([0.335 * s, 0.02 + 0.08 * k], [s < 0 ? -0.3 + 0.02 * k : 0.285, 0.02 + 0.08 * k])], 1.5, `rgba(206,198,188,${0.55 * h.own.lines})`);
+      for (const u of [0, 1]) pen(p, [h.q([0.06 + px, 0.41 + py + 0.04 * u], [0.14 + px * 0.8, 0.4 + py + 0.03 * u]), h.q([0.22, 0.32 + 0.06 * u], [0.23, 0.31 + 0.05 * u]), h.q([0.33, 0.08 + 0.1 * u], [0.28, 0.17 + 0.05 * u])], 0.8, light);
     },
   });
   if (hair === 'ponytail') {
@@ -432,8 +499,9 @@ function mainHair(p: Pen, h: Geo, hair: string, col: string) {
     const b = [h.q([0.18, 0.29], [0.2, 0.28]), h.q([0.29, 0.1], [0.268, 0.14]), h.q([0.32, -0.12], [0.288, 0.0]), h.q([0.3, -0.26], [0.278, -0.12])];
     cel(p, tube(b, [0.02 * R, 0.022 * R, 0.014 * R, 0.003 * R], 4), col, { dark: 0, line: 0.5 });
   }
-  if (hair === 'loose')
-    cel(p, shape(h, [[[-0.24, 0.2], [-0.1, 0.18]], [[-0.31, -0.02], [-0.17, 0]], [[-0.31, -0.4], [-0.2, -0.4]], [[-0.3, -0.85], [-0.2, -0.85]], [[-0.4, -0.95], [-0.36, -0.98]], [[-0.46, -0.5], [-0.46, -0.5]], [[-0.42, 0], [-0.44, 0]], [[-0.35, 0.25], [-0.36, 0.25]]]), col, { inside: () => flow(p, [h.q([-0.32, 0.2], [-0.25, 0.2]), h.q([-0.37, -0.3], [-0.31, -0.3]), h.q([-0.36, -0.9], [-0.28, -0.9])], R * 0.05) });
+  const d = fallOf(hair);
+  if (d)
+    cel(p, shape(h, [[[-0.24, 0.2], [-0.1, 0.18]], [[-0.31, -0.02], [-0.17, 0]], [[-0.31, -0.4 * d], [-0.2, -0.4 * d]], [[-0.3, -0.85 * d], [-0.2, -0.85 * d]], [[-0.4, -0.95 * d], [-0.36, -0.98 * d]], [[-0.46, -0.5 * d], [-0.46, -0.5 * d]], [[-0.42, 0], [-0.44, 0]], [[-0.35, 0.25], [-0.36, 0.25]]]), col, { inside: () => flow(p, [h.q([-0.32, 0.2], [-0.25, 0.2]), h.q([-0.37, -0.3 * d], [-0.31, -0.3 * d]), h.q([-0.36, -0.9 * d], [-0.28, -0.9 * d])], R * 0.05) });
 }
 
 function sideHair(p: Pen, h: Geo, col: string) {
@@ -473,7 +541,7 @@ function planes(p: Pen, h: Geo, skin: string) {
     dark = css(mixc(shade(skin, 0.6), '#6a2a34', 0.35), 0.3),
     lit = h.light[0] * h.dir > 0 ? 1 : -1; // 1: the lamp shines from where the person looks
   g.fillStyle = dark;
-  for (const e of [EYE.near, EYE.far]) {
+  for (const e of [eyeAt(h, false), eyeAt(h, true)]) {
     const [x, y] = h.f([e[0][0], e[0][1] + 0.028], [e[1][0], e[1][1] + 0.03]);
     g.fill(oval(x, y, R * 0.088, R * 0.05).path);
   }
@@ -498,25 +566,36 @@ function features(p: Pen, h: Geo, m: FaceOf, skin: string) {
   const l = p.look,
     old = l.age === 'old',
     R = h.R,
-    soft = 'rgba(74,28,26,.72)';
+    soft = 'rgba(74,28,26,.72)',
+    // a small face has to show more, else every mood looks the same on the map
+    more = 1 + 0.45 * smallness(h);
   for (const far of [false, true]) eye(p, h, m, far);
   // ---- brows
   const brow = old ? '#e4dfd3' : css(mixc(hairCol(p), '#120c0c', 0.35)),
-    thick = (h.woman ? 0.0125 : old ? 0.024 : 0.02) * R,
-    [a, b] = m.brow,
-    mid = (a + b) / 2;
-  const near = line(h, [[[-0.058, 0.086 + a], [0.082, 0.09 + a]], [[-0.115, 0.108 + mid], [0.03, 0.112 + mid]], [[-0.175, 0.11 + mid], [-0.03, 0.115 + mid]], [[-0.24, 0.078 + b], [-0.092, 0.082 + b]]], true),
-    far = line(h, [[[0.058, 0.086 + a], [0.17, 0.09 + a]], [[0.115, 0.108 + mid], [0.206, 0.11 + mid]], [[0.175, 0.11 + mid], [0.24, 0.108 + mid]], [[0.24, 0.078 + b], [0.268, 0.084 + b]]], true);
+    o = h.own,
+    thick = (h.woman ? 0.0125 : old ? 0.024 : 0.02) * R * o.brow,
+    [a, b] = [m.brow[0] * more - 0.005 * o.arch, m.brow[1] * more + 0.007 * o.tilt - 0.006 * o.arch],
+    // the brow is one soft line from its inner to its outer end, without a corner
+    [m1, m2] = [lerp(a, b, 0.34) + 0.006 * o.arch, lerp(a, b, 0.7) + 0.018 * o.arch];
+  const near = line(h, [[[-0.058, 0.086 + a], [0.082, 0.09 + a]], [[-0.115, 0.108 + m1], [0.03, 0.112 + m1]], [[-0.175, 0.11 + m2], [-0.03, 0.115 + m2]], [[-0.24, 0.078 + b], [-0.092, 0.082 + b]]], true),
+    up = (m.one ?? 0) * more,
+    far = line(h, [[[0.058, 0.086 + a + up * 0.5], [0.17, 0.09 + a + up * 0.5]], [[0.115, 0.108 + m1 + up], [0.206, 0.11 + m1 + up]], [[0.175, 0.11 + m2 + up * 1.1], [0.24, 0.108 + m2 + up * 1.1]], [[0.24, 0.078 + b + up * 0.8], [0.268, 0.084 + b + up * 0.8]]], true);
   for (const q of [near, far]) cel(p, tube(q, [thick * 0.85, thick, thick * 0.85, thick * 0.25], 5), brow, { line: old ? 0.6 : 0.25, dark: old ? 0.25 : 0 });
   if (m.frown) for (const x of [-0.016, 0.018]) pen(p, line(h, [[[x, 0.13], [x + 0.126, 0.135]], [[x * 0.6, 0.1], [x * 0.7 + 0.126, 0.105]], [[x * 1.1, 0.07], [x + 0.126, 0.075]]], true), 0.9, soft);
   nose(p, h);
   mouth(p, h, m, skin);
   if (old) wrinkles(p, h);
+  else if (o.lines > 0.2) grown(p, h, o.lines);
   else if (l.age === 'adult' || l.age === undefined) for (const s of [-1, 1]) if (s < 0 || h.w < 0.6) pen(p, line(h, [[[0.075 * s, -0.19], [0.082, -0.19]], [[0.12 * s, -0.24], [0.028, -0.245]], [[0.13 * s, -0.3], [0.012, -0.3]]], true), 0.6, 'rgba(74,28,26,.4)');
   if (m.gape || m.smile < -0.5) pen(p, line(h, [[[-0.06, 0.2], [0.06, 0.205]], [[0, 0.208], [0.13, 0.212]], [[0.06, 0.2], [0.19, 0.203]]], true), 0.6, 'rgba(74,28,26,.45)');
   if (l.beard === 'beard' || l.beard === 'white-beard') beard(p, h);
   if (l.beard && l.beard !== 'none' && l.beard !== 'stubble') moustache(p, h, m);
   if (l.beard === 'stubble') stubble(p, h);
+  if (o.mole) {
+    const [x, y] = h.f([0.13, -0.235], [0.222, -0.235]);
+    p.g.fillStyle = 'rgba(48,18,16,.85)';
+    p.g.fill(oval(x, y, R * 0.0085, R * 0.0085).path);
+  }
   if (l.wears?.includes('bindi')) {
     const [x, y] = h.f([0, 0.125], [0.128, 0.128]);
     p.g.fillStyle = '#c21f2c';
@@ -528,30 +607,44 @@ function features(p: Pen, h: Geo, m: FaceOf, skin: string) {
   }
 }
 
+/** 0 = a face as in a near scene, 1 = a very small face on the map. */
+const smallness = (h: Geo) => clamp((95 - h.R) / 60);
+/** Lines in a small face get thinner with it. Otherwise the lashes close the eyes like sunglasses. */
+const finer = (p: Pen, h: Geo) => clamp(h.R / (p.line * 85), 0.28, 1);
+
 function eye(p: Pen, h: Geo, m: FaceOf, far: boolean) {
   const g = p.g,
     R = h.R,
+    fine = finer(p, h),
+    big = 1 + 0.2 * smallness(h),
+    cheek = m.cheek ?? 0,
     old = p.look.age === 'old',
-    e = far ? EYE.far : EYE.near,
-    c = h.f(e[0], e[1]),
+    o = h.own,
+    // narrow or tired eyes would be shut in a small face on the map, so there everybody has open ones
+    tiny = clamp(smallness(h) * 2),
+    wide = lerp(o.eye, Math.max(1, o.eye), tiny),
+    lid = lerp(o.lid * (1 - 0.06 * o.lines), Math.max(1, o.lid), tiny),
+    c = h.f(...eyeAt(h, far)),
     young = p.look.age === 'young' ? (h.woman ? 1.12 : 1.04) : p.look.age === 'child' ? 1.2 : 1,
-    a = (h.woman ? 0.073 : 0.067) * lerp(1, far ? 0.72 : 1, h.w) * lerp(1, young, 0.7) * R,
-    open = m.eye * p.face.lids * (old ? 0.9 : 1),
-    up = (h.woman ? 0.041 : 0.034) * young * R * open,
-    low = 0.018 * R * Math.min(1, open),
+    a = (h.woman ? 0.073 : 0.067) * lerp(1, far ? 0.72 : 1, h.w) * lerp(1, young, 0.7) * R * big * wide,
+    open = m.eye * p.face.lids * (old ? 0.9 : 1) * lid,
+    up = (h.woman ? 0.041 : 0.034) * young * wide * R * open * big * (1 + 0.25 * smallness(h)),
+    low = 0.018 * R * Math.min(1, open) * (1 - 0.85 * cheek),
     out = (far ? 1 : -1) * h.dir; // to which side of the paper the outer corner lies
-  const P = (u: number, v: number): P2 => [c[0] + out * u * a, c[1] - v];
+  const P = (u: number, v: number): P2 => [c[0] + out * u * a, c[1] - v - o.tilt * u * 0.0125 * R];
   const top: P2[] = [P(-1.02, -0.006 * R), P(-0.62, up * 0.72), P(-0.1, up), P(0.5, up * 0.86), P(1.02, 0.006 * R)],
     bottom: P2[] = [P(0.62, -low * 0.8), P(0.05, -low * 1.1), P(-0.6, -low * 0.75)];
   if (open < 0.16) {
-    pen(p, [P(-1, 0), P(-0.3, -0.018 * R), P(0.4, -0.018 * R), P(1.05, 0.002 * R)], h.woman ? 2.4 : 1.9);
+    // closed: a soft line down for sleep, an arch for who laughs
+    const arch = lerp(-0.018, 0.022, cheek) * R;
+    pen(p, [P(-1, -cheek * 0.008 * R), P(-0.35, arch), P(0.4, arch), P(1.05, 0.002 * R - cheek * 0.006 * R)], (h.woman ? 2.4 : 1.9) * fine);
   } else {
     const white = curve([...top, ...bottom]);
     g.fillStyle = '#f6efe4';
     g.fill(white.path);
     g.save();
     g.clip(white.path);
-    const r = (h.woman ? 0.0365 : 0.0325) * young * R * (m.eye > 1.15 ? 0.92 : 1),
+    const r = (h.woman ? 0.0365 : 0.0325) * young * lerp(1, wide, 0.8) * R * (m.eye > 1.15 ? 0.92 : 1),
       x = c[0] + clamp(p.face.eye[0], -0.8, 0.8) * a * 0.5,
       y = c[1] - (up - low) * 0.42 - clamp(p.face.eye[1], -0.7, 0.7) * R * 0.02;
     g.fillStyle = '#3b2015';
@@ -567,15 +660,17 @@ function eye(p: Pen, h: Geo, m: FaceOf, far: boolean) {
     g.lineWidth = R * 0.022;
     g.stroke(curve(top, false).path);
     g.restore();
-    pen(p, top, h.woman ? 3 : 2.3);
-    pen(p, [P(0.95, -low * 0.1), ...bottom], 0.8, 'rgba(74,28,26,.75)');
+    pen(p, top, (h.woman ? 3 : 2.3) * fine);
+    pen(p, [P(0.95, -low * 0.1), ...bottom], 0.8 * fine, 'rgba(74,28,26,.75)');
     if (h.woman) {
-      pen(p, [P(0.75, up * 0.6), P(1.05, up * 0.62 + R * 0.006), P(1.24, up * 0.75 + R * 0.014)], 2);
-      pen(p, [P(0.5, -low * 0.9), P(0.85, -low * 0.4), P(1.05, 0)], 1.2);
+      pen(p, [P(0.75, up * 0.6), P(1.05, up * 0.62 + R * 0.006), P(1.24, up * 0.75 + R * 0.014)], 2 * fine);
+      pen(p, [P(0.5, -low * 0.9), P(0.85, -low * 0.4), P(1.05, 0)], 1.2 * fine);
     }
   }
   // the fold over the lid, and tired skin under the eye
-  pen(p, [P(-0.8, up + R * 0.014), P(-0.05, up + R * 0.026), P(0.95, up * 0.8 + R * 0.013)], 0.75, 'rgba(74,28,26,.62)');
+  pen(p, [P(-0.8, up + R * 0.014), P(-0.05, up + R * 0.026), P(0.95, up * 0.8 + R * 0.013)], 0.75 * fine, 'rgba(74,28,26,.62)');
+  if (cheek > 0.3 && fine > 0.5) pen(p, [P(-0.7, -low - R * 0.016), P(0.1, -low - R * 0.03), P(0.9, -low - R * 0.012)], 0.7, `rgba(74,28,26,${0.55 * cheek})`);
+  if (!old && o.lines > 0.2 && fine > 0.5) pen(p, [P(-0.7, -low - R * 0.026), P(0, -low - R * 0.038), P(0.75, -low - R * 0.026)], 0.7, `rgba(74,28,26,${0.5 * o.lines})`);
   if (old) pen(p, [P(-0.75, -low - R * 0.022), P(0, -low - R * 0.036), P(0.8, -low - R * 0.02)], 0.8, 'rgba(74,28,26,.6)');
   if (m.tears) {
     const u = (p.t * 0.45 + (far ? 0.5 : 0)) % 1,
@@ -587,7 +682,7 @@ function eye(p: Pen, h: Geo, m: FaceOf, far: boolean) {
 
 function nose(p: Pen, h: Geo) {
   const l = p.look,
-    n = (l.nose ?? 1) * (h.woman ? (l.age === 'young' ? 0.74 : 0.84) : l.age === 'child' ? 0.72 : 1),
+    n = (l.nose ?? 1) * h.own.nose * (h.woman ? (l.age === 'young' ? 0.74 : 0.84) : l.age === 'child' ? 0.72 : 1),
     w = h.w,
     R = h.R,
     c = `rgba(52,20,20,${(h.woman ? 0.26 : 0.42) + (h.woman ? 0.62 : 0.5) * w})`,
@@ -612,21 +707,22 @@ function mouth(p: Pen, h: Geo, m: FaceOf, skin: string) {
     open = clamp(Math.max(p.face.open, m.gape ?? 0)),
     s = m.smile,
     round = p.face.round * open,
-    w = (h.woman ? (l.age === 'young' ? 0.073 : 0.08) : 0.09) * (1 + 0.12 * Math.max(0, s) - 0.28 * round),
-    c = 0.018 * s,
+    w = (h.woman ? (l.age === 'young' ? 0.073 : 0.08) : 0.09) * (1 + 0.2 * Math.max(0, s) - 0.28 * round) * (1 + 0.15 * smallness(h)) * h.own.mouth,
+    fine = finer(p, h),
+    c = 0.03 * s * (1 + 0.5 * smallness(h)),
     d = open < 0.07 ? 0 : 0.012 + 0.062 * open,
     y = -0.302;
   const cx = 0.128,
     L = (v: number, dy = 0): Two => [[v * w, y + dy], [cx + (v < 0 ? v * w * 0.98 : v * w * 0.82), y + dy + 0.002]];
-  const red = h.woman ? '#a33d3f' : css(mixc(skin, '#7d2f2b', 0.42)),
-    lip = (h.woman ? 0.026 : 0.02) * (1 - 0.3 * round);
+  const red = h.woman ? lipOf(p) : css(mixc(skin, '#7d2f2b', 0.42)),
+    lip = (h.woman ? 0.026 : 0.02) * (1 - 0.3 * round) * h.own.lips;
   // the lips: a soft colour for men, a strong one for women
   const lips = shape(h, [L(-1, c), L(-0.5, lip * 0.75 + c * 0.4), L(-0.14, lip), L(0, lip * 0.78), L(0.14, lip), L(0.5, lip * 0.75 + c * 0.4), L(1, c), L(0.55, -lip * 1.0 - d), L(0, -lip * 1.45 - d), L(-0.55, -lip * 1.0 - d)], true);
   g.globalAlpha = h.woman ? 1 : 0.6;
   g.fillStyle = red;
   g.fill(lips.path);
   g.globalAlpha = 1;
-  if (!d) pen(p, line(h, [L(-1.06, c), L(-0.5, c * 0.25 - 0.002), L(0, -0.004 - c * 0.3), L(0.5, c * 0.25 - 0.002), L(1.06, c)], true), 1.5, '#3a1216');
+  if (!d) pen(p, line(h, [L(-1.06, c), L(-0.5, c * 0.25 - 0.002), L(0, -0.004 - c * 0.3), L(0.5, c * 0.25 - 0.002), L(1.06, c)], true), 1.5 * Math.max(0.55, fine), '#3a1216');
   else {
     const hole = shape(h, [L(-0.96, c), L(-0.45, c * 0.3 + 0.004), L(0, 0.002), L(0.45, c * 0.3 + 0.004), L(0.96, c), L(0.6, -d * 0.8), L(0, -d * 1.08), L(-0.6, -d * 0.8)], true);
     g.fillStyle = '#37100f';
@@ -710,6 +806,18 @@ function stubble(p: Pen, h: Geo) {
   }
 }
 
+/** About fifty years: the line from nose to mouth, the corners of the eyes, one line on the forehead. Not yet an old face. */
+function grown(p: Pen, h: Geo, much: number) {
+  const c = (a: number) => `rgba(74,28,26,${a * much})`;
+  for (const s of [-1, 1])
+    if (s < 0 || h.w < 0.75) pen(p, line(h, [[[0.074 * s, -0.188], [s < 0 ? 0.084 : 0.22, -0.188]], [[0.122 * s, -0.245], [s < 0 ? 0.026 : 0.238, -0.25]], [[0.134 * s, -0.33], [s < 0 ? 0.008 : 0.234, -0.33]]], true), s < 0 ? 0.95 : 0.9 * (1 - 0.6 * h.w), c(0.62));
+  for (const [a, b] of [[0.016, 0.03], [-0.008, -0.022]]) pen(p, line(h, [[[-0.234, a], [-0.078, a]], [[-0.262, b], [-0.106, b]]], true), 0.6, c(0.55));
+  pen(p, line(h, [[[-0.11, 0.215], [0.02, 0.22]], [[0, 0.226], [0.12, 0.229]], [[0.11, 0.215], [0.2, 0.218]]], true), 0.6, c(0.34));
+}
+
+/** The red of the lips goes with the face: strong for the young, quieter for a mother. */
+export const lipOf = (p: Pen) => css(mixc(['#a33d3f', '#b0484a', '#9a3f4c'][Math.round(traitsOf(p.look).lips * 10) % 3], shade(skinCol(p), 0.72), 0.4 * traitsOf(p.look).lines));
+
 function wrinkles(p: Pen, h: Geo) {
   const c = 'rgba(74,28,26,.62)';
   for (const y of [0.19, 0.25]) pen(p, line(h, [[[-0.16, y], [-0.02, y + 0.005]], [[0, y + 0.02], [0.11, y + 0.022]], [[0.16, y], [0.215, y + 0.005]]], true), 0.75, c);
@@ -723,8 +831,8 @@ function wrinkles(p: Pen, h: Geo) {
 function glasses(p: Pen, h: Geo) {
   const g = p.g,
     R = h.R,
-    n = h.f(EYE.near[0], EYE.near[1]),
-    f = h.f(EYE.far[0], EYE.far[1]),
+    n = h.f(...eyeAt(h, false)),
+    f = h.f(...eyeAt(h, true)),
     rx = 0.108 * R,
     ry = 0.088 * R,
     fx = rx * lerp(1, 0.7, h.w),
@@ -894,18 +1002,56 @@ function backOfHead(p: Pen, h: Geo, hair: string, col: string) {
     cel(p, curve([q(-0.38, 0.24), q(-0.46, 0.42), q(-0.38, 0.55), q(0, 0.62), q(0.38, 0.55), q(0.46, 0.42), q(0.38, 0.24), q(0, 0.2)]), cloth);
     cel(p, curve([q(-0.375, 0.28), q(0, 0.24), q(0.375, 0.28), q(0.37, 0.16), q(0, 0.11), q(-0.37, 0.16)]), '#161b2a');
   }
-  if (hair === 'bun') cel(p, oval(...q(0, -0.1), R * 0.17, R * 0.155), col, { inside: () => pinStripes(p, ...q(0, -0.1), R * 0.16) });
-  if (hair === 'ponytail') {
+  const tail = tailOf(p);
+  if (tail === 'bun') cel(p, oval(...q(0, -0.1), R * 0.17, R * 0.155), col, { inside: () => pinStripes(p, ...q(0, -0.1), R * 0.16) });
+  if (tail === 'ponytail') {
     const sway = 0.02 * Math.sin(p.t * 1.3),
       pts = [q(0, 0.16), q(0.02, 0.0), q(0.03 + sway, -0.35), q(0.02 + sway * 2, -0.72), q(0.0 + sway * 3, -1.02)];
     cel(p, tube(pts, [0.075 * R, 0.115 * R, 0.13 * R, 0.1 * R, 0.015 * R], 6), col, { inside: () => flow(p, pts, R * 0.06) });
     cel(p, oval(...q(0, 0.13), R * 0.075, R * 0.04), '#b5432f', { line: 0.8 });
   }
-  if (hair === 'braid' || hair === 'braids') {
+  if (tail === 'braid' || tail === 'braids') {
     const pts = [q(0, -0.1), q(0, -0.5), q(0.01, -0.95), q(0.01, -1.35)];
     cel(p, tube(pts, [0.11 * R, 0.095 * R, 0.08 * R, 0.03 * R], 6), col, { inside: () => flow(p, pts, R * 0.05) });
   }
-  if (hair === 'loose') cel(p, curve([q(0, 0.56), q(0.33, 0.4), q(0.4, 0.05), q(0.42, -0.6), q(0.3, -1.05), q(0, -1.12), q(-0.3, -1.05), q(-0.42, -0.6), q(-0.4, 0.05), q(-0.33, 0.4)]), col);
+  const d = fallOf(tail);
+  if (d)
+    cel(p, curve([q(0, 0.56), q(0.33, 0.4), q(0.4, 0.05), q(0.42, -0.6 * d), q(0.3, -1.05 * d), q(0, -1.12 * d), q(-0.3, -1.05 * d), q(-0.42, -0.6 * d), q(-0.4, 0.05), q(-0.33, 0.4)]), col, {
+      inside: () => {
+        for (let i = -3; i <= 3; i++) pen(p, [q(0.02 * i, 0.5), q(0.1 * i, 0.2), q(0.115 * i, -0.45 * d), q(0.1 * i, -1.02 * d)], 0.9, lighter(col));
+      },
+    });
+  if (l.wears?.includes('veil') || l.wears?.includes('ghunghat')) veilBehind(p, q);
+}
+
+/** A veil seen from behind: it covers the hair and falls over shoulders and back. The one of a bride is longer and wider, with a broad border. */
+function veilBehind(p: Pen, q: (x: number, y: number) => P2) {
+  const l = p.look,
+    R = p.k * p.size * HEAD,
+    bride = !!l.wears?.includes('ghunghat'),
+    red = l.colors?.[0] ?? (bride ? '#b3202c' : '#a8413c'),
+    gold = l.colors?.[1] ?? '#e2b04a',
+    w = bride ? 0.66 : 0.5,
+    low = bride ? -1.5 : -0.98,
+    sway = 0.012 * noise1(p.t * 0.8, 11),
+    hem = [q(w, low + 0.16), q(w * 0.55, low + 0.03 + sway), q(0, low + sway), q(-w * 0.55, low + 0.03 + sway), q(-w, low + 0.16)],
+    s = curve([q(0, 0.625), q(0.23, 0.575), q(0.385, 0.42), q(0.43, 0.15), q(0.42, -0.22), q(lerp(0.44, w, 0.55), -0.6), ...hem, q(-lerp(0.44, w, 0.55), -0.6), q(-0.42, -0.22), q(-0.43, 0.15), q(-0.385, 0.42), q(-0.23, 0.575)]);
+  cel(p, s, red, {
+    dark: 0.38,
+    inside: g => {
+      for (let i = -4; i <= 4; i++) {
+        const u = i / 4;
+        pen(p, [q(0.05 * i, 0.54), q(0.33 * u, 0.1), q(0.36 * u, -0.45), q(w * 0.88 * u + sway, low + 0.1)], 1, i % 2 ? 'rgba(60,4,18,.5)' : 'rgba(255,170,140,.24)');
+      }
+      if (bride) {
+        g.fillStyle = css(gold, 0.85);
+        for (let j = 0; j < 9; j++) for (let i = -4; i <= 4; i++) g.fill(oval(...q((i + (j % 2) * 0.5) * 0.125, 0.42 - j * 0.19), R * 0.011, R * 0.011).path);
+      }
+      const broad = R * (bride ? 0.17 : 0.1);
+      pen(p, hem, broad / p.line, css(shade(gold, 0.92)));
+      if (bride) pen(p, hem.map(([x, y]): P2 => [x, y - R * 0.05]), (R * 0.025) / p.line, '#7d1420');
+    },
+  });
 }
 
 /** The end of the sari on the hair. */

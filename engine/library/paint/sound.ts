@@ -100,6 +100,8 @@ export function paintStaging(film: Film, tl: Timeline): Staging {
         }
       for (const f of scenes.landings(p))
         for (const [name, gain, later] of FALLS[f.name] ?? [['cloth', -9, 0]]) put(name, f.t + later, gain, f.x);
+      // ---- a hand that touches, takes or gives something
+      for (const tr of p.tracks) for (const r of tr.reaches) if (r.sound && seen(tr.id, r.on)) put(r.sound[0], r.on, r.sound[1], scenes.stands(tr, r.on)[0]);
       // ---- the work of the potter: strokes of the brush, the bowl with paint, the wheel
       for (const tr of p.tracks) {
         const beat = 0.05,

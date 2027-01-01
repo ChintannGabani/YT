@@ -149,7 +149,7 @@ me in simple English what works and what does not.
 |---|---|
 | `engine/node_modules`, `website/node_modules`, `website/dist` | made in part 3 |
 | `engine/voice/.venv`, the model for the word times, `engine/voice/models` (Libra and Maya 2) | made in part 3 |
-| `videos/*/*/voice/takes` (every try of a voice) | stays on the PC that made it. The chosen sounds in `voice/recorded` and your choices in `voice/voices.json` come with GitHub |
+| `videos/*/*/voice/takes` (every try of a voice) | stays on the PC that made it, and since 1 January 2027 the chosen sounds in `voice/recorded` too. Your choices in `voice/voices.json` come with GitHub |
 | `website/.env` (database address, and an ElevenLabs key if you use one) | write it again on each PC. Never into another file |
 | the ElevenLabs sign-in of Claude Code | press "Connect ElevenLabs" on each PC where you want it |
 | `videos/*/*/renders`, `cache`, `build`, `export` (finished videos) | make again with `final <name>`, or copy the MP4 by hand |

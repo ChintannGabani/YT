@@ -8,6 +8,7 @@
 import { createHash, randomBytes } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { scriptIsNewer } from './version-marks.ts';
 
 export const VOICE_TOOLS = ['libra', 'maya', 'elevenlabs'] as const;
 export type VoiceTool = (typeof VOICE_TOOLS)[number];
@@ -88,9 +89,14 @@ export function homeOf(dir: string): { dir: string; part: string } {
 }
 /** The script is the better list while Claude is still building the film (only some lines are there), and after the story was told new (the film still has the old words). */
 const better = (film: Row[], script: Row[]) => { const now = new Set(script.map(r => letters(r.text))); return film.length > 0 && film.length >= script.length * 0.9 && (!script.length || film.filter(r => now.has(letters(r.text))).length * 2 >= film.length); };
+/** The story was told new after the film was made: most words of film.json are not in the script any more. Such a film (and its preview) still tells the old story, so nobody should watch it or make it again. */
+export function filmIsOld(dir: string, skills: string): boolean {
+  const h = homeOf(dir), md = mdRows(text(path.join(h.dir, 'story', 'script.md'))), rows = h.part === 'film' ? md : [...mdRows(text(path.join(h.dir, 'story', 'shorts.md'))).filter(r => r.group === h.part), ...md], film = filmRows(dir, skills, rows), now = new Set(rows.map(r => letters(r.text)));
+  return film.length > 0 && rows.length > 0 && film.filter(r => now.has(letters(r.text))).length * 2 < film.length;
+}
 /** Every spoken line of a video, in order. The lines of its Shorts only when the user wants Shorts for this video. */
 export function linesOf(dir: string, skills: string): VoiceScript {
-  const md = mdRows(text(path.join(dir, 'story', 'script.md'))), film = filmRows(dir, skills, md), useFilm = better(film, md), shorts = wantsShorts(dir) ? mdRows(text(path.join(dir, 'story', 'shorts.md'))) : [], groups: VoiceGroup[] = [];
+  const md = mdRows(text(path.join(dir, 'story', 'script.md'))), film = filmRows(dir, skills, md), useFilm = better(film, md) && !scriptIsNewer(dir), shorts = wantsShorts(dir) ? mdRows(text(path.join(dir, 'story', 'shorts.md'))) : [], groups: VoiceGroup[] = [];
   const put = (part: string, rows: Row[]) => { for (const r of withKeys(rows)) { let g = groups.at(-1); if (g?.part !== part || g.id !== r.group) { g = { part, id: r.group, name: r.name, lines: [] }; groups.push(g); } g.lines.push({ key: r.key, part, group: r.group, who: r.who, text: r.text, ...(r.id ? { id: r.id } : {}), ...(r.say ? { say: r.say } : {}), ...(r.mood ? { mood: r.mood } : {}) }); } };
   put('film', useFilm ? film : md); for (const s of [...new Set(shorts.map(r => r.group))]) { const rows = shorts.filter(r => r.group === s), f = /^short-\d+$/.test(s) ? filmRows(`${dir}-${s}`, skills, [...rows, ...md]) : []; put(s, better(f, rows) ? f.map(r => ({ ...r, group: s, name: rows[0].name })) : rows); }
   return { from: useFilm ? 'film' : md.length ? 'script' : '', groups };

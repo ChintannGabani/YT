@@ -5,11 +5,15 @@ import { StudioError, clamp, didYouMean, easeInOut, fbm, hashStr, lerp, rng, smo
 import { C, S, V, flat, type P2 } from './iso.ts';
 import type { Piece, Seat } from './kit.ts';
 import type { WallPaint } from './walls.ts';
+import { soundsOn } from './comic.ts';
+import { CHANGE, blinkAt } from '../paint/comic/index.ts';
 import { World, angleOf, pathLength, type PlaceDef } from './world.ts';
 import { ACTS, guest, tall, type Look, type Mood, type Pose } from './dolls.ts';
 import type { Actor, Cam, Guest, LightKey, View } from './stage.ts';
 
 /** Everything that belongs to one channel: things, walls, people, places. */
+/** The line that a person speaks now, or the line of somebody else that they hear. T = second of the film. */
+export interface Talking { line: TimedLine; open: number; say?: number; hears?: boolean; T: number }
 export interface Person { name: string; note?: string; look: Look; voice?: string; role?: string }
 export interface MapBox { pieces: Record<string, Piece>; walls: Record<string, WallPaint>; places: Record<string, PlaceDef>; people: Record<string, Person>; version: string }
 
@@ -26,7 +30,7 @@ export interface Hud { kind: string; t0: number; t1: number; a: Act; look?: Look
 export interface SoundEvent { t: number; name: string; x: number; y: number; gain: number; who?: string; flat?: boolean }   // flat = comes from everywhere
 
 interface State { x: number; y: number; z: number; yaw: number; seat: number | null; act: string; mood: Mood; hold: string | null; vis: number; ghost: boolean }
-interface Move { t0: number; t1: number; path: P2[]; len: number; v: number; back: boolean; keepAct: boolean }
+interface Move { t0: number; t1: number; path: P2[]; len: number; v: number; back: boolean; keepAct: boolean; run?: boolean }
 export interface Plan { id: string; name: string; look: Look; start: State; moves: Move[]; yaws: { t: number; dur: number; v: number }[]; acts: { t: number; end: number; v: string }[]; moods: { t: number; v: Mood }[]; holds: { t: number; v: string | null }[]; seats: { t: number; dur: number; v: number | null }[]; vis: { t: number; dur: number; v: number }[]; heads: { t: number; end: number; v: number }[] }
 export interface ShotPlan { shot: TimedShot; scene: SceneSpec; world: World; people: Plan[]; doors: Map<string, { t: number; dur: number; v: number }[]>; doors0: Record<string, number>; lights: LightKey[]; marks: Mark[]; huds: Hud[]; crowd: Guest[]; crowdPhases: { t: number; act?: string; mood?: string; hide?: boolean; in?: string }[]; rise: { t: number; dur: number } | null; cams: CamKey[]; sounds: SoundEvent[]; time: string; fx: Act[] }
 interface CamKey { t: number; dur: number; target: (t: number) => { x: number; y: number }; w: number; move: string; amount: number; roll: number; from: number }
@@ -110,7 +114,7 @@ export class Scenes {
         case 'walk': case 'run': {
           const p = someone(a), from = this.at(p, t), v = a.speed ?? (a.do === 'run' ? 3 : 1.45), here = whereAt(t), to = this.goal(world, a.to as Where, [from.x, from.y], here), way = world.walk(allOpen(t)), pts: P2[] = []; let last: P2 = [from.x, from.y]; const goals: { p: P2; z: number; face?: string | number }[] = [...(a.via ?? []).map(q => ({ p: this.point(world, q, here), z: 0 })), to];
           for (const g of goals) { const w = way.path(last, g.p); if (!w) throw new StudioError(`Shot "${shot.id}": ${p.name} cannot walk to ${JSON.stringify(a.to)}. A wall or a locked door is in the way.`); pts.push(...(pts.length ? w.slice(1) : w)); last = g.p; }
-          const len = Math.max(0.01, pathLength(pts)), T = a.dur ?? len / v + 0.35, m: Move = { t0: t, t1: t + T, path: pts, len, v: len / T, back: false, keepAct: !!a.keep }; p.moves.push(m); if (p.start.seat !== null || p.seats.length) p.seats.push({ t: t - 0.05, dur: 0.25, v: null });
+          const len = Math.max(0.01, pathLength(pts)), T = a.dur ?? (p.look.near && a.speed === undefined && a.do === 'walk' ? this.quiet(len, v, Math.min(dur, ...acts.filter(q => q.t > t && q.who === a.who).map(q => q.t)) - t) : len / v + 0.35), m: Move = { t0: t, t1: t + T, path: pts, len, v: len / T, back: false, keepAct: !!a.keep, run: a.do === 'run' }; p.moves.push(m); if (p.start.seat !== null || p.seats.length) p.seats.push({ t: t - 0.05, dur: 0.25, v: null });
           const f = a.face !== undefined ? this.facing(world, a.face as Where | number, to.p, here) : to.face !== undefined ? yawFrom(to.face) : null; if (f !== null) p.yaws.push({ t: t + T - 0.12, dur: 0.4, v: f }); if (to.z !== from.z) (m as Move & { z?: [number, number] }).z = [from.z, to.z];
           // doors on the way open and close by themselves
           for (const d of world.doors) if (d.kind !== 'arch' && !lockedDoors.has(d.id)) { const hit = this.crossing(m, d); if (hit === null || this.door(doors, doors0, d.id, hit - 0.6) > 0.5) continue; const k = doors.get(d.id)!; k.push({ t: hit - 0.62, dur: 0.4, v: 1 }); sounds.push({ t: hit - 0.6, name: 'door-open', x: d.x, y: d.y, gain: 0 }); lightEvents.push({ t: hit - 0.5, dur: 0.35, f: (_p, o) => { o[d.id] = 1; } }); if (a.value !== 'open') { k.push({ t: hit + 0.62, dur: 0.42, v: 0 }); sounds.push({ t: hit + 0.95, name: 'door-close', x: d.x, y: d.y, gain: 0 }); lightEvents.push({ t: hit + 0.7, dur: 0.35, f: (_p, o) => { o[d.id] = 0; } }); } }
@@ -147,7 +151,7 @@ export class Scenes {
     // ---- lamps and doors make a list of light states
     const lights: LightKey[] = [{ t: 0, dur: 0, power: { ...power }, open: openNow(doors0), time }], p1 = { ...power }, o1 = openNow(doors0); lightEvents.sort((p, q) => p.t - q.t).forEach((e, i) => { e.f(p1, o1); if (e.t > dur || e.t + e.dur < 0) return; const next = lightEvents[i + 1]?.t ?? 1e9; lights.push({ t: Math.max(0, e.t), dur: Math.min(e.dur, Math.max(0.02, next - e.t)), power: { ...p1 }, open: { ...o1 }, time }); });
     const plan: ShotPlan = { shot, scene, world, people: [...people.values()], doors, doors0, lights, marks, huds, crowd: (shot.spec as { crowd?: unknown }).crowd === false ? [] : now.crowd, crowdPhases: phases, rise, cams: [], sounds, time, fx }; plan.cams = this.cameras(plan, acts);
-    for (const p of plan.people) for (const m of p.moves) if (m.len > 0.3 && !m.back) { const cyc = 4 * strideOf(m.v) * tall(p.look), n = Math.floor(m.len / (cyc / 2)); for (let i = 0; i <= n; i++) { const t = this.timeAt(m, (i + 0.5) * cyc / 2), q = this.at(p, t); if (t > m.t1 || p.start.ghost) continue; const room = world.roomAt(q.x, q.y); sounds.push({ t, name: stepOn(room ? room.floor?.surface ?? 'marble' : this.groundAt(world, q.x, q.y)), x: q.x, y: q.y, gain: m.v > 2.4 ? 1 : -2, who: p.id }); } }
+    for (const p of plan.people) for (const m of p.moves) if (m.len > 0.3 && !m.back) { const cyc = 4 * strideOf(m.v) * tall(p.look), feet = p.look.near ? soundsOn(p.look, m) : Array.from({ length: Math.floor(m.len / (cyc / 2)) + 1 }, (_, i) => (i + 0.5) * cyc / 2); for (const d of feet) { const t = this.timeAt(m, d), q = this.at(p, t); if (t > m.t1 || p.start.ghost) continue; const room = world.roomAt(q.x, q.y); sounds.push({ t, name: stepOn(room ? room.floor?.surface ?? 'marble' : this.groundAt(world, q.x, q.y)), x: q.x, y: q.y, gain: m.run || m.v > 2.4 ? 1 : -2, who: p.id }); } }
     return plan;
   }
   private groundAt(world: World, x: number, y: number) { let s = world.def.ground?.surface ?? 'grass'; for (const a of world.def.areas ?? []) if (x > a.rect[0] && x < a.rect[2] && y > a.rect[1] && y < a.rect[3]) s = a.surface; return s; }
@@ -161,6 +165,8 @@ export class Scenes {
   door(doors: ShotPlan['doors'], doors0: Record<string, number>, id: string, t: number): number { let v = doors0[id] ?? 0; for (const k of doors.get(id) ?? []) { if (t < k.t) break; v = lerp(v, k.v, k.dur > 0 ? smooth((t - k.t) / k.dur) : 1); } return v; }
 
   // ------------------------------------------------------------------ a person at a moment
+  /** Seconds for a walk without a speed: as quiet as a real walk when there is time for it, else as fast as it has to be (v). */
+  private quiet(len: number, v: number, time: number) { const fast = len / v + 0.35; return clamp(len / CALM_WALK + 0.35, fast, Math.max(fast, time - 0.15)); }
   private distAt(m: Move, t: number) { const T = m.t1 - m.t0; if (T <= 0 || t >= m.t1) return m.len; if (t <= m.t0) return 0; const r = Math.min(0.35, T * 0.25), v = m.len / (T - r), u = t - m.t0; return u < r ? v * u * u / (2 * r) : u > T - r ? m.len - v * (T - u) ** 2 / (2 * r) : v * (u - r / 2); }
   private timeAt(m: Move, d: number) { let a = m.t0, b = m.t1; for (let i = 0; i < 24; i++) { const c = (a + b) / 2; if (this.distAt(m, c) < d) a = c; else b = c; } return b; }
   at(p: Plan, t: number): { x: number; y: number; z: number; yaw: number; walk: Move | null; dist: number } {
@@ -172,7 +178,8 @@ export class Scenes {
     for (const q of p.yaws) if (t >= q.t) marks.push({ t: q.t, f: () => { yaw += turnTo(yaw, q.v) * (q.dur > 0 ? smooth((t - q.t) / q.dur) : 1); } });
     marks.sort((a, b) => a.t - b.t).forEach(q => q.f()); return { x, y, z, yaw, walk, dist };
   }
-  actor(p: Plan, t: number, talk: { line: TimedLine; open: number; say?: number } | null): Actor | null {
+  actor(p: Plan, t: number, talking: Talking | null): Actor | null {
+    const talk = talking?.hears ? null : talking;
     let vis = p.start.vis; for (const q of p.vis) if (t >= q.t) vis = lerp(vis, q.v, q.dur > 0 ? smooth((t - q.t) / q.dur) : 1); if (vis <= 0.01) return null;
     const q = this.at(p, t), seed = hashStr(p.id) % 50; let act = p.start.act, mood = p.start.mood, hold = p.start.hold, seat = p.start.seat, seatK = 1, seat0: number | null = p.start.seat; for (const a of p.acts) if (t >= a.t && t < a.end) act = a.v; for (const m of p.moods) if (t >= m.t) mood = m.v; for (const h of p.holds) if (t >= h.t) hold = h.v;
     for (const s of p.seats) if (t >= s.t) { seat0 = seatK >= 1 ? seat : seat0; seat = s.v; seatK = s.dur > 0 ? smooth((t - s.t) / s.dur) : 1; }
@@ -182,8 +189,10 @@ export class Scenes {
     const bt = (t * 0.31 + seed * 0.37) % 1, blink = mood === 'sleep' ? 1 : bt > 0.955 ? Math.sin((bt - 0.955) / 0.045 * Math.PI) : 0;
     const pose: Pose = { yaw: q.yaw, act, mood, mouth: talk?.open ?? 0, blink, hold: hold ?? (act === 'phone' || act === 'text' ? 'phone' : act === 'search' ? 'lens' : undefined), t, seed, head, ...(step !== null ? { step, stride } : {}), ...(sitting !== undefined ? { seat: sitting } : {}) };
     if (p.look.near) {   // a comic person goes softly from one pose to the next
-      const actAt = (u: number) => { let v = p.start.act; for (const a of p.acts) if (u >= a.t && u < a.end) v = a.v; return v; }, last = Math.max(-1, ...p.acts.flatMap(a => [a.t, a.end]).filter(u => u <= t)), w = q.walk;
-      Object.assign(pose, { base, say: talk?.say ?? (talk ? 1 : 0), sits: seat !== null ? (seat0 === null ? seatK : 1) : seat0 !== null ? 1 - seatK : 0, walks: w && step !== null ? smooth(clamp(Math.min(t - w.t0, w.t1 - t) / 0.3)) : 0, ...(last >= 0 ? { was: actAt(last - 0.001), since: t - last } : {}) });
+      const actAt = (u: number) => { let v = p.start.act; for (const a of p.acts) if (u >= a.t && u < a.end) v = a.v; return v; }, w = q.walk,
+        late = [...new Set(p.acts.flatMap(a => [a.t, a.end]).filter(u => u >= 0 && u <= t && t - u < CHANGE * 3))].sort((a, b) => a - b), changes = late.map(u => ({ act: actAt(u), since: t - u })); // also a change that comes before the last one is ready
+      Object.assign(pose, { base, say: talk?.say ?? (talk ? 1 : 0), sits: seat !== null ? (seat0 === null ? seatK : 1) : seat0 !== null ? 1 - seatK : 0, walks: w && step !== null ? smooth(clamp(Math.min(t - w.t0, w.t1 - t) / 0.3)) : 0, ...(w && step !== null ? { way: { len: w.len, v: w.v, run: w.run, gone: q.dist } } : {}), ...(late.length ? { was: actAt(late[0] - 0.001), changes } : {}),
+        alive: true, ...(mood === 'sleep' ? {} : { blink: 1 - blinkAt(t, seed) }), ...(talking ? { T: talking.T, [talking.hears ? 'hears' : 'line']: talking.line } : {}) });
     }
     return { id: p.id, look: p.look, x: q.x, y: q.y, z: q.z, pose, alpha: vis * (p.start.ghost ? 0.82 + 0.06 * Math.sin(t * 5) : 1), main: true, ghost: p.start.ghost };
   }
@@ -211,7 +220,7 @@ export class Scenes {
   }
 
   // ------------------------------------------------------------------ what the stage needs
-  view(i: number, talking: (id: string, t: number) => { line: TimedLine; open: number; say?: number } | null, shift: (t: number) => number, extra: Partial<View> = {}): View {
+  view(i: number, talking: (id: string, t: number) => Talking | null, shift: (t: number) => number, extra: Partial<View> = {}): View {
     const p = this.plans[i], moving = [...p.doors].filter(([, k]) => k.some(q => q.t < p.shot.dur && q.t + q.dur > 0)).map(([id]) => id), froze = p.fx.find(a => a.do === 'freeze'), T = (t: number) => (froze && t > froze.t ? Math.min(t, froze.t) + Math.max(0, t - froze.t - (froze.dur ?? 2)) : t);
     // a crowd that changes in the shot is two crowds: before and after
     const inShot = p.crowdPhases.filter(q => q.t > 0 && q.t < p.shot.dur), before = p.crowdPhases.filter(q => q.t <= 0), apply = (g: Guest, list: typeof p.crowdPhases): Guest | null => { let q: Guest | null = g; for (const f of list) { if (f.in && f.in !== (g as Guest & { in?: string }).in) continue; if (f.hide !== undefined) q = f.hide ? null : q ?? g; if (q && (f.act || f.mood)) q = { ...q, pose: { ...q.pose, ...(f.act ? { act: f.act, hold: undefined, ...(f.act === 'dance' ? { seat: undefined } : {}) } : {}), ...(f.mood ? { mood: f.mood as Mood } : {}) } }; } return q; };
@@ -225,6 +234,7 @@ export class Scenes {
 }
 export const HUD_TIME: Record<string, number> = { clue: 3.4, suspect: 3.4, clock: 3, word: 2, timeline: 4, list: 4, lineup: 4, photo: 3.2, file: 3 };
 const HANDS_BUSY = new Set(['phone', 'text', 'carry', 'tray', 'drum', 'dance', 'cry', 'search']);
+const CALM_WALK = 1.18;                            // metres of the model in a second: about two steps
 const strideOf = (v: number) => clamp(0.115 + 0.036 * v, 0.1, 0.24);
 const onOff = (v: unknown): number => (v === 'on' || v === 'open' || v === true ? 1 : v === 'off' || v === 'closed' || v === 'close' || v === false ? 0 : v === 'low' ? 0.35 : clamp(Number(v)));
 const openNow = (o: Record<string, number>) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v > 0.5 ? 1 : 0]));

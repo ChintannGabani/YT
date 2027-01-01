@@ -255,6 +255,15 @@
     }
    },
    "use": "elevenlabs"
+  },
+  "पंडित जी": {
+   "voices": {
+    "elevenlabs": {
+     "id": "r3CPEby3BZ6hrPxHG8h2",
+     "name": "Danish K – Dramatic Old Voice"
+    }
+   },
+   "use": "elevenlabs"
   }
  },
  "lines": {

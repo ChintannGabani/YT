@@ -1,6 +1,6 @@
 # Test samples
 
-Everything in this folder goes to GitHub, and the repo is public. A single file must stay under 100 MB.
+Texts, pages and pictures in this folder go to GitHub, and the repo is public. **New videos and sounds stay on the PC that made them** (since 1 January 2027, the repo would get too big). The older ones are still on GitHub.
 
 ## Voice tests of 28 December 2026
 
@@ -40,6 +40,13 @@ The results are in [engine/docs/RND.md](../engine/docs/RND.md), section 4b.
 | What | How to use it |
 |---|---|
 | `raaz-look/bhola-ka-jhooth.mp4` | 1 minute 20 seconds, a full small mystery: stage, power cut, map, gate, camera picture, sandal. No voice yet, only words. To make it again: `studio preview raaz-ka-naksha/bhola-ka-jhooth --draft --large` |
+| `raaz-look/walk-before-and-now.mp4` | 25 seconds, above the old look, below the new one: walk and run on the map and near, then faces and hands. Only on the office PC (new clips do not go to GitHub) |
+| `raaz-look/hospital.mp4` | 14 seconds, the new hospital: waiting, the face of the mother, the red lamp goes out, a nurse comes. Only on the office PC |
+| `raaz-look/people-before-and-now.mp4` | above the old people, below the new ones, with the same voices of the bride story: standing, listening, speaking. Then the hands: door, telephone, switch, giving the phone. Only on the office PC |
+| `raaz-look/three-repairs.mp4` | 27 seconds, the repairs of 1 January 2027, 13:40. Above the people of `people-before-and-now.mp4`, below the repaired ones: turning at the door, telephone, phone at the ear. Then only new: the waistcoat with moving arms, two people turn round fully. Only on the office PC |
+| `raaz-look/kamra.mp4` | 24 seconds, the new room of the bride: the phone rings and is taken, she looks into the mirror and we see her face in it, a knock at the door, the power fails. New: an own face for everybody, henna on the hands and a shawl. No voices. Only on the office PC |
+| `raaz-look/faces-before-and-now.png` | Mother and bride, old and new: before, both had the same face, and the mirror showed a face where the back of the head belongs |
+| `raaz-look/hospital-before-and-now.png` | the "hospital" of the first long film (a sofa in the wedding house) above, the new one below |
 | `raaz-look/map-and-near.mp4` | 24 seconds: the wedding map, the camera dives to the gate, Pihu and Bhola talk at eye level, back to the map. To make it again: `studio preview raaz-ka-naksha/look-test --draft --large` |
 
 ## Look of the horror channel, 30 December 2026

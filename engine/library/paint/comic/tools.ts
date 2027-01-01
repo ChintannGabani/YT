@@ -2,7 +2,7 @@
 import type { Ctx } from '../../../src/draw.ts';
 import { clamp, css, lerp } from '../../../src/util.ts';
 import { newCanvas, type Canvas } from '../../../src/draw.ts';
-import { Path2D, inner, poly, tube, type Color, type P2, type Shape } from '../kit.ts';
+import { Path2D, poly, tube, type Color, type P2, type Shape } from '../kit.ts';
 import { toLight, type Pen } from '../pen.ts';
 
 export const LINE = '#1a1013';
@@ -140,6 +140,25 @@ export function shaded(p: Pen, g: Ctx, s: Shape, dark: number, soft: number, at:
   g.save();
   g.clip(s.path);
   inner(g, s, css(SHADOW, dark), soft, x * soft * 1.15, y * soft * 0.9);
+  g.restore();
+}
+
+/** Like `inner` of ../kit.ts, but only the shadow falls into the picture. An arm that is folded back lies over itself: there the other one leaves a black hole. */
+function inner(g: Ctx, s: Shape, col: string, blur: number, dx: number, dy: number) {
+  const [a, b, c, d] = s.box,
+    m = blur * 2 + 60,
+    out = new Path2D(),
+    t = g.getTransform();
+  out.rect(a - m, b - m, c - a + 2 * m, d - b + 2 * m);
+  out.addPath(s.path);
+  g.save();
+  g.shadowColor = col;
+  g.shadowBlur = blur;
+  g.shadowOffsetX = dx + 60000 * (t.a || 1);
+  g.shadowOffsetY = dy;
+  g.translate(-60000, 0);
+  g.fillStyle = '#000';
+  g.fill(out, 'evenodd');
   g.restore();
 }
 

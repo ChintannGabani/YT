@@ -16,7 +16,7 @@ import { CLAY_LISTS, clayTemplate } from '../library/clay/help.ts';
 import { drawClaySamples } from '../library/clay/samples.ts';
 import { PAINT_LISTS, paintTemplate } from '../library/paint/help.ts';
 import { cleanStore } from '../library/paint/place.ts';
-import { drawComicSamples, drawPaintSamples } from '../library/paint/samples.ts';
+import { drawComicSamples, drawFaceSamples, drawTurnSamples, drawPaintSamples } from '../library/paint/samples.ts';
 import { buildTimeline } from './timeline.ts';
 import { cachedVoices, makeVoices, mouthSource } from './voice.ts';
 import { buildAudio, type AudioReport } from './audio/mix.ts';
@@ -28,6 +28,8 @@ import { checkPictures } from './pictures.ts';
 import { ACTOR_ACTIONS, CARD_STYLES, FRAMINGS, MOVES, STAGE_ACTIONS, checkFilm, checkRights, type Issue } from './checks.ts';
 import { compareWithChannel } from './originality.ts';
 import { inspect, lastQc, listen, printReport } from './qc.ts';
+import { changesInWords, changesOf, goBack, keepVersion, readVersions, versionNow } from './versions.ts';
+import { putIntoFilm, readBook } from './takes.ts';
 import { STAGES, addNote, approval, approve, exportFilm, readNotes, type Stage } from './publish.ts';
 import { startReview } from './review.ts';
 import { makePuppets } from './frame.ts';
@@ -67,7 +69,11 @@ const HELP = `studio <command> [film] [options]
     stills <film>              one picture per shot, very fast, no voice needed
     preview <film>             voice, music and a small quick video
     final <film>               full quality video, then inspected
-      options:  --format wide|short   --shot s3,s4   --draft (no voice)   --large (as big as the final film)   --drawing soft|ink (map, clay, toon and paint come from the channel)
+      options:  --why "what is new" (kept with the version)   --format wide|short   --shot s3,s4   --draft (no voice)   --large (as big as the final film)   --drawing soft|ink (map, clay, toon and paint come from the channel)
+
+  VERSIONS (every full preview and final is kept as version 1, 2, 3; only on this computer)
+    versions <film>            all versions and what changed.   versions <film> 1 3: the difference of two, shot by shot
+    back <film> <version>      film, script and video become those of this version again (as a new version, nothing is lost)
 
   VOICE (the page "Voices" of the website does the same)
     voice <video>              every line: its name, who speaks, the feeling, and which sound is chosen
@@ -87,7 +93,7 @@ const HELP = `studio <command> [film] [options]
     clean <film>               delete old cached shots
 `;
 
-const VALUED = ['format', 'drawing', 'channel', 'shot', 'title', 'at', 'port', 'shape', 'source', 'link', 'genre', 'tool', 'id', 'name', 'credits', 'find'], FLAGS = ['draft', 'large', 'always', 'help', 'missing', 'json', 'all', 'anyway'];
+const VALUED = ['format', 'drawing', 'channel', 'shot', 'title', 'at', 'port', 'shape', 'source', 'link', 'genre', 'tool', 'id', 'name', 'credits', 'find', 'why'], FLAGS = ['draft', 'large', 'always', 'help', 'missing', 'json', 'all', 'anyway'];
 function parse(argv: string[]) {
   const pos: string[] = [], opt: Record<string, string | true> = {};
   for (let i = 0; i < argv.length; i++) { const a = argv[i]; if (!a.startsWith('--')) { pos.push(a); continue; } const [k, inline] = a.slice(2).split(/=(.*)/s); if (FLAGS.includes(k)) opt[k] = true; else if (VALUED.includes(k)) { const v = inline ?? argv[++i]; if (v === undefined) throw new StudioError(`--${k} needs a value.`); opt[k] = v; } else throw new StudioError(`Unknown option --${k}.${didYouMean(k, [...VALUED, ...FLAGS])}`); }
@@ -113,6 +119,13 @@ async function make(quality: Quality) {
   const r = await renderVideo(f, tl, size, audio.file, out, only); log.ok(`Video: ${rel(r.file)}  (${fmtDur(tl.duration)}, made in ${fmtDur((Date.now() - t0) / 1000)})`);
   if (only) return; const q = await inspect(f, tl, r.file, quality, audio, size), bad = q.checks.filter(c => !c.ok); if (bad.length) printReport({ ...q, checks: bad }); (q.passed ? log.ok : log.error)(q.passed ? `Quality check passed (${q.checks.length - bad.length} of ${q.checks.length} clean)` : 'Quality check failed');
   history(f, { quality, format: tl.format, seconds: tl.duration, took: Math.round((Date.now() - t0) / 1000), drawn: r.drawn, reused: r.reused, passed: q.passed, loudness: audio.loudness, clarity: audio.clarity }); if (!q.passed) process.exitCode = 1;
+  try { const v = keepVersion(f, tl, r.file, SKILLS, { what: quality, passed: q.passed, why: typeof opt.why === 'string' ? opt.why : '', work: process.env.STUDIO_WORK }); log.ok(v.state === 'same' ? `Version ${v.n}: nothing changed, so there is no new version` : `Version ${v.n}${v.state === 'again' ? ' (made again)' : ''}: ${v.words}`); } catch (e) { log.warn(`The video is there, but it could not be kept as a version: ${(e as Error).message}`); }
+}
+/** studio versions <film>, and studio versions <film> 1 3 for the difference of two. */
+function versions() {
+  const f = film(), all = readVersions(f.dir); if (!all.length) { log.info('No versions yet. Every full preview and every final becomes one.'); return; } const pick = rest.map(Number).map(n => { const v = all.find(x => x.n === n); if (!v) throw new StudioError(`There is no version ${n}. Versions: ${all.map(x => x.n).join(', ')}`); return v; });
+  if (pick.length === 2) { const [a, b] = pick, c = changesOf(a, b), at = (v: typeof a, id: string) => { const s = v.shots.find(x => x.id === id); return s ? `${fmtTime(s.start)} ${id}` : id; }; log.info(`  From version ${a.n} to ${b.n}: ${changesInWords(a, b)}`); for (const [what, ids, v] of [['new', c.added, b], ['taken out', c.gone, a], ['new words', c.words, b], ['another voice', c.voice, b], ['other pictures', c.script, b], ['drawn in a better way', c.drawing, b]] as const) if (ids.length) log.info(`    ${what}: ${ids.slice(0, 40).map(id => at(v, id)).join(', ')}${ids.length > 40 ? ` and ${ids.length - 40} more` : ''}`); return; }
+  all.forEach((v, i) => log.info(`  version ${String(v.n).padEnd(3)} ${new Date(v.at).toLocaleString('sv').slice(0, 16)}  ${v.what}${v.silent ? ', silent' : ''}, ${fmtDur(v.seconds)}, ${(v.size / 1e6).toFixed(0)} MB   ${v.why || changesInWords(all[i - 1] ?? null, v)}`)); const now = versionNow(f.dir, SKILLS)!; if (now.script || now.film || now.voices) log.info(`\n  Newer than version ${now.n}: ${[now.script && 'the script', now.film && 'film.json', now.voices && 'the voices'].filter(Boolean).join(', ')}`);
 }
 
 function tileStills(f: Film, tl: Timeline, only?: string[]): string {
@@ -160,6 +173,7 @@ function showChannel(what: string, ch: Channel) {
     spots: () => Object.entries(box.places).map(([k, p]) => `  ${k}\n    rooms:   ${p.rooms.map(r => r.id).join(', ')}\n    doors:   ${(p.openings ?? []).map(d => d.id).join(', ')}\n    spots:   ${Object.keys(p.spots ?? {}).join(', ')}\n    crowds:  ${Object.keys(p.crowds ?? {}).join(', ')}`).join('\n'),
     acts: () => note(ACTS), outfits: () => `${note(OUTFITS)}\n\n  hair: ${HAIRS.join(', ')}\n  things for the hand: ${HOLDS.join(', ')}`, actions: () => `  people (with "who")\n${rows(PERSON_ACTIONS)}\n\n  the map and the screen\n${rows(MAP_ACTIONS)}`, camera: () => `  size: ${SIZES.join(', ')}, or metres\n  move: ${CAMERA_MOVES.join(', ')}\n  at:   "all", a room, a spot, a person, [x, y], or a list of them`,
     voices: () => voiceList(ch, rows),
+    ...(Object.keys(box.paint).length ? { near: () => { const l = PAINT_LISTS(ch, rows, note); return `${l.spots()}\n\n${l.actions()}`; } } : {}),
   };
   if (!lists[what]) throw new StudioError(`Show what?${what ? didYouMean(what, Object.keys(lists)) : ''} Choices for ${ch.id}: ${Object.keys(lists).join(', ')}`); log.info(lists[what]());
 }
@@ -190,7 +204,7 @@ async function main() {
     case 'doctor': await doctor(); break;
     case 'show': show(name); break;
     case 'character': { if (!name) throw new StudioError('Which character? See: studio show characters'); log.ok(`Picture: ${rel(characterSheet(name))}`); break; }
-    case 'samples': { if (!name) throw new StudioError(`Which channel? Channels: ${listChannels().join(', ') || 'none yet'}`); const ch = loadChannel(name); for (const f of (ch.drawing === 'paint' ? drawPaintSamples : in3D(ch.drawing) ? drawClaySamples : drawSamples)(ch, rest.length ? rest : undefined)) log.ok(`Picture: ${rel(f)}`); if (ch.people === 'comic' && (!rest.length || rest.includes('near-poses'))) for (const f of drawComicSamples(ch)) log.ok(`Picture: ${rel(f)}`); if (!rest.length || rest.includes('cards')) { const f = cardSheet(name); if (f) log.ok(`Picture: ${rel(f)}`); } break; }
+    case 'samples': { if (!name) throw new StudioError(`Which channel? Channels: ${listChannels().join(', ') || 'none yet'}`); const ch = loadChannel(name); for (const f of (ch.drawing === 'paint' ? drawPaintSamples : in3D(ch.drawing) ? drawClaySamples : drawSamples)(ch, rest.length ? rest : undefined)) log.ok(`Picture: ${rel(f)}`); if (ch.people === 'comic' && (!rest.length || rest.includes('near-poses'))) for (const f of drawComicSamples(ch)) log.ok(`Picture: ${rel(f)}`); if (ch.people === 'comic' && (!rest.length || rest.includes('near-turns'))) for (const f of drawTurnSamples(ch)) log.ok(`Picture: ${rel(f)}`); if (ch.people === 'comic' && (!rest.length || rest.includes('near-faces'))) for (const f of drawFaceSamples(ch)) log.ok(`Picture: ${rel(f)}`); if (!rest.length || rest.includes('cards')) { const f = cardSheet(name); if (f) log.ok(`Picture: ${rel(f)}`); } break; }
     case 'list': { log.info(`  channels: ${listChannels().map(c => `${c} (${loadChannel(c).name})`).join(', ') || 'none yet'}\n`); const all = listFilms(); if (!all.length) log.info('No films yet. Make one with: studio new my-film'); for (const n of all) { try { const f = loadFilm(n), v = cachedVoices(f), tl = buildTimeline(f, v, false); log.info(`  ${n.padEnd(22)}${f.spec.title}   ${tl.format}, ${fmtDur(tl.duration)}${v ? '' : ' (estimate)'}   approved: ${STAGES.filter(s => approval(f, s, tl) === 'yes').join(', ') || 'nothing yet'}`); } catch (e) { log.error(`${n}: ${(e as Error).message}`); } } break; }
     case 'new': { if (!/^[a-z0-9][a-z0-9-]*$/.test(name)) throw new StudioError('Give the film a short folder name with small English letters, numbers and -, for example: studio new purani-chitthi'); const ch = typeof opt.channel === 'string' ? loadChannel(opt.channel) : null, d = filmDir(name, ch?.id); if (fs.existsSync(d)) throw new StudioError(`${rel(d)} already exists. Nothing was changed.`); const shape = opt.shape as string | undefined; if (shape !== undefined && !SHAPES[shape]) throw new StudioError(`Story shape "${shape}" does not exist.${didYouMean(String(shape), Object.keys(SHAPES))} Choices: ${Object.keys(SHAPES).join(', ')}`); const ttl = typeof opt.title === 'string' ? opt.title : 'मेरी नई कहानी'; writeJson(path.join(d, 'film.json'), ch?.drawing === 'map' ? MAP_TEMPLATE(ttl, format() ?? ch.format ?? 'wide', ch) : ch?.drawing === 'paint' ? paintTemplate(ttl, format() ?? ch.format ?? 'wide', ch) : ch && in3D(ch.drawing) ? clayTemplate(ttl, format() ?? ch.format ?? 'wide', ch) : shape ? filmFromShape(shape, ttl, format() ?? 'short') : TEMPLATE(ttl, format() ?? 'wide')); ensureDir(path.join(d, 'voice', 'recorded')); ensureDir(path.join(d, 'assets')); log.ok(`Made ${rel(d)}. Edit film.json, then run: studio stills ${name}`); break; }
     case 'check': { const f = film(), issues = checkFilm(f), ok = report(issues); if (ok) { log.ok(`Script is valid: ${f.spec.scenes.length} scenes, ${f.spec.scenes.reduce((s, x) => s + x.shots.length, 0)} shots, about ${fmtDur(buildTimeline(f, cachedVoices(f), false).duration)}`); if (!issues.some(i => i.rights)) log.ok('Copyright: no outside files without a licence, no protected names from the list'); pictures(f); likeness(f); } else process.exitCode = 1; break; }
@@ -198,6 +212,8 @@ async function main() {
     case 'stills': { const f = film(); mustPass(f); const tl = buildTimeline(f, cachedVoices(f)); pictures(f, tl, typeof opt.shot === 'string' ? opt.shot.split(',') : undefined); log.ok(`Picture: ${rel(tileStills(f, tl, typeof opt.shot === 'string' ? opt.shot.split(',') : undefined))}`); break; }
     case 'preview': await make('preview'); break;
     case 'final': await make('final'); break;
+    case 'versions': versions(); break;
+    case 'back': { const f = film(), n = Number(rest[0]); if (!Number.isInteger(n)) throw new StudioError(`Back to which version? See: studio versions ${f.name}`); const b = goBack(f.dir, n); if (Object.keys(readBook(f.dir).people).length) putIntoFilm(f.dir, SKILLS); log.ok(`The film is as in version ${n} again. This is version ${b.version.n} now.`); if (b.aside) log.info(`  Your newer texts that were in no version lie in ${rel(b.aside)}`); break; }
     case 'review': { const f = film(), tl = buildTimeline(f, cachedVoices(f), false); if (!fs.existsSync(f.paths.renders) || !fs.readdirSync(f.paths.renders).some(x => x.endsWith('.mp4') && x.includes(tl.format))) throw new StudioError(`Nothing to watch yet. Run: studio preview ${f.name}`); const url = await startReview(f, tl, opt.port ? Number(opt.port) : 4310); log.ok(`Open ${url} in your browser. Press Ctrl+C here when you are finished.`); break; }
     case 'note': { const f = film(), text = rest.join(' ').trim(); if (!text) { for (const n of readNotes(f)) log.info(`  ${n.time.slice(0, 10)}  ${(n.shot ?? '').padEnd(6)} ${n.at !== undefined ? fmtTime(n.at) : ''}  ${n.text}`); break; } addNote(f, { text, shot: typeof opt.shot === 'string' ? opt.shot : undefined }, !!opt.always); log.ok(opt.always ? 'Saved here and in lessons.md for every future film' : 'Note saved'); break; }
     case 'listen': { const f = film(); mustPass(f); const v = await makeVoices(f), tl = buildTimeline(f, v), a = await buildAudio(f, tl); log.step('Listening to every line'); const h = await listen(f, tl, a); for (const x of h) { const l = tl.lines.find(q => q.id === x.id)!; (x.error > 0.35 || x.off?.length ? log.warn : log.ok)(`${x.id}  ${Math.round((1 - x.error) * 100)}% understood${x.off?.length ? `, not heard: ${x.off.join(', ')}` : ''}${x.error > 0.15 || x.off?.length ? `\n     script: ${l.text}\n     heard:  ${x.heard}` : ''}`); } log.info(`\nThe recogniser also makes mistakes, so trust your ears first. If a word really sounds wrong, repair it once for every video, on the page "Voices" or with: studio voice ${f.name} word "<word>" "<how it sounds>"`); break; }
@@ -210,7 +226,7 @@ async function main() {
     case 'write': await write(pos.slice(1), opt); break;
     case 'voice': await voiceCommand(name, rest, opt); break;
     case 'clean': { const f = film(), tls = (['wide', 'short'] as Format[]).flatMap(x => (usesBox(f.drawing) ? [f.drawing] : ['soft' as const, 'ink' as const]).map(d => loadFilm(name, { format: x, drawing: d }))).map(g => { return buildTimeline(g, cachedVoices(g), false); }); log.ok(`Freed ${(cleanCache(f, tls) / 1e6).toFixed(0)} MB`); const old = cleanStore(); if (old) log.ok(`Threw away ${old} painted places that nobody used for a month`); break; }
-    default: { const all = ['doctor', 'new', 'list', 'show', 'character', 'samples', 'write', 'voice', 'check', 'story', 'stills', 'preview', 'final', 'review', 'note', 'listen', 'approve', 'export', 'clean', 'help']; throw new StudioError(`Unknown command "${cmd}".${didYouMean(cmd, all)} Run "studio help".`); }
+    default: { const all = ['doctor', 'new', 'list', 'show', 'character', 'samples', 'write', 'voice', 'check', 'story', 'stills', 'preview', 'final', 'versions', 'back', 'review', 'note', 'listen', 'approve', 'export', 'clean', 'help']; throw new StudioError(`Unknown command "${cmd}".${didYouMean(cmd, all)} Run "studio help".`); }
   }
 }
 main().catch(e => { if (e instanceof StudioError) log.error(e.message); else console.error(e); process.exitCode = 1; });

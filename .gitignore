@@ -1,14 +1,22 @@
-# videos: the script, the pictures and the voice recordings are kept; big files that can be made again are not
+# videos: the script and the pictures are kept; finished videos and voices are not
 videos/*/*/renders/
 videos/*/*/cache/
 videos/*/*/build/
 videos/*/*/export/
+videos/*/*/versions/
 videos/**/*.mp4
 videos/**/*.wav
-!videos/*/*/voice/recorded/*
 
-# tries of voices: only on this computer. The chosen ones go into voice/recorded/ and into Git
+# voices, tries and chosen ones: only on the computer that made them (the user, 1 January 2027: they get too many).
+# The 221 sounds of the old bride film came before this rule and are still in Git
 videos/*/*/voice/takes/
+videos/*/*/voice/recorded/
+
+# new test clips: the same. The older ones are still in Git
+test-samples/**/*.mp4
+test-samples/**/*.mp3
+test-samples/**/*.wav
+test-samples/**/*.flac
 
 # the family's own voices: this repo is public, so they stay here until the user says yes
 videos/stories/my-film-30s/voice/

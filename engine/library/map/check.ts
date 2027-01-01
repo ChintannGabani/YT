@@ -2,8 +2,11 @@
 import type { Film } from '../../src/film.ts';
 import type { ActionSpec, Timeline } from '../../src/types.ts';
 import { didYouMean } from '../../src/util.ts';
-import { ACTS } from './dolls.ts';
-
+import { COMIC } from '../paint/people.ts';
+import type { Look as Near } from '../paint/pen.ts';
+import { ACTS, type Look } from './dolls.ts';
+import { FACE_NAMES } from '../paint/comic/faces.ts';
+import { nearLook } from './near-look.ts';
 import { flat } from './iso.ts';
 import { minutes } from './hud.ts';
 import { CAMERA_MOVES, SIZES, Scenes, type Act } from './scene.ts';
@@ -13,7 +16,7 @@ type Say = (where: string, text: string) => void;
 export const MOODS = ['calm', 'happy', 'laugh', 'sad', 'worried', 'angry', 'shock', 'sly', 'cry', 'sleep'];
 /** Every action of the map drawing with one line of help. The first list needs "who". */
 export const PERSON_ACTIONS: Record<string, string> = {
-  walk: 'goes to a spot, room, person or [x, y]: "to", "via": [..], "speed" (1.45), "face". Doors on the way open by themselves', run: 'the same, fast', jump: 'is at another place at once (only with a cut or in the dark)', turn: 'turns to a spot, person, n e s w or "viewer"', look: 'turns only the head', act: '"value": one of the acts, "dur" seconds, "name": thing in the hand', mood: '"value": one of the moods', hold: '"value": thing in the hand, or "none"', sit: 'on the nearest seat, or "value": "floor"', stand: 'stands up',
+  walk: 'goes to a spot, room, person or [x, y]: "to", "via": [..], "speed" (without it a quiet walk: 1.18 to 1.45 metres in a second), "face". Doors on the way open by themselves', run: 'the same, fast', jump: 'is at another place at once (only with a cut or in the dark)', turn: 'turns to a spot, person, n e s w or "viewer"', look: 'turns only the head', act: '"value": one of the acts, "dur" seconds, "name": thing in the hand', mood: '"value": one of the moods', hold: '"value": thing in the hand, or "none"', sit: 'on the nearest seat, or "value": "floor"', stand: 'stands up',
 };
 export const MAP_ACTIONS: Record<string, string> = {
   show: 'a person ("who") or the crowd comes into the picture', hide: 'a person ("who") or the crowd ("in": area) goes away', door: '"to": door, "value": open or closed', lights: '"to": lamp group or "all", "value": on, off, low, flicker or 0 to 1', crowd: '"value": act of the crowd (clap, dance, shock ...), "in": area, "mood"', rise: 'the paper plan becomes the model',
@@ -29,6 +32,13 @@ const NEEDS_TO = new Set(['walk', 'run', 'jump', 'door', 'thread', 'arrow']), KE
 export function checkMap(film: Film, tl: Timeline | null, err: Say, warn: Say) {
   const { spec } = film, ch = film.channel; if (!ch) { err('film', 'The "map" drawing needs a channel: write "channel" in film.json.'); return; } const box = ch.box;
   const known = (w: string, what: string, v: unknown, list: string[]) => { if (v !== undefined && v !== null && !list.includes(String(v))) err(w, `${what} "${v}" does not exist.${didYouMean(String(v), list)} Choices: ${list.join(', ')}`); }, keys = (w: string, o: object, kind: keyof typeof KEYS) => { for (const k of Object.keys(o)) if (!KEYS[kind].includes(k) && !k.startsWith('_')) err(w, `"${k}" is not a known setting here.${didYouMean(k, KEYS[kind])}`); };
+  if (ch.people === 'comic')
+    for (const [id, q] of Object.entries(film.people)) {
+      const l = { ...nearLook(q.look as unknown as Look), ...(q as unknown as { paint?: { look?: Partial<Near> } }).paint?.look }, gold = ['saree', 'lehenga'].includes(l.outfit ?? ''); // their chain is always drawn
+      known(`cast "${id}"`, 'Face', l.face, FACE_NAMES);
+      const lost = (l.wears ?? []).filter(x => !COMIC.drawn.includes(x) && !(gold && ['jewels', 'necklace'].includes(x)));
+      if (lost.length) warn(`cast "${id}"`, `Nobody will see "${lost.join('", "')}": it is not drawn for these people yet. Draw it in library/paint/comic/clothes.ts first, or leave it out. The story must not need it.`);
+    }
   const cast = Object.keys(film.people), all = [...Object.keys(PERSON_ACTIONS), ...Object.keys(MAP_ACTIONS)];
   for (const sc of spec.scenes) {
     const sw = `scene "${sc.id}"`; keys(sw, sc, 'scene'); keys(`${sw} › place`, sc.place, 'place'); known(sw, 'Place', sc.place.type, Object.keys(box.places)); known(sw, 'Time', sc.place.time, ['night', 'evening', 'dusk', 'day', 'morning', 'dawn']);

@@ -18,6 +18,7 @@ export interface Look {
   colors?: string[];
   wears?: string[];
   print?: string;
+  /** Which face: a name of comic/faces.ts. Without it every name of the cast gets its own. */ face?: string;
   /** Size of the nose and width of the jaw, 1 = normal. */ nose?: number;
   jaw?: number;
   /** The dead: raw grey clay with cracks, no paint. */ ghost?: boolean;
@@ -53,6 +54,7 @@ export interface Face {
   tilt?: number;
   /** Where the eyes look: -1 to 1 to the right, -1 to 1 up. */ eye: P2;
   /** 1 = eyes open, 0 = shut. */ lids: number;
+  /** Brows up while speaking or listening, 0 to 1. */ brows?: number;
   /** The mouth while speaking. */ open: number;
   round: number;
 }
