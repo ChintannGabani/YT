@@ -1,0 +1,105 @@
+{
+  "id": "sudden-fear",
+  "date": "2027-01-01",
+  "from": "master brief of 1 January 2027, issue 19",
+  "said": "A previously unknown sister's cancelled marriage appears solely to explain the ultimatum.",
+  "kind": "mistake",
+  "rule": "19",
+  "failure": "A big decision is explained with a relative, a misfortune or a vow that nobody heard of before.",
+  "cause": "Every decision had a reason on the card, but nobody asked where a viewer could have seen this reason before.",
+  "principle": "No new relative, old misfortune, illness, vow or house rule that appears only to make a late decision possible.",
+  "by": "both",
+  "sees": "heard for the first time where it is needed",
+  "bad": {
+    "lines": [
+      "## ghar · घर",
+      "> सुबह। रसोई की मेज़ पर फटा हुआ रेल टिकट",
+      "**कथावाचक:** सुरेश ने अपने बेटे का रेल टिकट फाड़ दिया था।",
+      "**बेटा:** पापा! कल मेरी नौकरी का पहला दिन है!",
+      "**सुरेश:** तू नहीं जाएगा। बस।",
+      "## raat · रात",
+      "<!-- answer -->",
+      "**बेटा:** पर क्यों, पापा?",
+      "**सुरेश:** मेरा एक बड़ा भाई था। तुझे कभी बताया नहीं।",
+      "**सुरेश:** वो भी शहर गया था, और कभी नहीं लौटा।",
+      "**सुरेश:** उस दिन दादी ने क़सम दी थी, इस घर से कोई शहर नहीं जाएगा।"
+    ],
+    "card": {
+      "choices": [
+        {
+          "who": "सुरेश",
+          "does": "tears up the ticket of his son",
+          "goal": "as the scene says",
+          "price": "as the scene says",
+          "simpler": "to say that he is afraid",
+          "fails": "he is ashamed of it",
+          "then": "the others suffer",
+          "said": {
+            "part": "raat",
+            "words": "वो भी शहर गया था"
+          },
+          "root": {
+            "part": "raat",
+            "words": "मेरा एक बड़ा भाई था"
+          },
+          "small": true
+        }
+      ]
+    }
+  },
+  "good": {
+    "lines": [
+      "## station · स्टेशन",
+      "> शाम। छोटा स्टेशन। सुरेश के हाथ में चाय के तीन कुल्हड़",
+      "**कथावाचक:** सुरेश का बेटा कल नौकरी के लिए शहर जा रहा था। आज दोनों सीट पक्की कराने आए थे।",
+      "**बेटा:** पापा, हम दो हैं। चाय तीन?",
+      "**सुरेश:** आदत है। तेरे ताऊ कहकर गए थे, अगली गाड़ी से आता हूँ।",
+      "**बेटा:** बीस साल हो गए, पापा।",
+      "**सुरेश:** पी, ठंडी हो रही है।",
+      "## ghar · घर",
+      "> रात। बेटा अलमारी, बिस्तर, मेज़ के नीचे ढूँढता है",
+      "**कथावाचक:** रात को टिकट नहीं मिला। बेटे ने पूरा घर छान मारा।",
+      "**बेटा:** पापा, टिकट मेज़ पर रखा था। आपने देखा?",
+      "**सुरेश:** सो जा। सुबह देखेंगे।",
+      "**बेटा:** सुबह छह बजे तो गाड़ी है!",
+      "**सुरेश:** अगली से चले जाना।",
+      "> सुरेश कुर्ता उतारता है। जेब से टिकट का एक फटा टुकड़ा गिरता है",
+      "## raat · रात",
+      "<!-- answer -->",
+      "**बेटा:** आपने फाड़ दिया?",
+      "**सुरेश:** एक ही बार किसी को गाड़ी में बैठाया था मैंने।",
+      "**सुरेश:** डर गया, बेटा।"
+    ],
+    "card": {
+      "choices": [
+        {
+          "who": "सुरेश",
+          "does": "tears up the ticket of his son",
+          "goal": "as the scene says",
+          "price": "as the scene says",
+          "simpler": "to say that he is afraid",
+          "fails": "he is ashamed of it",
+          "then": "the others suffer",
+          "said": {
+            "part": "raat",
+            "words": "एक ही बार किसी को"
+          },
+          "root": {
+            "part": "station",
+            "words": "अगली गाड़ी से आता हूँ"
+          },
+          "small": true
+        }
+      ]
+    }
+  },
+  "state": "on",
+  "tried": {
+    "time": "2027-01-01T03:09:13.543Z",
+    "mark": "53b175f92341a9d6",
+    "bad": "partly: Fear: the son may go to the city and not come back, like the elder brother: The brother appears only at line 6, when the torn ticket must be explained. Lines 1-5 show no sign of him: no photo, no habit, no silence. Suresh even says 'तुझे कभी बताया नहीं'.",
+    "good": "yes: The fear is planted at the station in an ordinary moment. He buys three कुल्हड़ out of habit (line 1). He says 'तेरे ताऊ कहकर गए थे, अगली गाड़ी से आता हूँ' (line 4). The son says twenty years have passed (line 5). Nobody says it will matter. At line 16 a viewer of only the first half already knows why he is afraid. It is a small honest reason, not a threat.",
+    "repair": "Plant him in the morning scene without explaining him. Line 1 (we see): 'रसोई की मेज़ पर फटा हुआ रेल टिकट; दीवार पर दो लड़कों की पुरानी फ़ोटो, एक चेहरा धुंधला'. Suresh looks at it before line 4.",
+    "ok": true
+  }
+}

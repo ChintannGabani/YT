@@ -7,6 +7,7 @@ import { ACTS, HOLDS, OUTFITS, drawDoll, type Mood } from '../library/map/dolls.
 import { MOODS } from '../library/map/check.ts';
 import { Brush, Kit, inOrder } from '../library/map/kit.ts';
 import { World } from '../library/map/world.ts';
+import { measureWays, wayTroubles } from '../src/tale/ways.ts';
 import { SFX, AMBIENCE } from '../src/audio/sfx.ts';
 import { mapStaging } from '../library/map/sound.ts';
 import { listChannels, loadChannel } from '../src/channel.ts';
@@ -68,3 +69,10 @@ test('the example with every move is a valid script', () => {
   const spec = readJson<Spec>(path.join(skill, 'references', 'every-move.json')); writeJson(path.join(filmDir(NAME), 'film.json'), spec); assert.deepEqual(checkFilm(loadFilm(NAME)).filter(i => i.level === 'error'), []);
 });
 test('the sounds that the map uses exist', () => { for (const n of ['stamp', 'pin', 'pencil', 'slide', 'clue', 'tick', 'shutter', 'rewind', 'model-rise', 'power-down', 'power-up', 'buzz', 'crowd-gasp']) assert.ok(SFX[n], n); });
+
+test('A story can measure the ways in a house: over the stage, around the walls, not through a locked door', () => {
+  const [a] = measureWays('raaz-ka-naksha', 'shaadi', ['stage-seat', 'store']); assert.ok(a.metres > 15 && a.metres < 21, `${a.metres} m`); assert.ok(a.runs < a.hurries && a.hurries < a.walks); const [b] = measureWays('raaz-ka-naksha', 'shaadi', ['fuse', 'stage-seat']); assert.ok(b.runs > 4 && b.runs < 6, `${b.runs} s`);
+  assert.throws(() => measureWays('raaz-ka-naksha', 'shaadi', ['stage-seat', 'stor']), /store/); assert.throws(() => measureWays('raaz-ka-naksha', 'shadi', ['a', 'b']), /shaadi/); assert.throws(() => measureWays('raaz-ka-naksha', 'shaadi', ['store', 'gate'], ['store-door']), /no way/);
+  const route = (seconds: number, between: number, says: 'impossible' | 'possible' = 'impossible', to = 'stage-seat') => ({ model: 'shaadi', places: [], ways: [{ id: 'w', from: 'fuse', to, seconds }], proofs: [{ way: 'w', between, says, part: 'x' }], decides: { part: 'x', words: 'y' }, without: '' }), of = (r: Parameters<typeof wayTroubles>[1]) => wayTroubles('raaz-ka-naksha', r);
+  assert.deepEqual(of(route(5, 2)), []); assert.match(of(route(30, 2))[0].text, /The card says 30/); assert.match(of(route(5, 6))[0].text, /runner needs only/); assert.match(of(route(5, 2, 'possible'))[0].text, /even a runner/); assert.match(of(route(5, 2, 'impossible', 'nowhere'))[0].text, /cannot be measured/); assert.equal(of({ ...route(5, 2), model: undefined })[0].level, 'tip');
+});

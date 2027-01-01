@@ -1,68 +1,68 @@
 {
-  "titles": [
-    {
-      "text": "500 गवाह, 40 सेकंड… और दुल्हन ग़ायब",
-      "why": "Two numbers and something impossible. The answer is missing."
-    },
-    {
-      "text": "दुल्हन कहाँ गई? हर रास्ता बंद था",
-      "why": "The big question in the words of the story."
-    },
-    {
-      "text": "पाँच सौ लोगों ने उसे देखा… फिर भी कोई नहीं जानता",
-      "why": "Everybody saw her, nobody knows. A contradiction."
-    },
-    {
-      "text": "40 सेकंड का अँधेरा और एक ख़ाली कुर्सी",
-      "why": "One picture that we want to understand."
-    },
-    {
-      "text": "बत्ती गई नहीं थी… बुझाई गई थी",
-      "why": "The strongest line of the first half. It says: somebody did it. Most clicks in both tests."
-    },
-    {
-      "text": "एक कुर्सी, एक मिनट, दो अलग हाथ",
-      "why": "The strangest clue. For people who like puzzles."
-    },
-    {
-      "text": "ये मत पूछो वो कहाँ गई… पूछो कब",
-      "why": "The key sentence. It makes curious and does not give the answer."
-    },
-    {
-      "text": "साढ़े दस बजे तक नहीं मिली… तो बारात लौट जाएगी",
-      "why": "A clock and something to lose."
-    },
-    {
-      "text": "बंद हवेली से दुल्हन कैसे निकली?",
-      "why": "Short, clear, the classic closed-room question."
-    },
-    {
-      "text": "उस रात सबने सच छुपाया",
-      "why": "Feeling and a secret. Softer than the others."
-    }
-  ],
-  "chosen": 4,
-  "thumbs": [
-    {
-      "picture": "Night, dark stage. An empty red chair in one beam of light, one golden sandal in front. 500 small shining eyes of guests all around.",
-      "words": "कहाँ गई?",
-      "why": "One look is enough: somebody is missing."
-    },
-    {
-      "picture": "Two hands side by side on the same red dress: left full of mehndi to the elbow, right only one small flower. Above both the same clock: 9:20.",
-      "words": "वही मिनट?",
-      "why": "The eye finds the mistake alone. For puzzle lovers."
-    },
-    {
-      "picture": "The map on the back of a wedding card. Two gates with red crosses, a dotted trail that stops in the middle.",
-      "words": "रास्ता नहीं",
-      "why": "Shows what is special about the channel: the map."
-    }
-  ],
-  "chosenThumb": 0,
-  "promise": {
-    "text": "Somebody switched off the light on purpose, and the bride is gone",
-    "shown": "hook",
-    "answered": "switch"
+ "titles": [
+  {
+   "text": "500 गवाह, 40 सेकंड… और दुल्हन ग़ायब",
+   "why": "Two numbers and something impossible. The answer is missing."
+  },
+  {
+   "text": "दुल्हन कहाँ गई? हर रास्ता बंद था",
+   "why": "The big question in the words of the story."
+  },
+  {
+   "text": "पाँच सौ लोगों ने उसे देखा… फिर भी कोई नहीं जानता",
+   "why": "Everybody saw her, nobody knows. A contradiction."
+  },
+  {
+   "text": "40 सेकंड का अँधेरा और एक ख़ाली कुर्सी",
+   "why": "One picture that we want to understand."
+  },
+  {
+   "text": "दुल्हन की सैंडल में रुई किसने भरी?",
+   "why": "The first question of the film, and nobody can guess it from the title. (The old title \"the light was switched off\" gave away the first big find.)"
+  },
+  {
+   "text": "दोनों पर नौ बीस… पर हाथ दो अलग",
+   "why": "The strangest clue. For people who like puzzles."
+  },
+  {
+   "text": "फ़ोन अंदर, ताला बाहर नहीं खुला… काव्या कहाँ है?",
+   "why": "Three facts and one question."
+  },
+  {
+   "text": "साढ़े दस बजे तक नहीं मिली… तो बारात लौट जाएगी",
+   "why": "A clock and something to lose."
+  },
+  {
+   "text": "बंद हवेली से दुल्हन कैसे निकली?",
+   "why": "Short, clear, the classic question of a closed house."
+  },
+  {
+   "text": "उस रात सबने सच छुपाया",
+   "why": "Feeling and a secret. Softer than the others."
   }
+ ],
+ "chosen": 0,
+ "thumbs": [
+  {
+   "picture": "Night, dark stage. An empty red chair in one beam of light, one golden sandal in front, a little white cotton beside it. The eyes of the guests shine all around.",
+   "words": "कहाँ गई?",
+   "why": "One look is enough: somebody is missing."
+  },
+  {
+   "picture": "Two photos side by side, on both 9:20. Left a hand full of mehndi, right a bare palm with a coin.",
+   "words": "वही वक़्त?",
+   "why": "The eye finds the mistake alone. For puzzle lovers."
+  },
+  {
+   "picture": "The map on the back of a wedding card. Two gates with red crosses, a dotted trail that stops in the middle.",
+   "words": "रास्ता नहीं",
+   "why": "Shows what is special about the channel: the map."
+  }
+ ],
+ "chosenThumb": 0,
+ "promise": {
+  "text": "Where did the bride go, in forty seconds, in front of five hundred people?",
+  "shown": "mandap",
+  "answered": "haath"
+ }
 }

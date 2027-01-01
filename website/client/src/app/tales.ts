@@ -19,7 +19,7 @@ const more = api.injectEndpoints({ endpoints: b => ({
   savePerson: b.mutation<void, { id: string } & Partial<PersonTest> & { remove?: string }>({ query: ({ id, ...body }) => ({ url: `/stories/${id}/people`, method: 'POST', body }), invalidatesTags: ['Tales'] }),
   saveCurve: b.mutation<void, { id: string; text?: string; test?: { kind: 'title' | 'thumbnail'; tried: { text: string; share: string }[]; note?: string } }>({ query: ({ id, ...body }) => ({ url: `/stories/${id}/numbers`, method: 'POST', body }), invalidatesTags: ['Tales', 'Files'] }),
   storyRules: b.query<{ book: RuleBook; exam: Exam | null }, void>({ query: () => '/stories/rules', providesTags: ['Rules'] }),
-  changeRules: b.mutation<{ book: RuleBook; exam: Exam | null }, { what: 'add' | 'yes' | 'off' | 'good' | 'bad' | 'back'; id?: string; text?: string; genre?: string }>({ query: body => ({ url: '/stories/rules', method: 'POST', body }), invalidatesTags: ['Rules'] }),
+  changeRules: b.mutation<{ book: RuleBook; exam: Exam | null }, { what: 'add' | 'yes' | 'off' | 'good' | 'bad' | 'back' | 'learn' | 'forget'; id?: string; text?: string; genre?: string }>({ query: body => ({ url: '/stories/rules', method: 'POST', body }), invalidatesTags: ['Rules'] }),
   runExam: b.mutation<Exam, void>({ query: () => ({ url: '/stories/exam', method: 'POST' }), invalidatesTags: ['Rules'] }),
   learnFrom: b.mutation<Task, string>({ query: link => ({ url: '/stories/lesson', method: 'POST', body: { link } }), invalidatesTags: ['Desk'] }),
   phone: b.query<Phone, void>({ query: () => '/stories/phone', providesTags: ['Settings'] }),

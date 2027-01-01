@@ -1,0 +1,48 @@
+{
+  "time": "2026-12-31T19:36:05.022Z",
+  "mark": "3f60f3c5384d88d8",
+  "shorts": [
+    {
+      "id": "short-1",
+      "name": "गुनगुनी चाय",
+      "seconds": 44,
+      "ok": true,
+      "problems": [],
+      "look": {
+        "id": "short-1",
+        "stay": "maybe",
+        "wantLong": "yes",
+        "tells": "no",
+        "why": "चाय वाला आइडिया नया लगा और दादी वाली बात जानने का मन है, पर शुरू थोड़ा लंबा लगा।"
+      }
+    },
+    {
+      "id": "short-2",
+      "name": "देर वाला दूध",
+      "seconds": 52,
+      "ok": true,
+      "problems": [],
+      "look": {
+        "id": "short-2",
+        "stay": "maybe",
+        "wantLong": "yes",
+        "tells": "no",
+        "why": "रघु की उलझन और दादी का तीन दिन ख़ाली हाथ वाला सवाल जानना है, इसलिए लंबा वीडियो खोलूँगा।"
+      }
+    },
+    {
+      "id": "short-3",
+      "name": "ख़ाली हथेली",
+      "seconds": 53,
+      "ok": true,
+      "problems": [],
+      "look": {
+        "id": "short-3",
+        "stay": "yes",
+        "wantLong": "yes",
+        "tells": "no",
+        "why": "ख़ाली हथेली और गाँव वाली बात का रहस्य जानना है, अंत में कप आता है या नहीं देखना है।"
+      }
+    }
+  ]
+}

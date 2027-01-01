@@ -7,7 +7,7 @@ import { Channels, Files, Ideas, Notes, Videos, dbReady, type VideoRow } from '.
 import { changed } from './live.ts';
 import { probe, thumb } from './media.ts';
 import { alone, readChannelMeta, readIdeas, readKit, readMeta, readNotes, videoDir } from './store.ts';
-import { parentOf, readYes, taleInfo } from './tale.ts';
+import { parentOf, readYes, shortsOn, taleInfo } from './tale.ts';
 import { exists, isFolderName, readJson, same, sha, walk, type Walked } from './util.ts';
 import { voiceCount } from '../../engine/src/takes.ts';
 import { COLORS, LIMITS, UPLOAD_CHECKS, type Channel, type FileInfo, type Format, type Kind, type Kit, type Media, type Quality, type Render, type Run, type Video, type Yes, type YesStage } from '../shared/types.ts';
@@ -113,15 +113,15 @@ async function readVideo(id: string): Promise<VideoRow | null> {
   const thumb = kit.thumbnail && shown.some(f => f.rel === kit.thumbnail) ? { path: `${id}/${kit.thumbnail}`, t: null } : null; if (!thumb) kit.thumbnail = null;
   const mark = meta.cover && await exists(path.join(VIDEOS, meta.cover.path)) ? meta.cover : null, length = main?.media?.duration || runs.at(-1)?.seconds || null;
   const cover = thumb ?? mark ?? (main ? { path: main.path, t: Math.round((length ?? 10) * 0.35 * 10) / 10 } : look ? { path: look.path, t: null } : stills[0] ? { path: stills[0].path, t: null } : null);
-  const notes = await readNotes(id); await syncNotes(id, title, notes);
+  const notes = await readNotes(id); await syncNotes(id, title, notes); const parent = await parentOf(id), sleeps = !!parent && !main && !uploaded && !shortsOn(parent);      // the script of a Short, and nobody asks for Shorts of its long video: put aside until then
   const row: VideoRow = {
     _id: id, channel, slug, title, subtitle: film?.subtitle ?? '', logline: film?.logline ?? '', language: film?.language ?? '', format: film?.format ?? (main?.media && main.media.height > main.media.width ? 'short' : 'wide'),
-    stage: meta.stage ?? auto, byHand: !!meta.stage, aside: !!meta.aside, planned: meta.planned ?? null, published: meta.published ?? null, youtube: meta.youtube ?? '', memo: meta.memo ?? '', cover, main, renders, duration: length,
+    stage: meta.stage ?? auto, byHand: !!meta.stage, aside: meta.aside ?? sleeps, planned: meta.planned ?? null, published: meta.published ?? null, youtube: meta.youtube ?? '', memo: meta.memo ?? '', cover, main, renders, duration: length,
     has: { story: stories.length > 0, script: !!film || !!scriptError, stills: stills.length > 0, preview: !!preview, final: !!final, upload: has(/^export\//), voice: has(/^voice\/recorded\/.+\.(wav|flac|mp3|ogg)$/i) }, voices: film || tale ? voiceCount(dir, SKILLS) : null,
     scenes: film?.scenes?.length ?? 0, shots: shots.length, lines: lines.length, words: film ? lines.reduce((n, l) => n + wordsOf(l.text ?? ''), 0) : wordsOf(story), scriptError,
     yes, kit, kitDone: parts.filter(Boolean).length, kitAll: parts.length, numbers: [...(meta.numbers ?? [])].sort((a, b) => a.date.localeCompare(b.date)), runs,
     notes: notes.length, notesOpen: notes.filter(n => !n.done).length, files: rows.length, size: shown.reduce((n, f) => n + f.size, 0), work: all.reduce((n, f) => n + (isWork(f.rel) ? f.size : 0), 0),
-    changed: Math.max(st.birthtimeMs, ...shown.map(f => f.mtime)), made: meta.made ? Date.parse(meta.made) : Math.round(st.birthtimeMs), tale, parent: await parentOf(id), all: [title, film?.title, film?.subtitle, film?.logline, slug, ...lines.map(l => l.text), story].filter(Boolean).join('\n').slice(0, 80_000),
+    changed: Math.max(st.birthtimeMs, ...shown.map(f => f.mtime)), made: meta.made ? Date.parse(meta.made) : Math.round(st.birthtimeMs), tale, parent, all: [title, film?.title, film?.subtitle, film?.logline, slug, ...lines.map(l => l.text), story].filter(Boolean).join('\n').slice(0, 80_000),
   };
   const old = await Videos.findById(id).lean(); if (old && same(old, row)) { if (filesNew) changed('Files'); return row; }
   await Videos.replaceOne({ _id: id }, row, { upsert: true }); changed('Videos', 'Home', 'Channels', 'Files'); return row;

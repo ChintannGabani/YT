@@ -180,6 +180,7 @@ function Room({ v, page, tools }: { v: VideoPage; page: VoicePage; tools: VoiceT
 export function Voices() {
   const v = useThis(), { data: page, error } = useVoicesQuery(v._id, { refetchOnMountOrArgChange: true }), { data: tools, error: e2 } = useVoiceToolsQuery(undefined, { refetchOnMountOrArgChange: 20 }), bad = (!page && error) || (!tools && e2);
   if (bad) return <Empty title="The voices cannot be shown" action={<Btn onClick={() => refresh('Voices', 'VoiceTools')}>Try again</Btn>}>{(bad as { text: string }).text}</Empty>; if (!page || !tools || (page.video !== v._id)) return <Bones n={3} h={150} />;
+  if (page.home && page.part === 'film') return <Empty title="The long video has no Shorts now" action={<Btn kind="sun" to={videoUrl(page.home)}>Open the long video</Btn>}>You can ask for them there, in the box “Shorts of this video”. Then their lines are on its page “Voices”.</Empty>;
   if (page.home) return <Empty title="The voices of a Short are with its long video" action={<Btn kind="sun" to={`${videoUrl(page.home, 'voices')}?part=${page.part}`}>Open them there</Btn>}>Many lines are the same in both, so they are made only once.</Empty>;
   if (!page.people.length) return <Empty title="There are no spoken lines yet" action={<Btn kind="sun" to={videoUrl(v._id, 'story')}>Open the story</Btn>}>The voices come after the script. Then you find every line here, with three tools to choose from.</Empty>;
   return <Room v={v} page={page} tools={tools} />;

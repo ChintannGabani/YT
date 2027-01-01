@@ -1,306 +1,296 @@
 {
-  "main": "kahan",
-  "questions": [
-    {
-      "id": "kahan",
-      "text": "दुल्हन कहाँ गई?"
-    },
-    {
-      "id": "raasta",
-      "text": "दो बंद गेटों से कोई कैसे निकला?"
-    },
-    {
-      "id": "baraat",
-      "text": "साढ़े दस बजे बारात लौट जाएगी?"
-    },
-    {
-      "id": "chehra",
-      "text": "घूँघट के नीचे सच में कौन था?"
-    },
-    {
-      "id": "batti",
-      "text": "बत्ती किसने बुझाई, और क्यों?"
-    },
-    {
-      "id": "message",
-      "text": "दस मिनट में क्या बदलने वाला था, और आरव किसे फ़ोन मिला रहा था?"
-    },
-    {
-      "id": "lifafa",
-      "text": "मामा के लिफ़ाफ़े में इतने पैसे क्यों हैं, और सुबह छह बजे क्या है?"
-    },
-    {
-      "id": "haath",
-      "text": "एक ही मिनट में दो अलग हाथ कैसे?"
-    },
-    {
-      "id": "lauti",
-      "text": "वो लौटी क्यों नहीं?"
-    },
-    {
-      "id": "phone",
-      "text": "नानी ने सबको क़सम दी थी, तो काव्या को बताया किसने?"
-    }
-  ],
-  "beats": [
-    {
-      "part": "hook",
-      "kind": "question",
-      "change": "दुल्हन थी, अब नहीं है।",
-      "opens": [
-        "kahan"
-      ],
-      "closes": [],
-      "tools": [
-        "exits"
-      ]
-    },
-    {
-      "part": "naksha",
-      "kind": "danger",
-      "change": "साढ़े दस तक नहीं मिली, तो बारात लौटेगी और दोष बेटी पर आएगा। और बाहर जाने के सिर्फ़ दो रास्ते हैं, दोनों बंद।",
-      "opens": [
-        "raasta",
-        "baraat"
-      ],
-      "closes": [],
-      "tools": [
-        "exits",
-        "clock",
-        "plain"
-      ]
-    },
-    {
-      "part": "shaam",
-      "kind": "clue",
-      "change": "मंच वाली दुल्हन पूरी शाम चुप रही, और नाप की सैंडल में रुई भरी थी।",
-      "opens": [],
-      "closes": [],
-      "tools": [
-        "plain"
-      ]
-    },
-    {
-      "part": "pihu",
-      "kind": "question",
-      "change": "सबसे अच्छा अंदाज़ा एक फ़ोटो से टूट जाता है।",
-      "opens": [
-        "chehra"
-      ],
-      "closes": [],
-      "tools": [
-        "wrong",
-        "plain"
-      ]
-    },
-    {
-      "part": "bhola",
-      "kind": "danger",
-      "change": "चौकीदार झूठा निकला, फिर भी आगे से कोई नहीं गया।",
-      "opens": [],
-      "closes": [],
-      "tools": [
-        "wrong",
-        "exits"
-      ]
-    },
-    {
-      "part": "bijli",
-      "kind": "turn",
-      "change": "यह हादसा नहीं था: गलियारे में मेन स्विच गिरा मिला। उसके नीचे लगा जेनरेटर चालीस सेकंड बाद अपने आप चला।",
-      "opens": [
-        "batti"
-      ],
-      "closes": [],
-      "tools": [
-        "flip"
-      ]
-    },
-    {
-      "part": "aarav",
-      "kind": "question",
-      "change": "दूल्हा भी कुछ छुपा रहा है, और उसकी लाइन भी व्यस्त है।",
-      "opens": [
-        "message"
-      ],
-      "closes": [],
-      "tools": [
-        "wrong",
-        "exits"
-      ]
-    },
-    {
-      "part": "saans",
-      "kind": "breath",
-      "change": "एक शांत पल: नानी कहती थीं, इसकी शादी में सबसे आगे बैठूँगी। और आज वो फ़ोन तक नहीं उठा रहीं।",
-      "opens": [],
-      "closes": [],
-      "tools": [
-        "breath",
-        "plain"
-      ]
-    },
-    {
-      "part": "mama",
-      "kind": "danger",
-      "change": "रिया पूरी शादी में किसी को नहीं दिखी। फिर चाबी, दो लाख और 'सुबह छह बजे': सब मामा पर।",
-      "opens": [
-        "lifafa"
-      ],
-      "closes": [],
-      "tools": [
-        "wrong",
-        "clock"
-      ]
-    },
-    {
-      "part": "sandook",
-      "kind": "turn",
-      "change": "लाल जोड़ा यहाँ है, दुल्हन नहीं। मामा नानी को फ़ोन नहीं करने देते, और उनकी बात पकड़ी जाती है।",
-      "opens": [],
-      "closes": [],
-      "tools": [
-        "flip",
-        "plain"
-      ]
-    },
-    {
-      "part": "haath",
-      "kind": "clue",
-      "change": "फ़ोटो और वीडियो एक दूसरे को काटते हैं।",
-      "opens": [
-        "haath"
-      ],
-      "closes": [],
-      "tools": [
-        "plain",
-        "clock"
-      ]
-    },
-    {
-      "part": "baari",
-      "kind": "question",
-      "change": "सवाल बदलता है: कहाँ नहीं, कब। और पीहू ख़ुद पकड़ना चाहती है।",
-      "opens": [],
-      "closes": [],
-      "tools": [
-        "flip",
-        "clock"
-      ]
-    },
-    {
-      "part": "camera",
-      "kind": "turn",
-      "change": "पीहू का पहला अंदाज़ा सही था, और रिया छत पर नहीं, मंच पर थी।",
-      "opens": [],
-      "closes": [
-        "haath",
-        "chehra"
-      ],
-      "tools": [
-        "flip",
-        "clock"
-      ]
-    },
-    {
-      "part": "sach",
-      "kind": "answer",
-      "change": "वो एक घंटा पहले जा चुकी थी, और साढ़े नौ तक लौटने वाली थी।",
-      "opens": [
-        "lauti",
-        "phone"
-      ],
-      "closes": [
-        "kahan",
-        "raasta"
-      ],
-      "tools": [
-        "heart"
-      ]
-    },
-    {
-      "part": "lauti",
-      "kind": "danger",
-      "change": "साढ़े दस होने को हैं, बारात उठ रही है। फिर बीस मिस्ड कॉल: काव्या अस्पताल में अकेली है।",
-      "opens": [],
-      "closes": [],
-      "tools": [
-        "clock"
-      ]
-    },
-    {
-      "part": "vachan",
-      "kind": "turn",
-      "change": "दूल्हा सब जानता था, पर उसे लगा कि दुल्हन उससे भाग गई। अब वो बारात अस्पताल मोड़ देता है।",
-      "opens": [],
-      "closes": [
-        "message",
-        "baraat"
-      ],
-      "tools": [
-        "flip",
-        "heart"
-      ]
-    },
-    {
-      "part": "baraat",
-      "kind": "heart",
-      "change": "काव्या मिलती है: नानी अंदर थीं, बाहर कोई अपना नहीं। बारात वहीं रुकती है।",
-      "opens": [],
-      "closes": [
-        "lauti"
-      ],
-      "tools": [
-        "heart"
-      ]
-    },
-    {
-      "part": "switch",
-      "kind": "answer",
-      "change": "मामा ने बत्ती इज़्ज़त बचाने के लिए बुझाई: ख़ाली कुर्सी पर लोग ढूँढते हैं, घूँघट में कोई और हो तो हँसते हैं।",
-      "opens": [],
-      "closes": [
-        "batti"
-      ],
-      "tools": [
-        "heart"
-      ]
-    },
-    {
-      "part": "line",
-      "kind": "turn",
-      "change": "सब एक दूसरे को मिला रहे थे: अस्पताल का एक ही फ़ोन काव्या के हाथ में था। पर एक सवाल खुला है: काव्या को बताया किसने?",
-      "opens": [],
-      "closes": [
-        "lifafa"
-      ],
-      "tools": [
-        "flip",
-        "plain"
-      ]
-    },
-    {
-      "part": "subah",
-      "kind": "heart",
-      "change": "उस रात एक और बत्ती बुझती है: ऑपरेशन ठीक रहा। नानी अपना जोड़ा पहचानती हैं।",
-      "opens": [],
-      "closes": [],
-      "tools": [
-        "breath",
-        "heart"
-      ]
-    },
-    {
-      "part": "naani",
-      "kind": "heart",
-      "change": "क़सम देने वाली नानी ने डर में ख़ुद काव्या का नाम लिया।",
-      "opens": [],
-      "closes": [
-        "phone"
-      ],
-      "tools": [
-        "heart"
-      ]
-    }
-  ]
+ "main": "kahan",
+ "questions": [
+  {
+   "id": "kahan",
+   "text": "काव्या कहाँ है?"
+  },
+  {
+   "id": "rui",
+   "text": "नाप की सैंडल में रुई किसने भरी?"
+  },
+  {
+   "id": "baraat",
+   "text": "साढ़े दस बजे बारात लौट जाएगी?"
+  },
+  {
+   "id": "kursi",
+   "text": "नानी की कुर्सी ख़ाली क्यों है?"
+  },
+  {
+   "id": "raasta",
+   "text": "दो बंद फाटकों से वो निकली कैसे?"
+  },
+  {
+   "id": "gaadi",
+   "text": "सजी हुई गाड़ी किसके लिए है?"
+  },
+  {
+   "id": "batti",
+   "text": "बत्ती किसने बुझाई, और क्यों?"
+  },
+  {
+   "id": "joda",
+   "text": "नानी का शादी वाला जोड़ा कहाँ गया?"
+  },
+  {
+   "id": "do-haath",
+   "text": "एक ही वक़्त पर दो अलग हाथ कैसे?"
+  },
+  {
+   "id": "kaun",
+   "text": "नौ बजे से मंच पर कौन बैठी थी?"
+  },
+  {
+   "id": "bataya",
+   "text": "नानी ने माँ से क्यों छुपाया?"
+  }
+ ],
+ "beats": [
+  {
+   "part": "mandap",
+   "kind": "question",
+   "change": "दुल्हन थी, अब नहीं है। और उसकी अपनी सैंडल में रुई है।",
+   "opens": [
+    "kahan",
+    "rui"
+   ],
+   "tools": [
+    "plain"
+   ]
+  },
+  {
+   "part": "khoj",
+   "kind": "danger",
+   "change": "फ़ोन और सहेली से कुछ नहीं मिला। अब साढ़े दस तक का वक़्त है, और दोष बेटी पर आएगा।",
+   "opens": [
+    "baraat"
+   ],
+   "tools": [
+    "clock",
+    "exits"
+   ],
+   "how": "failed",
+   "because": "the chair is empty, so the mother does what everybody would do: she calls her"
+  },
+  {
+   "part": "naksha",
+   "kind": "breath",
+   "change": "एक लड़की वो देखती है जो बाक़ी भूल गए। नक्शा बनता है, और नानी की कुर्सी ख़ाली रहती है।",
+   "opens": [
+    "kursi"
+   ],
+   "tools": [
+    "plain"
+   ]
+  },
+  {
+   "part": "shaam",
+   "kind": "clue",
+   "change": "हम काव्या से मिलते हैं। और मंच वाली दुल्हन एक मज़ाक़ पर चुप रही थी।",
+   "tools": [
+    "plain"
+   ],
+   "how": "memory",
+   "because": "the paper on the chair reminds the mother of the evening"
+  },
+  {
+   "part": "tasveer",
+   "kind": "clue",
+   "change": "फ़ोटो कहती है: नौ बीस पर काव्या मंच पर थी। पीहू यहीं से ढूँढना शुरू करती है।",
+   "tools": [
+    "wrong",
+    "clock"
+   ],
+   "how": "document",
+   "because": "the mother doubts who sat there, so Pihu asks who saw the face"
+  },
+  {
+   "part": "phatak",
+   "kind": "danger",
+   "change": "चौकीदार ने झूठ बोला, फिर भी आगे से कोई नहीं निकला।",
+   "opens": [
+    "raasta"
+   ],
+   "tools": [
+    "wrong",
+    "exits"
+   ],
+   "how": "interview",
+   "because": "after 9:20 she must have left through a gate, and the front one is the nearest"
+  },
+  {
+   "part": "gali",
+   "kind": "question",
+   "change": "पीछे ताला है, और बाहर दूल्हे की मँगवाई गाड़ी। वो इसे अपने पिता से छुपा रहा है।",
+   "opens": [
+    "gaadi"
+   ],
+   "tools": [
+    "exits",
+    "wrong"
+   ],
+   "how": "observation",
+   "because": "nobody went out in front, so only the back is left"
+  },
+  {
+   "part": "awaaz",
+   "kind": "turn",
+   "change": "क़दम और स्विच एक ही आदमी के नहीं हो सकते। पर कौन भागा, और स्विच किसने गिराया, ये खुला है।",
+   "opens": [
+    "batti"
+   ],
+   "tools": [
+    "flip",
+    "exits"
+   ],
+   "how": "sound",
+   "because": "both gates are closed, so it must have happened here, in the dark, where nobody could see",
+   "next": "Pihu wants to know where the steps ended, so she runs the way herself"
+  },
+  {
+   "part": "aath",
+   "kind": "turn",
+   "change": "क़दम स्टोर तक गए थे। वहाँ दुल्हन का जोड़ा है, दुल्हन नहीं।",
+   "opens": [
+    "joda"
+   ],
+   "tools": [
+    "flip",
+    "plain"
+   ],
+   "how": "reconstruction",
+   "because": "the steps lasted eight seconds and ended at a door, so they try both doors",
+   "next": "the dress without the bride: now the guests talk, and the groom's father wants to leave"
+  },
+  {
+   "part": "afwaah",
+   "kind": "danger",
+   "change": "बैंड का हिसाब हो गया। आरव बताता है कि गाड़ी नानी के घर के लिए थी, और कोई वहाँ देखने निकल पड़ता है।",
+   "closes": [
+    "gaadi"
+   ],
+   "tools": [
+    "clock",
+    "heart"
+   ],
+   "how": "confession",
+   "because": "the dress was found, everybody says that she ran away, and his father sends the band home",
+   "next": "what will the man on the motorbike find at the house of Nani?"
+  },
+  {
+   "part": "kursi",
+   "kind": "clue",
+   "change": "काव्या और नानी का वादा। रिया कुछ कहना चाहती है, मामा उसे भेज देते हैं। और फ़ोटो और वीडियो एक दूसरे को काटते हैं।",
+   "opens": [
+    "do-haath"
+   ],
+   "tools": [
+    "breath",
+    "plain"
+   ],
+   "how": "object",
+   "because": "the mother wants to see her face once more, so Pihu opens the video of that very time"
+  },
+  {
+   "part": "baari",
+   "kind": "turn",
+   "change": "कैमरे की घड़ी एक घंटा आगे है। काव्या बारात से पहले जा सकती थी।",
+   "opens": [
+    "kaun"
+   ],
+   "closes": [
+    "do-haath",
+    "raasta"
+   ],
+   "tools": [
+    "flip",
+    "clock"
+   ],
+   "how": "reconstruction",
+   "because": "two true pictures with the same time: only the clock can be wrong",
+   "next": "if Kavya had already gone, somebody else sat there: who?"
+  },
+  {
+   "part": "haath",
+   "kind": "answer",
+   "change": "नानी के घर ताला है। रिया ख़ुद मानती है: घूँघट में वो थी। काव्या अस्पताल गई थी, नानी के पास।",
+   "closes": [
+    "kahan",
+    "kaun",
+    "kursi"
+   ],
+   "tools": [
+    "heart"
+   ],
+   "how": "confession",
+   "because": "the house of Nani is locked, so the lie of Mama is broken, and Riya cannot be silent any more",
+   "next": "the car stands at the back gate: the mother runs, and on the way she wants to know why",
+   "opens": [
+    "bataya"
+   ]
+  },
+  {
+   "part": "qasam",
+   "kind": "heart",
+   "change": "काव्या बस आधे घंटे के लिए गई थी। और माँ उस वक़्त दरवाज़े के बाहर ही खड़ी थीं।",
+   "closes": [
+    "rui",
+    "joda"
+   ],
+   "tools": [
+    "heart"
+   ],
+   "how": "memory",
+   "because": "on the way to the car the mother asks why, and Riya tells what happened in the room",
+   "next": "the back gate is locked, and the key is in the hand of Mama"
+  },
+  {
+   "part": "switch",
+   "kind": "answer",
+   "change": "बत्ती मामा ने घबराकर बुझाई थी। फाटक खुल चुका है, और माँ गाड़ी तक पहुँच गई हैं।",
+   "closes": [
+    "batti"
+   ],
+   "tools": [
+    "flip",
+    "heart"
+   ],
+   "how": "confession",
+   "because": "Mama has the key, and in his hand the key ring sounds exactly like in the video",
+   "next": "half past ten: the groom's father stands in front of the car"
+  },
+  {
+   "part": "saadhe-das",
+   "kind": "danger",
+   "change": "मामा समधी जी के सामने दोष अपने ऊपर लेते हैं। नर्स कहती है, काव्या ठीक है, और अकेली। आरव फ़ैसला करता है।",
+   "closes": [
+    "baraat"
+   ],
+   "tools": [
+    "clock",
+    "heart"
+   ]
+  },
+  {
+   "part": "aspatal",
+   "kind": "heart",
+   "change": "माँ काव्या से मिलती हैं, और पहले कहती हैं कि चोट कहाँ लगी।",
+   "tools": [
+    "heart"
+   ]
+  },
+  {
+   "part": "subah",
+   "kind": "heart",
+   "change": "नानी मानती हैं: वो डर रही थीं। और अब वो सच में सबसे आगे बैठी हैं।",
+   "closes": [
+    "bataya"
+   ],
+   "tools": [
+    "heart",
+    "breath"
+   ]
+  }
+ ]
 }

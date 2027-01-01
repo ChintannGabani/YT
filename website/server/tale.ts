@@ -5,19 +5,30 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { openLines } from '../../engine/src/feelings.ts';
-import { allLines, linesOf, readBook, readTools } from '../../engine/src/takes.ts';
+import { allLines, linesOf, readBook, readTools, wantsShorts } from '../../engine/src/takes.ts';
 import { CLAUDE_HOME, DESK, ENGINE, SKILLS } from './config.ts';
-import { alone, readMeta, videoDir } from './store.ts';
+import { alone, patchMeta, readMeta, videoDir } from './store.ts';
 import { exists, newId, readJson, sha, writeJson } from './util.ts';
 import type { PersonTest, Retention, StepState, TaleIdea, TaleInfo, TalePage, TaleReport, TaleStep, TalkLine, TitleTest } from '../shared/types.ts';
 
 const at = (id: string, ...p: string[]) => path.join(videoDir(id), ...p), get = <T>(id: string, ...p: string[]) => readJson<T>(at(id, ...p)).catch(() => null), textOf = (id: string, ...p: string[]) => fs.readFile(at(id, ...p), 'utf8').catch(() => '');
 /** The same short mark of a text that the engine makes (engine/src/tale/format.ts). */
 export const textMark = (s: string) => sha(s.replace(/\r/g, '').trim());
-/** Your yes is for the script and its Shorts together. If one of them changes, you are asked again. */
-export const yesMark = async (id: string) => textMark(`${await textOf(id, 'story', 'script.md')}\n----\n${await textOf(id, 'story', 'shorts.md')}`);
+/** Shorts are made only for a video for which you asked (video.json, "shorts": true). Without it their text sleeps: no page, no voice and no film uses it. */
+export const shortsOn = (id: string) => !!id && wantsShorts(videoDir(id));
+const NO_SHORTS = 'you did not ask for Shorts of this video', shortsText = async (id: string) => (shortsOn(id) ? textOf(id, 'story', 'shorts.md') : '');
+/** Switches the Shorts of one video on or off. Their text stays in story/shorts.md. The same as "write shorts-on" and "write shorts-off" of the engine. */
+export async function setShorts(id: string, on: boolean) {
+  await patchMeta(id, m => ({ ...m, shorts: on || undefined })); const f = at(id, 'story', 'state.json'); await alone(f, async () => { const s = await readJson<{ steps?: Partial<Record<TaleStep, StepState>> }>(f).catch(() => null); if (!s) return; s.steps ??= {}; if (on) delete s.steps.shorts; else s.steps.shorts = { state: 'skipped', at: new Date().toISOString(), text: `Not needed: ${NO_SHORTS}` }; await writeJson(f, s); });
+}
+/** Your yes is for the script, and for its Shorts when you asked for them. If one of them changes, you are asked again. */
+const markOf = (script: string, shorts: string) => textMark(`${script}\n----\n${shorts}`);
+export const yesMark = async (id: string) => markOf(await textOf(id, 'story', 'script.md'), await shortsText(id));
 export interface YesFile { time: string; mark: string }
-export const readYes = async (id: string) => { const y = await get<YesFile>(id, 'story', 'yes.json'); return y ? { at: y.time, state: y.mark === (await yesMark(id)) ? 'yes' as const : 'changed' as const } : null; };
+/** "onlyShorts": the script is the one that has your yes, and only the Shorts are new. A yes from the time when every script had Shorts stays good without them. */
+export async function readYes(id: string): Promise<{ at: string; state: 'yes' | 'changed'; onlyShorts: boolean } | null> {
+  const y = await get<YesFile>(id, 'story', 'yes.json'); if (!y) return null; const script = await textOf(id, 'story', 'script.md'), shorts = await textOf(id, 'story', 'shorts.md'), plain = y.mark === markOf(script, ''), both = y.mark === markOf(script, shorts), ok = shortsOn(id) ? both : plain || both; return { at: y.time, state: ok ? 'yes' : 'changed', onlyShorts: !ok && plain };
+}
 export async function writeYes(id: string, yes: boolean) { if (yes) await writeJson(at(id, 'story', 'yes.json'), { time: new Date().toISOString(), mark: await yesMark(id) }); else await fs.rm(at(id, 'story', 'yes.json'), { force: true }); }
 export const isTale = async (id: string) => (await exists(at(id, 'story', 'script.md'))) || (await exists(at(id, 'story', 'idea.json'))) || (await exists(at(id, 'story', 'ideas.json'))) || (await exists(at(id, 'story', 'card.json')));
 
@@ -27,11 +38,11 @@ export const readIdea = (id: string) => get<IdeaFile>(id, 'story', 'idea.json');
 export const writeIdea = (id: string, from: IdeaFile['from'], genre: string, text: string) => writeJson(at(id, 'story', 'idea.json'), { from, genre, text, made: new Date().toISOString() } satisfies IdeaFile);
 type IdeasFile = { best: string[]; chosen?: string; ideas: TaleIdea[] };
 /** story/state.json: which steps are done. */
-export const stateOf = async (id: string) => (await get<{ steps?: Partial<Record<TaleStep, StepState>> }>(id, 'story', 'state.json'))?.steps ?? {};
+export const stateOf = async (id: string): Promise<Partial<Record<TaleStep, StepState>>> => { const s = (await get<{ steps?: Partial<Record<TaleStep, StepState>> }>(id, 'story', 'state.json'))?.steps ?? {}; return shortsOn(id) ? s : { ...s, shorts: { state: 'skipped', at: '', text: `Not needed: ${NO_SHORTS}` } }; };
 /** Where the story stands. Null when the story engine was never used here. */
 export async function taleInfo(id: string): Promise<TaleInfo | null> {
-  if (!(await isTale(id))) return null; const ideas = await get<IdeasFile>(id, 'story', 'ideas.json'), given = !!(await readIdea(id))?.text, card = await exists(at(id, 'story', 'card.json')), script = await textOf(id, 'story', 'script.md'), state = await get<{ round?: number; ready?: string | null }>(id, 'story', 'state.json'), rep = await get<TaleReport>(id, 'check', 'report.json'), yes = await readYes(id), shorts = ((await textOf(id, 'story', 'shorts.md')).match(/^##\s/gm) ?? []).length;
-  const stage: TaleInfo['stage'] = yes ? (yes.state === 'yes' ? 'yes' : 'changed') : script && rep && state?.ready && rep.mark === textMark(script) ? 'ready' : card || script || given || ideas?.chosen ? 'writing' : ideas?.ideas?.length ? 'choose' : 'ideas'; return { stage, points: rep?.points ?? null, goal: rep?.goal ?? 80, stops: rep?.stops?.length ?? 0, round: state?.round ?? 0, minutes: rep?.minutes ?? null, shorts };
+  if (!(await isTale(id))) return null; const ideas = await get<IdeasFile>(id, 'story', 'ideas.json'), given = !!(await readIdea(id))?.text, card = await exists(at(id, 'story', 'card.json')), script = await textOf(id, 'story', 'script.md'), state = await get<{ round?: number; ready?: string | null }>(id, 'story', 'state.json'), rep = await get<TaleReport>(id, 'check', 'report.json'), yes = await readYes(id), on = shortsOn(id), written = ((await textOf(id, 'story', 'shorts.md')).match(/^##\s/gm) ?? []).length;
+  const stage: TaleInfo['stage'] = yes ? (yes.state === 'yes' ? 'yes' : 'changed') : script && rep && state?.ready && rep.mark === textMark(script) ? 'ready' : card || script || given || ideas?.chosen ? 'writing' : ideas?.ideas?.length ? 'choose' : 'ideas'; return { stage, points: rep?.points ?? null, goal: rep?.goal ?? 80, stops: rep?.stops?.length ?? 0, round: state?.round ?? 0, minutes: rep?.minutes ?? null, shorts: on ? written : 0, shortsOn: on, sleeping: on ? 0 : written, onlyShorts: !!yes?.onlyShorts, script: !!script.trim() };
 }
 
 // ------------------------------------------------------------------ session and conversation
@@ -72,11 +83,11 @@ function feelingsStep(id: string, saved?: StepState): StepState | undefined {
   } catch { return saved; }
 }
 export async function talePage(id: string, films: { slug: string; id: string }[]): Promise<Omit<TalePage, 'task'>> {
-  const slug = id.split('/')[1], ideas = await get<IdeasFile>(id, 'story', 'ideas.json'), state = await get<{ steps?: Partial<Record<TaleStep, StepState>> }>(id, 'story', 'state.json'), report = await get<TaleReport>(id, 'check', 'report.json'), script = await textOf(id, 'story', 'script.md'), c = await readClaude(id), titles = await get<{ thumbs?: { picture: string; words: string }[] }>(id, 'story', 'titles.json'), note = await readIdea(id);
-  const parts = [...(await textOf(id, 'story', 'shorts.md')).matchAll(/^##\s+([a-z0-9-]+)\s*·\s*(.+)$/gm)].map(m => ({ id: m[1], name: m[2].trim() })), checked = report?.shorts?.shorts ?? [];
-  const texts = await Promise.all(TEXTS.map(async ([k, name, p]) => ({ id: k, name, path: `${id}/${p}`, there: await exists(at(id, p)) })));
+  const slug = id.split('/')[1], ideas = await get<IdeasFile>(id, 'story', 'ideas.json'), steps = await stateOf(id), report = await get<TaleReport>(id, 'check', 'report.json'), script = await textOf(id, 'story', 'script.md'), c = await readClaude(id), titles = await get<{ thumbs?: { picture: string; words: string }[] }>(id, 'story', 'titles.json'), note = await readIdea(id);
+  const parts = [...(await shortsText(id)).matchAll(/^##\s+([a-z0-9-]+)\s*·\s*(.+)$/gm)].map(m => ({ id: m[1], name: m[2].trim() })), checked = report?.shorts?.shorts ?? [];
+  const texts = await Promise.all(TEXTS.map(async ([k, name, p]) => ({ id: k, name, path: `${id}/${p}`, there: (k !== 'shorts' || shortsOn(id)) && (await exists(at(id, p))) })));
   return {
-    info: await taleInfo(id), steps: { ...state?.steps, feelings: feelingsStep(id, state?.steps?.feelings) }, ideas: ideas?.ideas?.length ? { best: ideas.best ?? [], chosen: ideas.chosen ?? null, ideas: ideas.ideas } : null, own: note?.from === 'you' ? note.text : null, report, fresh: !!report && report.mark === textMark(script), texts, thumbs: titles?.thumbs ?? [],
+    info: await taleInfo(id), steps: { ...steps, feelings: feelingsStep(id, steps.feelings) }, ideas: ideas?.ideas?.length ? { best: ideas.best ?? [], chosen: ideas.chosen ?? null, ideas: ideas.ideas } : null, own: note?.from === 'you' ? note.text : null, report, fresh: !!report && report.mark === textMark(script), texts, thumbs: titles?.thumbs ?? [],
     shorts: parts.map((p, i) => { const k = checked.find(x => x.id === p.id); return { ...p, seconds: k?.seconds ?? 0, ok: k?.ok ?? false, problems: k?.problems ?? [], film: films.find(f => f.slug === `${slug}-short-${i + 1}`)?.id ?? null }; }), people: (await get<PersonTest[]>(id, 'check', 'people.json')) ?? [], retention: await get<Retention>(id, 'numbers', 'retention.json'), titleTests: (await get<TitleTest[]>(id, 'numbers', 'title-tests.json')) ?? [],
     talk: await readTalk(id), session: c?.session && c.begun ? { id: c.session, link: vsCodeLink(c), busy: await busyElsewhere(c.session) } : null, old: (await textOf(id, 'story', 'old', 'why.jsonl')).split('\n').filter(Boolean).flatMap(l => { try { return [JSON.parse(l) as { file: string; time: string; why: string; points: number | null }]; } catch { return []; } }).reverse(),
   };

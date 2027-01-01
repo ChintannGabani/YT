@@ -21,6 +21,7 @@ import * as jobs from './jobs.ts';
 import { changed } from './live.ts';
 import { probe } from './media.ts';
 import { ears, scanVideo } from './scan.ts';
+import { shortsOn } from './tale.ts';
 import { alone, videoDir } from './store.ts';
 import { Problem, move, slash, wait } from './util.ts';
 import { VOICE_TOOLS, creditsFor, unitFor, type Age, type BinItem, type ElevenAccount, type ElevenWay, type Sex, type VoiceLineRow, type VoicePage, type VoicePerson, type VoicePick, type VoicePlan, type VoiceTool, type VoiceTools, type VoiceTry } from '../shared/types.ts';
@@ -61,7 +62,7 @@ function oldOf(set: T.ToolsFile, l: T.VoiceLine, t: T.Take | undefined, p: T.Per
   if (!t || t.tool === 'own' || c?.ok === t.id) return []; const now = T.sayIt(set, t.tool, l, p, c, fixes), was = bare(t.said), other = t.text === l.text ? now.plain !== was : T.letters(now.plain) !== T.letters(was); return [...(now.feeling === t.feeling ? [] : ['feeling' as const]), ...(other && !t.kept ? ['words' as const] : [])];
 }
 export async function voicePage(id: string): Promise<VoicePage> {
-  const h = homeOf(id), v = await Videos.findById(h.id).select('yes').lean(); if (h.id !== id && v) return { ...EMPTY, video: id, home: h.id, part: h.part };
+  const h = homeOf(id), v = await Videos.findById(h.id).select('yes').lean(); if (h.id !== id && v) return { ...EMPTY, video: id, home: h.id, part: shortsOn(h.id) ? h.part : 'film' };
   const s = state(id), set = settings(), account = await eleven.account(), dir = videoDir(id), { fixes, right, saved } = wordsOf(dir), box = T.boxPeople(SKILLS, id.split('/')[0]), by = Map.groupBy(s.takes, t => t.key), lines: Record<string, VoiceLineRow> = {}, people = new Map<string, VoicePerson>(), counted = new Set<string>(); listenTo(id, s.takes);
   for (const l of s.lines) {
     if (lines[l.key]) continue; const p = s.book.people[l.who], c = s.book.lines[l.key], say = T.sayIt(set, 'elevenlabs', l, p, c, fixes), chosen = s.chosen.get(l.key), all = by.get(l.key) ?? [], busy: VoiceLineRow['busy'] = {}, bad: VoiceLineRow['failed'] = {};

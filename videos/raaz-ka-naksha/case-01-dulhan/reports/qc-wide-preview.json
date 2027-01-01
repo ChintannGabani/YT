@@ -18,7 +18,7 @@
       "name": "frame rate",
       "ok": true,
       "level": "error",
-      "text": "23.998603557926547 per second"
+      "text": "24.000333179373687 per second"
     },
     {
       "name": "format",
@@ -36,7 +36,7 @@
       "name": "length",
       "ok": true,
       "level": "error",
-      "text": "910.89 s, planned 910.83 s"
+      "text": "910.83 s, planned 910.83 s"
     },
     {
       "name": "black picture",
@@ -54,7 +54,7 @@
       "name": "living picture",
       "ok": false,
       "level": "warn",
-      "text": "something moves nearly all the time; the picture stands still from 2:54.0 to 2:56.3, 7:54.5 to 7:56.5, 15:07.3 to 15:09.9 (usual moment: 3.9% of the picture moves)"
+      "text": "something moves nearly all the time; the picture stands still from 2:54.0 to 2:56.3, 4:37.4 to 4:40.1, 7:54.5 to 7:56.5, 12:52.6 to 12:55.1, 15:07.3 to 15:09.8 (usual moment: 3.8% of the picture moves)"
     },
     {
       "name": "loudness",
@@ -64,9 +64,9 @@
     },
     {
       "name": "peak",
-      "ok": false,
+      "ok": true,
       "level": "error",
-      "text": "-0.6 dB"
+      "text": "-1.7 dB"
     },
     {
       "name": "silence",
@@ -87,6 +87,6 @@
       "text": "194 lines"
     }
   ],
-  "passed": false,
-  "time": "2026-12-31T10:35:23.960Z"
+  "passed": true,
+  "time": "2026-12-31T18:19:29.662Z"
 }

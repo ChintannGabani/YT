@@ -11,7 +11,7 @@ import * as speaking from '../voices.ts';
 import { frame } from '../media.ts';
 import { scanChannel, scanIdeas, scanVideo, storiesOf, storyHash, type FilmFile } from '../scan.ts';
 import { changeIdeas, changeNotes, patchMeta, readKit, videoDir, writeKit, type VideoMeta } from '../store.ts';
-import { addClick, isTale, writeYes } from '../tale.ts';
+import { addClick, isTale, setShorts, writeYes } from '../tale.ts';
 import { keepVersion } from '../texts.ts';
 import { Problem, day, exists, freePath, isFolderName, list, locate, move, newId, number, one, readJson, sha, slugify, text, today, walk, writeText } from '../util.ts';
 import { FOLDER_STAGES, LIMITS, UPLOAD_CHECKS, isMute, type Kit, type Numbers, type Script, type Timeline, type Video, type VideoPage, type YesStage } from '../../shared/types.ts';
@@ -45,6 +45,7 @@ videos.patch('/:channel/:slug', async (q, r) => {
   const id = idOf(q.params), v = await need(id), b = q.body as Record<string, unknown>, p: VideoMeta = {};
   if ('title' in b) p.title = text(b.title, 200, 'The title').trim(); if ('memo' in b) p.memo = text(b.memo, 5000, 'The memo'); if ('aside' in b) p.aside = !!b.aside; if ('planned' in b) p.planned = day(b.planned); if ('published' in b) p.published = day(b.published);
   if ('stage' in b) p.stage = b.stage === null ? undefined : one(b.stage, FOLDER_STAGES, 'The step');
+  if ('shorts' in b) { const on = b.shorts === true; claudeAway(id); noVoices(id); await setShorts(id, on); for (const s of await Videos.find({ parent: id }).select('_id').lean()) await scanVideo(s._id); if (v.tale) await claude.click(id, on ? 'asked for Shorts of this video' : 'wants no Shorts of this video'); await diary('step', on ? 'You want Shorts of this video' : 'No Shorts of this video', id); }
   if ('youtube' in b) { const u = text(b.youtube, 300, 'The link').trim(); if (u && !/^https:\/\/(www\.|m\.)?(youtube\.com\/(watch\?|shorts\/|live\/)|youtu\.be\/)/.test(u)) throw new Problem('This is not a link to a YouTube video.'); p.youtube = u; if (u && !v.published && !('published' in b)) p.published = today(); if (u) p.stage = 'uploaded'; }
   if ('cover' in b) { const c = b.cover as { path?: unknown; t?: unknown } | null; if (c === null) p.cover = null; else { const f = await Files.findOne({ place: 'videos', path: text(c.path, 400), kind: { $in: ['video', 'image'] } } as never).lean(); if (!f) throw new Problem('This picture does not exist.'); p.cover = { path: f.path, t: f.kind === 'video' ? number(c.t, 'The second') ?? 0 : null }; } }
   if ('numbers' in b) p.numbers = (Array.isArray(b.numbers) ? b.numbers : []).slice(0, 400).map((n: Record<string, unknown>): Numbers => ({ id: text(n.id, 40) || newId(), date: day(n.date) ?? today(), views: number(n.views, 'Views'), likes: number(n.likes, 'Likes'), comments: number(n.comments, 'Comments'), subs: number(n.subs, 'New subscribers'), hours: number(n.hours, 'Hours watched'), ctr: number(n.ctr, 'Clicks', 100), watched: number(n.watched, 'Part watched', 200) }));

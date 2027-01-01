@@ -1,0 +1,81 @@
+{
+  "round": 8,
+  "steps": {
+    "card": {
+      "state": "done",
+      "at": "2026-12-31T18:53:21.489Z",
+      "text": ""
+    },
+    "titles": {
+      "state": "done",
+      "at": "2026-12-31T18:54:10.464Z",
+      "text": "own title kept, helpers liked the empty-hand title"
+    },
+    "map": {
+      "state": "done",
+      "at": "2026-12-31T18:54:44.645Z",
+      "text": ""
+    },
+    "script": {
+      "state": "done",
+      "at": "2026-12-31T19:01:56.210Z",
+      "text": "11 minutes"
+    },
+    "code": {
+      "state": "done",
+      "at": "2026-12-31T19:35:49.711Z",
+      "text": "90 of 100 counted points, 0 stop signs"
+    },
+    "sources": {
+      "state": "skipped",
+      "at": "2026-12-31T18:57:09.982Z",
+      "text": "Not needed: this kind of story needs no source"
+    },
+    "new": {
+      "state": "skipped",
+      "at": "2026-12-31T18:57:09.984Z",
+      "text": "Not needed: it is your own idea"
+    },
+    "reader": {
+      "state": "done",
+      "at": "2026-12-31T19:35:47.982Z",
+      "text": "follows your question, felt 4 of 4 planned turns"
+    },
+    "ear": {
+      "state": "done",
+      "at": "2026-12-31T19:33:41.938Z",
+      "text": "0 of 183 lines do not sound like people talk (3 new lines read)"
+    },
+    "viewers": {
+      "state": "done",
+      "at": "2026-12-31T19:40:10.883Z",
+      "text": "3 of 4 knew the answer early, 4 of 4 are happy with the end"
+    },
+    "breaker": {
+      "state": "done",
+      "at": "2026-12-31T19:36:59.515Z",
+      "text": "0 hard and 6 soft holes, 6 of 6 questions of its kind are yes"
+    },
+    "repair": {
+      "state": "done",
+      "at": "2026-12-31T19:34:22.280Z",
+      "text": "the new version is better"
+    },
+    "shorts": {
+      "state": "done",
+      "at": "2026-12-31T19:36:05.024Z",
+      "text": "3 of 3 are good"
+    },
+    "feelings": {
+      "state": "done",
+      "at": "2026-12-31T19:37:21.570Z",
+      "text": "2 lines: 1 Storyteller, 1 Sad"
+    },
+    "report": {
+      "state": "done",
+      "at": "2026-12-31T19:40:22.118Z",
+      "text": "89 points, 0 stop signs"
+    }
+  },
+  "ready": "2026-12-31T19:40:22.114Z"
+}

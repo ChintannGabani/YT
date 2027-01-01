@@ -47,7 +47,7 @@ It holds in every video. Never break it for an effect, and nobody explains it: t
 
 Run commands in `engine/` with `node src/cli.ts <command>`.
 
-1. **Story.** Follow `engine/docs/STORY-ENGINE.md` with `node src/cli.ts write …`. The box says `"story": "horror"`, so `write help-me <video>` prints the horror guide. case-writing.md is for what only this channel needs. Then wait for the user's yes to the script (chat or website). `write status <video>` shows where it stands.
+1. **Story.** Follow `engine/docs/STORY-ENGINE.md` with `node src/cli.ts write …`. The box says `"story": "horror"`, so `write help-me <video>` prints the horror guide and all story rules. **The rules come first** (also for a sample of one or two scenes), for a new story, a change and a Short. case-writing.md is for what only this channel needs. **Shorts only when the user asks for them for this video** (rule of 1 January 2027). Without that word: no `shorts.md`, no voices and no film for a Short, and do not ask about it. With it: `write shorts-on <video>` first. Then wait for the user's yes to the script (chat or website). `write status <video>` shows where it stands.
 2. **Sheet.** From the finished script a table: place, hour, who, **who has paint and who has not**, where the light comes from, what we know and they do not. The words of the film are the words of `story/script.md`.
 3. **Film.** `new <name> --channel mitti-ke-putle` makes `videos/mitti-ke-putle/<name>/film.json`. Write scenes and shots.
 4. **Check.** `check <name>` finds wrong names, a speaker whose face is outside of the picture, walks and cards that need more time than the shot has, people who stand inside each other, the same camera twice, too few near or wide shots, too many loud hits. Two rules are special for this look: **somebody does something while we hear a line**, and **no picture stands still for more than 2 seconds**. Fix every line, warnings too, or know why not.
@@ -75,9 +75,9 @@ And for the sound: is there a real silence before the thing that matters? Do we 
 
 ## Pace
 
-- Hook in 3 seconds, the wrong thing by second 8, title by second 20. A new sign, turn or question every 20 to 30 seconds.
+- A person in the first 3 seconds, the wrong thing by second 15, title by second 30. A new sign, turn or question every 20 to 30 seconds.
 - A shot lasts 3 to 6 seconds. Horror may wait: one quiet shot of 7 to 9 seconds, two or three times in a video. Quiet is not frozen: breath, lamp, cloth and fog go on.
-- Long video 8 to 12 minutes, 16:9. Short 30 to 55 seconds, 9:16 (`--format short`): one rule and the moment when somebody breaks it.
+- Long video 8 to 12 minutes, 16:9. A Short, when the user asks for one: 30 to 55 seconds, 9:16 (`--format short`), one rule and the moment when somebody breaks it.
 - Time to draw, measured on the office PC on 30 December 2026: a small preview needs about 2 minutes for one minute of film, the full size about 10 to 11 minutes (a 10-minute film: a bit less than 2 hours, calculated). Shots that did not change are kept.
 
 ## When something is missing

@@ -34,7 +34,7 @@ The engine (`engine/`) is common for all channels. Everything that makes this ch
 
 Run commands in `engine/` with `node src/cli.ts <command>`.
 
-1. **Story.** Follow `engine/docs/STORY-ENGINE.md` with `node src/cli.ts write …`: ideas, card, titles, map, script, viewers, breaker, repairs, Shorts, report. case-writing.md is for what only this channel needs: the map, fair clues, true times. Then wait for the user's yes to the script (chat or website). `write status <video>` shows where it stands.
+1. **Story.** Follow `engine/docs/STORY-ENGINE.md` with `node src/cli.ts write …`: ideas, card, titles, map, script, listener, editor, viewers, breaker, repairs, report. **Shorts only when the user asks for them for this video** (rule of 1 January 2027). Without that word: no `shorts.md`, no voices and no film for a Short, and do not ask about it. With it: `write shorts-on <video>` first. **The story rules that `write help-me <video>` prints come first**, for a new story, a change, a small sample of one or two scenes, and a Short. Run it before you write one line, also when the user only asks for an outline. case-writing.md is for what only this channel needs: the map, fair clues, true times. Then wait for the user's yes to the script (chat or website). `write status <video>` shows where it stands.
 2. **Case sheet for the film.** From the finished script: a table of time, person and spot, for the `case` block. The words of the film are the words of `story/script.md`.
 3. **Film.** `new <name> --channel raaz-ka-naksha` makes `videos/raaz-ka-naksha/<name>/film.json`. Write scenes and shots, and the `case` block.
 4. **Check.** `check <name>` finds wrong names, people outside of the picture, cut cards, impossible walks and clues that come after the answer. Fix every line it prints, warnings too, or know why not.
@@ -62,9 +62,9 @@ And for the sound: does the first word come in the first second, is there a sile
 
 ## Pace
 
-- Hook in 3 seconds, the question by second 8, title by second 15. A new fact, turn or question every 20 seconds.
+- A person in the first 3 seconds, the break by second 20, the question and the title by second 40. No picture waits without a reason, but a feeling gets its time.
 - A shot lasts 2.5 to 4.5 seconds, a dialogue shot up to 6. In a 10-minute case that is 130 to 180 shots.
-- Long video 8 to 12 minutes, 16:9. Short 30 to 55 seconds, 9:16 (`--format short`): one clue or one tiny case, not a cut-down film.
+- Long video about 11 to 15 minutes (the check says stop at 16), 16:9. A Short, when the user asks for one: 30 to 55 seconds, 9:16 (`--format short`), one riddle that stands alone, not a cut-down film.
 
 ## When something is missing
 

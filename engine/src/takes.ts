@@ -78,17 +78,19 @@ function filmRows(dir: string, skills: string, script: Row[]): Row[] {
   const names = new Map<string, string>(); const nameOf = (id: string) => { let n = names.get(id); if (!n) { const c = f.cast?.[id]; n = Object.entries(votes[id] ?? {}).sort((a, b) => b[1] - a[1])[0]?.[0] ?? (id === 'narrator' ? NARRATOR : c?.name ?? (c?.person ? box[c.person]?.name : undefined) ?? (id || '?')); names.set(id, n); } return n; };
   return rows.map(r => ({ ...r, who: nameOf(r.who) }));
 }
+/** Shorts are made only when the user asks for them, for each video on its own: "shorts": true in video.json (the button on the website, or "studio write shorts-on <video>"). Without it nobody writes, checks, speaks or draws a Short. A text that is there already stays in story/shorts.md and only sleeps. */
+export const wantsShorts = (dir: string) => json<{ shorts?: boolean }>(path.join(dir, 'video.json'))?.shorts === true;
 /** A Short keeps its voices with its long video: videos/<channel>/<video>-short-2 belongs to part "short-2" of <video>. */
 export function homeOf(dir: string): { dir: string; part: string } {
   const m = /^(.+)-(short-\d+)$/.exec(path.basename(dir)), own = m ? json<{ parent?: string }>(path.join(dir, 'video.json'))?.parent : undefined;
   if (m) for (const d of [...(own && /^[a-z0-9-]+\/[a-z0-9-]+$/.test(own) ? [path.join(dir, '..', '..', own)] : []), path.join(dir, '..', m[1])]) if (new RegExp(`^##\\s+${m[2]}\\s*·`, 'm').test(text(path.join(d, 'story', 'shorts.md')))) return { dir: path.resolve(d), part: m[2] };
   return { dir, part: 'film' };
 }
-/** A film that Claude is still building has only some of the lines. Then the script is the better list. */
-const better = (film: Row[], script: Row[]) => film.length > 0 && film.length >= script.length * 0.9;
-/** Every spoken line of a video and its Shorts, in order. */
+/** The script is the better list while Claude is still building the film (only some lines are there), and after the story was told new (the film still has the old words). */
+const better = (film: Row[], script: Row[]) => { const now = new Set(script.map(r => letters(r.text))); return film.length > 0 && film.length >= script.length * 0.9 && (!script.length || film.filter(r => now.has(letters(r.text))).length * 2 >= film.length); };
+/** Every spoken line of a video, in order. The lines of its Shorts only when the user wants Shorts for this video. */
 export function linesOf(dir: string, skills: string): VoiceScript {
-  const md = mdRows(text(path.join(dir, 'story', 'script.md'))), film = filmRows(dir, skills, md), useFilm = better(film, md), shorts = mdRows(text(path.join(dir, 'story', 'shorts.md'))), groups: VoiceGroup[] = [];
+  const md = mdRows(text(path.join(dir, 'story', 'script.md'))), film = filmRows(dir, skills, md), useFilm = better(film, md), shorts = wantsShorts(dir) ? mdRows(text(path.join(dir, 'story', 'shorts.md'))) : [], groups: VoiceGroup[] = [];
   const put = (part: string, rows: Row[]) => { for (const r of withKeys(rows)) { let g = groups.at(-1); if (g?.part !== part || g.id !== r.group) { g = { part, id: r.group, name: r.name, lines: [] }; groups.push(g); } g.lines.push({ key: r.key, part, group: r.group, who: r.who, text: r.text, ...(r.id ? { id: r.id } : {}), ...(r.say ? { say: r.say } : {}), ...(r.mood ? { mood: r.mood } : {}) }); } };
   put('film', useFilm ? film : md); for (const s of [...new Set(shorts.map(r => r.group))]) { const rows = shorts.filter(r => r.group === s), f = /^short-\d+$/.test(s) ? filmRows(`${dir}-${s}`, skills, [...rows, ...md]) : []; put(s, better(f, rows) ? f.map(r => ({ ...r, group: s, name: rows[0].name })) : rows); }
   return { from: useFilm ? 'film' : md.length ? 'script' : '', groups };

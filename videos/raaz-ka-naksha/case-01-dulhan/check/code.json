@@ -1,8 +1,8 @@
 {
-  "time": "2026-12-29T20:14:41.309Z",
-  "seconds": 885,
-  "words": 1713,
-  "ok": true,
+  "time": "2027-01-01T04:11:17.622Z",
+  "seconds": 1118,
+  "words": 2054,
+  "ok": false,
   "items": [
     {
       "group": "start",
@@ -29,14 +29,14 @@
       "group": "start",
       "name": "We know what can be lost, and until when",
       "of": 6,
-      "got": 6,
+      "got": 3.6,
       "by": "reader"
     },
     {
       "group": "questions",
       "name": "One question is always open",
       "of": 8,
-      "got": 7.1,
+      "got": 8,
       "by": "reader"
     },
     {
@@ -50,7 +50,7 @@
       "group": "questions",
       "name": "Something new at least every minute",
       "of": 7,
-      "got": 7,
+      "got": 0.7,
       "by": "reader"
     },
     {
@@ -85,14 +85,14 @@
       "group": "turns",
       "name": "Not the same step again and again",
       "of": 4,
-      "got": 4,
+      "got": 0,
       "by": "reader"
     },
     {
       "group": "turns",
       "name": "The planned turns are felt",
       "of": 3,
-      "got": 2.4,
+      "got": 3,
       "by": "reader"
     },
     {
@@ -113,15 +113,225 @@
       "group": "clear",
       "name": "Easy answers are closed",
       "of": 4,
-      "got": 2,
+      "got": 3,
       "by": "breaker"
     },
     {
       "group": "clear",
       "name": "It does what its kind promises",
       "of": 6,
-      "got": 4.5,
+      "got": 6,
       "by": "breaker"
+    },
+    {
+      "group": "clear",
+      "name": "Everybody is introduced before they matter",
+      "of": 6,
+      "got": 5.8,
+      "by": "listener"
+    },
+    {
+      "group": "clear",
+      "name": "We always know where we are",
+      "of": 4,
+      "got": 4,
+      "by": "listener"
+    },
+    {
+      "group": "questions",
+      "name": "The story shows, and does not list",
+      "of": 5,
+      "got": 0,
+      "by": "listener"
+    },
+    {
+      "group": "clear",
+      "name": "Rule 01: People come in before they matter",
+      "of": 2,
+      "got": 2,
+      "by": "editor"
+    },
+    {
+      "group": "questions",
+      "name": "Rule 02: Nothing is shown all at once",
+      "of": 2,
+      "got": 1,
+      "by": "editor"
+    },
+    {
+      "group": "clear",
+      "name": "Rule 03: Every big decision has a reason that we hear",
+      "of": 2,
+      "got": 1,
+      "by": "editor"
+    },
+    {
+      "group": "clear",
+      "name": "Rule 04: People do the obvious first",
+      "of": 2,
+      "got": 2,
+      "by": "editor"
+    },
+    {
+      "group": "start",
+      "name": "Rule 05: The first minute hurts somebody",
+      "of": 2,
+      "got": 2,
+      "by": "editor"
+    },
+    {
+      "group": "turns",
+      "name": "Rule 06: The clock changes what people do",
+      "of": 2,
+      "got": 2,
+      "by": "editor"
+    },
+    {
+      "group": "turns",
+      "name": "Rule 07: Things are found out in different ways",
+      "of": 2,
+      "got": 2,
+      "by": "editor"
+    },
+    {
+      "group": "questions",
+      "name": "Rule 08: Several explanations stay alive",
+      "of": 2,
+      "got": 2,
+      "by": "editor"
+    },
+    {
+      "group": "clear",
+      "name": "Rule 09: At most one accident",
+      "of": 2,
+      "got": 1,
+      "by": "editor"
+    },
+    {
+      "group": "care",
+      "name": "Rule 10: We feel the bond before we need it",
+      "of": 2,
+      "got": 2,
+      "by": "editor"
+    },
+    {
+      "group": "voice",
+      "name": "Rule 11: People talk to each other, not to the viewer",
+      "of": 2,
+      "got": 1,
+      "by": "editor"
+    },
+    {
+      "group": "care",
+      "name": "Rule 12: People resist, and the searcher is wrong one time",
+      "of": 2,
+      "got": 2,
+      "by": "editor"
+    },
+    {
+      "group": "clear",
+      "name": "Rule 13: The map solves something",
+      "of": 2,
+      "got": 1,
+      "by": "editor"
+    },
+    {
+      "group": "questions",
+      "name": "Rule 14: After every answer comes a decision",
+      "of": 2,
+      "got": 2,
+      "by": "editor"
+    },
+    {
+      "group": "end",
+      "name": "Rule 15: After the big moment nobody explains",
+      "of": 2,
+      "got": 2,
+      "by": "editor"
+    },
+    {
+      "group": "care",
+      "name": "Rule 16: A lie leaves a mark",
+      "of": 2,
+      "got": 2,
+      "by": "editor"
+    },
+    {
+      "group": "end",
+      "name": "Rule 17: The last picture was there before",
+      "of": 2,
+      "got": 2,
+      "by": "editor"
+    },
+    {
+      "group": "clear",
+      "name": "Rule 18: A lost line has its own story",
+      "of": 2,
+      "got": 2,
+      "by": "editor"
+    },
+    {
+      "group": "care",
+      "name": "Rule 19: A fear has roots",
+      "of": 2,
+      "got": 2,
+      "by": "editor"
+    },
+    {
+      "group": "clear",
+      "name": "Rule 20: First the easy way fails, and we see it",
+      "of": 2,
+      "got": 2,
+      "by": "editor"
+    },
+    {
+      "group": "clear",
+      "name": "Rule 21: A promise has an hour, and we see it pass",
+      "of": 2,
+      "got": 2,
+      "by": "editor"
+    },
+    {
+      "group": "voice",
+      "name": "Rule 22: One moment, one channel",
+      "of": 2,
+      "got": 2,
+      "by": "editor"
+    },
+    {
+      "group": "questions",
+      "name": "Rule 23: Seen, told, guessed, sure",
+      "of": 2,
+      "got": 2,
+      "by": "editor"
+    },
+    {
+      "group": "clear",
+      "name": "Rule 24: Nobody jumps",
+      "of": 2,
+      "got": 1,
+      "by": "editor"
+    },
+    {
+      "group": "clear",
+      "name": "Rule 25: Nobody forgets a lead",
+      "of": 2,
+      "got": 2,
+      "by": "editor"
+    },
+    {
+      "group": "end",
+      "name": "Rule 26: Who knows enough to go, goes",
+      "of": 2,
+      "got": 2,
+      "by": "editor"
+    },
+    {
+      "group": "clear",
+      "name": "Rule 27: Always clear where, when and who",
+      "of": 2,
+      "got": 1,
+      "by": "editor"
     },
     {
       "group": "end",
@@ -162,14 +372,14 @@
       "group": "voice",
       "name": "Lines are short enough to speak",
       "of": 4,
-      "got": 4,
+      "got": 3,
       "by": "text"
     },
     {
       "group": "voice",
       "name": "One thought in one line",
       "of": 3,
-      "got": 2.4,
+      "got": 1.5,
       "by": "text"
     },
     {
@@ -190,11 +400,44 @@
       "group": "voice",
       "name": "It sounds like people talk",
       "of": 5,
-      "got": 4.5,
+      "got": 3.5,
       "by": "ear"
     }
   ],
   "found": [
+    {
+      "id": "stop-11",
+      "group": "clear",
+      "part": "",
+      "level": "stop",
+      "text": "This could be mistaken for something real: फ़िल्म 'लापता लेडीज़' (घूँघट में दुल्हन की अदला-बदली)",
+      "repair": "Change the names, the place or the event."
+    },
+    {
+      "id": "talk-0",
+      "group": "clear",
+      "part": "switch",
+      "level": "stop",
+      "text": "One normal talk would end the story: गोपाल मामा, knows काव्या is at the hospital, but lets his sister think she is gone, through the police talk, the rumour and the band. The bride is already missing and people already talk. Why not just whisper to your sister: she is with Amma? (\"लोगों के हँसने से डर गया। लगा, काव्या बस आ जाएगी। …\")",
+      "repair": "Let this person try the simple way first, and let us hear why it does not work.",
+      "rule": "03"
+    },
+    {
+      "id": "length",
+      "group": "clear",
+      "part": "",
+      "level": "weak",
+      "text": "About 18.6 minutes. It should be 8 to 16, best about 11.5.",
+      "repair": "Cut what is said two times."
+    },
+    {
+      "id": "questions-7",
+      "group": "questions",
+      "part": "afwaah",
+      "level": "weak",
+      "text": "116 seconds pass after 8:33 without something new.",
+      "repair": "A new question, a turn, or a cut."
+    },
     {
       "id": "care-10",
       "group": "care",
@@ -204,116 +447,212 @@
       "repair": "Two small roles become one. The narrator can say what a person with one single line says."
     },
     {
-      "id": "simpler-9",
+      "id": "turns-12",
+      "group": "turns",
+      "part": "aath",
+      "level": "weak",
+      "text": "6 parts one after the other do the same thing.",
+      "repair": "Each step must make it worse or turn it."
+    },
+    {
+      "id": "simpler-5",
       "group": "clear",
       "part": "",
       "level": "weak",
-      "text": "A simpler answer is still open: Dadi gave shagun at 9:20, so she should have seen it was not Kavya's palm",
+      "text": "A simpler answer is still open: काव्या नर्स के फ़ोन से आरव को फिर मिला लेती",
       "repair": "Close it with one short line or picture before the answer, or change the truth. Never explain it away later."
     },
     {
-      "id": "simpler-10",
+      "id": "hole-6",
       "group": "clear",
-      "part": "",
+      "part": "tasveer",
       "level": "weak",
-      "text": "A simpler answer is still open: Someone should pick up the buzzing purse during the search",
-      "repair": "Close it with one short line or picture before the answer, or change the truth. Never explain it away later."
+      "text": "The photo is really from 8:20 and shows Kavya on the stage with her veil up. But the story never says she went to the stage before 8:30. In 'shaam' she sits ready in her room. A viewer will ask when she was on the stage.",
+      "repair": "Add one line in 'shaam'. Mother: 'अभी तो फ़ोटो वाले लड़के ने मंच पर ले जाकर फ़ोटो खिंचवाई थी.'"
     },
     {
-      "id": "kind-11",
+      "id": "hole-7",
       "group": "clear",
-      "part": "line",
+      "part": "switch",
       "level": "weak",
-      "text": "Not yet: Is everything possible in the time and at the place that the story gives? A night heart operation in a tiny one-landline hospital, and a line busy for an hour, feel unlikely.",
-      "repair": "Read the guide of this kind again (write help-me) and change what happens, not the words around it."
+      "text": "Mama says he cut the light so Riya could slip away in the dark. But a bride who vanishes in front of 500 guests is a bigger shame than a late garland. His plan works against his own fear of people laughing.",
+      "repair": "Let Mama add: 'सोचा, बत्ती आते ही काव्या पहुँच जाएगी, कहेंगे बस बिजली गई थी.'"
     },
     {
-      "id": "hole-12",
+      "id": "hole-8",
       "group": "clear",
-      "part": "sandook",
+      "part": "qasam",
       "level": "weak",
-      "text": "The mother's purse buzzes while the whole family is searching for a lost bride. Pihu says 'not now' and nobody checks it. A viewer will say: anyone would check a ringing phone in that moment.",
-      "repair": "Make the buzz drown in the dhol noise so nobody hears it, or have the mother check later and see a number she does not know, and cut it as spam."
+      "text": "Kavya has the nurse's phone from about 9:28. She never calls Aarav again from it, though she tried him at 8:38. She also stays quiet past 9:30, though she knows Riya's veil will be lifted at the garlands.",
+      "repair": "One line from Kavya at the hospital: 'आरव का नंबर याद नहीं था, और मामा हर बार कहते रहे, वरमाला अभी रुकी है.'"
     },
     {
-      "id": "hole-13",
+      "id": "hole-9",
+      "group": "clear",
+      "part": "mandap",
+      "level": "weak",
+      "text": "At about 9:40 Riya holds the mother's hand tightly, just ten minutes after she asked Mama to bring the mother. She could whisper one word now. Her silence is only half explained.",
+      "repair": "In 'switch', let Riya say: 'आप पास थीं, पर मामा जी सामने खड़े थे, उन्होंने सिर हिलाकर मना किया.'"
+    },
+    {
+      "id": "hole-10",
       "group": "clear",
       "part": "haath",
       "level": "weak",
-      "text": "At 9:20 dadi puts a coin on the bride's palm and sees only a small flower. Bridal mehndi covers the full palm. Dadi notices nothing, but mama spots it at once at 9:36.",
-      "repair": "Let dadi notice it and say 'mehndi halki lag rahi hai, raat bhar rang chadhega'. Then she brushes it off."
+      "text": "Riya's part is clued very well, but the hospital is not. The viewer has only the cough, 'थकान', and the locked house. Those clues point to 'with Nani', not clearly to a hospital.",
+      "repair": "Show earlier a small thing, like a hospital file or slip in Mama's pocket when the key bells ring."
     },
     {
-      "id": "hole-14",
-      "group": "clear",
-      "part": "line",
+      "id": "r01-crowd",
+      "rule": "01",
+      "part": "khoj",
       "level": "weak",
-      "text": "A heart operation at night in a tiny town hospital with only one landline is hard to believe. Kavya also calls just 20 times. The line would be free between calls, so 'busy' for more than an hour is weak.",
-      "repair": "Make it a district hospital where the night nurse desk has one line. Also say the nurse's own calls and Kavya's calls kept the line busy almost all the time."
+      "text": "In the first two minutes a listener meets 6 new voices: माँ, पंडित जी, आरव, रिया, समधी जी, पीहू.",
+      "repair": "Let some of them come later, when the story needs them.",
+      "group": "clear"
     },
     {
-      "id": "hole-15",
-      "group": "clear",
-      "part": "sach",
+      "id": "r04-slow-4",
+      "rule": "04",
+      "part": "haath",
       "level": "weak",
-      "text": "The nurse called Kavya at 8:35, but nani only said her name. How did the nurse get Kavya's number?",
-      "repair": "Nani adds: 'mere phone mein uska number sabse upar tha', or the nurse takes it from nani's phone."
+      "text": "\"ask at the house of Nani\": the result comes only 179 seconds later.",
+      "repair": "Say at once what came of it. An open question that everybody has forgotten looks like a hole.",
+      "group": "clear"
     },
     {
-      "id": "hole-16",
-      "group": "clear",
-      "part": "sach",
-      "level": "weak",
-      "text": "At 8:50 Kavya walks out of the back gate in a full red bridal joda, minutes before the baraat. Nobody, not even mama, who locks that gate at 9, sees her.",
-      "repair": "Kavya puts a plain shawl or chunni over the joda. Add a line that mama was at the front for the baraat until 8:59."
-    },
-    {
-      "id": "lost",
-      "group": "clear",
+      "id": "r09-many",
+      "rule": "09",
       "part": "",
       "level": "weak",
-      "text": "You planned it, but it is not in the lines: The line that the police will not be called is not in the lines. Line 16 says only that if police come, the baraat will leave, so the loss is clear but the 'no police' part is weak. Also, the generator on a separate wire is not in the lines. Line 66 says its box sits right under the main switch, so it starts when the switch falls. The viewer is not told that the switch was dropped by a person until line 201, and the bijli turn shows only that the light was put out, not who did it. The mother's phone is also put in the purse at line 31, but no line says it is ringing before line 109, so the 'nobody answers the phone' clue is late. Also, line 190 gives the reason (nobody of hers outside), but the 'she held my hand till the door' part is in the same line group, so the human reason is clear but comes only at 188-191.",
-      "repair": "Do not explain it. Let it happen: in a picture, or in a line that a person says."
+      "text": "The riddle needs 2 accidents: the clock of the camera is one hour fast: he set it wrong when he changed the battery at noon; Kavya's phone lies on the table.",
+      "repair": "One may stay. Turn the others into a routine or into a decision of somebody.",
+      "group": "clear"
     },
     {
-      "id": "questions-5",
-      "group": "questions",
-      "part": "line",
-      "level": "tip",
-      "text": "For a reader no question is open from 13:06 to 13:12. Viewers can leave there.",
-      "repair": "A new question, a turn, or a cut."
+      "id": "r25-slow-3",
+      "rule": "25",
+      "part": "khoj",
+      "level": "weak",
+      "text": "आरव names \"Kavya called at 8:38, so she was still there then\" at 0:45, and for 259 seconds nobody reacts.",
+      "repair": "Somebody follows it at once, or says why not.",
+      "group": "clear"
     },
     {
-      "id": "twice-19",
-      "group": "questions",
-      "part": "bhola",
-      "level": "tip",
-      "text": "Two lines say the same: \"आगे का गेट। वहाँ भोला है, और एक कैमरा।\" (0:58) and \"मैं गेट से एक क़दम नहीं हिला, साहब।\" (2:45).",
-      "repair": "Take one of them out, or let the second one say something new."
+      "id": "who-नानी",
+      "group": "clear",
+      "part": "kursi",
+      "level": "weak",
+      "text": "A first-time listener knew only half who नानी is at \"मेरी वजह से इस बार कोई रस्म नहीं टलेगी।\" (10:01). Nobody said 'nani' to her. Only the memory frame and the story made me guess that she is nani.",
+      "repair": "Kavya says 'nani' in the same exchange, for example at the start of line 170.",
+      "rule": "01"
     },
     {
-      "id": "twice-56",
-      "group": "questions",
-      "part": "bhola",
-      "level": "tip",
-      "text": "Two lines say the same: \"नौ बजे बारात के साथ कैमरा चालू हुआ था।\" (3:11) and \"तब से लोग अंदर आए। बाहर… एक भी नहीं गया।\" (3:15).",
-      "repair": "Take one of them out, or let the second one say something new."
-    },
-    {
-      "id": "twice-43",
-      "group": "questions",
-      "part": "pihu",
-      "level": "tip",
-      "text": "Two lines say the same: \"मंच पर काव्या। घूँघट ऊपर। चेहरा बिल्कुल साफ़।\" (2:21) and \"और कोने में समय… नौ बजकर बीस मिनट।\" (2:25).",
-      "repair": "Take one of them out, or let the second one say something new."
-    },
-    {
-      "id": "twice-124",
+      "id": "fault-0",
       "group": "questions",
       "part": "haath",
+      "level": "weak",
+      "text": "This explains a clue before the viewer can think: \"अम्मा… अस्पताल में?\" (12:50). Riya says hospital and the whole answer comes in a few lines, with the swap, the lie and the operation given together.",
+      "repair": "Spread it over two finds: the hospital first, then the swap and the operation.",
+      "rule": "02"
+    },
+    {
+      "id": "fault-1",
+      "group": "questions",
+      "part": "switch",
+      "level": "weak",
+      "text": "Too much at once, and nobody needs it yet: \"हाँ। स्विच मैंने ही गिराया था। अम्मा ने कहा था, तुझे शादी के बाद बताना…\" (14:40). Gopal confesses the switch, the lie and the reason in a row, as a list of answers.",
+      "repair": "Give the switch first and keep the reason for a later quiet moment.",
+      "rule": "02"
+    },
+    {
+      "id": "fault-2",
+      "group": "clear",
+      "part": "afwaah",
+      "level": "weak",
+      "text": "Somebody is silent without a reason that we hear: \"वो… सो रही हैं। थकी थीं न।\" (9:04). Gopal says nani is sleeping and we do not know what he fears until much later.",
+      "repair": "Show one small sign of his fear earlier, such as his hand shaking on the keys.",
+      "rule": "03"
+    },
+    {
+      "id": "fault-3",
+      "group": "clear",
+      "part": "khoj",
+      "level": "weak",
+      "text": "Somebody threatens, and we do not know what they are afraid of: \"तो कल पूरा शहर मेरे बेटे पर उँगली उठाएगा।\" (1:40). The father sets a deadline and I did not know what he feared beyond the town's talk.",
+      "repair": "Let him be whispered about first, or let him touch his son's shoulder.",
+      "rule": "01"
+    },
+    {
+      "id": "fault-4",
+      "group": "clear",
+      "part": "shaam",
+      "level": "weak",
+      "text": "Somebody does something big without a reason that we know: \"माँ को वो शाम याद आई। साढ़े आठ बजे, काव्या तैयार बैठी थी।\" (2:54). Kavya leaves the bride's room. In the memory it comes fast and what made her go is told at once.",
+      "repair": "Let her hesitate once, at the nurse's call.",
+      "rule": "03"
+    },
+    {
+      "id": "puzzle",
+      "group": "questions",
+      "part": "",
+      "level": "weak",
+      "text": "The viewer is asked to think, but can answer only half: The wrong clock of the camera, the nani illness and the hospital came only later. The open way before nine was not known to me then.",
+      "repair": "Show what is missing earlier, or ask what the viewer would check.",
+      "rule": "02"
+    },
+    {
+      "id": "editor-03",
+      "group": "clear",
+      "part": "switch",
+      "level": "weak",
+      "text": "Every big decision has a reason that we hear: only half. काव्या's simple ways are heard (231, 233). रिया gives in under a condition (235). But मामा stays silent for 40 minutes after the blackout, through the police talk, the rumour and the band. His reason (269, 274) explains only the first moment. A viewer: After 'दुल्हन भाग गई', hiding protects nothing. The viewer asks why he did not quietly tell his sister. (\"पूछा। हर बार। मैंने कहा… यहाँ सब ठीक है।\", 16:07)",
+      "repair": "In 276: 'पूछा। हर बार कहती, बस निकल रही हूँ। और मैं हर बार सोचता, दस मिनट और।'",
+      "rule": "03"
+    },
+    {
+      "id": "editor-09",
+      "group": "clear",
+      "part": "qasam",
+      "level": "weak",
+      "text": "At most one accident: only half. The camera clock being wrong is one accident, and it is hinted at 88. The phone left on the table is a second accident: a bangle gets stuck just at that moment. A viewer: Two lucky accidents on one evening make the plot feel made. (\"काव्या फ़ोन मेज़ पर रखती है और दोनों हाथों से धागा…\", 14:13)",
+      "repair": "Make the phone a choice. In 241 add काव्या: 'फ़ोन यहीं रहने दे। माँ ने मिलाया तो मुझसे झूठ नहीं बोला जाएगा।'",
+      "rule": "09"
+    },
+    {
+      "id": "editor-13",
+      "group": "clear",
+      "part": "awaaz",
+      "level": "weak",
+      "text": "The map solves something: only half. The main proof needs the map: switch to stage is 5 seconds, and the steps come 1 second after the click (126-129). But 118 puts the '8 सेकंड' after the door, as silence. Then पीहू says 'क़दम आठ सेकंड चले' (131). A viewer: A listener heard steps, a door, then 8 seconds of quiet. The store test then seems to use a number that was never heard. (\"काले पर्दे पर आवाज़ें: एक पल चुप्पी। फिर दौड़ते क़…\", 6:49)",
+      "repair": "In 118 write: 'फिर दौड़ते क़दम, लकड़ी पर, फिर पत्थर पर, आठ सेकंड तक … फिर एक दरवाज़ा।' Remove '8 सेकंड चुप'.",
+      "rule": "13"
+    },
+    {
+      "id": "editor-24",
+      "group": "clear",
+      "part": "qasam",
+      "level": "weak",
+      "text": "Nobody jumps: only half. Nani's old joda from the store trunk: The joda lay in the store trunk (142), but Kavya puts it on in her room (239). Nobody fetches it. Ria later knows that same trunk (209). A viewer: When did she go to the store? And how does Ria know the trunk? (\"और मैं नानी का पुराना जोड़ा पहनूँगी। उन्हें दुल्हन…\", 14:03)",
+      "repair": "237 end: काव्या: …और स्टोर वाले संदूक़ से नानी का पुराना जोड़ा ले आ, जल्दी।",
+      "rule": "24"
+    },
+    {
+      "id": "editor-accidents",
+      "group": "clear",
+      "part": "qasam",
+      "level": "weak",
+      "text": "The riddle needs 2 accidents: the camera clock is set one hour wrong when the battery is changed; a bangle gets stuck just as काव्या leaves, so her phone stays on the table.",
+      "repair": "One may stay. Turn the others into a routine or into a decision of somebody.",
+      "rule": "09"
+    },
+    {
+      "id": "start-4",
+      "group": "start",
+      "part": "khoj",
       "level": "tip",
-      "text": "Two lines say the same: \"फ़ोटो में समय नौ बीस। वीडियो में भी… नौ बीस।\" (7:15) and \"कुर्सी वही, मिनट वही… पर हाथ दो अलग।\" (7:20).",
-      "repair": "Take one of them out, or let the second one say something new."
+      "text": "Only at 1:46 a reader knows what can be lost: The wedding. Aarav's father will take his son home, and the family's name will s…",
+      "repair": "Show who loses what, and until when. Add one small human act."
     },
     {
       "id": "turns-11",
@@ -324,184 +663,266 @@
       "repair": "Keep the strongest turns."
     },
     {
-      "id": "turn-bijli",
+      "id": "swap-khoj-naksha",
       "group": "turns",
-      "part": "bijli",
-      "level": "tip",
-      "text": "This turn was planned, but a reader felt it only a little: यह हादसा नहीं था: गलियारे में मेन स्विच गिरा मिला। उसके नीचे लगा जेनरेटर चालीस सेकंड बाद अ…",
-      "repair": "Do not explain it. Let it happen: in a picture, or in a line that a person says."
-    },
-    {
-      "id": "turn-vachan",
-      "group": "turns",
-      "part": "vachan",
-      "level": "tip",
-      "text": "This turn was planned, but a reader felt it only a little: दूल्हा सब जानता था, पर उसे लगा कि दुल्हन उससे भाग गई। अब वो बारात अस्पताल मोड़ देता है।",
-      "repair": "Do not explain it. Let it happen: in a picture, or in a line that a person says."
-    },
-    {
-      "id": "voice-24",
-      "group": "voice",
       "part": "naksha",
       "level": "tip",
-      "text": "15 of 194 lines hold more than one thought, for example: \"ये मंच। ये पाँच कमरे। और बाहर जाने के बस दो रास्ते।\"",
+      "text": "\"khoj\" and \"naksha\" could change places and nothing would break.",
+      "repair": "Let the first one be the reason for the second one, or cut one.",
+      "rule": "07"
+    },
+    {
+      "id": "swap-phatak-gali",
+      "group": "turns",
+      "part": "gali",
+      "level": "tip",
+      "text": "\"phatak\" and \"gali\" could change places and nothing would break.",
+      "repair": "Let the first one be the reason for the second one, or cut one.",
+      "rule": "07"
+    },
+    {
+      "id": "editor-02",
+      "group": "questions",
+      "part": "baari",
+      "level": "tip",
+      "text": "Nothing is shown all at once: only half. The purse is planted well. It is in 177 and missing from the photo in 84. But right before the viewer is asked to think, 182 says it aloud: 'वीडियो में … पीला पर्स। फ़ोटो में नहीं।' The picture points at the clue. A viewer: The viewer does not find the difference. They are shown it, so the 6 seconds of 'अब आपकी बारी' feel empty. (\"फ़ोटो और वीडियो बड़े, साथ-साथ। वीडियो में नानी की …\", 10:43)",
+      "repair": "In 182 write only: 'फ़ोटो और वीडियो बड़े, साथ-साथ। दोनों में नानी की कुर्सी और पर्ची।' Keep 185 as the first time anybody names the purse.",
+      "rule": "02"
+    },
+    {
+      "id": "editor-11",
+      "group": "voice",
+      "part": "switch",
+      "level": "tip",
+      "text": "People talk to each other, not to the viewer: only half. मामा gives his reason three times in a row: 'घबरा गया' (269), 'सोचा ही नहीं' (270), 'लोगों के हँसने से डर गया। लगा, काव्या बस आ जाएगी' (274). A viewer: The walk turns into a speech. The viewer stops feeling it and waits. (\"लोगों के हँसने से डर गया। लगा, काव्या बस आ जाएगी। …\", 15:55)",
+      "repair": "In 274 cut the first two sentences. Keep only 'रिया को भी मैंने ही रोका।'",
+      "rule": "11"
+    },
+    {
+      "id": "editor-27",
+      "group": "clear",
+      "part": "subah",
+      "level": "tip",
+      "text": "Always clear where, when and who: only half. The night turns into morning only in the picture. The first spoken line is the nurse (310). The same gap is at 72 and 267: '(we see) अब' goes back to now only in the picture. A viewer: A listener does not know if it is still the same night or hours later. (\"खिड़की में पहला उजाला। ऑपरेशन के दरवाज़े पर लाल बत…\", 17:50)",
+      "repair": "Before 310 add कथावाचक: 'सुबह होने को थी।' At 72, let माँ begin with 'माँजी, अब बताइए…'",
+      "rule": "27"
+    },
+    {
+      "id": "trace-8",
+      "group": "voice",
+      "part": "gali",
+      "level": "tip",
+      "text": "'आगे कैमरा, पीछे ताला': The picture shows red marks: camera and lock. Pihu then says the same words. Both facts were already said at 103 and 107. A viewer: The film stands still for one beat. (\"नक्शे पर दोनों रास्तों पर लाल निशान: आगे कैमरा, पी…\", 6:31)",
+      "repair": "113: पीहू: तो दीदी अभी भी यहीं कहीं हैं!",
+      "rule": "22"
+    },
+    {
+      "id": "trace-9",
+      "group": "voice",
+      "part": "baari",
+      "level": "tip",
+      "text": "Narrator reads the clock: The flash shows 10:18 and 11:18. The narrator only reads the same numbers. A person in the scene can say them. A viewer: It feels like a report, not a discovery. (\"फ़्लैश। दीवार की घड़ी पर 10:18। कैमरे की स्क्रीन प…\", 11:13)",
+      "repair": "Drop 190. 191: फ़ोटोग्राफ़र: दीवार पर दस अठारह… और इसमें ग्यारह अठारह! अरे, दोपहर में बैटरी बदली…",
+      "rule": "22"
+    },
+    {
+      "id": "trace-10",
+      "group": "voice",
+      "part": "subah",
+      "level": "tip",
+      "text": "Varmala place: The picture already shows the hospital courtyard and the window. Only 'दो दिन बाद' is new. A viewer: The last warm picture is explained. (\"अस्पताल का आँगन, धूप। नीम के नीचे आरव और काव्या, ह…\", 18:12)",
+      "repair": "318: कथावाचक: दो दिन बाद, वरमाला हुई।",
+      "rule": "22"
+    },
+    {
+      "id": "trace-19",
+      "group": "end",
+      "part": "switch",
+      "level": "tip",
+      "text": "'और उसके बाद?' then her own next line: Mother asks, then speaks again herself. The answer comes three lines later, in the middle of a long talk in the lane. A viewer: The question hangs, and the walk slows down. (\"और उसके बाद?\", 15:49)",
+      "repair": "Drop 271. 272 alone carries it.",
+      "rule": "26"
+    },
+    {
+      "id": "voice-53",
+      "group": "voice",
+      "part": "switch",
+      "level": "tip",
+      "text": "12 of 217 lines have more than 14 words, for example: \"काव्या ने नर्स के फ़ोन से मुझे सब बता दिया है। दस …\"",
+      "repair": "One thought in one line, 4 to 14 words. Cut the rest."
+    },
+    {
+      "id": "voice-54",
+      "group": "voice",
+      "part": "mandap",
+      "level": "tip",
+      "text": "37 of 217 lines hold more than one thought, for example: \"बहुत रुक लिए, वरमाला लाइए! दुल्हन की माँ, आप ज़रा इस तरफ़।\"",
       "repair": "Make two lines. A voice can speak one line only with one feeling."
     },
     {
-      "id": "ear-19",
+      "id": "ear-40",
       "group": "voice",
-      "part": "naani",
+      "part": "switch",
       "level": "tip",
-      "text": "\"नानी के लिए… एक लाइक।\": The like request is aimed at the viewer and breaks the soft moment about Naani.",
-      "repair": "Better: नानी के लिए… एक लाइक तो बनता है।"
+      "text": "\"लोगों के हँसने से डर गया। लगा, काव्या बस आ जाएगी। रिया को भी मैंने ही …\": Mama already said he got scared, and we saw him stop Riya, so this repeats it only for the viewer.",
+      "repair": "Better: मामा: लोगों के हँसने से डर गया था।",
+      "rule": "11"
     },
     {
-      "id": "ear-20",
+      "id": "ear-41",
       "group": "voice",
-      "part": "lauti",
+      "part": "awaaz",
       "level": "tip",
-      "text": "\"हर मिनट लगा, अब आ जाएगी।\": The waiting went on, so the verb should be continuous, not a single past act.",
-      "repair": "Better: हर मिनट लगता रहा, अब आ जाएगी।"
+      "text": "\"पहले पायल जैसा कुछ… फिर खट… फिर लकड़ी पर क़दम, फिर पत्थर पर।\": The viewer just heard these sounds, and Pihu lists them all again like a report.",
+      "repair": "Better: पीहू: वो झनकार… फिर खट… और क़दम पहले लकड़ी पर, फिर पत्थर पर।",
+      "rule": "11"
+    },
+    {
+      "id": "ear-42",
+      "group": "voice",
+      "part": "phatak",
+      "level": "tip",
+      "text": "\"भोला हिला, कैमरा नहीं। नौ बीस के बाद आगे से कोई बाहर नहीं गया।\": Everyone just saw the video, so the second half says again what they all know.",
+      "repair": "Better: मास्टर जी: भोला हिला, कैमरा नहीं। आगे से कोई नहीं गया।",
+      "rule": "11"
+    },
+    {
+      "id": "ear-43",
+      "group": "voice",
+      "part": "afwaah",
+      "level": "tip",
+      "text": "\"मास्टर जी के छात्र ने छत तक देखी। नानी के लाल जोड़े में भी कोई नहीं दि…\": 'कोई नहीं दिखी' in a long sentence sounds like a written report, not spoken Hindi.",
+      "repair": "Better: कथावाचक: मास्टर जी का छात्र छत तक देख आया। नानी के जोड़े वाली कोई नहीं मिली।"
+    },
+    {
+      "id": "names",
+      "group": "voice",
+      "part": "",
+      "level": "tip",
+      "text": "These names begin with the same sound: पीहू and पंडित जी; नर्स and नानी. Somebody who only listens mixes them up.",
+      "repair": "Give one of them another name."
     }
   ],
   "curve": [
     {
       "at": 0,
       "open": 3,
-      "part": "hook",
+      "part": "mandap",
       "kind": "question"
     },
     {
-      "at": 35,
-      "open": 4,
-      "part": "naksha",
+      "at": 37,
+      "open": 5,
+      "part": "khoj",
       "kind": "danger"
     },
     {
-      "at": 84,
-      "open": 5,
+      "at": 114,
+      "open": 7,
+      "part": "naksha",
+      "kind": "question"
+    },
+    {
+      "at": 173,
+      "open": 7,
       "part": "shaam",
       "kind": "clue"
     },
     {
-      "at": 129,
-      "open": 5,
-      "part": "pihu",
-      "kind": "turn"
-    },
-    {
-      "at": 165,
-      "open": 5,
-      "part": "bhola",
+      "at": 265,
+      "open": 7,
+      "part": "tasveer",
       "kind": "clue"
     },
     {
-      "at": 215,
-      "open": 5,
-      "part": "bijli",
+      "at": 314,
+      "open": 7,
+      "part": "phatak",
       "kind": "clue"
-    },
-    {
-      "at": 252,
-      "open": 7,
-      "part": "aarav",
-      "kind": "question"
-    },
-    {
-      "at": 285,
-      "open": 7,
-      "part": "saans",
-      "kind": "heart"
-    },
-    {
-      "at": 306,
-      "open": 8,
-      "part": "mama",
-      "kind": "danger"
     },
     {
       "at": 363,
-      "open": 9,
-      "part": "sandook",
-      "kind": "turn"
+      "open": 7,
+      "part": "gali",
+      "kind": "clue"
     },
     {
-      "at": 422,
-      "open": 10,
-      "part": "haath",
+      "at": 397,
+      "open": 8,
+      "part": "awaaz",
+      "kind": "clue"
+    },
+    {
+      "at": 468,
+      "open": 9,
+      "part": "aath",
+      "kind": "clue"
+    },
+    {
+      "at": 505,
+      "open": 9,
+      "part": "afwaah",
       "kind": "danger"
     },
     {
-      "at": 450,
+      "at": 561,
       "open": 10,
-      "part": "baari",
+      "part": "kursi",
       "kind": "question"
     },
     {
-      "at": 481,
-      "open": 8,
-      "part": "camera",
+      "at": 643,
+      "open": 9,
+      "part": "baari",
       "kind": "turn"
     },
     {
-      "at": 536,
-      "open": 4,
-      "part": "sach",
+      "at": 713,
+      "open": 5,
+      "part": "haath",
       "kind": "answer"
     },
     {
-      "at": 598,
-      "open": 4,
-      "part": "lauti",
-      "kind": "danger"
-    },
-    {
-      "at": 635,
+      "at": 780,
       "open": 3,
-      "part": "vachan",
-      "kind": "answer"
-    },
-    {
-      "at": 670,
-      "open": 3,
-      "part": "baraat",
+      "part": "qasam",
       "kind": "heart"
     },
     {
-      "at": 704,
-      "open": 2,
+      "at": 870,
+      "open": 1,
       "part": "switch",
       "kind": "answer"
     },
     {
-      "at": 749,
+      "at": 972,
       "open": 1,
-      "part": "line",
-      "kind": "question"
+      "part": "saadhe-das",
+      "kind": "answer"
     },
     {
-      "at": 804,
+      "at": 1026,
+      "open": 0,
+      "part": "aspatal",
+      "kind": "heart"
+    },
+    {
+      "at": 1070,
       "open": 1,
       "part": "subah",
       "kind": "breath"
-    },
-    {
-      "at": 841,
-      "open": 0,
-      "part": "naani",
-      "kind": "heart"
     }
   ],
   "mix": [
-    "exits",
-    "clock",
     "plain",
+    "clock",
+    "exits",
     "wrong",
     "flip",
-    "breath",
-    "heart"
+    "heart",
+    "breath"
   ],
   "mistakes": [],
   "by": "reader",
-  "mark": "6e21ca47a6d8bb3d"
+  "mark": "51f788242742cb84"
 }

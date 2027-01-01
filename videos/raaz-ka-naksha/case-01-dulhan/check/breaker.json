@@ -1,57 +1,57 @@
 {
-  "time": "2026-12-29T20:05:04.907Z",
-  "mark": "6e21ca47a6d8bb3d",
+  "time": "2027-01-01T04:10:07.891Z",
+  "mark": "51f788242742cb84",
   "holes": [
     {
-      "part": "sandook",
+      "part": "tasveer",
       "level": "soft",
-      "text": "The mother's purse buzzes while the whole family is searching for a lost bride. Pihu says 'not now' and nobody checks it. A viewer will say: anyone would check a ringing phone in that moment.",
-      "repair": "Make the buzz drown in the dhol noise so nobody hears it, or have the mother check later and see a number she does not know, and cut it as spam."
+      "text": "The photo is really from 8:20 and shows Kavya on the stage with her veil up. But the story never says she went to the stage before 8:30. In 'shaam' she sits ready in her room. A viewer will ask when she was on the stage.",
+      "repair": "Add one line in 'shaam'. Mother: 'अभी तो फ़ोटो वाले लड़के ने मंच पर ले जाकर फ़ोटो खिंचवाई थी.'"
+    },
+    {
+      "part": "switch",
+      "level": "soft",
+      "text": "Mama says he cut the light so Riya could slip away in the dark. But a bride who vanishes in front of 500 guests is a bigger shame than a late garland. His plan works against his own fear of people laughing.",
+      "repair": "Let Mama add: 'सोचा, बत्ती आते ही काव्या पहुँच जाएगी, कहेंगे बस बिजली गई थी.'"
+    },
+    {
+      "part": "qasam",
+      "level": "soft",
+      "text": "Kavya has the nurse's phone from about 9:28. She never calls Aarav again from it, though she tried him at 8:38. She also stays quiet past 9:30, though she knows Riya's veil will be lifted at the garlands.",
+      "repair": "One line from Kavya at the hospital: 'आरव का नंबर याद नहीं था, और मामा हर बार कहते रहे, वरमाला अभी रुकी है.'"
+    },
+    {
+      "part": "mandap",
+      "level": "soft",
+      "text": "At about 9:40 Riya holds the mother's hand tightly, just ten minutes after she asked Mama to bring the mother. She could whisper one word now. Her silence is only half explained.",
+      "repair": "In 'switch', let Riya say: 'आप पास थीं, पर मामा जी सामने खड़े थे, उन्होंने सिर हिलाकर मना किया.'"
     },
     {
       "part": "haath",
       "level": "soft",
-      "text": "At 9:20 dadi puts a coin on the bride's palm and sees only a small flower. Bridal mehndi covers the full palm. Dadi notices nothing, but mama spots it at once at 9:36.",
-      "repair": "Let dadi notice it and say 'mehndi halki lag rahi hai, raat bhar rang chadhega'. Then she brushes it off."
-    },
-    {
-      "part": "line",
-      "level": "soft",
-      "text": "A heart operation at night in a tiny town hospital with only one landline is hard to believe. Kavya also calls just 20 times. The line would be free between calls, so 'busy' for more than an hour is weak.",
-      "repair": "Make it a district hospital where the night nurse desk has one line. Also say the nurse's own calls and Kavya's calls kept the line busy almost all the time."
-    },
-    {
-      "part": "sach",
-      "level": "soft",
-      "text": "The nurse called Kavya at 8:35, but nani only said her name. How did the nurse get Kavya's number?",
-      "repair": "Nani adds: 'mere phone mein uska number sabse upar tha', or the nurse takes it from nani's phone."
-    },
-    {
-      "part": "sach",
-      "level": "soft",
-      "text": "At 8:50 Kavya walks out of the back gate in a full red bridal joda, minutes before the baraat. Nobody, not even mama, who locks that gate at 9, sees her.",
-      "repair": "Kavya puts a plain shawl or chunni over the joda. Add a line that mama was at the front for the baraat until 8:59."
+      "text": "Riya's part is clued very well, but the hospital is not. The viewer has only the cough, 'थकान', and the locked house. Those clues point to 'with Nani', not clearly to a hospital.",
+      "repair": "Show earlier a small thing, like a hospital file or slip in Mama's pocket when the key bells ring."
     }
   ],
   "simpler": [
     {
-      "answer": "Dadi gave shagun at 9:20, so she should have seen it was not Kavya's palm",
+      "answer": "काव्या नर्स के फ़ोन से आरव को फिर मिला लेती",
       "closed": ""
     },
     {
-      "answer": "Someone should pick up the buzzing purse during the search",
-      "closed": ""
+      "answer": "मामा ख़ुद अस्पताल चले जाते या माँ को भेज देते",
+      "closed": "अम्मा ने उनसे कहा था, शादी के बाद बताना, और उन्हें लोगों के हँसने का डर था."
     },
     {
-      "answer": "Kavya could call Riya or Aarav instead of only her mother",
-      "closed": "काव्या: मुझे बस आपका नंबर याद था।"
+      "answer": "माँ मंच पर घूँघट के नीचे चेहरा देख लेतीं",
+      "closed": "दादी: हमारे यहाँ घूँघट वरमाला पर ही उठता है."
     },
     {
-      "answer": "Kavya could send the auto driver back to the haveli with a message",
-      "closed": "काव्या: नानी ने ऑपरेशन के दरवाज़े तक मेरा हाथ नहीं छोड़ा।"
+      "answer": "रिया मंच पर माँ का हाथ पकड़े हुए ही सच बोल देती",
+      "closed": "रिया: मैं डर गई थी. इस पल के लिए ये कमज़ोर है."
     }
   ],
-  "real": "",
+  "real": "फ़िल्म 'लापता लेडीज़' (घूँघट में दुल्हन की अदला-बदली)",
   "ads": "",
   "respect": "",
   "kind": [
@@ -59,25 +59,25 @@
       "ask": "Could a careful viewer find the answer from what was shown before it?",
       "ok": true,
       "part": "",
-      "why": "The photo time, battery, empty chairs, flower palm, sandal, roof lie and bangles all come before the answer."
+      "why": "Riya can be found from the cold hand, the cotton, the silence, the palm without mehndi and the purse, and Nani's trail points to her."
     },
     {
       "ask": "Is everything possible in the time and at the place that the story gives?",
-      "ok": false,
-      "part": "line",
-      "why": "A night heart operation in a tiny one-landline hospital, and a line busy for an hour, feel unlikely."
+      "ok": true,
+      "part": "",
+      "why": "The times, the gates, the 8 second run and the auto ride all fit together."
     },
     {
       "ask": "Does everybody who looks guilty have an honest reason for it, and do we hear that reason?",
       "ok": true,
       "part": "",
-      "why": "Bhola, mama, Aarav and Riya each give their reason on screen."
+      "why": "Riya, Mama, Bhola and Aarav all say their reasons out loud."
     },
     {
       "ask": "Does the answer come without a coincidence and without a new person?",
       "ok": true,
       "part": "",
-      "why": "The clock error and the generator are set up early, and nobody new is needed for the answer."
+      "why": "The wrong camera clock is shown early, and the nurse only comes after the answer."
     }
   ]
 }

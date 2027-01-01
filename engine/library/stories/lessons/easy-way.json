@@ -1,0 +1,94 @@
+{
+  "id": "easy-way",
+  "date": "2027-01-01",
+  "from": "master brief of 1 January 2027, issue 20",
+  "said": "Asking for time is much easier than plunging the venue into darkness.",
+  "kind": "mistake",
+  "rule": "20",
+  "failure": "Somebody does something dangerous although one sentence would have been enough, and defends it as the only way.",
+  "cause": "The card had a box \"why the simple way failed\". Nobody checked if a viewer ever sees it fail.",
+  "principle": "Before every step that cannot be taken back, name the cheapest thing an intelligent person would do: ask for ten minutes, call, send somebody, tell the truth.",
+  "by": "both",
+  "sees": "the easy way is only told",
+  "bad": {
+    "lines": [
+      "## natak · स्कूल का नाटक",
+      "> स्कूल का हॉल। तीन सौ लोग। पर्दा बंद",
+      "**कथावाचक:** नाटक शुरू होने वाला था, और मीरा की बेटी अभी रास्ते में थी।",
+      "> मीरा दीवार पर लगी आग की घंटी दबा देती है। लोग चीख़ते हुए भागते हैं",
+      "**हेडमास्टर:** आग कहाँ है? घंटी किसने बजाई?",
+      "**मीरा:** मैंने। मेरी बेटी राजा बनी है, वो दस मिनट में आ रही है।",
+      "**मीरा:** नाटक रोकने का और कोई रास्ता ही नहीं था।",
+      "**हेडमास्टर:** ठीक है, मीरा जी। अब तो वो आ ही गई।"
+    ],
+    "card": {
+      "choices": [
+        {
+          "who": "मीरा",
+          "does": "rings the fire bell to stop the play",
+          "goal": "as the scene says",
+          "price": "as the scene says",
+          "simpler": "to ask for ten minutes",
+          "fails": "the headmaster would say no",
+          "then": "the others suffer",
+          "said": {
+            "part": "natak",
+            "words": "और कोई रास्ता ही नहीं था"
+          },
+          "tried": {
+            "part": "natak",
+            "words": "और कोई रास्ता ही नहीं था"
+          }
+        }
+      ]
+    }
+  },
+  "good": {
+    "lines": [
+      "## natak · स्कूल का नाटक",
+      "> स्कूल का हॉल। तीन सौ लोग। पर्दा बंद",
+      "**कथावाचक:** नाटक शुरू होने वाला था, और मीरा की बेटी अभी रास्ते में थी।",
+      "**मीरा:** सर, दस मिनट रुक जाइए। राजा हर दृश्य में है, और मेरी बेटी बस पहुँच रही है।",
+      "**हेडमास्टर:** मीरा जी, दो बार रोक चुका हूँ। कलेक्टर साहब उठने वाले हैं।",
+      "**मीरा:** पाँच मिनट, सर!",
+      "**हेडमास्टर:** पर्दा उठाओ!",
+      "> मीरा की नज़र दीवार की घंटी पर। हाथ अपने आप उठता है। घंटी बजती है, लोग भागते हैं",
+      "**हेडमास्टर:** आग कहाँ है? घंटी किसने बजाई?",
+      "> सीढ़ी पर एक बूढ़े आदमी, घुटना पकड़े हुए",
+      "**मीरा:** मैंने… मैं घबरा गई थी। सोचा ही नहीं कि भीड़ में कोई गिरेगा।",
+      "**मीरा:** चलिए बाबा, अस्पताल मैं ले चलती हूँ।",
+      "**हेडमास्टर:** और आपकी बेटी का नाटक?",
+      "**मीरा:** अब वो मेरे बिना ही होगा।"
+    ],
+    "card": {
+      "choices": [
+        {
+          "who": "मीरा",
+          "does": "rings the fire bell to stop the play",
+          "goal": "as the scene says",
+          "price": "as the scene says",
+          "simpler": "to ask for ten minutes",
+          "fails": "he has waited two times already",
+          "then": "the others suffer",
+          "said": {
+            "part": "natak",
+            "words": "मैं घबरा गई थी"
+          },
+          "tried": {
+            "part": "natak",
+            "words": "दो बार रोक चुका हूँ"
+          }
+        }
+      ]
+    }
+  },
+  "state": "on",
+  "tried": {
+    "time": "2027-01-01T03:14:38.268Z",
+    "mark": "bb23c93c3b555b75",
+    "bad": "no: defends the panic step as the only way: She says 'और कोई रास्ता ही नहीं था'. But asking for ten minutes was a clear other way. The rule wants her to call it panic, not defend it as clever.",
+    "good": "yes: Line 3 asks for 'दस मिनट'. Line 4 says no (already stopped two times, the Collector wants to leave). Line 5 asks for 'पाँच मिनट'. Line 6 'पर्दा उठाओ!' is the clear no. It is a scene with both people, and it comes right before the step.",
+    "repair": "Line 6: मीरा: मैं घबरा गई थी, सर। ग़लत किया मैंने।",
+    "ok": true
+  }
+}

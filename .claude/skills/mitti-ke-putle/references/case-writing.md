@@ -2,11 +2,13 @@
 
 This file is only for what this channel needs: the town, the potter, the paint. How fear holds a viewer (rule first, signs nearer, a ghost with a reason, one laugh early) stands in the guide for `horror` that `write help-me <video>` prints. Read that one first.
 
+**The story rules** (`engine/library/stories/rules`, `help-me` prints them) come before everything here. They come from the user, who could not follow our first long film.
+
 Contents: the frame · the law as a story tool · one rule for each story · signs in clay · we know more · hooks and titles · the sheet · how they speak · originality · never · Shorts
 
 ## The frame
 
-Every story begins and ends at the wheel of **माधो काका** (place `chaak`). He is about 72 and made all the people of the town. Who lives, gets paint. Who is gone, stays grey and sits on his shelf. So he knows every story: he takes one figure from the shelf, tells us, and puts it back. He speaks like somebody who works while he talks: slow, kind, dry. He never solves the case and never says "डर गए?". In the middle the people speak for themselves: he has at most every third line.
+Every story begins and ends at the wheel of **माधो काका** (place `chaak`). He is about 72 and made all the people of the town. Who lives, gets paint. Who is gone, stays grey and sits on his shelf. So he knows every story: he takes one figure from the shelf, tells us, and puts it back. He speaks like somebody who works while he talks: slow, kind, dry. He never solves the case and never says "डर गए?". In the middle the people speak for themselves. He only leads us: where we are, how late it is, who comes in.
 
 - **His hands are grey** up to the elbow. "मिट्टी का काम है", he says. The viewer may ask if that is all. We show the hands in every video, once, without a word, and never answer. That is the question that goes on from video to video.
 - **He does not choose** who loses the paint: "रंग मैं नहीं उतारता। उतर जाता है।" He only sees it first, in the morning, on the shelf. He is not the murderer and not a god.
@@ -15,8 +17,8 @@ Every story begins and ends at the wheel of **माधो काका** (place
 
 | Time | Part | Picture |
 |---|---|---|
-| 0:00 to 0:08 | **Hook.** The wrong thing. No greeting, no explanation | the strongest picture of the film |
-| 0:08 to 0:20 | One sentence of the potter: whose figure this is. Then the title in clay | grey hands, a grey figure, his face over the lantern |
+| 0:00 to 0:20 | **Hook.** Somebody whom we like for a moment, and the wrong thing. No greeting, no explanation | the strongest picture of the film |
+| to 0:30 | One sentence of the potter: whose figure this is. Then the title in clay | grey hands, a grey figure, his face over the lantern |
 | to 1:30 | A person whom we like, a small wish, the rule | evening, warm windows, colours. The only friendly minutes |
 | to 6:30 | Signs. A good reason for each one. The rule is broken for a good reason | each place a little darker, a little nearer |
 | about 5:00 | **Turn.** We believed the wrong thing about who has paint | one near shot, no music |
@@ -113,5 +115,7 @@ Test it. If one answer is no, change the story and not the words: Would they do 
 - **A film that looks made for small children.** Clay figures can be taken for a children's film, and a film that looks made for children but frightens them gets little or no ad money (research.md). Choose "not made for kids" at the upload, no toy colours in the thumbnail, no child as the face of the channel.
 
 ## Shorts
+
+Only for a video for which the user asked for Shorts.
 
 30 to 55 seconds, one lamp, two people at most. First second: the wrong thing. Then the rule, then somebody does it. Stop one second before we see it, on a line that leads back to the first picture. A Short is an own small story of the town, not a piece cut out of the long film.

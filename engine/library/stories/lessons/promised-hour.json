@@ -1,0 +1,107 @@
+{
+  "id": "promised-hour",
+  "date": "2027-01-01",
+  "from": "master brief of 1 January 2027, issue 21",
+  "said": "One request for ten minutes cannot cover the whole gap.",
+  "kind": "mistake",
+  "rule": "21",
+  "failure": "Somebody promises to tell the truth at a fixed hour. The hour passes, and for 48 minutes nobody reacts.",
+  "cause": "A condition stood in the story, but no check knew the hour. Words were looked for, time was not counted.",
+  "principle": "When the time comes we see something: they keep it, they try and are stopped, or they ask for more time.",
+  "by": "both",
+  "sees": "due at 21:30. The next thing that we see is at 22:18: 48 minutes of silence",
+  "bad": {
+    "lines": [
+      "## godaam · गोदाम",
+      "> रात नौ बजे। गोदाम का फाटक, चौकीदार की कुर्सी",
+      "**कथावाचक:** हरीश गोदाम का चौकीदार था। उसने अपने दोस्त इमरान को बुलाया।",
+      "**हरीश:** माँ गिर गई हैं, मुझे गाँव जाना है। आज रात मेरी जगह बैठ जा।",
+      "**इमरान:** ठीक है। पर साढ़े नौ बजे मैं मालिक को ख़ुद बता दूँगा।",
+      "> हरीश साइकिल पर निकल जाता है",
+      "## raat · मालिक",
+      "> इमरान कुर्सी पर। दीवार की घड़ी पर दस अठारह",
+      "**कथावाचक:** दस बजकर अठारह मिनट पर मालिक ख़ुद अंदर आए।",
+      "**मालिक:** तू कौन है? हरीश की कुर्सी पर क्यों बैठा है?",
+      "**इमरान:** मालिक… मैं आपको बताने ही वाला था।"
+    ],
+    "card": {
+      "promises": [
+        {
+          "who": "इमरान",
+          "to": "मालिक",
+          "what": "to tell him who sits there",
+          "due": "21:30",
+          "said": {
+            "part": "godaam",
+            "words": "साढ़े नौ बजे मैं मालिक को"
+          },
+          "steps": [
+            {
+              "at": "22:18",
+              "does": "the owner finds him",
+              "part": "raat",
+              "words": "बताने ही वाला था"
+            }
+          ],
+          "end": "broken"
+        }
+      ]
+    }
+  },
+  "good": {
+    "lines": [
+      "## godaam · गोदाम",
+      "> रात नौ बजे। गोदाम का फाटक, चौकीदार की कुर्सी",
+      "**कथावाचक:** हरीश गोदाम का चौकीदार था। उसने अपने दोस्त इमरान को बुलाया।",
+      "**हरीश:** माँ गिर गई हैं, मुझे गाँव जाना है। आज रात मेरी जगह बैठ जा।",
+      "**इमरान:** ठीक है। पर साढ़े नौ बजे मैं मालिक को ख़ुद बता दूँगा।",
+      "> हरीश साइकिल पर निकल जाता है",
+      "## raat · मालिक",
+      "> दीवार की घड़ी पर साढ़े नौ। इमरान एक दरवाज़ा खटखटाता है",
+      "**इमरान:** मालिक हैं? एक ज़रूरी बात है।",
+      "**मालकिन:** खाना खा रहे हैं। दस मिनट में आना।",
+      "> इमरान वहीं सीढ़ी पर बैठ जाता है, घड़ी देखता है। वो फिर खटखटाता है",
+      "**मालिक:** बोलो। अरे… तुम तो हरीश नहीं हो!",
+      "**इमरान:** नहीं, मालिक। उसकी माँ गिर गई हैं। वो गाँव गया है, सुबह लौटेगा। आज रात फाटक पर मैं हूँ।"
+    ],
+    "card": {
+      "promises": [
+        {
+          "who": "इमरान",
+          "to": "मालिक",
+          "what": "to tell him who sits there",
+          "due": "21:30",
+          "said": {
+            "part": "godaam",
+            "words": "साढ़े नौ बजे मैं मालिक को"
+          },
+          "steps": [
+            {
+              "at": "21:30",
+              "does": "he knocks, the owner eats",
+              "part": "raat",
+              "words": "दस मिनट में आना",
+              "until": "21:40"
+            },
+            {
+              "at": "21:40",
+              "does": "he tells everything",
+              "part": "raat",
+              "words": "उसकी माँ गिर गई हैं"
+            }
+          ],
+          "end": "kept"
+        }
+      ]
+    }
+  },
+  "state": "on",
+  "tried": {
+    "time": "2027-01-01T03:12:39.801Z",
+    "mark": "9e1df30881003ffc",
+    "bad": "no: Promise to tell the owner himself at साढ़े नौ: The hour 9:30 passes and we see nothing: no call, no try, no obstacle, no new hour. At 10:18 the owner finds him first. That is 48 minutes of silence with no reason. Line 9 ('बताने ही वाला था') only shows he knows he is late. It does not explain the delay.",
+    "good": "yes: Promise at 21:00 (line 1). At 21:30 the clock shows साढ़े नौ and he knocks (line 6). After one delay he tells it (line 11). The promise is kept, 0 minutes late at the first try.",
+    "repair": "Add one picture after line 6, at 9:30: (we see) घड़ी पर साढ़े नौ। इमरान मालिक को फ़ोन मिलाता है: 'फ़ोन बंद है।' Then change line 9 to: 'मालिक, साढ़े नौ बजे फ़ोन किया था, आपका फ़ोन बंद था… मैं आपको बताने ही वाला था।'",
+    "ok": true
+  }
+}

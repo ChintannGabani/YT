@@ -20,8 +20,21 @@ export function claudeProgram(): { cmd: string; first: string[] } | null {
 /** The surroundings for a new Claude: nothing of the Claude that started us, and never an API key, which would cost money. */
 export const cleanEnv = (): NodeJS.ProcessEnv => Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(CLAUDE|CLAUDECODE|ANTHROPIC_)/i.test(k)));
 export function readLimit(info: { status?: string; unifiedWindows?: Record<string, { utilization?: number; resetsAt?: number }> } | undefined): Limit | null { const w = info?.unifiedWindows; if (!info || !w) return null; const p = (x?: number) => (typeof x === 'number' ? Math.round(x * 100) : null); return { five: p(w.five_hour?.utilization), fiveEnds: w.five_hour?.resetsAt ?? null, week: p(w.seven_day?.utilization), weekEnds: w.seven_day?.resetsAt ?? null, status: info.status ?? '' }; }
-/** The first {...} in an answer. */
-export function findJson(text: string): unknown { const a = text.indexOf('{'), b = text.lastIndexOf('}'); if (a < 0 || b < a) return null; try { return JSON.parse(text.slice(a, b + 1)); } catch { return null; } }
+/** The first {...} in an answer. A helper that quotes the story forgets now and then to escape the quotation marks inside a text. That is mended, so that minutes of work are not lost for one sign. */
+export function findJson(text: string): unknown { const a = text.indexOf('{'), b = text.lastIndexOf('}'); if (a < 0 || b < a) return null; const s = text.slice(a, b + 1); try { return JSON.parse(s); } catch { try { return JSON.parse(mendQuotes(s)); } catch { return null; } } }
+/** A quotation mark ends a text only when the form goes on behind it: the next key, the next entry, or a closing bracket. Every other one belongs to the text. */
+export function mendQuotes(s: string): string {
+  let out = '', inside = false, key = false; const open: string[] = [];
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (!inside) { if (c === '{' || c === '[') { open.push(c); key = c === '{'; } else if (c === '}' || c === ']') { open.pop(); key = false; } else if (c === ':') key = false; else if (c === ',') key = open.at(-1) === '{'; else if (c === '"') inside = true; out += c; continue; }
+    if (c === '\\') { out += c + (s[++i] ?? ''); continue; }
+    if (c === '\n') { out += '\\n'; continue; } if (c === '\r' || c === '\t') { out += ' '; continue; }
+    if (c !== '"') { out += c; continue; }
+    const next = s.slice(i + 1, i + 60), ends = key || (open.at(-1) === '{' ? /^\s*(\}|,\s*"[\w-]{1,30}"\s*:)/ : /^\s*(\]|,\s*["{[\d-])/).test(next); if (ends) inside = false; out += ends ? c : '\\"';
+  }
+  return out;
+}
 
 let costs: string | null = null;
 /** From now on, write what the helpers use into this file. */
@@ -31,7 +44,7 @@ function count(c: Cost) { if (!costs) return; const all = fs.existsSync(costs) ?
 /** A helper that the website starts keeps its chat, so the user can open it in a terminal: its number, and the folder from which it is found. */
 export interface Chat { session: string; room: string }
 export interface Talk { say<T>(text: string, good: (j: T) => string | null): Promise<T>; end(): void }
-/** Opens a conversation with one new Claude. Every "say" must be answered with JSON; a wrong answer is asked for one more time. */
+/** Opens a conversation with one new Claude. Every "say" must be answered with JSON; a wrong answer is asked for two more times. */
 export function talk(what: string, system: string, who: Ask, minutes = 4, chat?: Chat): Talk {
   const prog = claudeProgram(); if (!prog) throw new StudioError('The claude program was not found on this computer. Open a terminal and type: claude'); const t0 = Date.now();
   const p = spawn(prog.cmd, [...prog.first, '-p', '--model', who.model, '--effort', who.effort, '--tools', '', '--strict-mcp-config', ...(chat ? ['--session-id', chat.session, '--name', `Voices: ${what}`.slice(0, 80)] : ['--no-session-persistence']), '--setting-sources', '', '--system-prompt', system, '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose'], { env: { ...cleanEnv(), ...(chat ? { CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1' } : {}) }, cwd: chat?.room ?? os.tmpdir(), windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] });
@@ -47,7 +60,13 @@ export function talk(what: string, system: string, who: Ask, minutes = 4, chat?:
   const send = (text: string) => new Promise<string>((ok, no) => { if (dead) { no(dead); return; } const timer = setTimeout(() => { fail(new StudioError(`${what}: no answer for ${minutes} minutes.`)); p.kill(); }, minutes * 60000), done = <X>(f: (x: X) => void) => (x: X) => { clearTimeout(timer); f(x); }; wait = { ok: done(ok), no: done(no) }; p.stdin.write(JSON.stringify({ type: 'user', message: { role: 'user', content: [{ type: 'text', text }] } }) + '\n'); });
   let over = false;
   return {
-    async say<T>(text: string, good: (j: T) => string | null) { let a = await send(text), j = findJson(a) as T | null, bad = j && typeof j === 'object' ? good(j) : 'it was not JSON'; if (bad) { a = await send(`Your answer could not be used: ${bad}. Send the same answer again, only as JSON in the asked form.`); j = findJson(a) as T | null; bad = j && typeof j === 'object' ? good(j) : 'it was not JSON'; if (bad) throw new StudioError(`${what}: the answer could not be used (${bad}).`); } return j as T; },
+    async say<T>(text: string, good: (j: T) => string | null) {
+      for (let a = await send(text), more = 2; ; more--) {
+        const j = findJson(a) as T | null, bad = j && typeof j === 'object' ? good(j) : 'it was not JSON'; if (!bad) return j as T;
+        if (!more) throw new StudioError(`${what}: the answer could not be used (${bad}). It began with: "${a.replace(/\s+/g, ' ').slice(0, 160)}"`);
+        a = await send(`Your answer could not be used: ${bad}. Send the same answer again, only as JSON in the asked form. Inside a text use no double quotation marks.`);
+      }
+    },
     end() { if (over) return; over = true; p.stdin.end(); count({ time: new Date().toISOString(), what, model: who.model, seconds: Math.round((Date.now() - t0) / 1000), words, worth: Math.round(worth * 10000) / 10000, limit }); setTimeout(() => p.kill(), 4000).unref(); },
   };
 }

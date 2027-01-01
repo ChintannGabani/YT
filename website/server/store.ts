@@ -12,7 +12,7 @@ import { Problem, isFolderName, readJson, writeJson, writeText } from './util.ts
 import type { Color, Format, Idea, Kit, Language, Numbers, Stage, YesStage } from '../shared/types.ts';
 
 export interface ChannelMeta { name?: string; about?: string; color?: Color; language?: Language; format?: Format; handle?: string; url?: string; perWeek?: number; resting?: boolean; order?: number; logo?: string | null }
-export interface VideoMeta { title?: string; stage?: Exclude<Stage, 'idea'>; aside?: boolean; planned?: string | null; published?: string | null; youtube?: string; memo?: string; cover?: { path: string; t: number | null } | null; yes?: Partial<Record<YesStage, { at: string; hash: string }>>; numbers?: Numbers[]; made?: string; parent?: string }
+export interface VideoMeta { title?: string; stage?: Exclude<Stage, 'idea'>; aside?: boolean; planned?: string | null; published?: string | null; youtube?: string; memo?: string; cover?: { path: string; t: number | null } | null; yes?: Partial<Record<YesStage, { at: string; hash: string }>>; numbers?: Numbers[]; made?: string; parent?: string; /** Only when you asked for Shorts of this video. The engine reads it too (engine/src/takes.ts). */ shorts?: boolean }
 export interface NoteLine { time: string; film: string; text: string; shot?: string; at?: number; done?: boolean }
 
 export const videoDir = (id: string) => { const [c, s, more] = id.split('/'); if (!c || !s || more !== undefined || !isFolderName(c) || !isFolderName(s)) throw new Problem('This video does not exist.', 404); return path.join(VIDEOS, c, s); };

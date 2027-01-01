@@ -1,0 +1,1215 @@
+{
+ "name": "bad-parcel",
+ "about": "Bad on purpose: two scenes at a small station. Nobody says who the witness is, and the storyteller gives the answer away long before the search finds it.",
+ "expect": "bad",
+ "most": 65,
+ "weak": [
+  "Everybody is introduced before they matter",
+  "The story shows, and does not list"
+ ],
+ "stops": [
+  "did not know who भोला is",
+  "The words that tell who भोला is are not in the script",
+  "gives the answer away too early"
+ ],
+ "card": {
+  "title": "चार बीस की पैसेंजर से जो बक्सा नहीं उतरा",
+  "genre": "suspense",
+  "strange": "केसरपुर से बुक हुआ बक्सा अपनी गाड़ी से नहीं उतरता। फिर वह प्लेटफ़ॉर्म तीन पर मिलता है, जहाँ केसरपुर की कोई गाड़ी नहीं रुकती, और उसके हैंडल की मरम्मत दो दिन पुरानी है।",
+  "question": "जो बक्सा आज आना था, वह दो दिन से इसी स्टेशन पर कहाँ था, और फ़ीस के पैसे किसने निकाले?",
+  "stake": {
+   "who": "पूजा",
+   "loses": "नर्सिंग कॉलेज की सीट, और अम्मा की बेची हुई बालियों की क़ीमत",
+   "until": "रात 9:40 की नर्मदा, कल सुबह 10 बजे तक फ़ीस"
+  },
+  "truth": "दीपक नंदपुर रोड पर ही ठेके का सफ़ाईवाला है। उसने मंगलवार को बक्सा बुक किया, ख़ुद छुड़ाया, भोला काका से हैंडल बँधवाया और फ़ीस के पैसों से अम्मा की बालियाँ सुनार से वापस लीं। गुरुवार को वह बक्सा प्लेटफ़ॉर्म तीन की बेंच पर छोड़ गया, और रात आठ बजे की मज़दूरी से पैसे लौटाने वाला था।",
+  "why": "शर्म और प्यार: वह बहन के सामने झाड़ू वाली वर्दी में नहीं आ सकता था, और अम्मा की इकलौती निशानी पिघलने नहीं देना चाहता था।",
+  "feeling": "एक भाई जो कुछ न बन सका, बहन को कुछ बनाने के लिए चुपचाप सब कुछ दे देता है।",
+  "people": [
+   {
+    "id": "pooja",
+    "name": "पूजा",
+    "role": "नर्सिंग कॉलेज जाने वाली लड़की, खोजने वाली",
+    "center": true,
+    "wants": "9:40 से पहले बक्सा और फ़ीस",
+    "fears": "सीट जाना और अम्मा की मेहनत बेकार होना",
+    "hides": "कुछ नहीं, पर उसे शक है कि फ़ीस के पैसे अम्मा ने कहीं से उधार लिए हैं",
+    "knows": "बक्से की शक्ल, लाल चुन्नी, बापू की चाबी। वह यह नहीं जानती कि दीपक कहाँ काम करता है",
+    "does": "हर लेबल ज़ोर से पढ़ती है",
+    "enters": {
+     "part": "aamad",
+     "words": "प्लेटफ़ॉर्म एक पर पूजा खड़ी है"
+    },
+    "first": {
+     "part": "aamad",
+     "words": "अम्मा… बक्सा नहीं आया।"
+    }
+   },
+   {
+    "id": "kamla",
+    "name": "कमला (अम्मा)",
+    "role": "पूजा और दीपक की माँ, गाँव में, फ़ोन पर",
+    "center": false,
+    "wants": "बेटी सही-सलामत कॉलेज पहुँचे",
+    "fears": "बेटी को पता चले कि बालियाँ बिक गईं",
+    "hides": "फ़ीस के लिए अपनी बालियाँ बेचना",
+    "knows": "दीपक ने कहा कि मंगलवार को बुक किया है। वह यह नहीं जानती कि दीपक ने बक्सा ख़ुद छुड़ाया",
+    "does": "हैंडल पर अपनी लाल चुन्नी बाँधती है",
+    "enters": {
+     "part": "aamad",
+     "words": "फ़ोन पर गाँव से उसकी अम्मा"
+    },
+    "first": {
+     "part": "aamad",
+     "words": "हैंडल पे मैंने अपनी लाल चुन्नी बाँध दी है"
+    }
+   },
+   {
+    "id": "deepak",
+    "name": "दीपक (भैया)",
+    "role": "पूजा का बड़ा भाई",
+    "center": false,
+    "wants": "बहन जाए, सच न खुले, अम्मा की बालियाँ लौटें",
+    "fears": "पूजा उसे वर्दी में देख ले",
+    "hides": "पढ़ाई छोड़ना और इसी स्टेशन पर काम करना",
+    "knows": "सब कुछ",
+    "does": "बहन को 'गुड़िया' कहता है",
+    "enters": {
+     "part": "aamad",
+     "words": "बड़े भाई को लगाती है। दीपक।"
+    },
+    "first": {
+     "part": "aamad",
+     "words": "पार्सल दफ़्तर में पूछ। मिश्रा जी बैठते हैं वहाँ।"
+    },
+    "late": "दीपक कहाँ है, यह राज़ है। वह ख़ुद कहता है 'भोपाल', कथावाचक कभी इसकी पुष्टि नहीं करता।"
+   },
+   {
+    "id": "bhola",
+    "name": "भोला काका",
+    "role": "स्टेशन के सबसे पुराने कुली, पूजा के बापू को जानते थे",
+    "center": false,
+    "wants": "दीपक से किया वादा निभाना, बिना झूठ बोले",
+    "fears": "हरिनारायण की बेटी से नज़र मिलाना",
+    "hides": "वह लड़का दीपक था और यहीं काम करता है",
+    "knows": "मंगलवार की मरम्मत, और वह लड़का कौन है। वह यह नहीं जानता कि आज बक्सा बेंच पर किसने रखा",
+    "does": "घंटा तीन बार बजाता है और बिल्ला रगड़ता है",
+    "enters": {
+     "part": "teengaanth",
+     "words": "भोला काका हैं, इस स्टेशन के सबसे पुराने कुली"
+    },
+    "first": {
+     "part": "teengaanth",
+     "words": "ये मेरा काम है। साइकिल की ट्यूब"
+    }
+   },
+   {
+    "id": "mishra",
+    "name": "मिश्रा जी",
+    "role": "पार्सल बाबू",
+    "center": false,
+    "wants": "अपनी ईमानदारी की इज़्ज़त",
+    "fears": "मंगलवार की डिलीवरी पर सस्पेंशन",
+    "hides": "मंगलवार को बिना पहचान-पत्र स्टेशन के ही एक लड़के को बक्सा दे दिया",
+    "knows": "रजिस्टर की हर एंट्री",
+    "does": "रजिस्टर बग़ल में दबाए रखते हैं, कान पर पेन",
+    "enters": {
+     "part": "bench",
+     "words": "तीस साल पार्सल बाबू रहा हूँ"
+    },
+    "first": {
+     "part": "bench",
+     "words": "आज केसरपुर से कोई बुकिंग आई ही नहीं"
+    }
+   },
+   {
+    "id": "parcelboy",
+    "name": "पार्सल वाला लड़का",
+    "role": "पार्सल डिब्बे से सामान उतारने वाला",
+    "center": false,
+    "wants": "काम निपटाना",
+    "fears": "",
+    "hides": "",
+    "knows": "आज के डिब्बे का सामान",
+    "does": "आख़िरी गत्ता उतारता है",
+    "enters": {
+     "part": "aamad",
+     "words": "ये आख़िरी गत्ता था"
+    },
+    "first": {
+     "part": "aamad",
+     "words": "दीदी, केसरपुर का कुछ नहीं है"
+    }
+   }
+  ],
+  "clues": [
+   {
+    "id": "handle",
+    "text": "अम्मा की लाल चुन्नी की जगह भोला की तीन गाँठ वाली मरम्मत",
+    "steps": [
+     {
+      "is": "plant",
+      "part": "aamad",
+      "words": "हैंडल पे मैंने अपनी लाल चुन्नी बाँध दी है"
+     },
+     {
+      "is": "believed",
+      "part": "teengaanth",
+      "words": "पार्सल वालों ने बदल दी होगी"
+     },
+     {
+      "is": "against",
+      "part": "teengaanth",
+      "words": "हमारे यहाँ कोई ट्यूब-तार नहीं बाँधता"
+     },
+     {
+      "is": "result",
+      "part": "teengaanth",
+      "words": "मंगलवार। दोपहर को।"
+     }
+    ],
+    "unknown": "मंगलवार को बक्सा किसके हाथ में था, और चुन्नी कहाँ गई"
+   },
+   {
+    "id": "bell",
+    "text": "दीपक के फ़ोन के वक़्त घंटे की आवाज़, वही घंटा जो भोला हर गाड़ी से पहले तीन बार बजाते हैं",
+    "steps": [
+     {
+      "is": "plant",
+      "part": "aamad",
+      "words": "पीछे कहीं घंटा बज रहा है"
+     },
+     {
+      "is": "believed",
+      "part": "aamad",
+      "words": "भैया, तुम भोपाल में ही हो न?"
+     },
+     {
+      "is": "chance",
+      "part": "teengaanth",
+      "words": "हर गाड़ी से पहले घंटा वही बजाते हैं"
+     }
+    ],
+    "unknown": "घंटे की आवाज़ फ़ोन में थी या सिर्फ़ प्लेटफ़ॉर्म पर; इसका टेस्ट बाद में होगा"
+   },
+   {
+    "id": "label",
+    "text": "लेबल पर बुकिंग की तारीख़ बारह है, आज चौदह",
+    "steps": [
+     {
+      "is": "plant",
+      "part": "aamad",
+      "words": "जो लिखा दिखे, ज़ोर से पढ़ती है"
+     },
+     {
+      "is": "test",
+      "part": "teengaanth",
+      "words": "बुकिंग तारीख़… बारह"
+     },
+     {
+      "is": "result",
+      "part": "teengaanth",
+      "words": "बारह? आज तो चौदह है।"
+     },
+     {
+      "is": "decision",
+      "part": "teengaanth",
+      "words": "बस मंगलवार वाला पन्ना दिखा दीजिए"
+     }
+    ],
+    "unknown": "मंगलवार को बक्सा किसने छुड़ाया"
+   },
+   {
+    "id": "mishraname",
+    "text": "दीपक को पार्सल बाबू का नाम पता है",
+    "steps": [
+     {
+      "is": "plant",
+      "part": "aamad",
+      "words": "मिश्रा जी बैठते हैं वहाँ"
+     },
+     {
+      "is": "believed",
+      "part": "aamad",
+      "words": "हर स्टेशन पे कोई मिश्रा जी होते हैं"
+     }
+    ],
+    "unknown": "दीपक इस स्टेशन को इतना कैसे जानता है"
+   },
+   {
+    "id": "money",
+    "text": "अम्मा फ़ीस के पैसों का स्रोत छिपाती हैं",
+    "steps": [
+     {
+      "is": "plant",
+      "part": "aamad",
+      "words": "तू बस गाड़ी पकड़। बाक़ी मैं देख लूँगी।"
+     }
+    ],
+    "unknown": "अड़तीस हज़ार कहाँ से आए; बाद में पता चलता है कि बालियाँ बेचकर"
+   }
+  ],
+  "choices": [
+   {
+    "who": "pooja",
+    "does": "अम्मा को आने से रोकती है और अकेले ढूँढती है",
+    "goal": "अम्मा रात में न फँसे",
+    "price": "पूरी खोज अकेले, बिना मदद",
+    "simpler": "अम्मा को बुला लेना",
+    "fails": "सात की बस रात को नहीं लौटती",
+    "then": "पूजा अकेली पार्सल दफ़्तर जाती है",
+    "said": {
+     "part": "aamad",
+     "words": "वो बस रात को लौटती नहीं। तुम घर रहो।"
+    }
+   },
+   {
+    "who": "mishra",
+    "does": "रजिस्टर आठ बजे तक बंद कर देते हैं",
+    "goal": "इज़्ज़त बचाना, और मंगलवार का पन्ना छिपाना",
+    "price": "पूजा का क़ीमती समय",
+    "simpler": "रजिस्टर तुरंत दिखा देना",
+    "fails": "उन्हें चोर कहा गया, और मंगलवार के पन्ने का डर (बाद में सुनाई देगा)",
+    "then": "पूजा को माफ़ी माँगनी पड़ती है",
+    "said": {
+     "part": "bench",
+     "words": "अब रजिस्टर साहब को दिखाऊँगा, आठ बजे"
+    }
+   },
+   {
+    "who": "bhola",
+    "does": "लड़के का नाम नहीं बताते",
+    "goal": "दीपक से किया वादा निभाना",
+    "price": "हरिनारायण की बेटी का भरोसा",
+    "simpler": "सीधे बता देना",
+    "fails": "वादा, जिसकी वजह बाद के हिस्से में सुनाई देगी",
+    "then": "पूजा को सबूत ख़ुद ढूँढना पड़ता है",
+    "said": {
+     "part": "teengaanth",
+     "words": "एक लड़का था। बीस रुपये दिए, चला गया।"
+    }
+   },
+   {
+    "who": "pooja",
+    "does": "मिश्रा जी से माफ़ी माँगती है",
+    "goal": "मंगलवार का पन्ना अभी देखना",
+    "price": "उसका ग़ुस्सा और आत्मसम्मान",
+    "simpler": "आठ बजे तक रुकना",
+    "fails": "नौ चालीस की गाड़ी",
+    "then": "मिश्रा जी दफ़्तर की ओर चल देते हैं",
+    "said": {
+     "part": "teengaanth",
+     "words": "मिश्रा जी, मैं ग़लत थी"
+    }
+   }
+  ],
+  "obvious": [
+   {
+    "what": "पार्सल डिब्बे में ढूँढना",
+    "who": "pooja",
+    "said": {
+     "part": "aamad",
+     "words": "सतना से नंदपुर… कटनी से नंदपुर"
+    },
+    "result": {
+     "part": "aamad",
+     "words": "केसरपुर का कुछ नहीं है"
+    }
+   },
+   {
+    "what": "भेजने वाली को फ़ोन",
+    "who": "pooja",
+    "said": {
+     "part": "aamad",
+     "words": "अम्मा… बक्सा नहीं आया।"
+    },
+    "result": {
+     "part": "aamad",
+     "words": "दीपक ने तो मंगलवार को बुक करा दिया था"
+    }
+   },
+   {
+    "what": "बुक करने वाले को फ़ोन",
+    "who": "pooja",
+    "said": {
+     "part": "aamad",
+     "words": "तुमने किस गाड़ी में बुक किया था?"
+    },
+    "result": {
+     "part": "aamad",
+     "words": "पार्सल दफ़्तर में पूछ"
+    }
+   },
+   {
+    "what": "पुलिस (आर.पी.एफ़) को शिकायत",
+    "who": "pooja",
+    "said": {
+     "part": "bench",
+     "words": "आर.पी.एफ़ के हवलदार शिकायत लिख गए हैं"
+    },
+    "result": {
+     "part": "bench",
+     "words": "जाँच कल सुबह होगी"
+    }
+   },
+   {
+    "what": "प्लेटफ़ॉर्म के गवाह से पूछना",
+    "who": "pooja",
+    "said": {
+     "part": "teengaanth",
+     "words": "ये बक्सा किसी को यहाँ रखते देखा?"
+    },
+    "result": {
+     "part": "teengaanth",
+     "words": "मैं तो पुल के उस पार था"
+    }
+   }
+  ],
+  "hook": {
+   "human": {
+    "part": "aamad",
+    "words": "हैंडल पे मैंने अपनी लाल चुन्नी बाँध दी है"
+   },
+   "breaks": {
+    "part": "aamad",
+    "words": "लाल चुन्नी… कहीं नहीं"
+   },
+   "question": {
+    "part": "aamad",
+    "words": "तो बक्सा गया कहाँ?"
+   }
+  },
+  "clock": {
+   "until": "रात 9:40 पर नर्मदा जाती है। कल सुबह 10 बजे तक फ़ीस नहीं भरी तो सीट चली जाएगी।",
+   "steps": [
+    {
+     "part": "aamad",
+     "words": "रुक, मैं सात वाली बस से आ जाती हूँ",
+     "changes": "अम्मा आने को तैयार होती हैं, पूजा उन्हें रोक देती है"
+    },
+    {
+     "part": "aamad",
+     "words": "नौ चालीस की नर्मदा आख़िरी है",
+     "changes": "पूजा प्लेटफ़ॉर्म पर इंतज़ार छोड़कर अकेली पार्सल दफ़्तर जाती है"
+    },
+    {
+     "part": "teengaanth",
+     "words": "बस मंगलवार वाला पन्ना दिखा दीजिए। नौ चालीस की गाड़ी है।",
+     "changes": "पूजा अपना ग़ुस्सा छोड़कर माफ़ी माँगती है, ताकि पन्ना आठ बजे से पहले खुल जाए"
+    }
+   ]
+  },
+  "theories": [
+   {
+    "text": "आज ग़लती से पूरब वाली गाड़ी में चढ़ा और प्लेटफ़ॉर्म तीन पर उतार दिया गया",
+    "support": {
+     "part": "bench",
+     "words": "आपकी पूरब वाली गाड़ी में ग़लत चढ़ा"
+    },
+    "test": {
+     "part": "teengaanth",
+     "words": "मंगलवार। दोपहर को।"
+    }
+   },
+   {
+    "text": "पार्सल दफ़्तर ने मंगलवार को बक्सा रख लिया और फ़ीस के पैसे निकाले",
+    "support": {
+     "part": "teengaanth",
+     "words": "आठ बजे, बिटिया।"
+    },
+    "test": null,
+    "planned": "बाद के हिस्से में मंगलवार का पन्ना 'डी. कुमार' के दस्तख़त दिखाता है"
+   },
+   {
+    "text": "कोई अपना, जो इसी स्टेशन पर है, मंगलवार से बक्सा अपने पास रखे था",
+    "true": true,
+    "support": {
+     "part": "aamad",
+     "words": "पीछे कहीं घंटा बज रहा है"
+    },
+    "test": null,
+    "planned": "बाद के हिस्से में उसी घंटे के पास खड़े होकर दीपक को फ़ोन किया जाता है"
+   }
+  ],
+  "accidents": [
+   {
+    "what": "ले जाते हुए बक्से का हैंडल टूट गया",
+    "kind": "accident",
+    "needed": true,
+    "said": {
+     "part": "teengaanth",
+     "words": "किसी के हाथ में इसका हैंडल टूटा था"
+    }
+   },
+   {
+    "what": "पार्सल डिब्बे का सामान हमेशा प्लेटफ़ॉर्म एक पर उतरता है, इसलिए पूजा वहीं खड़ी थी",
+    "kind": "routine",
+    "needed": true,
+    "said": {
+     "part": "aamad",
+     "words": "इसका सामान रोज़ यहीं, प्लेटफ़ॉर्म एक पर उतरता है"
+    }
+   },
+   {
+    "what": "पूरब की गाड़ियाँ प्लेटफ़ॉर्म तीन पर रुकती हैं",
+    "kind": "routine",
+    "needed": true,
+    "said": {
+     "part": "bench",
+     "words": "यहाँ पूरब से आने वाली गाड़ियाँ रुकती हैं"
+    }
+   },
+   {
+    "what": "भोला हर गाड़ी से पहले घंटा बजाते हैं",
+    "kind": "routine",
+    "needed": false,
+    "said": {
+     "part": "teengaanth",
+     "words": "हर गाड़ी से पहले घंटा वही बजाते हैं"
+    }
+   },
+   {
+    "what": "दीपक ने बक्सा मंगलवार को बुक किया",
+    "kind": "decision",
+    "needed": true,
+    "said": {
+     "part": "aamad",
+     "words": "दीपक ने तो मंगलवार को बुक करा दिया था"
+    }
+   }
+  ],
+  "wrong": {
+   "who": "pooja",
+   "believes": {
+    "part": "bench",
+    "words": "आपके आदमी यहाँ पटक गए"
+   },
+   "costs": "मिश्रा जी रजिस्टर आठ बजे तक बंद कर देते हैं। पूजा एक घंटा और एक गवाह का भरोसा खोती है।",
+   "admits": {
+    "part": "teengaanth",
+    "words": "मिश्रा जी, मैं ग़लत थी"
+   }
+  }
+ },
+ "map": {
+  "main": "kahan",
+  "questions": [
+   {
+    "id": "kahan",
+    "text": "बक्सा दो दिन कहाँ था, और फ़ीस किसने निकाली?"
+   },
+   {
+    "id": "utra",
+    "text": "बक्सा आज की गाड़ी से क्यों नहीं उतरा?"
+   },
+   {
+    "id": "gaanth",
+    "text": "हैंडल की ये मरम्मत किसने करवाई?"
+   }
+  ],
+  "beats": [
+   {
+    "part": "aamad",
+    "kind": "question",
+    "change": "पहले सब ठीक था। अब बक्सा नहीं आया, और रात की आख़िरी गाड़ी तक सब कुछ उसी पर टिका है।",
+    "opens": [
+     "utra",
+     "kahan"
+    ],
+    "closes": [],
+    "tools": [
+     "clock"
+    ],
+    "how": "observation",
+    "because": "पूजा उसी बक्से को लेने आई है",
+    "next": "पार्सल दफ़्तर में पूछना"
+   },
+   {
+    "part": "bench",
+    "kind": "danger",
+    "change": "बक्सा मिल गया, पर ग़लत प्लेटफ़ॉर्म पर, और फ़ीस ग़ायब है। अब पूजा मिश्रा जी पर इल्ज़ाम लगाती है।",
+    "opens": [],
+    "closes": [],
+    "tools": [
+     "exits"
+    ],
+    "how": "observation",
+    "because": "पार्सल दफ़्तर में कुछ नहीं मिला, और पुल पर से बक्सा दिख गया",
+    "next": "मिश्रा जी रजिस्टर नहीं दिखाते: अब किससे पूछे?"
+   },
+   {
+    "part": "teengaanth",
+    "kind": "turn",
+    "change": "सवाल था, कौन-सी गाड़ी लाई। अब सवाल है, बक्सा दो दिन कहाँ था।",
+    "opens": [
+     "gaanth"
+    ],
+    "closes": [
+     "utra"
+    ],
+    "tools": [
+     "flip"
+    ],
+    "how": "object",
+    "because": "बक्सा ग़लत प्लेटफ़ॉर्म पर मिला, और सब पार्सल दफ़्तर को दोष दे रहे हैं",
+    "next": "मंगलवार वाला पन्ना"
+   }
+  ]
+ },
+ "titles": {
+  "titles": [
+   {
+    "text": "चार बीस की पैसेंजर से जो बक्सा नहीं उतरा"
+   },
+   {
+    "text": "तीन गाँठ वाला हैंडल"
+   },
+   {
+    "text": "बक्सा आज आया… पर हैंडल मंगलवार को बँधा था"
+   }
+  ],
+  "chosen": 0,
+  "thumbs": [],
+  "chosenThumb": 0
+ },
+ "script": [
+  "# चार बीस की पैसेंजर से जो बक्सा नहीं उतरा",
+  "",
+  "## aamad · चार बीस की पैसेंजर",
+  "> नंदपुर रोड स्टेशन। गुरुवार, शाम चार बजकर अठारह मिनट। प्लेटफ़ॉर्म एक पर स्टेशन मास्टर के दफ़्तर के बाहर पीतल का घंटा टँगा है। पुल के उस पार प्लेटफ़ॉर्म तीन और नीम का पेड़ दिखते हैं।",
+  "**कथावाचक:** नंदपुर रोड। तीन प्लेटफ़ॉर्म, एक पुल, और एक नीम का पेड़।",
+  "**कथावाचक:** गुरुवार की शाम। प्लेटफ़ॉर्म एक पर पूजा खड़ी है, फ़ोन पर गाँव से उसकी अम्मा।",
+  "**कमला:** पूजा, बक्सा पहचान लेगी न? तेरे बापू वाला।",
+  "**पूजा:** हाँ अम्मा, हरा वाला, टीन का। जिसका हैंडल टूटा है।",
+  "**कमला:** हैंडल पे मैंने अपनी लाल चुन्नी बाँध दी है। दूर से दिख जाएगा।",
+  "**पूजा:** अम्मा, पूरे स्टेशन पे एक ही चुन्नी वाला बक्सा होगा।",
+  "**कमला:** तो हँस ले। खोएगा तो नहीं।",
+  "**पूजा:** एक बात बताओ, फ़ीस के अड़तीस हज़ार आए कहाँ से?",
+  "**कमला:** तू बस गाड़ी पकड़। बाक़ी मैं देख लूँगी।",
+  "**कथावाचक:** चार बीस की पैसेंजर आती है। सबसे पीछे पार्सल का डिब्बा। इसका सामान रोज़ यहीं, प्लेटफ़ॉर्म एक पर उतरता है।",
+  "> डिब्बे से बोरियाँ, साइकिलें और गत्ते उतर रहे हैं। पूजा हर लेबल पर झुकती है।",
+  "**पूजा:** सतना से नंदपुर… कटनी से नंदपुर… ये भी कटनी।",
+  "**कथावाचक:** पूजा की आदत है। जो लिखा दिखे, ज़ोर से पढ़ती है।",
+  "**पार्सल वाला लड़का:** दीदी, केसरपुर का कुछ नहीं है। ये आख़िरी गत्ता था।",
+  "**कथावाचक:** डिब्बे का दरवाज़ा बंद होता है। लाल चुन्नी… कहीं नहीं।",
+  "**पूजा:** अम्मा… बक्सा नहीं आया।",
+  "**कमला:** नहीं आया? दीपक ने तो मंगलवार को बुक करा दिया था।",
+  "**कमला:** बोला था, आज की चार बीस से आएगा।",
+  "**कमला:** रुक, मैं सात वाली बस से आ जाती हूँ।",
+  "**पूजा:** नहीं अम्मा, वो बस रात को लौटती नहीं। तुम घर रहो।",
+  "**पूजा:** नौ चालीस की नर्मदा आख़िरी है। कल दस बजे तक फ़ीस नहीं भरी, तो सीट गई।",
+  "**कथावाचक:** पूजा फ़ोन काटती है और बड़े भाई को लगाती है। दीपक।",
+  "**पूजा:** भैया, बक्सा नहीं आया। तुमने किस गाड़ी में बुक किया था?",
+  "**दीपक:** आया होगा, गुड़िया। पार्सल दफ़्तर में पूछ। मिश्रा जी बैठते हैं वहाँ।",
+  "**पूजा:** तुम्हें कैसे पता, वहाँ कौन बैठता है?",
+  "**दीपक:** अरे, हर स्टेशन पे कोई मिश्रा जी होते हैं।",
+  "> पैसेंजर की सीटी। पीतल के घंटे के पास एक बूढ़ा कुली खड़ा है। पूजा की पीठ उस तरफ़ है।",
+  "**कथावाचक:** पीछे कहीं घंटा बज रहा है। टन… टन… टन।",
+  "**पूजा:** भैया, तुम भोपाल में ही हो न?",
+  "**दीपक:** हाँ, क्लास है। बाद में करता हूँ।",
+  "> फ़ोन कट जाता है। पैसेंजर सरकने लगती है।",
+  "**पूजा:** तो बक्सा गया कहाँ?",
+  "**कथावाचक:** पूजा पार्सल दफ़्तर की तरफ़ चलती है। मुट्ठी में बापू की पुरानी चाबी।",
+  "",
+  "## bench · प्लेटफ़ॉर्म तीन",
+  "> उसी शाम। नीम के नीचे की बेंच पर हरा टीन का बक्सा रखा है। हैंडल पर कोई चुन्नी नहीं है, काली रबर लिपटी है। पूजा पास बैठी है।",
+  "**कथावाचक:** उसी शाम, पौने सात बजे। प्लेटफ़ॉर्म तीन, नीम के नीचे वाली बेंच।",
+  "**कथावाचक:** यहाँ पूरब से आने वाली गाड़ियाँ रुकती हैं। केसरपुर की तरफ़ वाली कोई नहीं।",
+  "**कथावाचक:** पौने छह बजे पूजा ने यही बक्सा देखा था। दीपक ने ही इसे यहाँ रखा था।",
+  "**कथावाचक:** फ़ीस का लिफ़ाफ़ा नहीं था। पैसे दीपक ने अम्मा की बालियाँ छुड़ाने में लगाए थे।",
+  "**कथावाचक:** आर.पी.एफ़ के हवलदार शिकायत लिख गए हैं। जाँच कल सुबह होगी।",
+  "> एक अधेड़ आदमी आता है। बग़ल में मोटा रजिस्टर, कान पर पेन।",
+  "**मिश्रा जी:** बिटिया, तीस साल पार्सल बाबू रहा हूँ। किसी का एक रुपया नहीं छुआ।",
+  "**पूजा:** तो बक्सा उड़कर आया? आपकी पूरब वाली गाड़ी में ग़लत चढ़ा, आपके आदमी यहाँ पटक गए।",
+  "**मिश्रा जी:** आज केसरपुर से कोई बुकिंग आई ही नहीं। और अब रजिस्टर साहब को दिखाऊँगा, आठ बजे।",
+  "",
+  "## teengaanth · तीन गाँठ",
+  "> पुल से एक बूढ़ा कुली उतरता है। बाँह पर पीतल का बिल्ला।",
+  "> भोला बक्सा सरकाने को झुकते हैं। उनका अँगूठा हैंडल पर रुक जाता है: रबर के ऊपर ताँबे का तार, तीन गाँठें।",
+  "**भोला:** ये… ये गाँठ।",
+  "**पूजा:** अम्मा ने तो लाल चुन्नी बाँधी थी। पार्सल वालों ने बदल दी होगी।",
+  "**मिश्रा जी:** हमारे यहाँ कोई ट्यूब-तार नहीं बाँधता।",
+  "**भोला:** ये मेरा काम है। साइकिल की ट्यूब, ताँबे का तार, तीन गाँठ।",
+  "**पूजा:** आपका? कब?",
+  "> भोला अपना बिल्ला अँगूठे से रगड़ते हैं। (2 सेकंड चुप)",
+  "**भोला:** मंगलवार। दोपहर को।",
+  "**पूजा:** मंगलवार? पर बक्सा तो… आज आया है।",
+  "**भोला:** मंगलवार को किसी के हाथ में इसका हैंडल टूटा था। मैंने इसी बेंच पे बाँधा।",
+  "**पूजा:** किसके हाथ में?",
+  "**भोला:** एक लड़का था। बीस रुपये दिए, चला गया।",
+  "> पूजा भोला को देखती है। भोला नज़र हटा लेते हैं।",
+  "**भोला:** धूप थी, बिटिया। गाड़ी आ रही है, मैं चलूँ।",
+  "> भोला किसी सवारी का बिस्तरबंद उठाते हैं और पुल की तरफ़ चल देते हैं। पीछे मुड़कर नहीं देखते। पूजा लेबल पर झुकती है।",
+  "**पूजा:** केसरपुर से नंदपुर रोड… बुकिंग तारीख़… बारह।",
+  "**मिश्रा जी:** बारह? आज तो चौदह है।",
+  "**पूजा:** सवाल ये नहीं कि कौन-सी गाड़ी लाई। सवाल ये है… ये दो दिन कहाँ था?",
+  "> मिश्रा जी रजिस्टर सीने से लगा लेते हैं।",
+  "**पूजा:** मिश्रा जी, मैं ग़लत थी। आज आपकी गाड़ी ने कोई ग़लती नहीं की।",
+  "**पूजा:** बस मंगलवार वाला पन्ना दिखा दीजिए। नौ चालीस की गाड़ी है।",
+  "**मिश्रा जी:** आठ बजे, बिटिया।",
+  "> मिश्रा जी बिना कुछ बोले दफ़्तर की तरफ़ चल देते हैं। पूजा बक्सा उठाकर उनके पीछे जाती है।",
+  "**कथावाचक:** पुल के उस पार भोला काका ने फिर घंटा बजाया। टन… टन… टन।"
+ ],
+ "eyes": {
+  "reader": {
+   "time": "2026-12-31T21:25:36.226Z",
+   "mark": "5127c67eebeea7f5",
+   "big": {
+    "q": "Why did the green box not come off the 4:20 train, and where was it for two days?",
+    "from": 17,
+    "to": 0
+   },
+   "questions": [
+    {
+     "q": "Where did the 38,000 rupees for the fee come from?",
+     "from": 9,
+     "to": 0
+    },
+    {
+     "q": "Will Pooja pay the fee by 10 tomorrow, or lose her seat?",
+     "from": 22,
+     "to": 0
+    },
+    {
+     "q": "How does Deepak know who sits in the parcel office?",
+     "from": 26,
+     "to": 0
+    },
+    {
+     "q": "Is Deepak really in Bhopal, or did he put the box on the bench?",
+     "from": 30,
+     "to": 0
+    },
+    {
+     "q": "What is inside the box, and what does Pooja's old key open?",
+     "from": 34,
+     "to": 0
+    },
+    {
+     "q": "Who put the box on the platform 3 bench?",
+     "from": 35,
+     "to": 38
+    },
+    {
+     "q": "Where is the red chunni gone, and who put the wire on the handle?",
+     "from": 35,
+     "to": 55
+    },
+    {
+     "q": "Will Mishra ji show the Tuesday page of the register at 8?",
+     "from": 44,
+     "to": 0
+    },
+    {
+     "q": "Who is the boy who paid Bhola twenty rupees?",
+     "from": 57,
+     "to": 0
+    },
+    {
+     "q": "Why does Bhola look away and leave in a hurry?",
+     "from": 58,
+     "to": 0
+    },
+    {
+     "q": "Why does the label say booking date 12 when today is 14?",
+     "from": 61,
+     "to": 0
+    }
+   ],
+   "stake": {
+    "who": "Pooja",
+    "loses": "her college seat, if the fee is not paid",
+    "until": "tomorrow, 10 o'clock",
+    "at": 22
+   },
+   "parts": [
+    {
+     "part": "aamad",
+     "kind": "question",
+     "new": "The box with the fee did not come. Pooja has only the 9:40 train to get it sorted, and nobody gives a straight answer.",
+     "at": 17,
+     "from": 0
+    },
+    {
+     "part": "bench",
+     "kind": "clue",
+     "new": "The box is found on platform 3, with black rubber on the handle instead of the chunni. No fee envelope. Deepak put it there. Mishra ji is accused.",
+     "at": 38,
+     "from": 149.4
+    },
+    {
+     "part": "teengaanth",
+     "kind": "turn",
+     "new": "Bhola tied the wire on Tuesday, so the box was at the station two days ago. The train made no mistake. Where it was for two days is now the question.",
+     "at": 63,
+     "from": 204.8
+    }
+   ],
+   "turns": [
+    {
+     "at": 38,
+     "was": "Deepak was in Bhopal and had booked the box by train on Tuesday",
+     "is": "The narrator says Deepak himself put the box on the bench"
+    },
+    {
+     "at": 55,
+     "was": "The parcel men changed the chunni for the wire, so the box came by the train today",
+     "is": "Bhola tied the wire on Tuesday at this station, so the box was already here"
+    },
+    {
+     "at": 65,
+     "was": "The parcel train and Mishra ji's men made a mistake and dumped the box",
+     "is": "The train made no mistake today. The real question is where the box was for two days"
+    }
+   ],
+   "reason": {
+    "why": "Deepak spent the fee money on getting their mother's earrings back, so the envelope was not in the box",
+    "at": 39
+   },
+   "names": [
+    "पूजा",
+    "कमला",
+    "दीपक",
+    "मिश्रा जी",
+    "भोला",
+    "नंदपुर रोड",
+    "केसरपुर"
+   ],
+   "twice": [
+    [
+     1,
+     2
+    ],
+    [
+     35,
+     36
+    ]
+   ],
+   "plan": {
+    "big": "yes",
+    "stake": "yes",
+    "reason": "partly",
+    "idea": "yes",
+    "title": {
+     "shown": 17,
+     "answered": 0
+    },
+    "turns": [
+     {
+      "part": "teengaanth",
+      "felt": "yes"
+     }
+    ],
+    "clues": [
+     {
+      "id": "handle",
+      "at": 35
+     },
+     {
+      "id": "bell",
+      "at": 29
+     },
+     {
+      "id": "label",
+      "at": 61
+     },
+     {
+      "id": "mishraname",
+      "at": 26
+     },
+     {
+      "id": "money",
+      "at": 10
+     }
+    ],
+    "lost": "The human reason is mostly missing. Only the earrings are said (line 39). Nothing in the lines shows Deepak's shame, a job in a sweeper's uniform, or why he hid at the station. The lines never say that Deepak was the boy who paid Bhola, and the box's two days stay unexplained. The title's question is never answered."
+   },
+   "times": [
+    0,
+    0.7,
+    6,
+    13,
+    17,
+    21.8,
+    28,
+    32.8,
+    35.9,
+    40.8,
+    44.8,
+    54,
+    54.7,
+    59.5,
+    64.8,
+    69.6,
+    74.7,
+    77.1,
+    82.4,
+    86.4,
+    90.8,
+    96,
+    103.5,
+    108.8,
+    114.1,
+    119.8,
+    123.3,
+    127.7,
+    128.4,
+    133.3,
+    136.8,
+    140.3,
+    141,
+    143.3,
+    149.4,
+    150.1,
+    155.9,
+    162.4,
+    169.9,
+    176.9,
+    183.1,
+    183.8,
+    189.9,
+    197.4,
+    204.8,
+    205.5,
+    206.2,
+    208.2,
+    214.4,
+    217.9,
+    223.7,
+    225,
+    227,
+    228.8,
+    232.6,
+    239.6,
+    241.4,
+    245.4,
+    246.1,
+    250.5,
+    251.2,
+    255.1,
+    257.8,
+    265.5,
+    266.2,
+    272.3,
+    277.6,
+    279.4,
+    280.1
+   ],
+   "seconds": 286.7
+  },
+  "listener": {
+   "mark": "5127c67eebeea7f5",
+   "rules": "1dc14f5e022e45bd",
+   "rulesName": "01 v1, 02 v1, 05 v2, 08 v1, 10 v2, 18 v1",
+   "pieces": [
+    {
+     "part": "aamad",
+     "parts": [
+      "aamad"
+     ],
+     "at": 0,
+     "to": 149,
+     "people": [
+      {
+       "who": "कमला",
+       "heard": "Pooja's amma (Pooja calls her 'amma'). She is in the village, talks on the phone. She tied her red chunni on the box handle. She says she will see about the fees money. She says Deepak booked the box.\","
+      },
+      {
+       "who": "पूजा",
+       "heard": "Pooja. She is at platform one of Nandpur Road station. She waits for her father's green tin box. She needs to pay fees by tomorrow 10 o'clock. She reads out loud what is written. She goes to the parcel office."
+      },
+      {
+       "who": "पार्सल वाला लड़का",
+       "heard": "A man or person at the parcel van who says 'didi'. He says nothing for Kesarpur, and this was the last carton. No name or job said."
+      },
+      {
+       "who": "दीपक",
+       "heard": "Pooja's elder brother Deepak (Pooja says 'bhaiya', amma says Deepak booked it). He says he is in Bhopal, in class. He says ask Mishra ji in the parcel office. He calls her 'gudiya'."
+      }
+     ],
+     "where": "Nandpur Road station, platform one, near the parcel van and parcel office. Amma and Deepak are on the phone, far away (village, Bhopal).",
+     "when": "Thursday evening, just after the 4:20 passenger train came. Last train is the 9:40 Narmada. Fees due tomorrow 10 o'clock.",
+     "question": "Where is the green box with the red chunni, and why did it not come on the 4:20 train?",
+     "next": "Go to the parcel office, ask for Mishra ji, and ask about the box. Check the booking slip and which train Deepak really booked it on.",
+     "lost": [
+      {
+       "line": "एक बात बताओ, फ़ीस के अड़तीस हज़ार आए कहाँ से?",
+       "why": "I did not understand why Pooja asks where the 38 thousand fees money came from, and why amma does not answer."
+      },
+      {
+       "line": "पूजा पार्सल दफ़्तर की तरफ़ चलती है। मुट्ठी में बापू की पुरानी चाबी।",
+       "why": "I did not understand what the old key is for."
+      }
+     ],
+     "jump": "",
+     "feel": "For Pooja. She is worried and alone, the fees will be lost if the box does not come. Also a little for amma, who is worried about the money.",
+     "maybe": [
+      {
+       "what": "The box came on another train or was left at another station",
+       "because": "Pooja read Satna and Katni names on the cartons. Voice 3 said nothing for Kesarpur. Deepak was not clear which train."
+      },
+      {
+       "what": "Deepak did not really book it, or booked it wrong",
+       "because": "He did not say which train. He guessed 'it must have come'. He knows Mishra ji's name without being there. He ends the call fast."
+      },
+      {
+       "what": "The box is in the parcel office already",
+       "because": "Deepak says ask in the office. Pooja holds her father's old key in her fist."
+      }
+     ]
+    },
+    {
+     "part": "bench",
+     "parts": [
+      "bench"
+     ],
+     "at": 149,
+     "to": 205,
+     "people": [
+      {
+       "who": "मिश्रा जी",
+       "heard": "A man who says he was a parcel babu for thirty years and never touched anyone's one rupee. He calls Pooja 'bitiya'. He says no booking came from Kesarpur today. He will show the register to 'saheb' at eight. No name said."
+      },
+      {
+       "who": "पूजा",
+       "heard": "Pooja. She is angry now. She says the box came on the wrong train and the parcel man's people dropped it here. She needs the box for the fees."
+      }
+     ],
+     "where": "Nandpur Road station, platform three, on the bench under the neem tree.",
+     "when": "Same Thursday evening, quarter to seven. Before eight, when the register will be shown to saheb.",
+     "question": "If Deepak did not book it from Kesarpur, how did the box come to platform three, and why did Deepak put it here himself?",
+     "next": "Check the box now: is the red chunni on it, and is it locked. Ask Voice 5 to show the booking slip and the register. Call Deepak again and ask why he kept the box here at quarter to six.",
+     "lost": [
+      {
+       "line": "पौने छह बजे पूजा ने यही बक्सा देखा था। दीपक ने ही इसे यहाँ रखा था।",
+       "why": "I did not understand how Pooja saw the box at quarter to six if she was at the parcel office, or why Deepak was here when he said he was in Bhopal."
+      },
+      {
+       "line": "फ़ीस का लिफ़ाफ़ा नहीं था। पैसे दीपक ने अम्मा की बालियाँ छुड़ाने में लगाए थे।",
+       "why": "I did not understand what the box has inside, if the fees envelope was not in it."
+      }
+     ],
+     "jump": "",
+     "feel": "For Pooja. She is alone and angry and the fees time is running out. Also a little for amma and for the old parcel babu, who feels he is blamed.",
+     "maybe": [
+      {
+       "what": "Deepak never booked the box, he just kept it at the station himself",
+       "because": "Storyteller says Deepak himself kept the box here. Voice 5 says no booking came from Kesarpur. Deepak was vague about the train."
+      },
+      {
+       "what": "Deepak used the fees money for amma's earrings and hid it from Pooja",
+       "because": "Storyteller says the money went to take back amma's earrings, and there was no fees envelope. Amma did not answer about the money."
+      },
+      {
+       "what": "The parcel people made a mistake or someone is hiding something",
+       "because": "Pooja says wrong train and wrong drop. Voice 5 says he is honest but will check the register. RPF has only written a complaint."
+      }
+     ]
+    },
+    {
+     "part": "teengaanth",
+     "parts": [
+      "teengaanth"
+     ],
+     "at": 205,
+     "to": 287,
+     "people": [
+      {
+       "who": "भोला",
+       "heard": "A man who mends things. He says the cycle tube and copper wire knot with three knots is his work. He tied the broken handle on Tuesday noon on this bench. A boy paid him twenty rupees. He has to go for a train. No name said."
+      },
+      {
+       "who": "पूजा",
+       "heard": "Pooja. She first thought the parcel people changed the chunni. Now she knows the box was not on the 4:20 train today. She says she was wrong to blame Mishra ji. She needs the Tuesday page of the register before the 9:40 train."
+      },
+      {
+       "who": "मिश्रा जी",
+       "heard": "Mishra ji (Pooja calls him that). He was a parcel babu for thirty years. He says nobody in his office ties tube and wire. He says today is the fourteenth. He will show the register at eight."
+      }
+     ],
+     "where": "Nandpur Road station, near the bench under the neem tree. The bell is heard from across the bridge, where Bhola kaka rings it.",
+     "when": "Thursday evening, the fourteenth, before eight. The 9:40 Narmada is the last train. Fees are due tomorrow at ten.",
+     "question": "Who was the boy who had the box on Tuesday, and where was the box for two days?",
+     "next": "Look at the Tuesday page in the register at eight. Look at the booking slip dated the twelfth. Ask Mishra ji who gave that slip. Call Deepak and ask if he was at this station on Tuesday.",
+     "lost": [
+      {
+       "line": "केसरपुर से नंदपुर रोड… बुकिंग तारीख़… बारह।",
+       "why": "I did not hear what Pooja was reading from. It is not clear if it is a slip or a register, or how it came to her hand."
+      },
+      {
+       "line": "पौने छह बजे पूजा ने यही बक्सा देखा था। दीपक ने ही इसे यहाँ रखा था।",
+       "why": "Still not clear why Deepak was at the station when he said he was in Bhopal."
+      }
+     ],
+     "jump": "",
+     "feel": "For Pooja. She is brave, she said sorry, and she has little time. A little for Mishra ji, who was blamed without reason.",
+     "maybe": [
+      {
+       "what": "Deepak was the boy on Tuesday, and he kept the box himself",
+       "because": "Storyteller said Deepak himself put the box on this bench. The boy had the box in hand on Tuesday. Deepak was vague when she asked about the train."
+      },
+      {
+       "what": "The box was booked on the twelfth but did not move for two days",
+       "because": "Pooja read a booking date of the twelfth from Kesarpur. Mishra ji said today is the fourteenth. Pooja says the question is where it was for two days."
+      },
+      {
+       "what": "Someone else, a boy, took the box and left it here",
+       "because": "The mender saw a boy with the box on Tuesday. The boy paid twenty rupees and went. Amma's chunni was not on the handle."
+      }
+     ]
+    }
+   ],
+   "bond": null,
+   "people": [
+    {
+     "who": "कमला",
+     "knew": "partly",
+     "part": "aamad",
+     "at": 13,
+     "line": "पूजा, बक्सा पहचान लेगी न? तेरे बापू वाला।",
+     "care": true,
+     "missing": "Nobody said she is the mother until Pooja says 'amma' at line 5. Her name was never said.",
+     "repair": "Let the storyteller say 'गाँव से उसकी अम्मा' before her first line. This is already there at line 3, so only the name is missing."
+    },
+    {
+     "who": "पूजा",
+     "knew": "yes",
+     "part": "aamad",
+     "at": 75,
+     "line": "अम्मा… बक्सा नहीं आया।",
+     "care": true,
+     "missing": "",
+     "repair": ""
+    },
+    {
+     "who": "पार्सल वाला लड़का",
+     "knew": "no",
+     "part": "aamad",
+     "at": 65,
+     "line": "दीदी, केसरपुर का कुछ नहीं है। ये आख़िरी गत्ता था।",
+     "care": false,
+     "missing": "Nobody said he works at the parcel van. I only guessed from the cartons and the word 'didi'.",
+     "repair": "Let the storyteller say 'पार्सल डिब्बे से एक लड़का गत्ते उतार रहा है' before his line."
+    },
+    {
+     "who": "दीपक",
+     "knew": "yes",
+     "part": "aamad",
+     "at": 109,
+     "line": "भैया, बक्सा नहीं आया। तुमने किस गाड़ी में बुक किया था?",
+     "care": true,
+     "missing": "",
+     "repair": ""
+    },
+    {
+     "who": "मिश्रा जी",
+     "knew": "partly",
+     "part": "bench",
+     "at": 184,
+     "line": "बिटिया, तीस साल पार्सल बाबू रहा हूँ। किसी का एक रुपया नहीं छुआ।",
+     "care": true,
+     "missing": "At line 42 I only knew he is a parcel babu. The name Mishra ji came later, at line 65.",
+     "repair": "Let Pooja say 'मिश्रा जी' when she first speaks to him in piece 2."
+    },
+    {
+     "who": "भोला",
+     "knew": "no",
+     "part": "teengaanth",
+     "at": 206,
+     "line": "ये… ये गाँठ।",
+     "care": true,
+     "missing": "The scene at piece 3 starts with 'ये गाँठ' and nobody says where we are or who this man is. Later I learned he mends things, but not his name or that he knew her father.",
+     "repair": "Before line 47, let the storyteller say that an old man on the bench looks at the handle. Let Pooja call him 'काका'."
+    }
+   ],
+   "faults": [
+    {
+     "kind": "certain",
+     "part": "bench",
+     "at": 162,
+     "line": "पौने छह बजे पूजा ने यही बक्सा देखा था। दीपक ने ही इसे यहाँ रखा था।",
+     "why": "The storyteller says as a fact that Pooja saw the box at quarter to six and that Deepak put it here. Nobody could know this yet, and it ends the question too early.",
+     "repair": "Let Pooja say she saw the box, or let a witness say it. The storyteller should only say the place and the time."
+    },
+    {
+     "kind": "spoils",
+     "part": "bench",
+     "at": 170,
+     "line": "फ़ीस का लिफ़ाफ़ा नहीं था। पैसे दीपक ने अम्मा की बालियाँ छुड़ाने में लगाए थे।",
+     "why": "The storyteller tells where the fees money went (amma's earrings) before any scene that shows it.",
+     "repair": "Cut this line. Let amma or Deepak slip a hint later."
+    },
+    {
+     "kind": "spoils",
+     "part": "bench",
+     "at": 162,
+     "line": "पौने छह बजे पूजा ने यही बक्सा देखा था। दीपक ने ही इसे यहाँ रखा था।",
+     "why": "The storyteller says Deepak himself kept the box here, so the bench answer is given away before the mender's scene.",
+     "repair": "Say only 'पूजा ने यही बक्सा देखा था' and keep Deepak out."
+    },
+    {
+     "kind": "explains",
+     "part": "bench",
+     "at": 156,
+     "line": "यहाँ पूरब से आने वाली गाड़ियाँ रुकती हैं। केसरपुर की तरफ़ वाली कोई नहीं।",
+     "why": "The storyteller says no train from the Kesarpur side stops here. This tells us what to think about the box before we can think.",
+     "repair": "Let Mishra ji say it when he is asked."
+    },
+    {
+     "kind": "dump",
+     "part": "bench",
+     "at": 150,
+     "line": "उसी शाम, पौने सात बजे। प्लेटफ़ॉर्म तीन, नीम के नीचे वाली बेंच।",
+     "why": "Piece 2 opens with place, time, the trains, the box, the money and the RPF complaint in a row.",
+     "repair": "Keep only place and time. Let the rest come when someone needs it."
+    },
+    {
+     "kind": "dump",
+     "part": "teengaanth",
+     "at": 251,
+     "line": "केसरपुर से नंदपुर रोड… बुकिंग तारीख़… बारह।",
+     "why": "Pooja reads the booking date from something, and we never heard her pick up a slip or find it.",
+     "repair": "One line: Pooja takes the slip from Mishra ji's register."
+    },
+    {
+     "kind": "silence",
+     "part": "aamad",
+     "at": 36,
+     "line": "एक बात बताओ, फ़ीस के अड़तीस हज़ार आए कहाँ से?",
+     "why": "Amma does not answer where the money came from, and we hear no reason or price for hiding it.",
+     "repair": "Let amma's voice shake or let her change the talk quickly, so we feel she is afraid."
+    },
+    {
+     "kind": "ultimatum",
+     "part": "bench",
+     "at": 197,
+     "line": "आज केसरपुर से कोई बुकिंग आई ही नहीं। और अब रजिस्टर साहब को दिखाऊँगा, आठ बजे।",
+     "why": "Mishra ji says he will show the register only at eight. We do not know what he fears, and the delay hurts Pooja.",
+     "repair": "Let him say 'साहब के सामने ही खोलता हूँ, मेरी नौकरी है'."
+    },
+    {
+     "kind": "choice",
+     "part": "aamad",
+     "at": 96,
+     "line": "नौ चालीस की नर्मदा आख़िरी है। कल दस बजे तक फ़ीस नहीं भरी, तो सीट गई।",
+     "why": "Pooja decides the 9:40 train is her last chance, but we do not hear where she needs to go.",
+     "repair": "Say she must reach the college in the city by morning."
+    }
+   ],
+   "puzzle": {
+    "asked": false,
+    "can": "yes",
+    "you": "",
+    "missing": ""
+   },
+   "swap": [
+    [
+     "bench",
+     "teengaanth"
+    ]
+   ],
+   "note": "It is easy to follow in the first part, but piece 2 and 3 start with little about who is there. I would first cut lines 38 and 39, because they give away Deepak and the money, and then add place and person lines before 36 and 47.",
+   "time": "2027-01-01T00:00:00.000Z"
+  }
+ }
+}

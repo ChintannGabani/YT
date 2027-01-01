@@ -1,0 +1,45 @@
+{
+  "id": "said-three-times",
+  "date": "2027-01-01",
+  "from": "master brief of 1 January 2027, issue 22",
+  "said": "The audience repeatedly sees an action, hears a description of it and then hears dialogue explaining it again.",
+  "kind": "mistake",
+  "rule": "22",
+  "failure": "Picture, storyteller and a person say the same thing one after the other.",
+  "cause": "The rules asked for lines that somebody can follow without the picture. Nobody asked what is then there twice.",
+  "principle": "A second one comes in only if it brings something new: a fact, a feeling, or what somebody who only listens would otherwise miss.",
+  "by": "both",
+  "sees": "what the picture shows and somebody says too",
+  "bad": {
+    "lines": [
+      "## pul · पुल",
+      "> रात। मोहन लालटेन लेकर टूटे पुल पर दौड़ता है",
+      "**कथावाचक:** मोहन लालटेन लेकर टूटे पुल पर दौड़ा।",
+      "**दीदी:** मोहन, तू लालटेन लेकर टूटे पुल पर दौड़ रहा है!",
+      "> एक तख़्ता टूटकर पानी में गिरता है",
+      "**कथावाचक:** एक तख़्ता टूटकर पानी में गिर गया।",
+      "**मोहन:** दीदी, तख़्ता टूटकर पानी में गिर गया!"
+    ],
+    "card": {}
+  },
+  "good": {
+    "lines": [
+      "## pul · पुल",
+      "> रात। मोहन लालटेन लेकर पुल पर दौड़ता है",
+      "**दीदी:** मोहन, रुक! वो पुल कल से टूटा है!",
+      "> एक तख़्ता पानी में गिरता है। लालटेन बुझ जाती है। 2 सेकंड चुप",
+      "**मोहन:** दीदी… मैं रस्सी पकड़े हूँ। नीचे कुछ नहीं है।",
+      "**दीदी:** हिलना मत। मैं आ रही हूँ।"
+    ],
+    "card": {}
+  },
+  "state": "on",
+  "tried": {
+    "time": "2027-01-01T03:13:15.773Z",
+    "mark": "36d2ed15b7b1d071",
+    "bad": "partly: Storyteller repeats the picture of line 1: Line 1 shows मोहन running with the लालटेन on the टूटा पुल. Line 2 says the same words again and adds nothing new.",
+    "good": "yes: Line 2 gives a called name ('मोहन'), an order ('रुक!') and a fact the picture cannot show ('कल से टूटा है'). A listener learns who runs and why it is dangerous.",
+    "repair": "Drop line 2. The picture runs alone, with only the sound of feet on wood.",
+    "ok": true
+  }
+}

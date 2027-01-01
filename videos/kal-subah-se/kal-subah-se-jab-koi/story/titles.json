@@ -1,0 +1,26 @@
+{
+  "titles": [
+    { "text": "कल सुबह से… जब कोई आपको याद करेगा, आपके हाथ में गरम चाय आ जाएगी", "why": "The user's own title. The whole rule in the words of a child, as the channel wants. What it does to somebody stays hidden." },
+    { "text": "कल सुबह से… कोई याद करे, तो हाथ में गरम चाय", "why": "The same rule, much shorter. Fits in one line on a phone." },
+    { "text": "कल सुबह से… याद आएगी, तो चाय आएगी", "why": "Very short and easy to repeat. A little play with the word aayegi." },
+    { "text": "कल सुबह से… सबके हाथ में चाय, सिर्फ़ दादी का ख़ाली", "why": "Shows the rule and the one hand that breaks the pattern. The question why is missing." },
+    { "text": "कल सुबह से… दूल्हे के हाथ में ग्यारह कप", "why": "The laugh of the story. True: the groom has eleven cups and the bride counts them." },
+    { "text": "कल सुबह से… जो याद करे, उसकी चाय आपके हाथ में", "why": "Adds the taste: the cup tells who it was. Makes curious who is behind each cup." },
+    { "text": "कल सुबह से… याद की चाय, और तीन दिन से एक ख़ाली हाथ", "why": "Clock and mystery in one line, without saying whose hand." },
+    { "text": "कल सुबह से… हर याद एक कप चाय बनकर आएगी", "why": "Soft and warm. Clear rule, a little poetic." },
+    { "text": "कल सुबह से… याद करोगे, तो किसी के हाथ में चाय पहुँचेगी", "why": "Turns it to the viewer: you are the one who sends. Good for the last question of the video." },
+    { "text": "कल सुबह से… जिसे रोज़ देखते हैं, उसकी चाय नहीं आएगी", "why": "The strange limit of the rule. Strong, but it gives away a part of the answer, so it is only a reserve." }
+  ],
+  "chosen": 0,
+  "thumbs": [
+    { "picture": "Close on Savitri Dadi at her window, about seventy, cardigan over her sari, eyebrows up, mouth pressed. Her open palm in front, big and empty. Behind her, soft and bright, the whole lane: every hand holds a steaming cup.", "words": "मेरा कप कहाँ?", "why": "One empty hand in a world full of cups. A grown-up face, not a children's picture. Shows the heart without the answer." },
+    { "picture": "Wedding stage under a colourful tent. The groom sweating, a table in front of him crowded with eleven steaming cups. The bride beside him counts them with one raised finger and a side look.", "words": "ये ग्यारह कौन?", "why": "The laugh of the story. A marriage joke that adults get at once." },
+    { "picture": "Night. A small white camera with a red light in the corner of a room, very near. Below it, out of focus, Dadi's hand with one steaming cup and a slice of ginger beside it.", "words": "देखता है… याद नहीं?", "why": "Strange and quiet. Makes curious, but tells a little of the second turn, so it is the reserve." }
+  ],
+  "chosenThumb": 0,
+  "promise": {
+    "text": "From tomorrow at 5:47 a hot cup of tea comes into your hand whenever somebody remembers you. The whole city holds cups, only Dadi's hand stays empty. We find out why, and who still thinks of her.",
+    "shown": "hook",
+    "answered": "camera"
+  }
+}

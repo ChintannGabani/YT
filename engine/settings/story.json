@@ -3,6 +3,9 @@
   "viewers": { "model": "sonnet", "effort": "low" },
   "breaker": { "model": "opus", "effort": "medium" },
   "judges": { "model": "sonnet", "effort": "low" },
+  "listener": { "model": "sonnet", "effort": "medium" },
+  "editor": { "model": "opus", "effort": "medium" },
+  "tracer": { "model": "opus", "effort": "medium" },
   "reader": { "model": "sonnet", "effort": "medium" },
   "ear": { "model": "opus", "effort": "low" },
   "sources": { "model": "opus", "effort": "medium" },
@@ -10,5 +13,5 @@
   "wordsPerSecond": 2.3,
   "goal": 80,
   "rounds": 3,
-  "minutes": { "good": 11.5, "min": 8, "max": 15 }
+  "minutes": { "good": 11.5, "min": 8, "max": 16 }
 }

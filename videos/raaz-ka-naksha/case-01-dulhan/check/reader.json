@@ -1,622 +1,686 @@
 {
-  "time": "2026-12-29T20:03:19.927Z",
-  "mark": "6e21ca47a6d8bb3d",
+  "time": "2027-01-01T04:07:50.895Z",
+  "mark": "51f788242742cb84",
   "big": {
-    "q": "दुल्हन काव्या कहाँ गई, और कब गई?",
-    "from": 5,
-    "to": 161
+    "q": "Where is the bride Kavya, and why did she vanish from the stage in the dark?",
+    "from": 9,
+    "to": 214
   },
   "questions": [
     {
-      "q": "हवेली की बत्ती किसने बुझाई, जबकि सड़क की बत्ती जलती रही?",
-      "from": 9,
-      "to": 201
+      "q": "Who put cotton in the sandal that was made to Kavya's size?",
+      "from": 13,
+      "to": 237
     },
     {
-      "q": "बंद हवेली से दुल्हन कैसे निकली, जब आगे कैमरा और पीछे ताला था?",
-      "from": 10,
-      "to": 161
+      "q": "Whose cold hand held the mother's hand under the veil, and who was the veiled girl on the stage?",
+      "from": 4,
+      "to": 208
     },
     {
-      "q": "नानी शादी में क्यों नहीं आईं, और वे कहाँ हैं?",
-      "from": 23,
-      "to": 152
+      "q": "Why is Nani's front-row chair empty, and where is Nani?",
+      "from": 49,
+      "to": 214
     },
     {
-      "q": "सैंडल में रुई क्यों भरी थी?",
-      "from": 35,
-      "to": 148
+      "q": "What is Riya hiding? She pulls her dupatta over her wrists, looks down, and wants to speak to the mother alone.",
+      "from": 25,
+      "to": 204
     },
     {
-      "q": "दूल्हे आरव ने किसे मैसेज भेजा, और क्या बदलने वाला था?",
-      "from": 74,
-      "to": 178
+      "q": "Who pushed the main switch down and made the dark? Did it fall by itself?",
+      "from": 123,
+      "to": 253
     },
     {
-      "q": "मामा की जेब में दो लाख रुपये और 'सुबह छह बजे' का क्या मतलब है?",
-      "from": 98,
-      "to": 211
+      "q": "Why does Gopal mama look away and lie, with the keys jingling?",
+      "from": 53,
+      "to": 253
     },
     {
-      "q": "फ़ोटो और वीडियो दोनों में 9:20 है, पर दुल्हन के हाथ अलग क्यों हैं?",
-      "from": 124,
-      "to": 139
+      "q": "Will Aarav's father take his son home at half past ten?",
+      "from": 38,
+      "to": 308
     },
     {
-      "q": "मामा और आरव बार-बार जो नंबर मिला रहे थे, वह व्यस्त क्यों था?",
-      "from": 78,
-      "to": 215
+      "q": "Why does the video show a bride with a bare palm at 9:20, while the photo shows Kavya at the same time?",
+      "from": 179,
+      "to": 192
     },
     {
-      "q": "नानी की क़सम से सबने चुप्पी रखी, तो काव्या को नानी के बारे में किसने बताया?",
-      "from": 216,
-      "to": 232
+      "q": "Where did Nani's old red wedding outfit go from the trunk?",
+      "from": 142,
+      "to": 238
     },
     {
-      "q": "पुराना जोड़ा संदूक से कहाँ गया?",
-      "from": 115,
-      "to": 158
+      "q": "Next house: five windows outside, but only four inside. What is the fifth?",
+      "from": 324,
+      "to": 0
     }
   ],
   "stake": {
-    "who": "काव्या की माँ (और काव्या)",
-    "loses": "बेटी की इज़्ज़त और शादी, क्योंकि बारात लौट जाएगी",
-    "until": "साढ़े दस बजे",
-    "at": 16
+    "who": "Kavya and her family; the wedding of Kavya and Aarav",
+    "loses": "The wedding. Aarav's father will take his son home, and the family's name will suffer.",
+    "until": "साढ़े दस बजे (half past ten)",
+    "at": 38
   },
   "parts": [
     {
-      "part": "hook",
+      "part": "mandap",
       "kind": "question",
-      "new": "दुल्हन बत्ती जाने के चालीस सेकंड में ग़ायब, और सड़क की बत्ती जलती रही",
+      "new": "The bride is gone after a 40-second blackout. Her chair is empty. A sandal with cotton is left.",
       "at": 9,
       "from": 0
     },
     {
-      "part": "naksha",
+      "part": "khoj",
       "kind": "danger",
-      "new": "साढ़े दस की समय-सीमा तय हुई, हवेली 'बंद डिब्बा' बनी, नानी की कुर्सी ख़ाली दिखी",
-      "at": 16,
-      "from": 35.4
+      "new": "Kavya's phone is found with Riya. Aarav's father sets a 10:30 deadline.",
+      "at": 38,
+      "from": 37.1
+    },
+    {
+      "part": "naksha",
+      "kind": "question",
+      "new": "Nani's front chair is empty with a slip on it. Gopal mama says Nani is resting at home.",
+      "at": 54,
+      "from": 113.7
     },
     {
       "part": "shaam",
       "kind": "clue",
-      "new": "दुल्हन नौ पाँच पर घूँघट में चुप थी, और सैंडल में रुई मिली",
-      "at": 35,
-      "from": 84
+      "new": "Earlier that evening Kavya sat ready with henna to her elbows. Riya put on her bangles. Dadi led the veiled bride to the stage, and she said nothing.",
+      "at": 75,
+      "from": 173.3
     },
     {
-      "part": "pihu",
-      "kind": "turn",
-      "new": "फ़ोटो में काव्या मंच पर मिली, इसलिए पीहू का 'कोई और बैठी थी' वाला अंदाज़ा ग़लत लगा",
-      "at": 42,
-      "from": 128.7
-    },
-    {
-      "part": "bhola",
+      "part": "tasveer",
       "kind": "clue",
-      "new": "कैमरे ने दिखाया कि नौ बजे के बाद कोई बाहर नहीं गया, इसलिए दुल्हन निकल ही नहीं सकती",
-      "at": 57,
-      "from": 165.4
+      "new": "The photographer's photo shows Kavya on the stage, and its time says 9:20.",
+      "at": 88,
+      "from": 264.8
     },
     {
-      "part": "bijli",
+      "part": "phatak",
       "kind": "clue",
-      "new": "बत्ती किसी ने जान-बूझकर बुझाई थी, और जेनरेटर चालीस सेकंड लेता है",
-      "at": 69,
-      "from": 214.6
+      "new": "The front gate camera shows nobody went out after 9:20.",
+      "at": 103,
+      "from": 314
     },
     {
-      "part": "aarav",
+      "part": "gali",
+      "kind": "clue",
+      "new": "The back gate is locked and its garland is unbroken. Pihu says Kavya must still be inside.",
+      "at": 113,
+      "from": 362.5
+    },
+    {
+      "part": "awaaz",
+      "kind": "clue",
+      "new": "The dark video has a jingle, a click, and running steps one second later. Pihu thinks someone ran from the stage.",
+      "at": 129,
+      "from": 396.5
+    },
+    {
+      "part": "aath",
+      "kind": "clue",
+      "new": "A second sandal and Kavya's red outfit are in the store trunk. Nani's old red outfit is gone.",
+      "at": 142,
+      "from": 467.8
+    },
+    {
+      "part": "afwaah",
+      "kind": "danger",
+      "new": "Guests say the bride ran away. Nani's phone is not answered. Mama says Nani is sleeping.",
+      "at": 145,
+      "from": 505.2
+    },
+    {
+      "part": "kursi",
       "kind": "question",
-      "new": "दूल्हे का रहस्यमय मैसेज और व्यस्त नंबर, गाड़ी भी पीछे के गेट पर बंद",
-      "at": 76,
-      "from": 251.5
-    },
-    {
-      "part": "saans",
-      "kind": "heart",
-      "new": "माँ को नानी की याद आई, नानी का फ़ोन सुबह से बंद है",
-      "at": 87,
-      "from": 285.3
-    },
-    {
-      "part": "mama",
-      "kind": "danger",
-      "new": "रिया का काँपता हाथ और मामा की जेब से दो लाख का लिफ़ाफ़ा, जिस पर 'सुबह छह बजे' लिखा है",
-      "at": 98,
-      "from": 306.1
-    },
-    {
-      "part": "sandook",
-      "kind": "turn",
-      "new": "लाल जोड़ा संदूक में मिला, नानी का पुराना जोड़ा ग़ायब, नानी बिस्तर से उठ नहीं सकतीं",
-      "at": 119,
-      "from": 362.7
-    },
-    {
-      "part": "haath",
-      "kind": "danger",
-      "new": "सवा दस बजे, बस पंद्रह मिनट; फ़ोटो और वीडियो में एक ही समय पर दुल्हन के हाथ अलग",
-      "at": 126,
-      "from": 422.1
+      "new": "The video shows a bride with a bare palm, but the photo shows Kavya at the same time.",
+      "at": 179,
+      "from": 560.8
     },
     {
       "part": "baari",
-      "kind": "question",
-      "new": "सवाल बदला: 'कहाँ गई' नहीं, 'कब गई'",
-      "at": 132,
-      "from": 450.1
-    },
-    {
-      "part": "camera",
       "kind": "turn",
-      "new": "कैमरे की घड़ी एक घंटा आगे थी, फ़ोटो आठ बीस की निकली, मंच पर रिया थी",
-      "at": 147,
-      "from": 481.2
+      "new": "The camera clock is one hour ahead, so the photo is from 8:20. The back gate was open before 9.",
+      "at": 192,
+      "from": 642.7
     },
     {
-      "part": "sach",
+      "part": "haath",
       "kind": "answer",
-      "new": "काव्या आठ पचास पर पीछे के गेट से नानी के ऑपरेशन के लिए अस्पताल गई",
-      "at": 160,
-      "from": 536.2
+      "new": "Riya admits she sat on the stage. Kavya went to Nani at the hospital.",
+      "at": 208,
+      "from": 712.9
     },
     {
-      "part": "lauti",
-      "kind": "danger",
-      "new": "साढ़े दस होने को, बारात लौटने वाली, फिर नर्स का फ़ोन आया",
-      "at": 175,
-      "from": 598.2
-    },
-    {
-      "part": "vachan",
-      "kind": "answer",
-      "new": "आरव का मैसेज नानी की बात के बारे में था, उसने सोचा काव्या भाग गई",
-      "at": 183,
-      "from": 635.1
-    },
-    {
-      "part": "baraat",
+      "part": "qasam",
       "kind": "heart",
-      "new": "काव्या अस्पताल में मिली, माँ ने एक भी सवाल नहीं पूछा, बारात वहीं रुकी",
-      "at": 194,
-      "from": 669.9
+      "new": "Kavya left by choice because Nani had a heart operation and said no ritual should be delayed for her. Riya promised to cover until 9:30.",
+      "at": 234,
+      "from": 780.1
     },
     {
       "part": "switch",
       "kind": "answer",
-      "new": "मामा ने मेन स्विच गिराया ताकि रिया मंच से भाग सके",
-      "at": 201,
-      "from": 704.3
+      "new": "Gopal mama admits he dropped the switch to buy time and lied.",
+      "at": 253,
+      "from": 869.8
     },
     {
-      "part": "line",
-      "kind": "question",
-      "new": "लैंडलाइन व्यस्त होने की वजह मिली, पर काव्या को नानी के बारे में बताने वाला कौन, यह नहीं मिला",
-      "at": 217,
-      "from": 749.2
+      "part": "saadhe-das",
+      "kind": "answer",
+      "new": "The nurse confirms Kavya is safe at the hospital. The baraat goes to the hospital, not home.",
+      "at": 290,
+      "from": 972.2
+    },
+    {
+      "part": "aspatal",
+      "kind": "heart",
+      "new": "Mother and Kavya are together again. Aarav's father takes off his watch and sits with the family.",
+      "at": 308,
+      "from": 1025.5
     },
     {
       "part": "subah",
       "kind": "breath",
-      "new": "ऑपरेशन ठीक रहा, वरमाला अस्पताल में नानी की खिड़की के नीचे हुई",
-      "at": 228,
-      "from": 803.9
-    },
-    {
-      "part": "naani",
-      "kind": "heart",
-      "new": "नानी ने बताया कि डर में उन्हीं के मुँह से काव्या का नाम निकला; अगला नक्शा बताया गया",
-      "at": 232,
-      "from": 840.6
+      "new": "Nani's operation went well. The garland ceremony is held under her hospital window.",
+      "at": 318,
+      "from": 1070.1
     }
   ],
   "turns": [
     {
-      "at": 42,
-      "was": "घूँघट के नीचे कोई और हो सकती है, और काव्या मंच पर ही थी",
-      "is": "फ़ोटो में चेहरा काव्या का दिखा (बाद में पता चला कि फ़ोटो पहले की थी)"
+      "at": 129,
+      "was": "The footsteps belonged to the person who dropped the switch.",
+      "is": "The running steps came from the stage, one second after the click."
     },
     {
-      "at": 63,
-      "was": "बिजली अपने आप गई थी",
-      "is": "किसी ने जान-बूझकर बुझाई थी"
+      "at": 179,
+      "was": "The veiled girl on the stage was surely Kavya.",
+      "is": "The girl's palm has no henna, but Kavya's henna goes to her elbows."
     },
     {
-      "at": 107,
-      "was": "दुल्हन ने कपड़े बदले और मेहमानों में छुपी है",
-      "is": "वह मेहमानों में नहीं थी"
+      "at": 192,
+      "was": "The photo proves Kavya was on the stage at 9:20, and both gates were shut since then.",
+      "is": "The photo is from 8:20. Camera and lock are from 9:00, so the back gate was open before 9."
     },
     {
-      "at": 119,
-      "was": "नानी सिर्फ़ थकी हैं और घर पर आराम कर रही हैं",
-      "is": "नानी बिस्तर से उठ नहीं सकतीं"
+      "at": 208,
+      "was": "The veiled bride on the stage was Kavya.",
+      "is": "It was Riya, who sat in Kavya's place."
     },
     {
-      "at": 140,
-      "was": "फ़ोटो नौ बीस की है, और दुल्हन मंच पर थी",
-      "is": "फ़ोटो आठ बीस की थी, कैमरे की घड़ी एक घंटा आगे थी"
+      "at": 214,
+      "was": "Kavya was taken or ran away, and Nani was resting at home.",
+      "is": "Kavya went to Nani at the hospital."
     },
     {
-      "at": 147,
-      "was": "मंच पर घूँघट में काव्या बैठी थी, और रिया छत पर थी",
-      "is": "मंच पर रिया थी"
+      "at": 225,
+      "was": "Nani only had tiredness.",
+      "is": "Nani had a heart operation that night, and mama knew since morning."
     },
     {
-      "at": 163,
-      "was": "हवेली बंद डिब्बा है, और दुल्हन उसके अंदर कहीं है",
-      "is": "दुल्हन नौ बजे से पहले ही निकल चुकी थी"
+      "at": 253,
+      "was": "The blackout happened by itself, or nobody knows who did it.",
+      "is": "Gopal mama dropped the switch on purpose."
     },
     {
-      "at": 181,
-      "was": "आरव को सब पता था, और काव्या उससे भाग गई",
-      "is": "आरव का मैसेज नानी की बात का था, काव्या अस्पताल में थी"
+      "at": 260,
+      "was": "Mama did not know where Kavya was.",
+      "is": "Kavya had told mama everything by the nurse's phone, and mama kept it hidden."
     }
   ],
   "reason": {
-    "why": "काव्या नानी के ऑपरेशन की रात उनके पास गई, क्योंकि नानी का कोई अपना बाहर नहीं था। सबने नानी की क़सम से सच छुपाया ताकि किसी को दुख न हो।",
-    "at": 190
+    "why": "Kavya went to sit with Nani before her heart operation. She did not tell her mother, who would stop the wedding, because Nani had said no ritual should be delayed because of her.",
+    "at": 231
   },
   "names": [
     "काव्या",
-    "पीहू",
-    "मास्टर जी",
-    "रिया",
     "आरव",
+    "रिया",
+    "पीहू",
     "गोपाल मामा",
     "भोला",
-    "नानी"
+    "छोटू"
   ],
   "twice": [
     [
-      19,
-      49
+      112,
+      113
     ],
     [
-      56,
-      57
+      89,
+      90
     ],
     [
-      43,
-      44
-    ],
-    [
-      124,
-      125
+      118,
+      119
     ]
   ],
   "plan": {
     "big": "yes",
-    "stake": "partly",
+    "stake": "yes",
     "reason": "yes",
     "title": {
-      "shown": 9,
-      "answered": 201
+      "shown": 8,
+      "answered": 214
     },
     "turns": [
       {
-        "part": "bijli",
-        "felt": "partly"
-      },
-      {
-        "part": "sandook",
+        "part": "awaaz",
         "felt": "yes"
       },
       {
-        "part": "camera",
+        "part": "aath",
         "felt": "yes"
       },
       {
-        "part": "vachan",
-        "felt": "partly"
-      },
-      {
-        "part": "line",
+        "part": "baari",
         "felt": "yes"
       }
     ],
     "clues": [
       {
-        "id": "nani",
-        "at": 22
+        "id": "haath",
+        "at": 3
       },
       {
-        "id": "mehndi",
-        "at": 28
+        "id": "rui",
+        "at": 12
       },
       {
-        "id": "silent",
-        "at": 34
-      },
-      {
-        "id": "sandal",
-        "at": 35
-      },
-      {
-        "id": "photo",
-        "at": 42
-      },
-      {
-        "id": "battery",
-        "at": 47
-      },
-      {
-        "id": "gates",
-        "at": 20
-      },
-      {
-        "id": "busy",
-        "at": 78
-      },
-      {
-        "id": "bangles",
-        "at": 88
+        "id": "missed",
+        "at": 18
       },
       {
         "id": "chhat",
-        "at": 89
-      },
-      {
-        "id": "envelope",
-        "at": 98
-      },
-      {
-        "id": "trunk",
-        "at": 114
-      },
-      {
-        "id": "flower",
-        "at": 121
-      },
-      {
-        "id": "call",
         "at": 31
+      },
+      {
+        "id": "nani",
+        "at": 49
+      },
+      {
+        "id": "ghungroo",
+        "at": 58
+      },
+      {
+        "id": "mehndi",
+        "at": 57
+      },
+      {
+        "id": "chup",
+        "at": 75
+      },
+      {
+        "id": "photo",
+        "at": 84
+      },
+      {
+        "id": "purse",
+        "at": 68
+      },
+      {
+        "id": "camera",
+        "at": 96
+      },
+      {
+        "id": "taala",
+        "at": 97
+      },
+      {
+        "id": "gaadi",
+        "at": 108
+      },
+      {
+        "id": "jhankar",
+        "at": 117
+      },
+      {
+        "id": "joda",
+        "at": 142
+      },
+      {
+        "id": "akele",
+        "at": 160
+      },
+      {
+        "id": "rasm",
+        "at": 171
       }
     ],
-    "lost": "The line that the police will not be called is not in the lines. Line 16 says only that if police come, the baraat will leave, so the loss is clear but the 'no police' part is weak. Also, the generator on a separate wire is not in the lines. Line 66 says its box sits right under the main switch, so it starts when the switch falls. The viewer is not told that the switch was dropped by a person until line 201, and the bijli turn shows only that the light was put out, not who did it. The mother's phone is also put in the purse at line 31, but no line says it is ringing before line 109, so the 'nobody answers the phone' clue is late. Also, line 190 gives the reason (nobody of hers outside), but the 'she held my hand till the door' part is in the same line group, so the human reason is clear but comes only at 188-191.",
+    "lost": "",
     "idea": ""
   },
   "times": [
     0,
     0.7,
-    3.8,
-    7.6,
-    9.4,
-    10.1,
-    12.9,
-    13.6,
+    4.2,
+    4.9,
+    8.7,
+    14.4,
+    16.2,
     18.2,
-    21.6,
+    24.4,
     26.4,
-    30.1,
-    35.4,
-    36.1,
-    41.4,
-    42.1,
-    47.4,
-    52.2,
-    58,
-    62.4,
-    67.2,
-    70.3,
-    71,
-    76.9,
-    79.6,
-    84,
-    84.7,
-    88.7,
-    92.3,
-    97.1,
-    101.5,
-    102.2,
-    107.1,
-    111.9,
-    116.8,
-    117.5,
-    121.4,
-    124.3,
-    128.7,
-    132.9,
-    137.3,
-    140.4,
-    141.1,
-    145.1,
-    149.3,
-    152.8,
-    156.8,
-    162.5,
-    165.4,
-    169.4,
-    170.1,
-    175.1,
-    180.6,
-    183.7,
-    190.3,
-    191,
-    195.4,
-    200.5,
-    205.7,
-    210.2,
-    214.6,
-    215.3,
-    221,
-    225.6,
-    226.3,
-    229.8,
-    230.5,
-    235.4,
-    240.7,
-    244.8,
-    247.5,
-    251.5,
-    252.2,
-    257.9,
-    261.7,
-    265.2,
-    269.6,
-    270.3,
-    274.9,
-    275.6,
-    279.6,
-    285.3,
-    286,
-    291.3,
-    295.3,
-    301,
-    301.7,
-    306.1,
-    306.8,
-    311.2,
-    314.8,
+    27.5,
+    28.2,
+    33.5,
+    36.4,
+    37.1,
+    37.8,
+    42.6,
+    45.3,
+    49.3,
+    53.7,
+    54.4,
+    58.1,
+    63.4,
+    64.1,
+    68.7,
+    69.4,
+    73.8,
+    77.8,
+    78.5,
+    82,
+    86.9,
+    92.6,
+    93.3,
+    96.8,
+    100,
+    104.4,
+    106.2,
+    106.9,
+    113.7,
+    114.4,
+    121.8,
+    128.4,
+    131.9,
+    132.6,
+    137.5,
+    142.3,
+    143,
+    149.2,
+    152.7,
+    153.4,
+    158.3,
+    165.1,
+    167.7,
+    168.4,
+    173.3,
+    174,
+    180.1,
+    180.8,
+    186.1,
+    186.8,
+    193.4,
+    198.7,
+    204.6,
+    210.3,
+    211,
+    215,
+    215.7,
+    218,
+    225.4,
+    231.6,
+    232.3,
+    238.4,
+    239.1,
+    244.4,
+    249.2,
+    252.8,
+    256.1,
+    256.8,
+    259.9,
+    264.8,
+    267.9,
+    272.3,
+    276.7,
+    283.7,
+    285.7,
+    290.8,
+    293.4,
+    297.4,
+    303.6,
+    304.3,
+    309.5,
+    314,
     320.1,
     320.8,
-    326.5,
-    330,
-    333.3,
-    338.2,
-    343.5,
-    344.2,
-    347,
-    352.9,
-    356.1,
-    359.2,
-    362.7,
-    366.9,
-    367.6,
-    372,
-    376.8,
-    382.6,
-    383.3,
-    386.8,
-    388.6,
-    392.6,
-    395.5,
-    396.2,
-    401.4,
-    405.2,
-    410.5,
-    416.2,
-    422.1,
-    425.2,
-    425.9,
-    431.2,
-    435.6,
-    440.7,
-    444.8,
-    450.1,
-    450.8,
-    456.5,
-    461.4,
-    465.4,
-    468.9,
-    472.2,
-    476.2,
-    481.2,
-    484.8,
-    485.5,
-    491,
-    496.3,
-    498.9,
-    504.6,
-    506.9,
-    510.2,
-    515.9,
-    517.7,
-    520.6,
-    521.3,
-    525.5,
-    531.6,
-    536.2,
-    536.9,
-    541.3,
-    546.6,
-    549.5,
-    553.2,
-    556.8,
-    563.4,
-    568.2,
-    573.5,
-    578.1,
-    578.8,
-    583.7,
-    587.6,
-    593.1,
-    595.8,
-    598.2,
-    602.7,
-    606.6,
-    609.7,
-    615.9,
-    620.9,
-    623.2,
-    623.9,
-    625.9,
-    630.7,
-    635.1,
-    635.8,
-    642,
-    648.6,
-    653,
-    657.4,
-    660.7,
-    666.2,
-    669.9,
-    670.6,
-    671.3,
-    676.8,
-    677.8,
-    682.6,
-    687.5,
-    691.9,
-    694.1,
-    694.8,
-    699.7,
-    704.3,
-    705,
-    708.9,
-    714.9,
-    720.1,
-    724.6,
-    728.5,
-    733.2,
-    733.9,
-    739.1,
-    743.3,
-    749.2,
-    755.4,
-    760.7,
-    765.1,
-    769.3,
-    771.5,
-    775.5,
-    779.7,
-    780.4,
-    786.5,
-    792.2,
-    797.9,
-    803.9,
-    804.6,
-    809.4,
-    814.9,
-    816.7,
-    820.7,
-    821.4,
-    826.9,
-    829.7,
-    834.1,
-    834.8,
-    840.6,
-    841.3,
-    844.8,
-    850.7,
-    854.5,
-    859.7,
-    865.7,
-    868.5,
-    874.9,
-    881.2
+    325.2,
+    328.3,
+    334.5,
+    340.6,
+    341.3,
+    346.8,
+    351.2,
+    355.2,
+    355.9,
+    362.5,
+    363.2,
+    367.4,
+    368.1,
+    373.4,
+    374.1,
+    379.5,
+    385.3,
+    390.5,
+    391.2,
+    396.5,
+    397.2,
+    402.5,
+    408.7,
+    409.4,
+    417.4,
+    423.9,
+    427.9,
+    431.9,
+    432.6,
+    438.9,
+    443.3,
+    444,
+    450.6,
+    455.5,
+    459.4,
+    464.9,
+    467.8,
+    473.1,
+    473.8,
+    477.5,
+    480.2,
+    485,
+    485.7,
+    490.4,
+    491.1,
+    494.2,
+    498.3,
+    499,
+    505.2,
+    505.9,
+    513.8,
+    518.2,
+    522.6,
+    523.3,
+    526.9,
+    534.8,
+    539.2,
+    539.9,
+    543.8,
+    547.6,
+    552.4,
+    556.4,
+    560.8,
+    561.5,
+    563.8,
+    564.5,
+    567.3,
+    572.2,
+    574,
+    574.7,
+    580,
+    580.7,
+    585.1,
+    589.3,
+    590,
+    595.2,
+    600.5,
+    604.9,
+    608.9,
+    613.3,
+    615.3,
+    618.9,
+    625,
+    625.7,
+    630.1,
+    636.3,
+    637,
+    642.7,
+    643.4,
+    648.7,
+    654.7,
+    659.1,
+    662.6,
+    667,
+    672.7,
+    673.4,
+    678.1,
+    686,
+    690.8,
+    691.5,
+    697.2,
+    697.9,
+    704.1,
+    709.1,
+    712.9,
+    713.6,
+    718,
+    722.8,
+    724.8,
+    728.1,
+    731.1,
+    737,
+    737.7,
+    743.9,
+    748.7,
+    749.4,
+    754.5,
+    759.8,
+    764.2,
+    766.4,
+    770,
+    772,
+    772.7,
+    775.6,
+    776.3,
+    777,
+    780.1,
+    780.8,
+    784.3,
+    785,
+    789.4,
+    796.9,
+    802.8,
+    803.5,
+    807,
+    810.6,
+    811.3,
+    818.7,
+    820.5,
+    824.5,
+    832.4,
+    838.1,
+    838.8,
+    842.8,
+    848.5,
+    849.2,
+    853.4,
+    854.1,
+    858.1,
+    863.6,
+    864.3,
+    865,
+    869.1,
+    869.8,
+    870.5,
+    872.3,
+    874.3,
+    877.2,
+    879.7,
+    886.9,
+    891.7,
+    892.4,
+    896.8,
+    900.8,
+    901.5,
+    906.8,
+    915.6,
+    916.3,
+    920.7,
+    924.2,
+    924.9,
+    928.9,
+    929.6,
+    930.3,
+    936.4,
+    942.6,
+    949,
+    950.8,
+    954.3,
+    955,
+    962.9,
+    966.9,
+    971.5,
+    972.2,
+    972.9,
+    976.4,
+    980.8,
+    981.5,
+    988.1,
+    988.8,
+    992.8,
+    996.5,
+    997.2,
+    1002.1,
+    1004.3,
+    1009.2,
+    1015.8,
+    1016.5,
+    1022.2,
+    1025.5,
+    1026.2,
+    1030.6,
+    1031.3,
+    1035.5,
+    1036.2,
+    1042.1,
+    1045.1,
+    1047.8,
+    1050.9,
+    1056.4,
+    1057.7,
+    1058.4,
+    1062.9,
+    1063.6,
+    1070.1,
+    1072.1,
+    1077.4,
+    1078.8,
+    1079.5,
+    1085.2,
+    1085.9,
+    1088.6,
+    1091.6,
+    1092.3,
+    1098.9,
+    1099.6,
+    1101.8,
+    1107.3,
+    1111.3,
+    1112
   ],
-  "seconds": 885
+  "seconds": 1118.3
 }

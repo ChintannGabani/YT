@@ -1,0 +1,93 @@
+{
+  "id": "one-sound",
+  "date": "2027-01-01",
+  "from": "master brief of 1 January 2027, issue 23",
+  "said": "A one-second gap proves two conspirators. Cold fingers identify her.",
+  "kind": "mistake",
+  "rule": "23",
+  "failure": "One small sign is treated as the proof of who did it and why.",
+  "cause": "Clues had a way through the story, but nobody wrote down how sure each conclusion was and what else it could be.",
+  "principle": "One sound, one smell, one missing thing names nobody. It raises a question.",
+  "by": "both",
+  "sees": "becomes a fact, but only one thing speaks for it",
+  "bad": {
+    "lines": [
+      "## angan · आँगन",
+      "> रात। आँगन में खुली हुई तिजोरी, पल्ला हवा में हिलता है",
+      "**कथावाचक:** रात को आँगन की तिजोरी खुली मिली। शोभा बुआ ऊपर जाग रही थीं।",
+      "**शोभा बुआ:** मैंने बस एक आवाज़ सुनी। टक, टक। लाठी जैसी।",
+      "**विकास:** लाठी तो बस रामू दादा की है। यानी चोरी उन्होंने ही की है!",
+      "**शोभा बुआ:** रामू दादा ने?",
+      "**विकास:** अब तो पक्का है। थाने चलिए।",
+      "**कथावाचक:** और विकास ने उसी रात रामू दादा को पकड़वा दिया।"
+    ],
+    "card": {
+      "claims": [
+        {
+          "text": "Ramu Dada took the money",
+          "who": "विकास",
+          "is": "guess",
+          "part": "angan",
+          "words": "चोरी उन्होंने ही की है",
+          "other": "the wind at the window",
+          "by": [
+            {
+              "part": "angan",
+              "words": "टक, टक"
+            }
+          ],
+          "sure": {
+            "part": "angan",
+            "words": "अब तो पक्का है"
+          }
+        }
+      ]
+    }
+  },
+  "good": {
+    "lines": [
+      "## angan · आँगन",
+      "> रात। आँगन में खुली हुई तिजोरी, पल्ला हवा में हिलता है",
+      "**कथावाचक:** रात को आँगन की तिजोरी खुली मिली। शोभा बुआ ऊपर जाग रही थीं।",
+      "**शोभा बुआ:** मैंने बस एक आवाज़ सुनी। टक, टक। लाठी जैसी।",
+      "**विकास:** लाठी तो रामू दादा की है। शायद वही थे।",
+      "**शोभा बुआ:** या तिजोरी का पल्ला होगा। हवा भी तो है।",
+      "**विकास:** हो सकता है। आवाज़ से किसी का नाम नहीं लेंगे। पहले अंदर देखते हैं।",
+      "> तिजोरी के अंदर सारे गहने और रुपये। ताले में एक चाबी लटकी है",
+      "**शोभा बुआ:** एक-एक गहना गिन लिया। सब यहीं है! और ये चाबी… शाम को मैं ही तिजोरी खुली छोड़ आई थी। ताला लगाना ही भूल गई।",
+      "**विकास:** और मैं रामू दादा को चोर कहने वाला था…"
+    ],
+    "card": {
+      "claims": [
+        {
+          "text": "Ramu Dada opened it",
+          "who": "विकास",
+          "is": "guess",
+          "part": "angan",
+          "words": "शायद वही थे",
+          "other": "the door of the safe in the wind",
+          "by": [
+            {
+              "part": "angan",
+              "words": "लाठी जैसी"
+            }
+          ],
+          "sure": {
+            "part": "angan",
+            "words": "मैं रामू दादा को चोर कहने वाला"
+          },
+          "wrong": true
+        }
+      ]
+    }
+  },
+  "state": "on",
+  "tried": {
+    "time": "2027-01-01T03:29:11.925Z",
+    "mark": "fe04075cffed6b1b",
+    "bad": "no: One sound is enough for him to name रामू दादा as the thief: One sound names nobody. No other explanation is named, but line 1 itself shows one: the पल्ला of the safe swings in the wind and could knock 'टक, टक'. Somebody else could also have a stick. Nothing independent ever supports the blame.",
+    "good": "yes: It is marked as a guess with 'शायद'. Shobha names another explanation at once (line 5, the door in the wind). At line 6 Vikas says 'आवाज़ से किसी का नाम नहीं लेंगे' and they look first. At line 8 nothing is missing, so there is no theft. At line 9 Vikas himself says his guess was wrong.",
+    "repair": "Line 4: 'लाठी तो बस रामू दादा की है… हो सकता है उन्होंने… या ये पल्ला ही हवा में टक-टक कर रहा था?'",
+    "ok": true
+  }
+}

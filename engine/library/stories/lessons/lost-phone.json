@@ -1,0 +1,113 @@
+{
+  "id": "lost-phone",
+  "date": "2027-01-01",
+  "from": "master brief of 1 January 2027, issue 18",
+  "said": "A weak reason to abandon the only means of contact while arranging a deception.",
+  "kind": "mistake",
+  "rule": "18",
+  "failure": "Somebody gives up the only phone on purpose, and nobody knows how they reach anybody after that.",
+  "cause": "The plan had a reason for the decision, but nobody followed the phone itself: who has it, in which state it is, what comes next.",
+  "principle": "One state at a time. A phone that is dead or switched off does not ring later, unless somebody charged it or switched it on.",
+  "by": "both",
+  "sees": "is dead at 20:30 and rings at 23:00",
+  "bad": {
+    "lines": [
+      "## dukaan · दुकान",
+      "> रात। बिजली की दुकान। विनय का फ़ोन काउंटर पर, स्क्रीन काली",
+      "**कथावाचक:** विनय अपने भाई के साथ दुकान बंद कर रहा था।",
+      "**विनय:** भाई, मेरा फ़ोन तो शाम से बंद है। बैटरी ख़त्म।",
+      "**भाई:** कल चार्ज कर लेना। मैं निकलता हूँ।",
+      "> रात के ग्यारह बजे। भाई घर से नंबर मिलाता है",
+      "**भाई:** घंटी जा रही है… विनय, उठा!",
+      "**कथावाचक:** फ़ोन बजता रहा। पर विनय कहीं नहीं था।"
+    ],
+    "card": {
+      "contact": [
+        {
+          "who": "विनय",
+          "by": "फ़ोन",
+          "steps": [
+            {
+              "at": "20:00",
+              "state": "has"
+            },
+            {
+              "at": "20:30",
+              "state": "dead"
+            },
+            {
+              "at": "23:00",
+              "state": "rings"
+            }
+          ],
+          "why": {
+            "part": "dukaan",
+            "words": "बैटरी ख़त्म"
+          },
+          "next": {
+            "part": "dukaan",
+            "words": "पर विनय कहीं नहीं था"
+          },
+          "costs": "nobody reaches him"
+        }
+      ]
+    }
+  },
+  "good": {
+    "lines": [
+      "## dukaan · दुकान",
+      "> रात। बिजली की दुकान। शटर आधा नीचे अटका है, विनय दोनों हाथों से खींचता है",
+      "**कथावाचक:** विनय अपने भाई के साथ दुकान बंद कर रहा था।",
+      "**विनय:** शटर अटक गया है। फ़ोन काउंटर पर रख दिया, दोनों हाथ चाहिए।",
+      "**भाई:** खींच ज़ोर से! चाबी का गुच्छा मैं ले जाता हूँ।",
+      "> शटर नीचे गिरता है, भाई ताला लगाता है। उसकी मोटरसाइकिल निकल जाती है",
+      "**विनय:** अरे… फ़ोन तो अंदर ही रह गया!",
+      "> बंद दुकान के अंदर फ़ोन बजता है",
+      "**विनय:** भाई का ही होगा। चाचा, आपके फ़ोन से एक कॉल कर लूँ?",
+      "**चाय वाला:** कर ले बेटा। नंबर याद है?",
+      "**विनय:** बस एक ही याद है। भाई का।",
+      "**भाई:** हैलो? विनय? तेरे घर की चाबी भी इसी गुच्छे में है। मैं कब से मिला रहा हूँ!",
+      "**विनय:** फ़ोन दुकान में बंद है, भाई। चाबी लेकर वापस आ जा।"
+    ],
+    "card": {
+      "contact": [
+        {
+          "who": "विनय",
+          "by": "फ़ोन",
+          "steps": [
+            {
+              "at": "20:00",
+              "state": "has"
+            },
+            {
+              "at": "20:30",
+              "state": "left"
+            },
+            {
+              "at": "20:45",
+              "state": "rings"
+            }
+          ],
+          "why": {
+            "part": "dukaan",
+            "words": "दोनों हाथ चाहिए"
+          },
+          "next": {
+            "part": "dukaan",
+            "words": "आपके फ़ोन से एक कॉल"
+          },
+          "costs": "fifteen minutes, and his brother must come back"
+        }
+      ]
+    }
+  },
+  "state": "on",
+  "tried": {
+    "time": "2027-01-01T03:16:50.739Z",
+    "mark": "6bd6a9a2b0b1f04a",
+    "bad": "no: dead phone rings at 23:00: At closing time the phone is dead (1, 3). Nobody charges it or switches it on. At 23:00 the brother hears 'घंटी जा रही है' (6), and the narrator says 'फ़ोन बजता रहा' (7). A dead phone cannot ring, and no later line explains it.",
+    "good": "yes: We see why he puts it down: the shutter is stuck and he needs both hands. The brother locks quickly and rides away. Vinay notices at line 6 and finds another way at lines 8-10: the tea seller's phone and the one number he remembers.",
+    "repair": "Line 1 (we see): 'विनय का फ़ोन काउंटर पर चार्जर में लगा, स्क्रीन काली'. Line 3: 'भाई, मेरा फ़ोन तो शाम से बंद है। बैटरी ख़त्म, चार्ज पर लगा दिया है।' Now it has power and lies in the shop, so the ringing fits.",
+    "ok": true
+  }
+}

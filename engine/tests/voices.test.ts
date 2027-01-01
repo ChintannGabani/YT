@@ -16,6 +16,7 @@ const take = (words: string, more: Partial<import('../src/takes.ts').Take> = {})
 const now = (words: string) => V.voicesOf(dir, skills).chosen.get(find(words).key) ?? null;
 
 before(() => {
+  put('video.json', { shorts: true });
   put('story/script.md', '# Night\n\n## one · Dark\n\n> A house\n\n**कथावाचक:** रात थी।\n**माँ:** काव्या?… (डर से) मेरी *काव्या* कहाँ है?\n**रवि:** मुझे नहीं पता।\n\n## two · Light\n\n**माँ:** झूठ!\n**माँ:** झूठ!\n**रवि:** केस 7 बंद करो।\n'); put('story/shorts.md', '## short-1 · Call\n\n**माँ:** काव्या?… मेरी काव्या कहाँ है?\n**कथावाचक:** नीचे देखिए।\n');
   put('cases/box/people/all.json', { maa: { name: 'माँ', look: { sex: 'f', age: 'adult' } }, ravi: { name: 'रवि शर्मा', look: { sex: 'm', age: 'teen' } } }, skills); put('cases/box/channel.json', { pronunciation: { केस: 'केेस' } }, skills);
 });
@@ -29,6 +30,12 @@ test('a film.json keeps the names of the lines, and its short names find the rea
   const shots = [{ id: 'a1', lines: [{ who: 'narrator', text: 'रात थी।' }, { id: 'm1', who: 'maa', text: 'काव्या?… मेरी काव्या कहाँ है?', mood: 'worried' }, { who: 'r', text: 'मुझे नहीं पता।' }] }, { id: 'a2', lines: [{ who: 'maa', text: 'झूठ!' }, { who: 'maa', text: 'झूठ!' }, { who: 'r', text: 'केस 7 बंद करो।' }] }], before = lines().map(l => l.key); put('film.json', { channel: 'cases', cast: { maa: { person: 'maa' }, r: { person: 'ravi' } }, scenes: [{ id: 's', title: 'Dark', shots }] });
   const s = V.linesOf(dir, skills); assert.equal(s.from, 'film'); assert.deepEqual(lines().map(l => l.key), before); assert.equal(find('काव्या').id, 'm1'); assert.equal(V.feelingOf(tools, find('काव्या')), tools.moods.worried); assert.equal(V.filmKeys(dir, skills).get('m1'), before[1]);
   put('film.json', { channel: 'cases', scenes: [{ id: 's', shots: shots.slice(0, 1) }] }); assert.equal(V.linesOf(dir, skills).from, 'script', 'a half finished film does not hide lines'); put('film.json', { channel: 'cases', cast: { maa: { person: 'maa' }, r: { person: 'ravi' } }, scenes: [{ id: 's', title: 'Dark', shots }] }); assert.deepEqual(V.homeOf(short), { dir, part: 'short-1' }); assert.deepEqual(V.homeOf(`${dir}-short-9`), { dir: `${dir}-short-9`, part: 'film' });
+});
+test('a story that is told new wins over its old film, also in a Short with as many lines', () => {
+  const d = path.join(HOME, 'videos', 'cases', 'again'), old = (...t: string[]) => ({ channel: 'cases', scenes: [{ id: 's', shots: [{ id: 'a', lines: t.map(text => ({ who: 'narrator', text })) }] }] });
+  put('video.json', { shorts: true }, d); put('story/script.md', '## one · New\n\n**कथावाचक:** सुबह हुई।\n**कथावाचक:** माँ आईं।\n', d); put('story/shorts.md', '## short-1 · New\n\n**कथावाचक:** ये नया है।\n**कथावाचक:** अब देखिए।\n', d); put('film.json', old('रात थी।', 'सब सो गए।', 'बत्ती गई।'), d); put('film.json', old('पुराना एक।', 'पुराना दो।', 'पुराना तीन।'), `${d}-short-1`);
+  const words = () => V.allLines(V.linesOf(d, skills)).map(l => l.text); assert.equal(V.linesOf(d, skills).from, 'script'); assert.deepEqual(words(), ['सुबह हुई।', 'माँ आईं।', 'ये नया है।', 'अब देखिए।']);
+  put('film.json', old('सुबह हुई।', 'माँ दौड़कर आईं।'), d); put('film.json', old('ये नया है।', 'अब नीचे देखिए।'), `${d}-short-1`); assert.deepEqual(words(), ['सुबह हुई।', 'माँ दौड़कर आईं।', 'ये नया है।', 'अब नीचे देखिए।'], 'a few words changed in the film stay');
 });
 test('who is a woman, who is old: from the name, the box, or your word, else nobody guesses', () => {
   const box = V.boxPeople(skills, 'cases'); assert.deepEqual(V.aboutPerson(tools, 'रवि', box), { sex: 'm', age: 'young' }); assert.equal(V.aboutPerson(tools, 'दादी', {}).age, 'old'); assert.equal(V.aboutPerson(tools, 'Zed', {}).sex, ''); assert.equal(V.aboutPerson(tools, 'Zed', {}, { sex: 'f', age: 'child' }).age, 'child'); assert.equal(V.aboutPerson(tools, V.NARRATOR, {}).sex, 'm');

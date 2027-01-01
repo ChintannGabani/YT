@@ -6,7 +6,7 @@ export interface Fault { status: number; text: string; data?: { now?: string; db
 const raw = fetchBaseQuery({ baseUrl: '/api', headers: { 'x-sutradhar': '1' } });
 const base: BaseQueryFn<Parameters<typeof raw>[0], unknown, Fault> = async (a, b, c) => { const r = await raw(a, b, c); if (!r.error) return { data: r.data }; const e = r.error, d = e.data as { error?: string } | undefined; return { error: { status: typeof e.status === 'number' ? e.status : 0, text: d?.error ?? (typeof e.status === 'number' ? 'Something went wrong.' : 'The website program is not running. Open it again with OPEN-WEBSITE.'), data: d as Fault['data'] } }; };
 export const TAGS = ['Home', 'Channels', 'Videos', 'Ideas', 'Notes', 'Files', 'Jobs', 'Bin', 'Activity', 'Settings', 'Rules', 'Versions', 'Status', 'Tales', 'Desk', 'Voices', 'VoiceTools'] as const;
-export type VideoChange = Partial<Pick<Video, 'title' | 'aside' | 'planned' | 'published' | 'youtube' | 'memo' | 'cover'>> & { stage?: Video['stage'] | null; numbers?: Partial<Numbers>[] };
+export type VideoChange = Partial<Pick<Video, 'title' | 'aside' | 'planned' | 'published' | 'youtube' | 'memo' | 'cover'>> & { stage?: Video['stage'] | null; numbers?: Partial<Numbers>[]; /** You want Shorts of this video, or not. */ shorts?: boolean };
 
 export const api = createApi({
   reducerPath: 'api', baseQuery: base, tagTypes: TAGS, keepUnusedDataFor: 300,
@@ -25,7 +25,7 @@ export const api = createApi({
     video: b.query<VideoPage, string>({ query: id => `/videos/${id}`, providesTags: ['Videos'] }),
     addVideo: b.mutation<Video, { title: string; channel: string; slug?: string; planned?: string | null; story?: string; idea?: string }>({ query: body => ({ url: '/videos', method: 'POST', body }), invalidatesTags: ['Videos', 'Channels', 'Home', 'Ideas'] }),
     editVideo: b.mutation<Video, { id: string; change: VideoChange }>({
-      query: ({ id, change }) => ({ url: `/videos/${id}`, method: 'PATCH', body: change }), invalidatesTags: ['Videos', 'Home', 'Activity'],
+      query: ({ id, change }) => ({ url: `/videos/${id}`, method: 'PATCH', body: change }), invalidatesTags: (_r, _e, { change }) => ['Videos', 'Home', 'Activity', ...('shorts' in change ? ['Tales', 'Voices'] as const : [])],
       // the page changes at once; if the server says no, it goes back
       async onQueryStarted({ id, change }, { dispatch, queryFulfilled }) {
         const quick = Object.fromEntries(Object.entries(change).filter(([k, v]) => ['title', 'aside', 'planned', 'stage', 'cover', 'youtube', 'published', 'memo'].includes(k) && v !== undefined && !(k === 'stage' && v === null))) as Partial<Video>;

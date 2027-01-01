@@ -337,6 +337,41 @@ The first long film (14 min 50 s, map and near scenes) filled the 24 GB of the o
 - **A process that still holds too much (1.3 to 2 GB) ends after its shot,** and a fresh one goes on. The number of processes counts 1.5 GB for each, before 0.8.
 - Tests: `tests/memory.test.ts`.
 
+## 13p. The 18 story rules (1 January 2027)
+
+The user watched the first long film and could not follow it, then sent a brief with 17 points and the order that these faults must not come back in any other story (Questions 411 and 414). The old points of the engine had called this script good (89), so points alone are no proof.
+
+- **One place:** `library/stories/rules/01-people.md` to `18-place.md`, short, each with a version. 01 to 17 are the points of the user, 18 is "always clear where, when and who". `src/tale/active.ts` loads them for the kind of story and the channel. Rule 13 (the map) counts only for channels with a map. A result that was made with older rules counts as old.
+- **Plan before script:** thirteen new boxes on the card (`choices`, `obvious`, `times`, `hook`, `clock`, `theories`, `accidents`, `bond`, `wrong`, `route`, `peak`, `hurt`, `last`) and `how`, `because`, `next` in the map. Every box quotes words of the script, so a repair that forgets the other half is found (`plan.ts`, `follow.ts`, `ways.ts`).
+- **Two new helpers.** The **listener** gets only the voices, in pieces, without names and pictures, and says after every piece who speaks, where we are and what it believes. The **editor** knows the plan and judges every rule with a line, what a viewer thinks there, and a repair; it also names every decision that one normal talk would end (stop sign).
+- **What a helper says is not a fact.** Every run is a new Claude, so the numbers go up and down. Faults of the tool found on the way got a test each: words about the next video, the planned question to the viewer, "two days later" that is said aloud, a "spoiler" after the answer, a quotation mark that broke a whole answer, and the measure for "knew who this is": the listener now compares its own note from that moment with the truth, and does not guess afterwards.
+- **A helpful sentence can give the answer away.** So `write viewers` runs again after the last change, and the writer reads what each viewer suspected in the middle. The number of right answers is taken at the last moment before the answer comes (the old label "knew the answer early" was wrong). It went from 0 to 3 of 4 with nearly the same text, so it is a hint and no measure.
+- **A round of repair counts at `write keep`,** not at `write compare` any more. The limit of three did not stop the writer who never compared. "before the change" still sets it back to zero.
+- **Switched off:** the old rules r1 (long lines of the storyteller) and r15 of the rule book, because they wanted the opposite. Back with `write rules back`. The longest length went from 15 to 16 minutes.
+- **The transfer test:** a new Claude wrote about a parcel on the wrong platform, only from `help-me`. Nothing of the wedding came back. The wrong version of it (no introduction of the porter, solution too early) is an exam story: `tests/tales/bad-parcel.json`.
+- Tests: `tests/story-rules.test.ts` (29).
+
+## 13q. Shorts only when the user asks (1 January 2027)
+
+`"shorts": true` in the `video.json` of one video switches its Shorts on, nothing there means none. `wantsShorts` in `src/takes.ts` is the only place that reads it, and the voices, the story engine and the website all ask there. `write shorts-on <video>` and `write shorts-off <video>` set it, and so does the button "Make Shorts" on the website. Off: no step, no line, no film, no points, and the text in `story/shorts.md` only waits. Reason: the user does not want a Short with every video (Question 420 of [PROJECT-CONTEXT.md](PROJECT-CONTEXT.md)).
+
+## 13r. Story rules, second set: what nobody followed through the story (1 January 2027)
+
+The user read the finished bride script line by line and sent a brief with nine new points (issues 18 to 26) and the order: improve the engine for every story, not only this one. The brief lies in `videos/raaz-ka-naksha/case-01-dulhan/story/brief-26.md`. It is never given to a writer of another story.
+
+**Why the first set did not see these faults.** All of them were things that run through the whole story: a phone, a promise with an hour, a lead, a walk. Our plan boxes only asked if certain words exist in the script. Nobody counted the time between them. The editor always read the plan of the writer next to the script, and a plan always sounds sensible. And a user's wish had no way to become a rule with a test.
+
+- **The number of a rule is the number of the user's issue.** 01 to 17 as before, 18 to 26 are new (`18-contact`, `19-roots`, `20-easy-way`, `21-promises`, `22-one-voice`, `23-evidence`, `24-steps`, `25-leads`, `26-go`). Place and time is rule 27 now (it was 18). `rules/set.json` holds the version of the whole set ("story-rules v2"). A rule that is changed by hand without `write rules-set "why"` gives a star and a red test.
+- **Six new boxes that are counted over time** (`src/tale/chain.ts`): `contact`, `promises`, `claims`, `moves`, `leads`, `go`, and `root` and `tried` in every big decision. A dead phone that rings, an hour that passes in silence (also the second one after a delay), a person who is faster than the way allows, a guess with only one sign, a lead without an answer, talk while somebody waits. Rule 22 has no box: the engine compares picture, storyteller and speech.
+- **The tracer** (`src/tale/tracer.ts`) starts together with the editor and gets only the lines, never the plan. It writes down what becomes of every phone, promise, fear, conclusion, walk and lead. It must say what kind of problem it is: a contradiction (stop sign), a gap (weak place) or taste (only a tip). The verdict is made by the engine from what was found, so a helper cannot find a hole and still say "good".
+- **Nobody writes without the rules.** `write help-me` notes in `check/rules.json` which version was read, and the report says it when nobody opened them or when they changed. No rules folder: the engine stops with an error (before: an empty list, in silence). On the website every work on a story begins with `write help-me`, also in a chat that goes on for days.
+- **Lessons** (`library/stories/lessons/`, `src/tale/lessons.ts`): a mistake that the user finds becomes a record with failure, cause, one sentence for every story, a bad and a good small scene from another world, and a test. Two real helpers must tell the scenes apart (`write lesson try`). A sentence with a name out of any of our stories is refused. It works only after the user's yes (`write lesson yes`, or the button on the page "Rule book"). Taste has its own kind and never becomes a stop sign. This is not training of the model.
+- **Found on the way:** the writing guide of Raaz Ka Naksha used the bride story as its example, so every new case would have read our old solution. The examples are neutral now.
+- **What the helpers taught us about our own examples:** three of nine "good" scenes had a real hole (somebody cleared on one sign, a key from nowhere). They were repaired, not the helper.
+- **What was followed stands on the website too** (story page, under the rules: "Followed from the beginning to the end"), the open threads first. Before, it was only in `check/report.md`, and no test noticed that.
+- **The bride story after three rounds and a last reading:** 17 of the user's 26 points kept, 8 half, 1 open (Mama's silence), 85 points, 2 stop signs, 2,054 words, 18.6 minutes counted. Point by point: `videos/raaz-ka-naksha/case-01-dulhan/story/review-26.md`. We stopped there on purpose.
+- Tests: `tests/story-rules.test.ts` (46), website `tests/stories.test.ts` (25).
+
 ## 14. Still open
 
 0. **Is the look of the map right?** The user got one picture and a sample of about 32 seconds. No full case before a yes. Also open: the public name of the channel ("Raaz Ka Naksha" is taken as a handle), the detective pair.

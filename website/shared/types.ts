@@ -150,18 +150,25 @@ export interface Job { _id: string; action: Action; video: string; channel: stri
 
 // ------------------------------------------------------------------ the story engine and Claude
 /** The short story of a story, for lists and the next step. */
-export interface TaleInfo { stage: 'ideas' | 'choose' | 'writing' | 'ready' | 'yes' | 'changed'; points: number | null; goal: number; stops: number; round: number; minutes: number | null; shorts: number }
+export interface TaleInfo { stage: 'ideas' | 'choose' | 'writing' | 'ready' | 'yes' | 'changed'; points: number | null; goal: number; stops: number; round: number; minutes: number | null; /** Shorts that are written and asked for. */ shorts: number; /** You asked for Shorts of this video. */ shortsOn: boolean; /** Written Shorts that wait, because nobody asks for them. */ sleeping: number; /** After your yes only the Shorts are new, the script is the same. */ onlyShorts: boolean; script: boolean }
 /** The kinds of stories. Each one has a writing guide in engine/library/stories/guides. */
 export const KINDS = { suspense: 'Mystery', horror: 'Horror', divine: 'Gods', family: 'Family', comedy: 'Comedy', whatif: 'What if', facts: 'Facts' } as const;
 export type StoryKind = keyof typeof KINDS;
 /** In the order in which Claude does them (engine/src/tale/format.ts). */
-export const TALE_STEPS = { card: 'Story card', titles: 'Titles and thumbnail ideas', map: 'Question map', new: 'Is it new?', script: 'Script', polish: 'Every line again', code: 'Counting check', reader: 'Reader without notes', ear: 'Does it sound spoken?', sources: 'Right by the sources', viewers: 'Fresh viewers', breaker: 'Story breaker', repair: 'Repairs', shorts: 'Shorts', feelings: 'Feelings for the voices', report: 'Report' } as const;
+export const TALE_STEPS = { card: 'Story card', titles: 'Titles and thumbnail ideas', map: 'Question map', new: 'Is it new?', script: 'Script', polish: 'Every line again', code: 'Counting check', listener: 'First-time listener', editor: 'Editor with the story rules', reader: 'Reader without notes', ear: 'Does it sound spoken?', sources: 'Right by the sources', viewers: 'Fresh viewers', breaker: 'Story breaker', repair: 'Repairs', shorts: 'Shorts', feelings: 'Feelings for the voices', report: 'Report' } as const;
 export type TaleStep = keyof typeof TALE_STEPS;
 export interface StepState { /** "open": not done yet, and the text says why. */ state: 'working' | 'done' | 'failed' | 'skipped' | 'open'; at: string; text: string }
 export interface TaleIdea { id: string; title: string; first: string; last: string; strange?: string; why?: string; like?: string; genre?: string }
 export interface Weak { id: string; group: string; part: string; level: 'stop' | 'weak' | 'tip'; text: string; repair: string }
+/** One story rule in the report (engine/library/stories/rules). none: not needed in this story. open: nobody looked yet. */
+export interface RuleRow { id: string; name: string; version: number; state: 'stop' | 'weak' | 'ok' | 'none' | 'open'; by: string[]; part: string; line: string; why: string; repair: string; also: string[] }
+/** One thing that a second reader followed through the lines, without knowing the plan (engine/src/tale/tracer.ts). then: the line that answers it. how: what is wrong, empty when it is in order. */
+export interface TraceRow { rule: string; who: string; what: string; ok: boolean; how: '' | 'contradiction' | 'gap' | 'taste'; part: string; at: number; line: string; then: string; why: string; repair: string }
+/** The open threads first, the worst at the top. A matter of taste is no mistake. Older reports have none. */
+export const followed = (r?: Pick<TaleReport, 'editor'> | null) => { const all = r?.editor?.trace ?? [], worst = ['contradiction', 'gap', 'taste']; return { all, open: all.filter(x => !x.ok).sort((a, b) => worst.indexOf(a.how) - worst.indexOf(b.how)), fine: all.filter(x => x.ok) }; };
 /** check/report.json, written by the engine (engine/src/tale/report.ts). */
 export interface TaleReport {
+  /** Since 1 January 2027. Empty for older stories. */ table?: RuleRow[]; rules?: string; /** The version of all story rules together, and the one that the writer has read. null: nobody opened them. */ set?: string; read?: { time: string; set: string; fits: boolean } | null; rounds?: { used: number; of: number }; editor?: { trace?: TraceRow[] } | null;
   time: string; mark: string; /** 2 since 29 December 2026. Missing: older, friendlier points. */ scale?: number; genre?: string; own?: boolean; title: string; minutes: number; words: number; ready: boolean; goal: number; points: number; before: number | null;
   groups: { id: string; name: string; got: number; of: number; counted: number; seen: number | null }[]; stops: Weak[]; weakest: Weak[]; all: Weak[];
   curve: { at: number; open: number; part: string; kind: string }[]; stay: { at: number; to: number; part: string; yes: number; maybe: number; no: number; answer: boolean }[]; parts: { id: string; name: string; at: number; dur: number }[];
@@ -186,8 +193,9 @@ export interface TalkLine { id: string; at: string; who: 'you' | 'claude' | 'cli
 
 export const TASKS = {
   ideas: { name: 'Find ten ideas', about: 'Claude looks for ten ideas and shows the best three.' },
-  story: { name: 'Write the story', about: 'Story card, titles, thumbnail ideas, question map, script, all checks, repairs, Shorts and the report.' },
+  story: { name: 'Write the story', about: 'Story card, titles, thumbnail ideas, question map, script, all checks, repairs and the report. Shorts only when you ask for them.' },
   change: { name: 'Change the story', about: 'Claude changes only what you say and checks it again.' },
+  shorts: { name: 'Write the Shorts', about: 'Two or three small stories out of the long one. Only for a video for which you ask.' },
   ask: { name: 'Answer a question', about: '' },
   go: { name: 'Go on', about: 'Claude goes on where it stopped.' },
   film: { name: 'Make the film', about: 'Pictures and a preview, after your yes to the script. You choose the voices.' },
@@ -208,7 +216,9 @@ export interface Desk { program: boolean; model: 'opus' | 'sonnet'; limit: (Limi
 export const HELPERS = { feelings: 'Set the feelings', lines: 'Voice lines with ElevenLabs', voices: 'Look for voices', best: 'Choose the best voices' } as const;
 export interface Helper { /** Also the number of its chat. */ id: string; kind: keyof typeof HELPERS; video: string; title: string; room: string; state: 'working' | 'done' | 'failed'; step: string; started: string; ended: string | null }
 export interface StoryRule { id: string; text: string; genre: string; source: string; link?: string; since: string; state: 'new' | 'on' | 'off'; helped: number; hurt: number; note?: string }
-export interface RuleBook { version: number; rules: StoryRule[]; older: number; last: string }
+export interface RuleBook { version: number; rules: StoryRule[]; older: number; last: string; /** The story rules of the user with their version ("story-rules v2"), and the mistakes that the engine learned from. */ set: string; learned: Learned[] }
+/** A mistake that was found in a story, made into one sentence for every story (engine/library/stories/lessons). A draft waits for the user's yes. */
+export interface Learned { id: string; date: string; rule: string; said: string; failure: string; principle: string; kind: 'mistake' | 'taste'; state: 'draft' | 'on' | 'off'; /** Two new helpers told the bad example from the good one. null: nobody has read them. */ tried: boolean | null; bad: string[]; good: string[] }
 export interface Exam { ok: boolean; at: string; lines: string[] }
 export interface Phone { on: boolean; ready: boolean; password: boolean; addresses: string[]; problem: string }
 

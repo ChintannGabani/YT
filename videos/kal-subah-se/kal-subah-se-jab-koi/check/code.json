@@ -1,0 +1,411 @@
+{
+  "time": "2026-12-31T19:40:22.090Z",
+  "seconds": 687,
+  "words": 1309,
+  "ok": true,
+  "items": [
+    {
+      "group": "start",
+      "name": "First line is short",
+      "of": 4,
+      "got": 4,
+      "by": "text"
+    },
+    {
+      "group": "start",
+      "name": "No greeting, no introduction",
+      "of": 4,
+      "got": 4,
+      "by": "text"
+    },
+    {
+      "group": "start",
+      "name": "A question in the first 15 seconds",
+      "of": 6,
+      "got": 6,
+      "by": "text"
+    },
+    {
+      "group": "start",
+      "name": "We know what can be lost, and until when",
+      "of": 6,
+      "got": 1.8,
+      "by": "reader"
+    },
+    {
+      "group": "questions",
+      "name": "One question is always open",
+      "of": 8,
+      "got": 7.2,
+      "by": "reader"
+    },
+    {
+      "group": "questions",
+      "name": "The big question is answered late",
+      "of": 5,
+      "got": 5,
+      "by": "reader"
+    },
+    {
+      "group": "questions",
+      "name": "Something new at least every minute",
+      "of": 7,
+      "got": 7,
+      "by": "reader"
+    },
+    {
+      "group": "care",
+      "name": "People speak themselves",
+      "of": 6,
+      "got": 6,
+      "by": "text"
+    },
+    {
+      "group": "care",
+      "name": "A human reason",
+      "of": 5,
+      "got": 5,
+      "by": "reader"
+    },
+    {
+      "group": "care",
+      "name": "Not too many people",
+      "of": 4,
+      "got": 2.8,
+      "by": "text"
+    },
+    {
+      "group": "turns",
+      "name": "Big turns (about 2)",
+      "of": 6,
+      "got": 6,
+      "by": "reader"
+    },
+    {
+      "group": "turns",
+      "name": "Not the same step again and again",
+      "of": 4,
+      "got": 4,
+      "by": "reader"
+    },
+    {
+      "group": "turns",
+      "name": "The planned turns are felt",
+      "of": 3,
+      "got": 3,
+      "by": "reader"
+    },
+    {
+      "group": "turns",
+      "name": "A calm moment",
+      "of": 2,
+      "got": 0,
+      "by": "reader"
+    },
+    {
+      "group": "clear",
+      "name": "What decides the end was shown before",
+      "of": 6,
+      "got": 6,
+      "by": "reader"
+    },
+    {
+      "group": "clear",
+      "name": "Easy answers are closed",
+      "of": 4,
+      "got": 3.3,
+      "by": "breaker"
+    },
+    {
+      "group": "clear",
+      "name": "It does what its kind promises",
+      "of": 6,
+      "got": 6,
+      "by": "breaker"
+    },
+    {
+      "group": "end",
+      "name": "One question stays open for the last minutes",
+      "of": 7,
+      "got": 7,
+      "by": "reader"
+    },
+    {
+      "group": "end",
+      "name": "One time \"like\", after a strong moment",
+      "of": 2,
+      "got": 2,
+      "by": "text"
+    },
+    {
+      "group": "end",
+      "name": "A question for the comments",
+      "of": 2,
+      "got": 2,
+      "by": "text"
+    },
+    {
+      "group": "end",
+      "name": "A bridge to the next video",
+      "of": 1,
+      "got": 1,
+      "by": "text"
+    },
+    {
+      "group": "end",
+      "name": "The title keeps its promise",
+      "of": 3,
+      "got": 3,
+      "by": "reader"
+    },
+    {
+      "group": "voice",
+      "name": "Lines are short enough to speak",
+      "of": 4,
+      "got": 4,
+      "by": "text"
+    },
+    {
+      "group": "voice",
+      "name": "One thought in one line",
+      "of": 3,
+      "got": 3,
+      "by": "text"
+    },
+    {
+      "group": "voice",
+      "name": "The narrator does not talk too long alone",
+      "of": 2,
+      "got": 2,
+      "by": "text"
+    },
+    {
+      "group": "voice",
+      "name": "No digits and no English letters",
+      "of": 2,
+      "got": 2,
+      "by": "text"
+    },
+    {
+      "group": "voice",
+      "name": "It sounds like people talk",
+      "of": 5,
+      "got": 5,
+      "by": "ear"
+    }
+  ],
+  "found": [
+    {
+      "id": "start-4",
+      "group": "start",
+      "part": "beta",
+      "level": "weak",
+      "text": "Only at 4:44 a reader knows what can be lost: her window and her lane after forty years, as her son takes her to the big city",
+      "repair": "Show who loses what, and until when. Add one small human act."
+    },
+    {
+      "id": "care-10",
+      "group": "care",
+      "part": "",
+      "level": "weak",
+      "text": "9 people speak. That is hard to follow, and every one needs an own voice.",
+      "repair": "Two small roles become one. The narrator can say what a person with one single line says."
+    },
+    {
+      "id": "turns-14",
+      "group": "turns",
+      "part": "",
+      "level": "weak",
+      "text": "The story never lets the viewer breathe.",
+      "repair": "A calm moment or a small laugh, then higher."
+    },
+    {
+      "id": "simpler-4",
+      "group": "clear",
+      "part": "",
+      "level": "weak",
+      "text": "A simpler answer is still open: The son sleeps and goes to office. Why does he never remember her then?",
+      "repair": "Close it with one short line or picture before the answer, or change the truth. Never explain it away later."
+    },
+    {
+      "id": "hole-5",
+      "group": "clear",
+      "part": "camera",
+      "level": "weak",
+      "text": "The son says he watches 'from morning to night', even in office. But nobody watches a screen every second. In meetings, on the road, or when he puts the phone down, he would think of Amma, and a cup would come. Viewers will ask why not even one cup came in three days.",
+      "repair": "Give the son one line: 'Phone kabhi neeche hi nahin rakhta, Amma, meeting mein bhi kone mein chalta rehta hai.'"
+    },
+    {
+      "id": "hole-6",
+      "group": "clear",
+      "part": "samajh",
+      "level": "weak",
+      "text": "The rule only blocks a person you are looking at right now. The gali does not look at Dadi at night or inside their homes. So the real reason is that they never think of her because she is always there. Nanhi's line half says this, but the 'koshish' part makes it look like seeing her every day is the reason.",
+      "repair": "Nanhi: 'Jo kabhi kahin jaata hi nahin… uski yaad aati hi nahin. Aur jab yaad karne baitho, tab saamne hoti ho.'"
+    },
+    {
+      "id": "hole-7",
+      "group": "clear",
+      "part": "nani",
+      "level": "weak",
+      "text": "The rule says the tea comes 'as the person who remembers you would make it for you'. Nanhi does not drink tea, so why does Nani make ginger and cardamom tea for her?",
+      "repair": "Nanhi: 'Nani ke ghar hi toh chupke se chai milti hai mujhe.' Or Nani: 'Haan, chhuttiyon mein tujhe aisi hi deti hoon.'"
+    },
+    {
+      "id": "hole-8",
+      "group": "clear",
+      "part": "koshish",
+      "level": "weak",
+      "text": "Nanhi and Giridhari fail while looking at Dadi. After that, nobody tries the simplest thing, going inside or closing the eyes, even though everyone saw the dulha do it the day before. The answer waits until evening only for the story.",
+      "repair": "Add one line: everyone was busy packing Dadi's box and fighting about it, or Bhola sends them all away: 'Jaanch tak koi prayog nahin.'"
+    },
+    {
+      "id": "hole-9",
+      "group": "clear",
+      "part": "subah",
+      "level": "weak",
+      "text": "The camera is turned to the street through the window. But Dadi sits at that window, so the camera would still show her, or at least her back.",
+      "repair": "Say the camera was moved to the door, or to the roof, looking at the gali."
+    },
+    {
+      "id": "hole-10",
+      "group": "clear",
+      "part": "beta",
+      "level": "weak",
+      "text": "Dadi first says 'Gine nahin. Bahut the.' Then she says 'Aur tumhara cup bhi toh nahin aaya,' which admits that nothing came. This is fine as a slip, but it is quick and viewers may read it as an error.",
+      "repair": "Add a small pause, or let the son answer: 'Bhi?'"
+    },
+    {
+      "id": "questions-5",
+      "group": "questions",
+      "part": "niyam",
+      "level": "tip",
+      "text": "For a reader no question is open from 0:49 to 0:54. Viewers can leave there.",
+      "repair": "A new question, a turn, or a cut."
+    },
+    {
+      "id": "names",
+      "group": "voice",
+      "part": "",
+      "level": "tip",
+      "text": "These names begin with the same sound: नन्ही and नानी; दूल्हा and दुल्हन. Somebody who only listens mixes them up.",
+      "repair": "Give one of them another name."
+    }
+  ],
+  "curve": [
+    {
+      "at": 0,
+      "open": 1,
+      "part": "hook",
+      "kind": "question"
+    },
+    {
+      "at": 35,
+      "open": 1,
+      "part": "niyam",
+      "kind": "clue"
+    },
+    {
+      "at": 77,
+      "open": 1,
+      "part": "raghu",
+      "kind": "clue"
+    },
+    {
+      "at": 101,
+      "open": 2,
+      "part": "dukaan",
+      "kind": "danger"
+    },
+    {
+      "at": 149,
+      "open": 2,
+      "part": "nani",
+      "kind": "clue"
+    },
+    {
+      "at": 169,
+      "open": 3,
+      "part": "shaadi",
+      "kind": "clue"
+    },
+    {
+      "at": 221,
+      "open": 5,
+      "part": "beta",
+      "kind": "danger"
+    },
+    {
+      "at": 288,
+      "open": 5,
+      "part": "seth",
+      "kind": "clue"
+    },
+    {
+      "at": 343,
+      "open": 5,
+      "part": "khidki",
+      "kind": "heart"
+    },
+    {
+      "at": 391,
+      "open": 5,
+      "part": "gaadi",
+      "kind": "danger"
+    },
+    {
+      "at": 405,
+      "open": 5,
+      "part": "koshish",
+      "kind": "question"
+    },
+    {
+      "at": 455,
+      "open": 4,
+      "part": "samajh",
+      "kind": "answer"
+    },
+    {
+      "at": 495,
+      "open": 4,
+      "part": "gali",
+      "kind": "heart"
+    },
+    {
+      "at": 557,
+      "open": 4,
+      "part": "camera",
+      "kind": "turn"
+    },
+    {
+      "at": 590,
+      "open": 2,
+      "part": "phone",
+      "kind": "heart"
+    },
+    {
+      "at": 618,
+      "open": 1,
+      "part": "subah",
+      "kind": "answer"
+    },
+    {
+      "at": 655,
+      "open": 2,
+      "part": "vote",
+      "kind": "question"
+    }
+  ],
+  "mix": [
+    "plain",
+    "yesbut",
+    "wrong",
+    "clock",
+    "silence",
+    "flip",
+    "heart"
+  ],
+  "mistakes": [],
+  "by": "reader",
+  "mark": "8aa900fff4bceeb7"
+}

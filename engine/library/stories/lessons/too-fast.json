@@ -1,0 +1,97 @@
+{
+  "id": "too-fast",
+  "date": "2027-01-01",
+  "from": "master brief of 1 January 2027, issue 24",
+  "said": "She appears with the phone very quickly after the blackout. The draft leaves her change, route and opportunity unclear.",
+  "kind": "mistake",
+  "rule": "24",
+  "failure": "Somebody is at a second place before anybody could have walked there, and wears other clothes.",
+  "cause": "The ways on the map were measured only for the big conclusion, not for the person with the secret.",
+  "principle": "When somebody appears again after the strange moment, the time was long enough.",
+  "by": "both",
+  "sees": "takes 600 seconds, but दीपा is there at 20:02",
+  "bad": {
+    "lines": [
+      "## mela · मेला",
+      "> मेले का मैदान। झूला एक सिरे पर, नाव दूसरे सिरे पर",
+      "**कथावाचक:** ठीक आठ बजे दीपा झूले पर थी। वहाँ से नाव तक दस मिनट लगते हैं।",
+      "**दीपा:** भैया, एक चक्कर और!",
+      "> नाव। दीपा दूसरे कपड़ों में बैठी है",
+      "**कथावाचक:** आठ बजकर दो मिनट पर वो नाव में बैठी थी, दूसरे कपड़ों में।",
+      "**नाव वाला:** बिटिया, चलें?"
+    ],
+    "card": {
+      "moves": {
+        "people": [
+          {
+            "who": "दीपा",
+            "steps": [
+              {
+                "at": "20:00",
+                "place": "झूला"
+              },
+              {
+                "at": "20:02",
+                "place": "नाव"
+              }
+            ]
+          }
+        ],
+        "ways": [
+          {
+            "from": "झूला",
+            "to": "नाव",
+            "seconds": 600
+          }
+        ]
+      }
+    }
+  },
+  "good": {
+    "lines": [
+      "## mela · मेला",
+      "> मेले का मैदान। झूला एक सिरे पर, नाव दूसरे सिरे पर",
+      "**कथावाचक:** ठीक आठ बजे दीपा झूले पर थी। वहाँ से नाव तक दस मिनट लगते हैं।",
+      "**दीपा:** भैया, बस। अब उतार दो।",
+      "> दो मिनट बाद झूला रुकता है। दीपा अपने झोले से शॉल निकालकर सिर पर ओढ़ लेती है और भीड़ में मिल जाती है",
+      "**कथावाचक:** सवा आठ बजे नाव वाले ने उसे देखा।",
+      "**नाव वाला:** बिटिया, शॉल ठीक से ओढ़ लो। नदी पर ठंड है।"
+    ],
+    "card": {
+      "moves": {
+        "people": [
+          {
+            "who": "दीपा",
+            "steps": [
+              {
+                "at": "20:00",
+                "place": "झूला",
+                "busy": 120
+              },
+              {
+                "at": "20:15",
+                "place": "नाव"
+              }
+            ]
+          }
+        ],
+        "ways": [
+          {
+            "from": "झूला",
+            "to": "नाव",
+            "seconds": 600
+          }
+        ]
+      }
+    }
+  },
+  "state": "on",
+  "tried": {
+    "time": "2027-01-01T03:13:16.989Z",
+    "mark": "da653d446ef005dc",
+    "bad": "no: Ten minutes of walking in two minutes: At 8:00 she is on the jhoola. At 8:02 she sits in the naav. The way alone takes 10 minutes, so she needs at least 8:10. The narrator says both times as facts, and no line says that this is the puzzle.",
+    "good": "yes: At 8:00 she is on the swing. Line 4 says the swing stops two minutes later, so about 8:02. The walk takes 10 minutes, so about 8:12 at the earliest. The boatman sees her at 8:15. That leaves 3 minutes for the crowd to slow her. It is enough.",
+    "repair": "If it is not the clue, line 5: 'आठ बजकर बीस मिनट पर वो नाव में बैठी थी, दूसरे कपड़ों में।' If it is the clue, let somebody see it, line 6: 'नाव वाला: बिटिया, तुम तो अभी झूले पर थीं… इतनी जल्दी कैसे?'",
+    "ok": true
+  }
+}

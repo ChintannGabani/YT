@@ -2,6 +2,8 @@
 
 This file is only for what this channel needs: the lane, its people, the vote. How a what-if story works (one rule, "can finally", how it grows, the time table) stands in the guide for `whatif` that `write help-me <video>` prints. Read that one first.
 
+**The story rules** (`engine/library/stories/rules`, `help-me` prints them) come before everything here. They come from the user, who could not follow our first long film.
+
 Contents: choose the rule · the people · how a video goes · rules that stay · hooks and titles · the vote · the sheet · how they speak · for adults · never · Shorts · the first eight
 
 ## Choose the rule
@@ -15,7 +17,7 @@ Contents: choose the rule · the people · how a video goes · rules that stay �
 
 ## The people
 
-Five carry the channel. They are never explained again, a new viewer understands them in one picture.
+Five carry the channel. Nobody explains them, but every video lets each of them come in with one spoken word about who they are and one small action, because a new viewer has never seen them.
 
 | Who | Wants | With every rule |
 |---|---|---|
@@ -80,7 +82,7 @@ Test it. If one answer is no, change the story and not the words: Can I say the 
 ## How they speak
 
 - Spoken Hindi of a small town, short, one thought in a line, 4 to 12 words.
-- The narrator says the impossible like the weather report, friendly and dry. He has at most every second line. He never says what the rule "means", and never explains a feeling that we see.
+- The narrator says the impossible like the weather report, friendly and dry. He leads us: how late it is, where we are, who comes in. He never says what the rule "means", and never explains a feeling that we see.
 - **Nanhi** asks short questions. **Girdhari** counts aloud. **Dadi** says the opposite of what she feels. **Bhola** speaks like a form: "प्रार्थी निवेदन करता है". **Raghu** starts sentences and does not finish them. **Master ji** says "सीधी सी बात है" before he is wrong. **Pinky** begins with "किसी को बताना मत". Use such a sentence once in a video, not in each scene.
 - In the heart scene nobody says what they feel. They talk about tea.
 
@@ -101,6 +103,8 @@ Bright colours and a cartoon can be taken for a children's film. Then the commen
 - "It was only a dream." An exception to the rule in the last minute. A lesson from the narrator.
 
 ## Shorts
+
+Only for a video for which the user asked for Shorts.
 
 About 40 seconds, one rule, two people. First second: it happens. Second 8: the rule card. Then one effect that nobody expects, then the vote question. A Short is an own small scene with the same rule, not a piece cut out of the long film.
 

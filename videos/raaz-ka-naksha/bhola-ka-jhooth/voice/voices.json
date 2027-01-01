@@ -1,0 +1,51 @@
+{
+ "_help": "Written by the page \"Voices\". people: one tool and one voice for each person. lines: the feeling and your choice for a line. \"studio voice <video>\" shows which line has which name.",
+ "people": {
+  "कथावाचक": {
+   "voices": {
+    "libra": {
+     "id": "omar",
+     "name": "Omar"
+    }
+   },
+   "use": "libra"
+  },
+  "भोला": {
+   "voices": {
+    "libra": {
+     "id": "jon",
+     "name": "Jon"
+    }
+   },
+   "use": "libra"
+  },
+  "पीहू": {
+   "voices": {
+    "libra": {
+     "id": "maya",
+     "name": "Maya"
+    }
+   },
+   "use": "libra"
+  },
+  "मास्टर जी": {
+   "voices": {
+    "libra": {
+     "id": "bob",
+     "name": "Bob"
+    }
+   },
+   "use": "libra"
+  },
+  "सुधा जी": {
+   "voices": {
+    "libra": {
+     "id": "nina",
+     "name": "Nina"
+    }
+   },
+   "use": "libra"
+  }
+ },
+ "lines": {}
+}

@@ -1,28 +1,29 @@
 {
-  "time": "2026-12-27T20:15:34.280Z",
-  "mark": "7558dc733b126294",
+  "time": "2026-12-31T21:32:07.508Z",
+  "mark": "d61483687727860b",
   "known": [
     {
       "work": "The Noble Bachelor (Sherlock Holmes story)",
-      "same": "A bride disappears on her wedding day, and people look for her.",
+      "same": "A bride is gone on her wedding day, and everyone looks for her.",
       "risk": "low"
     },
     {
-      "work": "Real news: two brides with veils sat beside the wrong grooms after a power cut",
-      "same": "Veil and power cut at a wedding.",
+      "work": "Bride swap / bride in a veil stories (for example the idea of a friend or sister sitting in the bride's place)",
+      "same": "Someone else sits under the bride's veil. This is a known trick in Indian wedding films and TV.",
       "risk": "low"
     },
     {
-      "work": "Real news about brides who left their wedding",
-      "same": "A bride is suddenly not there.",
-      "risk": "low"
-    },
-    {
-      "work": "Old Indian film plots where a friend or sister sits in the bride's place under a veil",
-      "same": "A veiled stand-in takes the bride's seat. This is a known trick in Hindi films and serials, but I cannot name one title for sure.",
+      "work": "Real news of two brides with veils who sat beside the wrong grooms after a power cut",
+      "same": "Veil, wedding, power cut and a wrong person next to the groom.",
       "risk": "low"
     }
   ],
-  "own": [],
-  "note": "The new part is the mix: a bride who leaves for her dying grandmother, a friend in the veil, and a whole family who hide the truth out of love, and the clues (mehndi, sandal, palm flower) are all fair and simple."
+  "own": [
+    {
+      "name": "char-doston-ne-ek-hi",
+      "same": "Both have a hidden good reason, a family elder who is afraid, a false trail that is no crime, and a young person who acts in secret for a loved one. But the question, the place, the clues and the surprise are all different.",
+      "risk": "low"
+    }
+  ],
+  "note": "New here: the bride is gone for her sick Nani's operation, a friend sits in the veil for a fixed time, and the proof comes from a cold hand, a map with seconds, and two people's steps in a 40 second dark."
 }

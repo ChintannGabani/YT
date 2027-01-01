@@ -1,55 +1,55 @@
 {
-  "time": "2026-12-29T20:14:41.332Z",
-  "mark": "6e21ca47a6d8bb3d",
-  "scale": 2,
+  "time": "2027-01-01T04:11:17.689Z",
+  "mark": "51f788242742cb84",
+  "scale": 4,
   "genre": "suspense",
   "own": false,
-  "title": "बत्ती गई नहीं थी… बुझाई गई थी",
-  "minutes": 14.7,
-  "words": 1713,
-  "ready": true,
+  "title": "500 गवाह, 40 सेकंड… और दुल्हन ग़ायब",
+  "minutes": 18.6,
+  "words": 2054,
+  "ready": false,
   "goal": 80,
-  "points": 89,
+  "points": 85,
   "before": null,
   "groups": [
     {
       "id": "start",
       "name": "The start",
       "of": 18,
-      "counted": 100,
+      "counted": 89,
       "seen": 94,
-      "got": 17
+      "got": 16
     },
     {
       "id": "questions",
       "name": "Open questions",
       "of": 18,
-      "counted": 96,
-      "seen": 90,
-      "got": 17
+      "counted": 63,
+      "seen": 83,
+      "got": 13
     },
     {
       "id": "care",
       "name": "We care",
       "of": 14,
-      "counted": 79,
-      "seen": 93,
-      "got": 12
+      "counted": 86,
+      "seen": 100,
+      "got": 13
     },
     {
       "id": "turns",
       "name": "Turns",
       "of": 13,
-      "counted": 84,
-      "seen": 85,
+      "counted": 69,
+      "seen": 100,
       "got": 11
     },
     {
       "id": "clear",
       "name": "Clear and possible",
       "of": 13,
-      "counted": 78,
-      "seen": 72,
+      "counted": 87,
+      "seen": 59,
       "got": 10
     },
     {
@@ -57,125 +57,354 @@
       "name": "The end",
       "of": 14,
       "counted": 100,
-      "seen": 87,
-      "got": 13
+      "seen": 100,
+      "got": 14
     },
     {
       "id": "voice",
       "name": "Good for the voice",
       "of": 10,
-      "counted": 93,
+      "counted": 75,
       "seen": null,
-      "got": 9
+      "got": 8
     }
   ],
-  "stops": [],
+  "stops": [
+    {
+      "id": "stop-11",
+      "group": "clear",
+      "part": "",
+      "level": "stop",
+      "text": "This could be mistaken for something real: फ़िल्म 'लापता लेडीज़' (घूँघट में दुल्हन की अदला-बदली)",
+      "repair": "Change the names, the place or the event."
+    },
+    {
+      "id": "talk-0",
+      "group": "clear",
+      "part": "switch",
+      "level": "stop",
+      "text": "One normal talk would end the story: गोपाल मामा, knows काव्या is at the hospital, but lets his sister think she is gone, through the police talk, the rumour and the band. The bride is already missing and people already talk. Why not just whisper to your sister: she is with Amma? (\"लोगों के हँसने से डर गया। लगा, काव्या बस आ जाएगी। …\")",
+      "repair": "Let this person try the simple way first, and let us hear why it does not work.",
+      "rule": "03"
+    }
+  ],
   "weakest": [
     {
-      "id": "simpler-9",
-      "group": "clear",
-      "part": "",
+      "id": "questions-7",
+      "group": "questions",
+      "part": "afwaah",
       "level": "weak",
-      "text": "A simpler answer is still open: Dadi gave shagun at 9:20, so she should have seen it was not Kavya's palm",
-      "repair": "Close it with one short line or picture before the answer, or change the truth. Never explain it away later."
+      "text": "116 seconds pass after 8:33 without something new.",
+      "repair": "A new question, a turn, or a cut."
     },
     {
-      "id": "simpler-10",
-      "group": "clear",
-      "part": "",
+      "id": "fault-0",
+      "group": "questions",
+      "part": "haath",
       "level": "weak",
-      "text": "A simpler answer is still open: Someone should pick up the buzzing purse during the search",
-      "repair": "Close it with one short line or picture before the answer, or change the truth. Never explain it away later."
+      "text": "This explains a clue before the viewer can think: \"अम्मा… अस्पताल में?\" (12:50). Riya says hospital and the whole answer comes in a few lines, with the swap, the lie and the operation given together.",
+      "repair": "Spread it over two finds: the hospital first, then the swap and the operation.",
+      "rule": "02"
     },
     {
-      "id": "kind-11",
-      "group": "clear",
-      "part": "line",
+      "id": "fault-1",
+      "group": "questions",
+      "part": "switch",
       "level": "weak",
-      "text": "Not yet: Is everything possible in the time and at the place that the story gives? A night heart operation in a tiny one-landline hospital, and a line busy for an hour, feel unlikely.",
-      "repair": "Read the guide of this kind again (write help-me) and change what happens, not the words around it."
+      "text": "Too much at once, and nobody needs it yet: \"हाँ। स्विच मैंने ही गिराया था। अम्मा ने कहा था, तुझे शादी के बाद बताना…\" (14:40). Gopal confesses the switch, the lie and the reason in a row, as a list of answers.",
+      "repair": "Give the switch first and keep the reason for a later quiet moment.",
+      "rule": "02"
     }
   ],
   "all": [
     {
-      "id": "simpler-9",
+      "id": "stop-11",
+      "group": "clear",
+      "part": "",
+      "level": "stop",
+      "text": "This could be mistaken for something real: फ़िल्म 'लापता लेडीज़' (घूँघट में दुल्हन की अदला-बदली)",
+      "repair": "Change the names, the place or the event."
+    },
+    {
+      "id": "talk-0",
+      "group": "clear",
+      "part": "switch",
+      "level": "stop",
+      "text": "One normal talk would end the story: गोपाल मामा, knows काव्या is at the hospital, but lets his sister think she is gone, through the police talk, the rumour and the band. The bride is already missing and people already talk. Why not just whisper to your sister: she is with Amma? (\"लोगों के हँसने से डर गया। लगा, काव्या बस आ जाएगी। …\")",
+      "repair": "Let this person try the simple way first, and let us hear why it does not work.",
+      "rule": "03"
+    },
+    {
+      "id": "questions-7",
+      "group": "questions",
+      "part": "afwaah",
+      "level": "weak",
+      "text": "116 seconds pass after 8:33 without something new.",
+      "repair": "A new question, a turn, or a cut."
+    },
+    {
+      "id": "fault-0",
+      "group": "questions",
+      "part": "haath",
+      "level": "weak",
+      "text": "This explains a clue before the viewer can think: \"अम्मा… अस्पताल में?\" (12:50). Riya says hospital and the whole answer comes in a few lines, with the swap, the lie and the operation given together.",
+      "repair": "Spread it over two finds: the hospital first, then the swap and the operation.",
+      "rule": "02"
+    },
+    {
+      "id": "fault-1",
+      "group": "questions",
+      "part": "switch",
+      "level": "weak",
+      "text": "Too much at once, and nobody needs it yet: \"हाँ। स्विच मैंने ही गिराया था। अम्मा ने कहा था, तुझे शादी के बाद बताना…\" (14:40). Gopal confesses the switch, the lie and the reason in a row, as a list of answers.",
+      "repair": "Give the switch first and keep the reason for a later quiet moment.",
+      "rule": "02"
+    },
+    {
+      "id": "puzzle",
+      "group": "questions",
+      "part": "",
+      "level": "weak",
+      "text": "The viewer is asked to think, but can answer only half: The wrong clock of the camera, the nani illness and the hospital came only later. The open way before nine was not known to me then.",
+      "repair": "Show what is missing earlier, or ask what the viewer would check.",
+      "rule": "02"
+    },
+    {
+      "id": "dull-2",
+      "group": "questions",
+      "part": "naksha",
+      "level": "weak",
+      "text": "4 of 4 viewers were bored: \"मास्टर जी: ज़रा ये कार्ड देना। नक्शा बनाते हैं।\"",
+      "repair": "A new question, a turn, or a cut."
+    },
+    {
+      "id": "dull-5",
+      "group": "questions",
+      "part": "phatak",
+      "level": "weak",
+      "text": "2 of 4 viewers were bored: \"भोला: ढोल पर मेरा छोटा भाई था। रुका नहीं गया।\"",
+      "repair": "A new question, a turn, or a cut."
+    },
+    {
+      "id": "dull-6",
+      "group": "questions",
+      "part": "gali",
+      "level": "weak",
+      "text": "2 of 4 viewers were bored: \"आरव: पर पापा को मत बताना। कहेंगे, दुल्हन सीधी ससुराल जाती है।\"",
+      "repair": "A new question, a turn, or a cut."
+    },
+    {
+      "id": "dull-11",
+      "group": "questions",
+      "part": "baari",
+      "level": "weak",
+      "text": "2 of 4 viewers were bored: \"कथावाचक: अब आपकी बारी। पीहू की जगह आप होते, तो क्या जाँचते?\"",
+      "repair": "A new question, a turn, or a cut."
+    },
+    {
+      "id": "dull-16",
+      "group": "questions",
+      "part": "saadhe-das",
+      "level": "weak",
+      "text": "2 of 4 viewers were bored: \"समधी जी: मेरे बेटे के सामने किसी और को बैठा दिया!\"",
+      "repair": "A new question, a turn, or a cut."
+    },
+    {
+      "id": "leave-18",
+      "group": "questions",
+      "part": "subah",
+      "level": "weak",
+      "text": "1 of 4 viewers would leave here. Boring: \"कथावाचक: अगला नक्शा एक घर का है। बाहर से पाँच खिड़कियाँ… अंदर से चार।\".",
+      "repair": "A new question, a turn, or a cut."
+    },
+    {
+      "id": "length",
       "group": "clear",
       "part": "",
       "level": "weak",
-      "text": "A simpler answer is still open: Dadi gave shagun at 9:20, so she should have seen it was not Kavya's palm",
-      "repair": "Close it with one short line or picture before the answer, or change the truth. Never explain it away later."
+      "text": "About 18.6 minutes. It should be 8 to 16, best about 11.5.",
+      "repair": "Cut what is said two times."
     },
     {
-      "id": "simpler-10",
+      "id": "simpler-5",
       "group": "clear",
       "part": "",
       "level": "weak",
-      "text": "A simpler answer is still open: Someone should pick up the buzzing purse during the search",
+      "text": "A simpler answer is still open: काव्या नर्स के फ़ोन से आरव को फिर मिला लेती",
       "repair": "Close it with one short line or picture before the answer, or change the truth. Never explain it away later."
     },
     {
-      "id": "kind-11",
+      "id": "hole-6",
       "group": "clear",
-      "part": "line",
+      "part": "tasveer",
       "level": "weak",
-      "text": "Not yet: Is everything possible in the time and at the place that the story gives? A night heart operation in a tiny one-landline hospital, and a line busy for an hour, feel unlikely.",
-      "repair": "Read the guide of this kind again (write help-me) and change what happens, not the words around it."
+      "text": "The photo is really from 8:20 and shows Kavya on the stage with her veil up. But the story never says she went to the stage before 8:30. In 'shaam' she sits ready in her room. A viewer will ask when she was on the stage.",
+      "repair": "Add one line in 'shaam'. Mother: 'अभी तो फ़ोटो वाले लड़के ने मंच पर ले जाकर फ़ोटो खिंचवाई थी.'"
     },
     {
-      "id": "hole-12",
+      "id": "hole-7",
       "group": "clear",
-      "part": "sandook",
+      "part": "switch",
       "level": "weak",
-      "text": "The mother's purse buzzes while the whole family is searching for a lost bride. Pihu says 'not now' and nobody checks it. A viewer will say: anyone would check a ringing phone in that moment.",
-      "repair": "Make the buzz drown in the dhol noise so nobody hears it, or have the mother check later and see a number she does not know, and cut it as spam."
+      "text": "Mama says he cut the light so Riya could slip away in the dark. But a bride who vanishes in front of 500 guests is a bigger shame than a late garland. His plan works against his own fear of people laughing.",
+      "repair": "Let Mama add: 'सोचा, बत्ती आते ही काव्या पहुँच जाएगी, कहेंगे बस बिजली गई थी.'"
     },
     {
-      "id": "hole-13",
+      "id": "hole-8",
+      "group": "clear",
+      "part": "qasam",
+      "level": "weak",
+      "text": "Kavya has the nurse's phone from about 9:28. She never calls Aarav again from it, though she tried him at 8:38. She also stays quiet past 9:30, though she knows Riya's veil will be lifted at the garlands.",
+      "repair": "One line from Kavya at the hospital: 'आरव का नंबर याद नहीं था, और मामा हर बार कहते रहे, वरमाला अभी रुकी है.'"
+    },
+    {
+      "id": "hole-9",
+      "group": "clear",
+      "part": "mandap",
+      "level": "weak",
+      "text": "At about 9:40 Riya holds the mother's hand tightly, just ten minutes after she asked Mama to bring the mother. She could whisper one word now. Her silence is only half explained.",
+      "repair": "In 'switch', let Riya say: 'आप पास थीं, पर मामा जी सामने खड़े थे, उन्होंने सिर हिलाकर मना किया.'"
+    },
+    {
+      "id": "hole-10",
       "group": "clear",
       "part": "haath",
       "level": "weak",
-      "text": "At 9:20 dadi puts a coin on the bride's palm and sees only a small flower. Bridal mehndi covers the full palm. Dadi notices nothing, but mama spots it at once at 9:36.",
-      "repair": "Let dadi notice it and say 'mehndi halki lag rahi hai, raat bhar rang chadhega'. Then she brushes it off."
+      "text": "Riya's part is clued very well, but the hospital is not. The viewer has only the cough, 'थकान', and the locked house. Those clues point to 'with Nani', not clearly to a hospital.",
+      "repair": "Show earlier a small thing, like a hospital file or slip in Mama's pocket when the key bells ring."
     },
     {
-      "id": "hole-14",
-      "group": "clear",
-      "part": "line",
+      "id": "r01-crowd",
+      "rule": "01",
+      "part": "khoj",
       "level": "weak",
-      "text": "A heart operation at night in a tiny town hospital with only one landline is hard to believe. Kavya also calls just 20 times. The line would be free between calls, so 'busy' for more than an hour is weak.",
-      "repair": "Make it a district hospital where the night nurse desk has one line. Also say the nurse's own calls and Kavya's calls kept the line busy almost all the time."
+      "text": "In the first two minutes a listener meets 6 new voices: माँ, पंडित जी, आरव, रिया, समधी जी, पीहू.",
+      "repair": "Let some of them come later, when the story needs them.",
+      "group": "clear"
     },
     {
-      "id": "hole-15",
-      "group": "clear",
-      "part": "sach",
+      "id": "r04-slow-4",
+      "rule": "04",
+      "part": "haath",
       "level": "weak",
-      "text": "The nurse called Kavya at 8:35, but nani only said her name. How did the nurse get Kavya's number?",
-      "repair": "Nani adds: 'mere phone mein uska number sabse upar tha', or the nurse takes it from nani's phone."
+      "text": "\"ask at the house of Nani\": the result comes only 179 seconds later.",
+      "repair": "Say at once what came of it. An open question that everybody has forgotten looks like a hole.",
+      "group": "clear"
     },
     {
-      "id": "hole-16",
-      "group": "clear",
-      "part": "sach",
-      "level": "weak",
-      "text": "At 8:50 Kavya walks out of the back gate in a full red bridal joda, minutes before the baraat. Nobody, not even mama, who locks that gate at 9, sees her.",
-      "repair": "Kavya puts a plain shawl or chunni over the joda. Add a line that mama was at the front for the baraat until 8:59."
-    },
-    {
-      "id": "lost",
-      "group": "clear",
+      "id": "r09-many",
+      "rule": "09",
       "part": "",
       "level": "weak",
-      "text": "You planned it, but it is not in the lines: The line that the police will not be called is not in the lines. Line 16 says only that if police come, the baraat will leave, so the loss is clear but the 'no police' part is weak. Also, the generator on a separate wire is not in the lines. Line 66 says its box sits right under the main switch, so it starts when the switch falls. The viewer is not told that the switch was dropped by a person until line 201, and the bijli turn shows only that the light was put out, not who did it. The mother's phone is also put in the purse at line 31, but no line says it is ringing before line 109, so the 'nobody answers the phone' clue is late. Also, line 190 gives the reason (nobody of hers outside), but the 'she held my hand till the door' part is in the same line group, so the human reason is clear but comes only at 188-191.",
-      "repair": "Do not explain it. Let it happen: in a picture, or in a line that a person says."
+      "text": "The riddle needs 2 accidents: the clock of the camera is one hour fast: he set it wrong when he changed the battery at noon; Kavya's phone lies on the table.",
+      "repair": "One may stay. Turn the others into a routine or into a decision of somebody.",
+      "group": "clear"
     },
     {
-      "id": "guessed",
+      "id": "r25-slow-3",
+      "rule": "25",
+      "part": "khoj",
+      "level": "weak",
+      "text": "आरव names \"Kavya called at 8:38, so she was still there then\" at 0:45, and for 259 seconds nobody reacts.",
+      "repair": "Somebody follows it at once, or says why not.",
+      "group": "clear"
+    },
+    {
+      "id": "who-नानी",
+      "group": "clear",
+      "part": "kursi",
+      "level": "weak",
+      "text": "A first-time listener knew only half who नानी is at \"मेरी वजह से इस बार कोई रस्म नहीं टलेगी।\" (10:01). Nobody said 'nani' to her. Only the memory frame and the story made me guess that she is nani.",
+      "repair": "Kavya says 'nani' in the same exchange, for example at the start of line 170.",
+      "rule": "01"
+    },
+    {
+      "id": "fault-2",
+      "group": "clear",
+      "part": "afwaah",
+      "level": "weak",
+      "text": "Somebody is silent without a reason that we hear: \"वो… सो रही हैं। थकी थीं न।\" (9:04). Gopal says nani is sleeping and we do not know what he fears until much later.",
+      "repair": "Show one small sign of his fear earlier, such as his hand shaking on the keys.",
+      "rule": "03"
+    },
+    {
+      "id": "fault-3",
+      "group": "clear",
+      "part": "khoj",
+      "level": "weak",
+      "text": "Somebody threatens, and we do not know what they are afraid of: \"तो कल पूरा शहर मेरे बेटे पर उँगली उठाएगा।\" (1:40). The father sets a deadline and I did not know what he feared beyond the town's talk.",
+      "repair": "Let him be whispered about first, or let him touch his son's shoulder.",
+      "rule": "01"
+    },
+    {
+      "id": "fault-4",
+      "group": "clear",
+      "part": "shaam",
+      "level": "weak",
+      "text": "Somebody does something big without a reason that we know: \"माँ को वो शाम याद आई। साढ़े आठ बजे, काव्या तैयार बैठी थी।\" (2:54). Kavya leaves the bride's room. In the memory it comes fast and what made her go is told at once.",
+      "repair": "Let her hesitate once, at the nurse's call.",
+      "rule": "03"
+    },
+    {
+      "id": "editor-03",
+      "group": "clear",
+      "part": "switch",
+      "level": "weak",
+      "text": "Every big decision has a reason that we hear: only half. काव्या's simple ways are heard (231, 233). रिया gives in under a condition (235). But मामा stays silent for 40 minutes after the blackout, through the police talk, the rumour and the band. His reason (269, 274) explains only the first moment. A viewer: After 'दुल्हन भाग गई', hiding protects nothing. The viewer asks why he did not quietly tell his sister. (\"पूछा। हर बार। मैंने कहा… यहाँ सब ठीक है।\", 16:07)",
+      "repair": "In 276: 'पूछा। हर बार कहती, बस निकल रही हूँ। और मैं हर बार सोचता, दस मिनट और।'",
+      "rule": "03"
+    },
+    {
+      "id": "editor-09",
+      "group": "clear",
+      "part": "qasam",
+      "level": "weak",
+      "text": "At most one accident: only half. The camera clock being wrong is one accident, and it is hinted at 88. The phone left on the table is a second accident: a bangle gets stuck just at that moment. A viewer: Two lucky accidents on one evening make the plot feel made. (\"काव्या फ़ोन मेज़ पर रखती है और दोनों हाथों से धागा…\", 14:13)",
+      "repair": "Make the phone a choice. In 241 add काव्या: 'फ़ोन यहीं रहने दे। माँ ने मिलाया तो मुझसे झूठ नहीं बोला जाएगा।'",
+      "rule": "09"
+    },
+    {
+      "id": "editor-13",
+      "group": "clear",
+      "part": "awaaz",
+      "level": "weak",
+      "text": "The map solves something: only half. The main proof needs the map: switch to stage is 5 seconds, and the steps come 1 second after the click (126-129). But 118 puts the '8 सेकंड' after the door, as silence. Then पीहू says 'क़दम आठ सेकंड चले' (131). A viewer: A listener heard steps, a door, then 8 seconds of quiet. The store test then seems to use a number that was never heard. (\"काले पर्दे पर आवाज़ें: एक पल चुप्पी। फिर दौड़ते क़…\", 6:49)",
+      "repair": "In 118 write: 'फिर दौड़ते क़दम, लकड़ी पर, फिर पत्थर पर, आठ सेकंड तक … फिर एक दरवाज़ा।' Remove '8 सेकंड चुप'.",
+      "rule": "13"
+    },
+    {
+      "id": "editor-24",
+      "group": "clear",
+      "part": "qasam",
+      "level": "weak",
+      "text": "Nobody jumps: only half. Nani's old joda from the store trunk: The joda lay in the store trunk (142), but Kavya puts it on in her room (239). Nobody fetches it. Ria later knows that same trunk (209). A viewer: When did she go to the store? And how does Ria know the trunk? (\"और मैं नानी का पुराना जोड़ा पहनूँगी। उन्हें दुल्हन…\", 14:03)",
+      "repair": "237 end: काव्या: …और स्टोर वाले संदूक़ से नानी का पुराना जोड़ा ले आ, जल्दी।",
+      "rule": "24"
+    },
+    {
+      "id": "editor-accidents",
+      "group": "clear",
+      "part": "qasam",
+      "level": "weak",
+      "text": "The riddle needs 2 accidents: the camera clock is set one hour wrong when the battery is changed; a bangle gets stuck just as काव्या leaves, so her phone stays on the table.",
+      "repair": "One may stay. Turn the others into a routine or into a decision of somebody.",
+      "rule": "09"
+    },
+    {
+      "id": "lost-7",
+      "group": "clear",
+      "part": "awaaz",
+      "level": "weak",
+      "text": "3 of 4 viewers did not understand: पीहू: पर क़दम तो खट के एक सेकंड बाद ही हैं!",
+      "repair": "Say it again in other words, and show it on the picture."
+    },
+    {
+      "id": "turns-12",
       "group": "turns",
-      "part": "",
+      "part": "aath",
       "level": "weak",
-      "text": "3 of 4 viewers knew the answer before it came.",
-      "repair": "A stronger false track, or one more turn after the answer."
+      "text": "6 parts one after the other do the same thing.",
+      "repair": "Each step must make it worse or turn it."
     },
     {
       "id": "care-10",
@@ -186,20 +415,125 @@
       "repair": "Two small roles become one. The narrator can say what a person with one single line says."
     },
     {
-      "id": "leave-19",
+      "id": "editor-02",
       "group": "questions",
-      "part": "subah",
-      "level": "weak",
-      "text": "1 of 4 viewers would leave here. Boring: \"कथावाचक: वरमाला अस्पताल के आँगन में हुई। नानी की खिड़की के ठीक नीचे।\".",
-      "repair": "A new question, a turn, or a cut."
+      "part": "baari",
+      "level": "tip",
+      "text": "Nothing is shown all at once: only half. The purse is planted well. It is in 177 and missing from the photo in 84. But right before the viewer is asked to think, 182 says it aloud: 'वीडियो में … पीला पर्स। फ़ोटो में नहीं।' The picture points at the clue. A viewer: The viewer does not find the difference. They are shown it, so the 6 seconds of 'अब आपकी बारी' feel empty. (\"फ़ोटो और वीडियो बड़े, साथ-साथ। वीडियो में नानी की …\", 10:43)",
+      "repair": "In 182 write only: 'फ़ोटो और वीडियो बड़े, साथ-साथ। दोनों में नानी की कुर्सी और पर्ची।' Keep 185 as the first time anybody names the purse.",
+      "rule": "02"
     },
     {
-      "id": "leave-20",
+      "id": "cut-7",
       "group": "questions",
-      "part": "naani",
-      "level": "weak",
-      "text": "1 of 4 viewers would leave here. Boring: \"कथावाचक: नानी के लिए… एक लाइक।\".",
-      "repair": "A new question, a turn, or a cut."
+      "part": "awaaz",
+      "level": "tip",
+      "text": "2 of 4 viewers would take this piece out (6:37 to 7:48).",
+      "repair": "Make it shorter, or put something into it that is needed later."
+    },
+    {
+      "id": "editor-27",
+      "group": "clear",
+      "part": "subah",
+      "level": "tip",
+      "text": "Always clear where, when and who: only half. The night turns into morning only in the picture. The first spoken line is the nurse (310). The same gap is at 72 and 267: '(we see) अब' goes back to now only in the picture. A viewer: A listener does not know if it is still the same night or hours later. (\"खिड़की में पहला उजाला। ऑपरेशन के दरवाज़े पर लाल बत…\", 17:50)",
+      "repair": "Before 310 add कथावाचक: 'सुबह होने को थी।' At 72, let माँ begin with 'माँजी, अब बताइए…'",
+      "rule": "27"
+    },
+    {
+      "id": "editor-11",
+      "group": "voice",
+      "part": "switch",
+      "level": "tip",
+      "text": "People talk to each other, not to the viewer: only half. मामा gives his reason three times in a row: 'घबरा गया' (269), 'सोचा ही नहीं' (270), 'लोगों के हँसने से डर गया। लगा, काव्या बस आ जाएगी' (274). A viewer: The walk turns into a speech. The viewer stops feeling it and waits. (\"लोगों के हँसने से डर गया। लगा, काव्या बस आ जाएगी। …\", 15:55)",
+      "repair": "In 274 cut the first two sentences. Keep only 'रिया को भी मैंने ही रोका।'",
+      "rule": "11"
+    },
+    {
+      "id": "trace-8",
+      "group": "voice",
+      "part": "gali",
+      "level": "tip",
+      "text": "'आगे कैमरा, पीछे ताला': The picture shows red marks: camera and lock. Pihu then says the same words. Both facts were already said at 103 and 107. A viewer: The film stands still for one beat. (\"नक्शे पर दोनों रास्तों पर लाल निशान: आगे कैमरा, पी…\", 6:31)",
+      "repair": "113: पीहू: तो दीदी अभी भी यहीं कहीं हैं!",
+      "rule": "22"
+    },
+    {
+      "id": "trace-9",
+      "group": "voice",
+      "part": "baari",
+      "level": "tip",
+      "text": "Narrator reads the clock: The flash shows 10:18 and 11:18. The narrator only reads the same numbers. A person in the scene can say them. A viewer: It feels like a report, not a discovery. (\"फ़्लैश। दीवार की घड़ी पर 10:18। कैमरे की स्क्रीन प…\", 11:13)",
+      "repair": "Drop 190. 191: फ़ोटोग्राफ़र: दीवार पर दस अठारह… और इसमें ग्यारह अठारह! अरे, दोपहर में बैटरी बदली…",
+      "rule": "22"
+    },
+    {
+      "id": "trace-10",
+      "group": "voice",
+      "part": "subah",
+      "level": "tip",
+      "text": "Varmala place: The picture already shows the hospital courtyard and the window. Only 'दो दिन बाद' is new. A viewer: The last warm picture is explained. (\"अस्पताल का आँगन, धूप। नीम के नीचे आरव और काव्या, ह…\", 18:12)",
+      "repair": "318: कथावाचक: दो दिन बाद, वरमाला हुई।",
+      "rule": "22"
+    },
+    {
+      "id": "voice-53",
+      "group": "voice",
+      "part": "switch",
+      "level": "tip",
+      "text": "12 of 217 lines have more than 14 words, for example: \"काव्या ने नर्स के फ़ोन से मुझे सब बता दिया है। दस …\"",
+      "repair": "One thought in one line, 4 to 14 words. Cut the rest."
+    },
+    {
+      "id": "voice-54",
+      "group": "voice",
+      "part": "mandap",
+      "level": "tip",
+      "text": "37 of 217 lines hold more than one thought, for example: \"बहुत रुक लिए, वरमाला लाइए! दुल्हन की माँ, आप ज़रा इस तरफ़।\"",
+      "repair": "Make two lines. A voice can speak one line only with one feeling."
+    },
+    {
+      "id": "ear-40",
+      "group": "voice",
+      "part": "switch",
+      "level": "tip",
+      "text": "\"लोगों के हँसने से डर गया। लगा, काव्या बस आ जाएगी। रिया को भी मैंने ही …\": Mama already said he got scared, and we saw him stop Riya, so this repeats it only for the viewer.",
+      "repair": "Better: मामा: लोगों के हँसने से डर गया था।",
+      "rule": "11"
+    },
+    {
+      "id": "ear-41",
+      "group": "voice",
+      "part": "awaaz",
+      "level": "tip",
+      "text": "\"पहले पायल जैसा कुछ… फिर खट… फिर लकड़ी पर क़दम, फिर पत्थर पर।\": The viewer just heard these sounds, and Pihu lists them all again like a report.",
+      "repair": "Better: पीहू: वो झनकार… फिर खट… और क़दम पहले लकड़ी पर, फिर पत्थर पर।",
+      "rule": "11"
+    },
+    {
+      "id": "ear-42",
+      "group": "voice",
+      "part": "phatak",
+      "level": "tip",
+      "text": "\"भोला हिला, कैमरा नहीं। नौ बीस के बाद आगे से कोई बाहर नहीं गया।\": Everyone just saw the video, so the second half says again what they all know.",
+      "repair": "Better: मास्टर जी: भोला हिला, कैमरा नहीं। आगे से कोई नहीं गया।",
+      "rule": "11"
+    },
+    {
+      "id": "ear-43",
+      "group": "voice",
+      "part": "afwaah",
+      "level": "tip",
+      "text": "\"मास्टर जी के छात्र ने छत तक देखी। नानी के लाल जोड़े में भी कोई नहीं दि…\": 'कोई नहीं दिखी' in a long sentence sounds like a written report, not spoken Hindi.",
+      "repair": "Better: कथावाचक: मास्टर जी का छात्र छत तक देख आया। नानी के जोड़े वाली कोई नहीं मिली।"
+    },
+    {
+      "id": "names",
+      "group": "voice",
+      "part": "",
+      "level": "tip",
+      "text": "These names begin with the same sound: पीहू and पंडित जी; नर्स and नानी. Somebody who only listens mixes them up.",
+      "repair": "Give one of them another name."
     },
     {
       "id": "turns-11",
@@ -210,236 +544,182 @@
       "repair": "Keep the strongest turns."
     },
     {
-      "id": "turn-bijli",
+      "id": "swap-khoj-naksha",
       "group": "turns",
-      "part": "bijli",
-      "level": "tip",
-      "text": "This turn was planned, but a reader felt it only a little: यह हादसा नहीं था: गलियारे में मेन स्विच गिरा मिला। उसके नीचे लगा जेनरेटर चालीस सेकंड बाद अ…",
-      "repair": "Do not explain it. Let it happen: in a picture, or in a line that a person says."
-    },
-    {
-      "id": "turn-vachan",
-      "group": "turns",
-      "part": "vachan",
-      "level": "tip",
-      "text": "This turn was planned, but a reader felt it only a little: दूल्हा सब जानता था, पर उसे लगा कि दुल्हन उससे भाग गई। अब वो बारात अस्पताल मोड़ देता है।",
-      "repair": "Do not explain it. Let it happen: in a picture, or in a line that a person says."
-    },
-    {
-      "id": "voice-24",
-      "group": "voice",
       "part": "naksha",
       "level": "tip",
-      "text": "15 of 194 lines hold more than one thought, for example: \"ये मंच। ये पाँच कमरे। और बाहर जाने के बस दो रास्ते।\"",
-      "repair": "Make two lines. A voice can speak one line only with one feeling."
+      "text": "\"khoj\" and \"naksha\" could change places and nothing would break.",
+      "repair": "Let the first one be the reason for the second one, or cut one.",
+      "rule": "07"
     },
     {
-      "id": "ear-19",
-      "group": "voice",
-      "part": "naani",
+      "id": "swap-phatak-gali",
+      "group": "turns",
+      "part": "gali",
       "level": "tip",
-      "text": "\"नानी के लिए… एक लाइक।\": The like request is aimed at the viewer and breaks the soft moment about Naani.",
-      "repair": "Better: नानी के लिए… एक लाइक तो बनता है।"
+      "text": "\"phatak\" and \"gali\" could change places and nothing would break.",
+      "repair": "Let the first one be the reason for the second one, or cut one.",
+      "rule": "07"
     },
     {
-      "id": "ear-20",
-      "group": "voice",
-      "part": "lauti",
+      "id": "start-4",
+      "group": "start",
+      "part": "khoj",
       "level": "tip",
-      "text": "\"हर मिनट लगा, अब आ जाएगी।\": The waiting went on, so the verb should be continuous, not a single past act.",
-      "repair": "Better: हर मिनट लगता रहा, अब आ जाएगी।"
+      "text": "Only at 1:46 a reader knows what can be lost: The wedding. Aarav's father will take his son home, and the family's name will s…",
+      "repair": "Show who loses what, and until when. Add one small human act."
     },
     {
-      "id": "questions-5",
-      "group": "questions",
-      "part": "line",
+      "id": "trace-19",
+      "group": "end",
+      "part": "switch",
       "level": "tip",
-      "text": "For a reader no question is open from 13:06 to 13:12. Viewers can leave there.",
-      "repair": "A new question, a turn, or a cut."
-    },
-    {
-      "id": "twice-19",
-      "group": "questions",
-      "part": "bhola",
-      "level": "tip",
-      "text": "Two lines say the same: \"आगे का गेट। वहाँ भोला है, और एक कैमरा।\" (0:58) and \"मैं गेट से एक क़दम नहीं हिला, साहब।\" (2:45).",
-      "repair": "Take one of them out, or let the second one say something new."
-    },
-    {
-      "id": "twice-56",
-      "group": "questions",
-      "part": "bhola",
-      "level": "tip",
-      "text": "Two lines say the same: \"नौ बजे बारात के साथ कैमरा चालू हुआ था।\" (3:11) and \"तब से लोग अंदर आए। बाहर… एक भी नहीं गया।\" (3:15).",
-      "repair": "Take one of them out, or let the second one say something new."
-    },
-    {
-      "id": "twice-43",
-      "group": "questions",
-      "part": "pihu",
-      "level": "tip",
-      "text": "Two lines say the same: \"मंच पर काव्या। घूँघट ऊपर। चेहरा बिल्कुल साफ़।\" (2:21) and \"और कोने में समय… नौ बजकर बीस मिनट।\" (2:25).",
-      "repair": "Take one of them out, or let the second one say something new."
-    },
-    {
-      "id": "twice-124",
-      "group": "questions",
-      "part": "haath",
-      "level": "tip",
-      "text": "Two lines say the same: \"फ़ोटो में समय नौ बीस। वीडियो में भी… नौ बीस।\" (7:15) and \"कुर्सी वही, मिनट वही… पर हाथ दो अलग।\" (7:20).",
-      "repair": "Take one of them out, or let the second one say something new."
+      "text": "'और उसके बाद?' then her own next line: Mother asks, then speaks again herself. The answer comes three lines later, in the middle of a long talk in the lane. A viewer: The question hangs, and the walk slows down. (\"और उसके बाद?\", 15:49)",
+      "repair": "Drop 271. 272 alone carries it.",
+      "rule": "26"
     }
   ],
   "curve": [
     {
       "at": 0,
       "open": 3,
-      "part": "hook",
+      "part": "mandap",
       "kind": "question"
     },
     {
-      "at": 35,
-      "open": 4,
-      "part": "naksha",
+      "at": 37,
+      "open": 5,
+      "part": "khoj",
       "kind": "danger"
     },
     {
-      "at": 84,
-      "open": 5,
+      "at": 114,
+      "open": 7,
+      "part": "naksha",
+      "kind": "question"
+    },
+    {
+      "at": 173,
+      "open": 7,
       "part": "shaam",
       "kind": "clue"
     },
     {
-      "at": 129,
-      "open": 5,
-      "part": "pihu",
-      "kind": "turn"
-    },
-    {
-      "at": 165,
-      "open": 5,
-      "part": "bhola",
+      "at": 265,
+      "open": 7,
+      "part": "tasveer",
       "kind": "clue"
     },
     {
-      "at": 215,
-      "open": 5,
-      "part": "bijli",
+      "at": 314,
+      "open": 7,
+      "part": "phatak",
       "kind": "clue"
-    },
-    {
-      "at": 252,
-      "open": 7,
-      "part": "aarav",
-      "kind": "question"
-    },
-    {
-      "at": 285,
-      "open": 7,
-      "part": "saans",
-      "kind": "heart"
-    },
-    {
-      "at": 306,
-      "open": 8,
-      "part": "mama",
-      "kind": "danger"
     },
     {
       "at": 363,
-      "open": 9,
-      "part": "sandook",
-      "kind": "turn"
+      "open": 7,
+      "part": "gali",
+      "kind": "clue"
     },
     {
-      "at": 422,
-      "open": 10,
-      "part": "haath",
+      "at": 397,
+      "open": 8,
+      "part": "awaaz",
+      "kind": "clue"
+    },
+    {
+      "at": 468,
+      "open": 9,
+      "part": "aath",
+      "kind": "clue"
+    },
+    {
+      "at": 505,
+      "open": 9,
+      "part": "afwaah",
       "kind": "danger"
     },
     {
-      "at": 450,
+      "at": 561,
       "open": 10,
-      "part": "baari",
+      "part": "kursi",
       "kind": "question"
     },
     {
-      "at": 481,
-      "open": 8,
-      "part": "camera",
+      "at": 643,
+      "open": 9,
+      "part": "baari",
       "kind": "turn"
     },
     {
-      "at": 536,
-      "open": 4,
-      "part": "sach",
+      "at": 713,
+      "open": 5,
+      "part": "haath",
       "kind": "answer"
     },
     {
-      "at": 598,
-      "open": 4,
-      "part": "lauti",
-      "kind": "danger"
-    },
-    {
-      "at": 635,
+      "at": 780,
       "open": 3,
-      "part": "vachan",
-      "kind": "answer"
-    },
-    {
-      "at": 670,
-      "open": 3,
-      "part": "baraat",
+      "part": "qasam",
       "kind": "heart"
     },
     {
-      "at": 704,
-      "open": 2,
+      "at": 870,
+      "open": 1,
       "part": "switch",
       "kind": "answer"
     },
     {
-      "at": 749,
+      "at": 972,
       "open": 1,
-      "part": "line",
-      "kind": "question"
+      "part": "saadhe-das",
+      "kind": "answer"
     },
     {
-      "at": 804,
+      "at": 1026,
+      "open": 0,
+      "part": "aspatal",
+      "kind": "heart"
+    },
+    {
+      "at": 1070,
       "open": 1,
       "part": "subah",
       "kind": "breath"
-    },
-    {
-      "at": 841,
-      "open": 0,
-      "part": "naani",
-      "kind": "heart"
     }
   ],
   "stay": [
     {
       "at": 0,
-      "to": 35,
-      "part": "hook",
+      "to": 37,
+      "part": "mandap",
       "answer": false,
       "yes": 4,
       "maybe": 0,
       "no": 0
     },
     {
-      "at": 35,
-      "to": 84,
+      "at": 37,
+      "to": 114,
+      "part": "khoj",
+      "answer": false,
+      "yes": 4,
+      "maybe": 0,
+      "no": 0
+    },
+    {
+      "at": 114,
+      "to": 173,
       "part": "naksha",
       "answer": false,
-      "yes": 4,
-      "maybe": 0,
+      "yes": 3,
+      "maybe": 1,
       "no": 0
     },
     {
-      "at": 84,
-      "to": 129,
+      "at": 173,
+      "to": 265,
       "part": "shaam",
       "answer": false,
       "yes": 4,
@@ -447,80 +727,71 @@
       "no": 0
     },
     {
-      "at": 129,
-      "to": 165,
-      "part": "pihu",
+      "at": 265,
+      "to": 314,
+      "part": "tasveer",
       "answer": false,
       "yes": 4,
       "maybe": 0,
       "no": 0
     },
     {
-      "at": 165,
-      "to": 215,
-      "part": "bhola",
+      "at": 314,
+      "to": 362,
+      "part": "phatak",
       "answer": false,
       "yes": 4,
       "maybe": 0,
       "no": 0
     },
     {
-      "at": 215,
-      "to": 251,
-      "part": "bijli",
+      "at": 362,
+      "to": 397,
+      "part": "gali",
       "answer": false,
       "yes": 4,
       "maybe": 0,
       "no": 0
     },
     {
-      "at": 251,
-      "to": 285,
-      "part": "aarav",
+      "at": 397,
+      "to": 468,
+      "part": "awaaz",
+      "answer": false,
+      "yes": 3,
+      "maybe": 1,
+      "no": 0
+    },
+    {
+      "at": 468,
+      "to": 505,
+      "part": "aath",
       "answer": false,
       "yes": 4,
       "maybe": 0,
       "no": 0
     },
     {
-      "at": 285,
-      "to": 306,
-      "part": "saans",
+      "at": 505,
+      "to": 561,
+      "part": "afwaah",
       "answer": false,
       "yes": 4,
       "maybe": 0,
       "no": 0
     },
     {
-      "at": 306,
-      "to": 363,
-      "part": "mama",
+      "at": 561,
+      "to": 643,
+      "part": "kursi",
       "answer": false,
       "yes": 4,
       "maybe": 0,
       "no": 0
     },
     {
-      "at": 363,
-      "to": 422,
-      "part": "sandook",
-      "answer": false,
-      "yes": 4,
-      "maybe": 0,
-      "no": 0
-    },
-    {
-      "at": 422,
-      "to": 450,
-      "part": "haath",
-      "answer": false,
-      "yes": 4,
-      "maybe": 0,
-      "no": 0
-    },
-    {
-      "at": 450,
-      "to": 481,
+      "at": 643,
+      "to": 713,
       "part": "baari",
       "answer": false,
       "yes": 4,
@@ -528,334 +799,297 @@
       "no": 0
     },
     {
-      "at": 481,
-      "to": 536,
-      "part": "camera",
+      "at": 713,
+      "to": 737,
+      "part": "haath",
+      "answer": false,
+      "yes": 4,
+      "maybe": 0,
+      "no": 0
+    },
+    {
+      "at": 737,
+      "to": 780,
+      "part": "haath",
       "answer": true,
       "yes": 4,
       "maybe": 0,
       "no": 0
     },
     {
-      "at": 536,
-      "to": 598,
-      "part": "sach",
+      "at": 780,
+      "to": 870,
+      "part": "qasam",
       "answer": true,
       "yes": 4,
       "maybe": 0,
       "no": 0
     },
     {
-      "at": 598,
-      "to": 635,
-      "part": "lauti",
-      "answer": true,
-      "yes": 4,
-      "maybe": 0,
-      "no": 0
-    },
-    {
-      "at": 635,
-      "to": 670,
-      "part": "vachan",
-      "answer": true,
-      "yes": 4,
-      "maybe": 0,
-      "no": 0
-    },
-    {
-      "at": 670,
-      "to": 704,
-      "part": "baraat",
-      "answer": true,
-      "yes": 2,
-      "maybe": 2,
-      "no": 0
-    },
-    {
-      "at": 704,
-      "to": 749,
+      "at": 870,
+      "to": 972,
       "part": "switch",
       "answer": true,
-      "yes": 2,
-      "maybe": 2,
+      "yes": 4,
+      "maybe": 0,
       "no": 0
     },
     {
-      "at": 749,
-      "to": 804,
-      "part": "line",
+      "at": 972,
+      "to": 1025,
+      "part": "saadhe-das",
       "answer": true,
       "yes": 3,
       "maybe": 1,
       "no": 0
     },
     {
-      "at": 804,
-      "to": 841,
-      "part": "subah",
+      "at": 1025,
+      "to": 1070,
+      "part": "aspatal",
       "answer": true,
-      "yes": 0,
-      "maybe": 3,
-      "no": 1
+      "yes": 2,
+      "maybe": 2,
+      "no": 0
     },
     {
-      "at": 841,
-      "to": 885,
-      "part": "naani",
+      "at": 1070,
+      "to": 1118,
+      "part": "subah",
       "answer": true,
-      "yes": 0,
-      "maybe": 3,
+      "yes": 1,
+      "maybe": 2,
       "no": 1
     }
   ],
   "parts": [
     {
-      "id": "hook",
-      "name": "चालीस सेकंड",
+      "id": "mandap",
+      "name": "ठंडा हाथ",
       "at": 0,
-      "dur": 35
+      "dur": 37
+    },
+    {
+      "id": "khoj",
+      "name": "पहला फ़ोन",
+      "at": 37,
+      "dur": 77
     },
     {
       "id": "naksha",
-      "name": "शादी के कार्ड पर नक्शा",
-      "at": 35,
-      "dur": 49
+      "name": "शादी का कार्ड",
+      "at": 114,
+      "dur": 60
     },
     {
       "id": "shaam",
       "name": "वो शाम",
-      "at": 84,
-      "dur": 45
+      "at": 173,
+      "dur": 91
     },
     {
-      "id": "pihu",
-      "name": "पीहू का अंदाज़ा",
-      "at": 129,
-      "dur": 37
-    },
-    {
-      "id": "bhola",
-      "name": "भोला का झूठ",
-      "at": 165,
+      "id": "tasveer",
+      "name": "नौ बीस",
+      "at": 265,
       "dur": 49
     },
     {
-      "id": "bijli",
-      "name": "बत्ती गई नहीं थी",
-      "at": 215,
-      "dur": 37
+      "id": "phatak",
+      "name": "दस मिनट",
+      "at": 314,
+      "dur": 49
     },
     {
-      "id": "aarav",
-      "name": "दूल्हे का मैसेज",
-      "at": 251,
+      "id": "gali",
+      "name": "फूलों वाली गाड़ी",
+      "at": 362,
       "dur": 34
     },
     {
-      "id": "saans",
+      "id": "awaaz",
+      "name": "खट",
+      "at": 397,
+      "dur": 71
+    },
+    {
+      "id": "aath",
+      "name": "आठ सेकंड",
+      "at": 468,
+      "dur": 37
+    },
+    {
+      "id": "afwaah",
+      "name": "बैंड चुप",
+      "at": 505,
+      "dur": 56
+    },
+    {
+      "id": "kursi",
       "name": "नानी की कुर्सी",
-      "at": 285,
-      "dur": 21
-    },
-    {
-      "id": "mama",
-      "name": "मामा की चाबी",
-      "at": 306,
-      "dur": 57
-    },
-    {
-      "id": "sandook",
-      "name": "लाल जोड़ा",
-      "at": 363,
-      "dur": 59
-    },
-    {
-      "id": "haath",
-      "name": "एक मिनट, दो हाथ",
-      "at": 422,
-      "dur": 28
+      "at": 561,
+      "dur": 82
     },
     {
       "id": "baari",
-      "name": "अब आपकी बारी",
-      "at": 450,
-      "dur": 31
+      "name": "आपकी बारी",
+      "at": 643,
+      "dur": 70
     },
     {
-      "id": "camera",
-      "name": "एक फ़ोटो और",
-      "at": 481,
-      "dur": 55
+      "id": "haath",
+      "name": "वही हाथ",
+      "at": 713,
+      "dur": 67
     },
     {
-      "id": "sach",
-      "name": "असली शाम",
-      "at": 536,
-      "dur": 62
-    },
-    {
-      "id": "lauti",
-      "name": "वो लौटी क्यों नहीं?",
-      "at": 598,
-      "dur": 37
-    },
-    {
-      "id": "vachan",
-      "name": "दूल्हे का वादा",
-      "at": 635,
-      "dur": 35
-    },
-    {
-      "id": "baraat",
-      "name": "बिना बैंड की बारात",
-      "at": 670,
-      "dur": 34
+      "id": "qasam",
+      "name": "बस साढ़े नौ तक",
+      "at": 780,
+      "dur": 90
     },
     {
       "id": "switch",
-      "name": "बत्ती किसने बुझाई?",
-      "at": 704,
+      "name": "वो पायल नहीं थी",
+      "at": 870,
+      "dur": 102
+    },
+    {
+      "id": "saadhe-das",
+      "name": "साढ़े दस",
+      "at": 972,
+      "dur": 53
+    },
+    {
+      "id": "aspatal",
+      "name": "बिना बैंड की बारात",
+      "at": 1025,
       "dur": 45
     },
     {
-      "id": "line",
-      "name": "एक ही फ़ोन",
-      "at": 749,
-      "dur": 55
-    },
-    {
       "id": "subah",
-      "name": "सुबह का रंग",
-      "at": 804,
-      "dur": 37
-    },
-    {
-      "id": "naani",
-      "name": "वो फ़ोन",
-      "at": 841,
-      "dur": 44
+      "name": "सबसे आगे",
+      "at": 1070,
+      "dur": 48
     }
   ],
   "viewers": [
     {
       "id": "mother",
       "name": "Mother, listens while cooking",
-      "right": true,
-      "guess": "काव्या बत्ती जाने से पहले ही गई, मंच पर रिया थी, आरव को पता था",
+      "right": false,
+      "guess": "रिया मंच पर बैठी थी, मामा सब जानते हैं",
       "happy": "yes",
       "share": "yes",
       "fair": "yes",
-      "best": "जब नर्स बोली कि एक दुल्हन अकेली बैठी है, और फिर काव्या माँ से मिली।",
-      "worst": "आख़िर में 'एक लाइक' माँगना और अगले नक्शे की बात, कहानी का मज़ा टूट गया।",
-      "left": 804,
+      "best": "जब माँ ने कहा, बिना देखे पहचान लूँगी, और अस्पताल में काव्या माँ से मिली।",
+      "worst": "मास्टर जी का नक्शा, सेकंड गिनना और स्विच का हिसाब। इसमें मेरा सिर घूम गया।",
+      "left": 1070,
       "feels": "सुकून, आँखें नम",
       "felt": true,
-      "cut": "दूल्हे का मैसेज"
+      "cut": "खट"
     },
     {
       "id": "student",
       "name": "Student, scrolls fast",
-      "right": true,
-      "guess": "काव्या बत्ती जाने से पहले ही निकल गई थी, मंच पर रिया थी",
+      "right": false,
+      "guess": "घूँघट में रिया ही थी, काव्या की मर्ज़ी से या मामा के डर से",
       "happy": "yes",
       "share": "yes",
       "fair": "yes",
-      "best": "जब रिया ने मुट्ठी खोली और हथेली पर छोटा-सा फूल निकला।",
-      "worst": "आख़िर में 'नानी के लिए एक लाइक' वाली लाइन। और बार-बार दोहराई गई बातें।",
+      "best": "जब माँ ने रिया का ठंडा हाथ पकड़ा और समझा कि घूँघट में वही थी।",
+      "worst": "बीच में नक्शे और सेकंड गिनने वाला हिस्सा लंबा लगा, और आख़िर में नई कहानी का टीज़र।",
       "left": null,
       "feels": "भावुक, संतुष्ट",
       "felt": true,
-      "cut": "भोला का झूठ"
+      "cut": "खट"
     },
     {
       "id": "detective",
       "name": "Detective fan, guesses early",
       "right": true,
-      "guess": "काव्या बारात आने से पहले ही गई। मंच पर रिया थी। फ़ोटो में घूँघट ऊपर वाली काव्या बैटरी बदलने से पहले की पुरानी फ़ोटो है।",
+      "guess": "घूँघट में रिया ही थी; काव्या ने ख़ुद उसे बिठाया और नानी के पास निकल गई, मामा ने ताला लगाया",
       "happy": "yes",
       "share": "yes",
       "fair": "yes",
-      "best": "जब दीवार की घड़ी 10:18 और कैमरे में 11:18 दिखा, और रिया ने हथेली खोली।",
-      "worst": "आख़िर में 'नानी के लिए एक लाइक' वाली लाइन। बहुत फीकी लगी।",
+      "best": "रिया की चूड़ियाँ दिखीं और माँ बोलीं: मंच पर भी किसी ने मेरा हाथ ऐसे ही पकड़ा था।",
+      "worst": "पाँच खिड़कियों वाला आख़िरी नक्शा अचानक आया और पिछली कहानी से बेमतलब लगा।",
       "left": null,
-      "feels": "नरमी, संतोष, थोड़ी नमी",
+      "feels": "सुकून, थोड़ी नमी",
       "felt": true,
-      "cut": "बिना बैंड की बारात"
+      "cut": "शादी का कार्ड"
     },
     {
       "id": "doubter",
       "name": "Doubter, believes nothing",
       "right": false,
-      "guess": "काव्या नौ बजे से पहले ही निकल गई, मंच पर नानी थीं",
+      "guess": "मंच पर घूँघट में रिया थी, काव्या की मर्ज़ी से या मामा के कहने पर",
       "happy": "yes",
       "share": "yes",
       "fair": "yes",
-      "best": "जब रिया ने मुट्ठी खोली और हथेली पर छोटा-सा फूल निकला।",
-      "worst": "आख़िर में 'नानी के लिए एक लाइक' वाली बात। कहानी के बाद अजीब लगी।",
+      "best": "रिया ने माँ के हाथ में अपना हाथ रखा, और माँ बोलीं: मंच पर भी किसी ने ऐसे ही पकड़ा था।",
+      "worst": "बीच में 'अब आपकी बारी, क्या जाँचते?' वाली बात। कहानी रुक गई और मुझे बेकार लगी।",
       "left": null,
-      "feels": "तसल्ली, थोड़ा भावुक",
-      "felt": false,
-      "cut": "नानी की कुर्सी"
+      "feels": "राहत, आँखें नम",
+      "felt": true,
+      "cut": "आपकी बारी"
     }
   ],
-  "guessed": 3,
+  "guessed": 1,
   "reader": {
-    "question": "दुल्हन काव्या कहाँ गई, और कब गई?",
-    "loses": "काव्या की माँ (और काव्या): बेटी की इज़्ज़त और शादी, क्योंकि बारात लौट जाएगी",
-    "until": "साढ़े दस बजे",
-    "reason": "काव्या नानी के ऑपरेशन की रात उनके पास गई, क्योंकि नानी का कोई अपना बाहर नहीं था। सबने नानी की क़सम से सच छुपाया ताकि किसी को दुख न हो।",
+    "question": "Where is the bride Kavya, and why did she vanish from the stage in the dark?",
+    "loses": "Kavya and her family; the wedding of Kavya and Aarav: The wedding. Aarav's father will take his son home, and the family's name will suffer.",
+    "until": "साढ़े दस बजे (half past ten)",
+    "reason": "Kavya went to sit with Nani before her heart operation. She did not tell her mother, who would stop the wedding, because Nani had said no ritual should be delayed because of her.",
     "turns": [
       {
-        "at": 140,
-        "was": "घूँघट के नीचे कोई और हो सकती है, और काव्या मंच पर ही थी",
-        "is": "फ़ोटो में चेहरा काव्या का दिखा (बाद में पता चला कि फ़ोटो पहले की थी)"
+        "at": 459,
+        "was": "The footsteps belonged to the person who dropped the switch.",
+        "is": "The running steps came from the stage, one second after the click."
       },
       {
-        "at": 221,
-        "was": "बिजली अपने आप गई थी",
-        "is": "किसी ने जान-बूझकर बुझाई थी"
+        "at": 630,
+        "was": "The veiled girl on the stage was surely Kavya.",
+        "is": "The girl's palm has no henna, but Kavya's henna goes to her elbows."
       },
       {
-        "at": 372,
-        "was": "दुल्हन ने कपड़े बदले और मेहमानों में छुपी है",
-        "is": "वह मेहमानों में नहीं थी"
+        "at": 686,
+        "was": "The photo proves Kavya was on the stage at 9:20, and both gates were shut since then.",
+        "is": "The photo is from 8:20. Camera and lock are from 9:00, so the back gate was open before 9."
       },
       {
-        "at": 416,
-        "was": "नानी सिर्फ़ थकी हैं और घर पर आराम कर रही हैं",
-        "is": "नानी बिस्तर से उठ नहीं सकतीं"
+        "at": 744,
+        "was": "The veiled bride on the stage was Kavya.",
+        "is": "It was Riya, who sat in Kavya's place."
       },
       {
-        "at": 499,
-        "was": "फ़ोटो नौ बीस की है, और दुल्हन मंच पर थी",
-        "is": "फ़ोटो आठ बीस की थी, कैमरे की घड़ी एक घंटा आगे थी"
+        "at": 766,
+        "was": "Kavya was taken or ran away, and Nani was resting at home.",
+        "is": "Kavya went to Nani at the hospital."
       },
       {
-        "at": 521,
-        "was": "मंच पर घूँघट में काव्या बैठी थी, और रिया छत पर थी",
-        "is": "मंच पर रिया थी"
+        "at": 789,
+        "was": "Nani only had tiredness.",
+        "is": "Nani had a heart operation that night, and mama knew since morning."
       },
       {
-        "at": 588,
-        "was": "हवेली बंद डिब्बा है, और दुल्हन उसके अंदर कहीं है",
-        "is": "दुल्हन नौ बजे से पहले ही निकल चुकी थी"
+        "at": 880,
+        "was": "The blackout happened by itself, or nobody knows who did it.",
+        "is": "Gopal mama dropped the switch on purpose."
       },
       {
-        "at": 657,
-        "was": "आरव को सब पता था, और काव्या उससे भाग गई",
-        "is": "आरव का मैसेज नानी की बात का था, काव्या अस्पताल में थी"
+        "at": 907,
+        "was": "Mama did not know where Kavya was.",
+        "is": "Kavya had told mama everything by the nurse's phone, and mama kept it hidden."
       }
     ],
     "names": [
       "काव्या",
-      "पीहू",
-      "मास्टर जी",
-      "रिया",
       "आरव",
+      "रिया",
+      "पीहू",
       "गोपाल मामा",
       "भोला",
-      "नानी"
+      "छोटू"
     ]
   },
   "kind": [
@@ -863,101 +1097,2257 @@
       "ask": "Could a careful viewer find the answer from what was shown before it?",
       "ok": true,
       "part": "",
-      "why": "The photo time, battery, empty chairs, flower palm, sandal, roof lie and bangles all come before the answer."
+      "why": "Riya can be found from the cold hand, the cotton, the silence, the palm without mehndi and the purse, and Nani's trail points to her."
     },
     {
       "ask": "Is everything possible in the time and at the place that the story gives?",
-      "ok": false,
-      "part": "line",
-      "why": "A night heart operation in a tiny one-landline hospital, and a line busy for an hour, feel unlikely."
+      "ok": true,
+      "part": "",
+      "why": "The times, the gates, the 8 second run and the auto ride all fit together."
     },
     {
       "ask": "Does everybody who looks guilty have an honest reason for it, and do we hear that reason?",
       "ok": true,
       "part": "",
-      "why": "Bhola, mama, Aarav and Riya each give their reason on screen."
+      "why": "Riya, Mama, Bhola and Aarav all say their reasons out loud."
     },
     {
       "ask": "Does the answer come without a coincidence and without a new person?",
       "ok": true,
       "part": "",
-      "why": "The clock error and the generator are set up early, and nobody new is needed for the answer."
+      "why": "The wrong camera clock is shown early, and the nurse only comes after the answer."
     }
   ],
   "ear": {
     "lines": [
       {
+        "who": "मामा",
+        "text": "लोगों के हँसने से डर गया। लगा, काव्या बस आ जाएगी। रिया को भी मैंने ही रोका।",
+        "kind": "told",
+        "why": "Mama already said he got scared, and we saw him stop Riya, so this repeats it only for the viewer.",
+        "better": "मामा: लोगों के हँसने से डर गया था।"
+      },
+      {
+        "who": "पीहू",
+        "text": "पहले पायल जैसा कुछ… फिर खट… फिर लकड़ी पर क़दम, फिर पत्थर पर।",
+        "kind": "told",
+        "why": "The viewer just heard these sounds, and Pihu lists them all again like a report.",
+        "better": "पीहू: वो झनकार… फिर खट… और क़दम पहले लकड़ी पर, फिर पत्थर पर।"
+      },
+      {
+        "who": "मास्टर जी",
+        "text": "भोला हिला, कैमरा नहीं। नौ बीस के बाद आगे से कोई बाहर नहीं गया।",
+        "kind": "told",
+        "why": "Everyone just saw the video, so the second half says again what they all know.",
+        "better": "मास्टर जी: भोला हिला, कैमरा नहीं। आगे से कोई नहीं गया।"
+      },
+      {
         "who": "कथावाचक",
-        "text": "नानी के लिए… एक लाइक।",
+        "text": "मास्टर जी के छात्र ने छत तक देखी। नानी के लाल जोड़े में भी कोई नहीं दिखी।",
         "kind": "written",
-        "why": "The like request is aimed at the viewer and breaks the soft moment about Naani.",
-        "better": "नानी के लिए… एक लाइक तो बनता है।"
+        "why": "'कोई नहीं दिखी' in a long sentence sounds like a written report, not spoken Hindi.",
+        "better": "कथावाचक: मास्टर जी का छात्र छत तक देख आया। नानी के जोड़े वाली कोई नहीं मिली।"
+      }
+    ],
+    "note": "The people mostly sound real and different from each other, and only a few lines repeat what the viewer already knows."
+  },
+  "sources": null,
+  "listener": {
+    "time": "2027-01-01T04:06:08.713Z",
+    "mark": "51f788242742cb84",
+    "rules": "44a839257f5101db",
+    "rulesName": "01 v1, 02 v1, 05 v2, 08 v1, 10 v2, 27 v2",
+    "pieces": [
+      {
+        "part": "mandap",
+        "parts": [
+          "mandap"
+        ],
+        "at": 0,
+        "to": 37,
+        "people": [
+          {
+            "who": "माँ",
+            "heard": "Speaks to Kavya and calls her 'beta'. Pandit ji is spoken to as if she is the bride's mother (Voice 2 calls her 'dulhan ki maa'). She made the sandals for Kavya's feet size."
+          },
+          {
+            "who": "पंडित जी",
+            "heard": "Called 'Pandit ji' by Voice 1. He asks for the varmala to be brought and speaks to the bride's mother."
+          }
+        ],
+        "where": "A wedding with five hundred guests. No town or venue named.",
+        "when": "At night, at the wedding, around the varmala time. The lights went off for forty seconds.",
+        "question": "Where did Kavya go in the forty seconds of dark, and who put cotton in the sandal?",
+        "next": "I would listen for who Kavya is now, and if someone else is in the sandal or in the dark. I would check if the person near Voice 1 is really Kavya.",
+        "lost": [],
+        "jump": "",
+        "feel": "For Voice 1, the mother. She is scared and her daughter is missing.",
+        "maybe": [
+          {
+            "what": "Kavya was taken or left during the dark",
+            "because": "The lights went off for forty seconds, and then Voice 1 calls 'Kavya…?' with no answer."
+          },
+          {
+            "what": "Someone else was made to stand as the bride, not Kavya",
+            "because": "The hand was cold, and the sandal had cotton inside, as if the feet were a different size."
+          },
+          {
+            "what": "Kavya ran away herself and someone helped her",
+            "because": "She was scared before (cold hand), and the sandals were changed with cotton."
+          }
+        ]
+      },
+      {
+        "part": "khoj",
+        "parts": [
+          "khoj"
+        ],
+        "at": 37,
+        "to": 114,
+        "people": [
+          {
+            "who": "माँ",
+            "heard": "Kavya's mother. She calls Kavya 'beta'. Pandit ji called her 'dulhan ki maa'. She asked Aarav to call Kavya. She left Kavya with Riya. She calls Voice 5 'samdhi ji'. She had the sandals made for Kavya's feet."
+          },
+          {
+            "who": "आरव",
+            "heard": "Aarav, the groom. He was on the ghodi when Kavya called. He has a missed call from her at 8:38. He says he and Kavya had no fight. He calls Voice 5 'papa'."
+          },
+          {
+            "who": "रिया",
+            "heard": "Riya, Kavya's closest friend (the storyteller said it). She came out of Kavya's room. She says she put bangles on Kavya and went to the roof because her head hurt."
+          },
+          {
+            "who": "समधी जी",
+            "heard": "Aarav's father (Aarav calls him 'papa'; Voice 1 calls him 'samdhi ji'). He does not want police. He fears the town will blame his son. He gives time till 10:30, then he will take his son home."
+          }
+        ],
+        "where": "At the wedding, on the stage, then in the courtyard (aangan) near Kavya's room. No town or house named.",
+        "when": "The same night. Kavya called at 8:38. The deadline is 10:30 at night. The exact hour now is not told.",
+        "question": "Why was Kavya's phone left on the table in her room, locked, and where is she? Why did she call Aarav at 8:38?",
+        "next": "I would ask Riya when she left the room and who came in. I would check the room and the roof. I would see who has the phone code. I would look at the missed call time, 8:38, against when the lights went off.",
+        "lost": [],
+        "jump": "",
+        "feel": "For Kavya's mother, who is afraid and asks 'and my daughter?'. Also a little for Aarav, who is shocked and says there was no fight.",
+        "maybe": [
+          {
+            "what": "Kavya left by herself and left the phone behind on purpose",
+            "because": "The phone is locked and stayed on the table. She called Aarav at 8:38 and he did not hear it."
+          },
+          {
+            "what": "Someone took her or made her go, and Riya knows something",
+            "because": "Riya was alone with her last, and she went to the roof. The cotton was in the sandal."
+          },
+          {
+            "what": "Kavya was in trouble or afraid and tried to tell Aarav",
+            "because": "The missed call at 8:38. Her hand was cold earlier."
+          }
+        ]
+      },
+      {
+        "part": "naksha",
+        "parts": [
+          "naksha"
+        ],
+        "at": 114,
+        "to": 173,
+        "people": [
+          {
+            "who": "पीहू",
+            "heard": "Peehu, a twelve year old girl, a guest (storyteller said it). She calls Voice 7 'chacha ji'. She says they looked in the room but nobody looked at the back side. She asks Voice 8 about the empty chair."
+          },
+          {
+            "who": "मास्टर जी",
+            "heard": "Peehu's uncle (chacha) and Kavya's old master ji, a teacher from before (storyteller said it). He makes a map with a card. He says a student of his in the police is coming quietly."
+          },
+          {
+            "who": "मामा",
+            "heard": "Gopal mama, Kavya's maternal uncle (storyteller said it). Kavya's father is not there, so he is running the wedding. He does not want the band stopped. He says the front chair is for Kavya's nani."
+          }
+        ],
+        "where": "At the wedding place. There is a stage, the bride's room and a corridor (galiyara) between them. Peehu and her uncle are at the wedding. No town named.",
+        "when": "The same night, after Kavya went missing. The hour is not told. It is before the 10:30 deadline, but I do not know how long is left.",
+        "question": "Where is Kavya, and why did she put a slip for her nani on the front chair if nani is not coming? Did she know she would not be there?",
+        "next": "I would look at the back side of the room, as Peehu said. I would check the corridor on the map. I would ask Gopal mama about nani and why Kavya wrote the slip. I would wait for the police student.",
+        "lost": [],
+        "jump": "",
+        "feel": "For Peehu, who sees what the grown ups miss. Also for Kavya's mother, and for Kavya, who is missing.",
+        "maybe": [
+          {
+            "what": "Kavya planned to leave, or to hide, and left a sign with the nani chair",
+            "because": "She wrote the slip herself for the front chair, and nani is not coming. The phone was left locked."
+          },
+          {
+            "what": "Kavya is hidden or held at the back side of the place, which nobody checked",
+            "because": "Peehu says nobody looked at the back. Uncle is drawing the room and corridor."
+          },
+          {
+            "what": "Kavya went to her nani, at home",
+            "because": "The nani chair is for her, and nani is resting at home. Nani is the one person she cared about enough to write a slip."
+          }
+        ]
+      },
+      {
+        "part": "shaam",
+        "parts": [
+          "shaam"
+        ],
+        "at": 173,
+        "to": 265,
+        "people": [
+          {
+            "who": "काव्या",
+            "heard": "Kavya, the bride. She speaks to Voice 1 as 'maa' and to Gopal as 'mama'. She is ready at 8:30 and teases them. She asks that nobody sits on nani's chair, 'maybe nani will come'. She ties ghungroo on mama's keys."
+          },
+          {
+            "who": "माँ",
+            "heard": "Kavya's mother. Kavya calls her 'maa'. Her mehndi is up to the elbows. She silenced her phone and left her purse on nani's chair. She says Voice 10 is 'maanji' and she asks what the girl on stage said. She found cotton in the sandal."
+          },
+          {
+            "who": "रिया",
+            "heard": "Riya, Kavya's closest friend. She offers to put the bangles on Kavya so the mother can look after the baraat."
+          },
+          {
+            "who": "दादी",
+            "heard": "Kavya's dadi (the storyteller said it). She brought the girl in the red dress and long ghunghat to the stage. She cannot see clearly. She told a boy 'chhotu beta' to record. She says the girl said nothing and was shy. She says new sandals bite, so they used cotton."
+          }
+        ],
+        "where": "In the mother's memory: Kavya's room or house before the baraat, then the stage. Now back at the wedding, the mother asks dadi questions.",
+        "when": "At 8:30 in the evening, then 9 o'clock when the baraat came, in memory. Then after the lights went off.",
+        "question": "Who was the girl in the red dress and long ghunghat on stage? Was it Kavya at all? Where is the real Kavya, and where is the video that chhotu recorded?",
+        "next": "I would ask chhotu for the video he recorded. I would look at the girl's hands and feet in it. I would check whether the purse on nani's chair has anything in it, and who took it. I would ask where Riya put the bangles on and at what time.",
+        "lost": [],
+        "jump": "",
+        "feel": "For Kavya's mother, who is sure the quiet girl was not her daughter. Also for dadi, who cannot see well and may have led the wrong girl.",
+        "maybe": [
+          {
+            "what": "A different girl was put in the red dress in place of Kavya",
+            "because": "The girl stayed silent with mother and dadi, her hand was cold, and the sandal had cotton as if for another foot size."
+          },
+          {
+            "what": "Kavya was swapped or taken after Riya came, and Riya helped",
+            "because": "Riya alone put on the bangles, and she then went to the roof. The phone was left in Kavya's room."
+          },
+          {
+            "what": "Kavya herself sent someone in her place and left on her own plan",
+            "because": "She put nani's chair with her own slip, asked nobody to sit there, and said 'maybe she will come'. The missed call at 8:38 came from her."
+          }
+        ]
+      },
+      {
+        "part": "tasveer",
+        "parts": [
+          "tasveer"
+        ],
+        "at": 265,
+        "to": 314,
+        "people": [
+          {
+            "who": "पीहू",
+            "heard": "Peehu, the twelve year old girl, a guest. She asks dadi if she saw the face. She says the phone call was at 8:38 and Kavya was here at 9:20. She says to see the gate camera from 9:20."
+          },
+          {
+            "who": "दादी",
+            "heard": "Kavya's dadi. She says the ghunghat is lifted only at varmala in their home, so she did not see the face of the girl."
+          },
+          {
+            "who": "फ़ोटोग्राफ़र",
+            "heard": "The wedding photographer (the storyteller said it). He was with the baraat. His helper took the photo with this camera. He says the face is in it, the ghunghat was lifted for a single bride photo, and the time in the corner is 9:20. He set the clock at noon today."
+          },
+          {
+            "who": "माँ",
+            "heard": "Kavya's mother. She looks at the photo and says 'this is my Kavya', with nani's empty chair behind. Before, she found cotton in the sandal and was afraid."
+          }
+        ],
+        "where": "At the wedding place, near the stage. They look at the photographer's camera. They will go to see the gate camera.",
+        "when": "The same night, after Kavya went missing. The photo says 9:20. The missed call was 8:38. The lights went off later, at an hour not told.",
+        "question": "Kavya was on stage at 9:20, so when did she go, and who was the girl on stage before the lights went off? What does the gate camera show after 9:20?",
+        "next": "I would see the gate camera from 9:20. I would see who goes out, and when, and if the girl in the sandals goes with someone. I would also look at the photo again for her hands, and the sandals.",
+        "lost": [],
+        "jump": "",
+        "feel": "For Kavya's mother, who is relieved to see her daughter, but still does not know where she is. Also Peehu, who thinks clearly.",
+        "maybe": [
+          {
+            "what": "Kavya was really on stage at 9:20 and left during the forty seconds of dark",
+            "because": "The photo shows her face at 9:20. Then the lights went off and she was gone. The hand was cold, the sandal had cotton."
+          },
+          {
+            "what": "Someone took her or made her go in the dark",
+            "because": "She was there, she did not speak to mother or dadi, and the phone stayed in her room."
+          },
+          {
+            "what": "Someone else was put on stage after 9:20, in place of Kavya",
+            "because": "The photo shows Kavya only at 9:20. After, the quiet girl did not talk, and her hand was cold."
+          }
+        ]
+      },
+      {
+        "part": "phatak",
+        "parts": [
+          "phatak"
+        ],
+        "at": 314,
+        "to": 362,
+        "people": [
+          {
+            "who": "पीहू",
+            "heard": "Peehu, the twelve year old girl, a guest. She went with her uncle to the front gate. She asks Bhola if anyone went out after 9:20. She sees someone dancing with the band and asks who it is."
+          },
+          {
+            "who": "भोला",
+            "heard": "Bhola, the gate watchman (the storyteller said it). He says he did not move one step from the gate. He says a battery camera above the gate was started at nine when the baraat came. He says mama ji locked the back and hung a flower string there. The dhol player is his younger brother, and he asks Peehu not to tell mama ji, or he loses his job."
+          },
+          {
+            "who": "मास्टर जी",
+            "heard": "Peehu's uncle and Kavya's old master ji. He says Bhola moved but the camera did not. He says nobody went out of the front after 9:20."
+          }
+        ],
+        "where": "At the front gate of the wedding place, with the watchman. The band and dancing are near it. The back side has a lock and a flower string, put by mama ji.",
+        "when": "The same night, after Kavya went missing. After 9:20. The exact hour is not told.",
+        "question": "If nobody went out of the front after 9:20, and the back was locked by mama ji, where is Kavya? Is she still inside the place? Did anyone open the back lock?",
+        "next": "I would go to the back side now and check the lock and the flower string. I would see if the string is broken or the lock is open. I would ask Gopal mama who has the key. I would look at the gate camera from before 9:20 too.",
+        "lost": [],
+        "jump": "",
+        "feel": "For Kavya, who may be still inside and afraid. A little for Bhola, who fears losing his job.",
+        "maybe": [
+          {
+            "what": "Kavya left by the back side, and the lock was opened by someone",
+            "because": "The front camera saw nobody go out. The back was locked by mama ji, but he had the key, and Peehu said nobody looked at the back."
+          },
+          {
+            "what": "Kavya is still inside the place, hidden",
+            "because": "Nobody went out of the front after 9:20, and the back was locked with a flower string on it."
+          },
+          {
+            "what": "Someone left by the front before 9:20, and the girl on stage was not Kavya later",
+            "because": "The camera began at nine, and I only know about after 9:20. The photo shows Kavya at 9:20 only."
+          }
+        ]
+      },
+      {
+        "part": "gali",
+        "parts": [
+          "gali"
+        ],
+        "at": 362,
+        "to": 397,
+        "people": [
+          {
+            "who": "पीहू",
+            "heard": "Peehu, the twelve year old girl, a guest. She checked the back gate. She says the lock is closed and mama ji's flower string is not even broken. She asks Aarav about the flower car. She says Kavya must still be somewhere inside."
+          },
+          {
+            "who": "आरव",
+            "heard": "Aarav, the groom (said before). He says he ordered the flower car. It was a surprise for Kavya after the varmala. He asks Peehu not to tell his papa, because papa will say a bride goes straight to the in-laws' house."
+          }
+        ],
+        "where": "At the back gate of the wedding place, then outside it, where the flower car stands. No town named.",
+        "when": "The same night, after Kavya went missing. After 9:20. The exact hour is not told.",
+        "question": "If the front had a camera and the back lock and string are whole, where inside is Kavya? Who is the quiet girl who stood for her on stage, and where is she now?",
+        "next": "I would search inside the place again, not the room and not the stage, but the hidden corners. I would look at the back side, as Peehu said before. I would check the gate camera from 9:00 to 9:20 too. I would ask who had a key to the back lock besides mama ji.",
+        "lost": [],
+        "jump": "",
+        "feel": "For Kavya, who may be hidden and afraid inside. A little for Aarav, who only wanted a sweet surprise and now is in trouble.",
+        "maybe": [
+          {
+            "what": "Kavya is still inside the place, hidden or kept somewhere",
+            "because": "Peehu says front camera and back lock are both fine. Nobody went out after 9:20."
+          },
+          {
+            "what": "Someone left before nine, before the camera began, and a different girl was on stage",
+            "because": "The camera started at nine. The quiet girl did not talk, and her hand was cold, and the sandal had cotton."
+          },
+          {
+            "what": "Kavya hid herself on purpose inside, maybe for her own reason",
+            "because": "She called Aarav at 8:38 and left her phone locked. She put the slip on nani's chair."
+          }
+        ]
+      },
+      {
+        "part": "awaaz",
+        "parts": [
+          "awaaz"
+        ],
+        "at": 397,
+        "to": 468,
+        "people": [
+          {
+            "who": "मास्टर जी",
+            "heard": "Peehu's uncle and Kavya's old master ji. He says to go back to the stage because somebody must have heard something in the dark. He says the 'khat' sounds like the main switch in the corridor. He says the light came back from the generator. He says wood is only on the stage, and from the switch to there it is five seconds even running."
+          },
+          {
+            "who": "पीहू",
+            "heard": "Peehu, the twelve year old girl, a guest. She listens to Chhotu's recording. She hears something like payal, then a 'khat', then steps on wood, then on stone. She says Chhotu told that somebody touched him and ran. She says the thing is still down and asks if it fell or was dropped. She thinks someone ran from the stage, maybe Kavya."
+          }
+        ],
+        "where": "Back at the stage and the corridor of the wedding place. They listen to Chhotu's recording. The main switch is in the corridor. No town named.",
+        "when": "The same night, in the forty seconds of dark, heard again on the recording. Now it is after 9:20. The exact hour is not told.",
+        "question": "Who ran from the stage in the dark, with a payal sound, and who touched Chhotu? Was it Kavya, and did someone make the lights go off on purpose?",
+        "next": "I would look at the main switch in the corridor, the thing that is still on the floor. I would ask Chhotu who touched him and which way they ran. I would check the stage wood and the stone path where the steps went. I would look for the payal.",
+        "lost": [],
+        "jump": "",
+        "feel": "For Kavya, who may have run in the dark, or was pushed to run, and is still hidden inside. A little for Chhotu, who was touched and scared.",
+        "maybe": [
+          {
+            "what": "Kavya ran from the stage herself in the dark, on a plan",
+            "because": "Steps on wood came one second after the 'khat', so someone was already on the stage. Payal sound. She left her phone, and put nani's slip."
+          },
+          {
+            "what": "Someone made the lights go off and took Kavya off the stage",
+            "because": "The 'khat' was the switch, but the switch person could not reach the stage in one second. So there was another person, and 'bhagai gayi' was asked by master ji."
+          },
+          {
+            "what": "The switch fell by itself or by someone else, and a different girl ran",
+            "because": "The thing is still down. Peehu asks if it fell or was dropped, and master ji says he does not know yet."
+          }
+        ]
+      },
+      {
+        "part": "aath",
+        "parts": [
+          "aath"
+        ],
+        "at": 468,
+        "to": 505,
+        "people": [
+          {
+            "who": "पीहू",
+            "heard": "Peehu, the twelve year old girl, a guest. She counts the steps from the recording: eight seconds, then a door. She says Kavya went to the store. She found a trunk in the store and the second sandal in it."
+          },
+          {
+            "who": "मास्टर जी",
+            "heard": "Peehu's uncle and Kavya's old master ji. He starts the clock. He says the bride's room is four seconds and the store is eight. He says it could be the room if she stopped in between, so check both."
+          },
+          {
+            "who": "माँ",
+            "heard": "Kavya's mother. She sees the red dress in the trunk and says it is her Kavya's red jora. She says nani's old red jora was kept in this trunk, and asks where it went."
+          }
+        ],
+        "where": "In the wedding place, from the stage through the corridor to the bride's room and the store room. The trunk is in the store.",
+        "when": "The same night, after 9:20, after the forty seconds of dark. The exact hour is not told.",
+        "question": "Where is Kavya now, and who is wearing nani's old red jora? Did Kavya change her dress in the store and leave in another dress?",
+        "next": "I would ask Gopal mama for the key of the store. I would look at the dress and the sandals in the trunk. I would look at all the people here and check who wears an old red jora. I would ask nani at home if Kavya came to her.",
+        "lost": [],
+        "jump": "",
+        "feel": "For Kavya's mother, who is shaken to see her daughter's dress in a trunk. Also for Kavya, who is hiding or in trouble.",
+        "maybe": [
+          {
+            "what": "Kavya changed in the store into nani's old red jora and is hiding among the people",
+            "because": "Her jora and second sandal are in the trunk, and nani's old jora is gone. Nobody went out of the gate."
+          },
+          {
+            "what": "Someone else took nani's old jora and is wearing it, and Kavya was forced to change",
+            "because": "The steps were fast, with a touch on Chhotu. Nani's jora is missing from the trunk, and her own jora was left."
+          },
+          {
+            "what": "Kavya left the dress on purpose as a plan, with nani's old jora for a reason",
+            "because": "She put the slip for nani on the front chair and said 'maybe nani will come'. The old jora was nani's."
+          }
+        ]
+      },
+      {
+        "part": "afwaah",
+        "parts": [
+          "afwaah"
+        ],
+        "at": 505,
+        "to": 561,
+        "people": [
+          {
+            "who": "समधी जी",
+            "heard": "Aarav's father (Aarav calls him 'papa'; Voice 1 called him 'samdhi ji'). He does not want police. Earlier he gave time till 10:30. Now he says it is ten o'clock and asks to settle the band's account."
+          },
+          {
+            "who": "आरव",
+            "heard": "Aarav, the groom. He ordered the flower car as a surprise. He says he wanted to take Kavya to nani's house after the varmala and had not told her. He calls nani's phone, it rings, nobody picks up. He says he will stay here even if the band goes."
+          },
+          {
+            "who": "माँ",
+            "heard": "Kavya's mother. She calls nani 'amma', so nani is her own mother. She asks Aarav to call nani at once. She is upset that amma sleeps on Kavya's wedding night."
+          },
+          {
+            "who": "मामा",
+            "heard": "Gopal mama, Kavya's maternal uncle (said before). He says nani is sleeping, she was tired. He said the same thing earlier about nani resting at home."
+          },
+          {
+            "who": "मास्टर जी",
+            "heard": "Peehu's uncle and Kavya's old master ji. He says his student will go by motorcycle to nani's house and see."
+          }
+        ],
+        "where": "At the wedding place, in the courtyard (aangan), where people are talking. Nani's house is somewhere else, not named.",
+        "when": "The same night. Ten o'clock now (Voice 5 said it). The 10:30 deadline is close.",
+        "question": "Is Kavya at nani's house? Why does nani not pick up, and why does Gopal mama keep saying she is just sleeping?",
+        "next": "I would wait for the student to come back from nani's house. I would ask Gopal mama why he is so sure nani is sleeping, and if he talked to her. I would ask who wore nani's old red jora, and where Kavya changed.",
+        "lost": [],
+        "jump": "",
+        "feel": "For Kavya's mother, who is very worried and angry. Also for Aarav, who stays and does not run.",
+        "maybe": [
+          {
+            "what": "Kavya went to nani's house, in nani's old jora, by some way",
+            "because": "Her own jora is in the trunk and nani's old jora is gone. She kept the nani chair with a slip. Aarav's car was for nani's house too."
+          },
+          {
+            "what": "Something is wrong with nani and Gopal mama knows",
+            "because": "Nani does not pick up. He says she sleeps, and he said the same at the start. Nani was not at the wedding."
+          },
+          {
+            "what": "Kavya is still hidden inside the wedding place in nani's jora",
+            "because": "Nobody went out of the front, the back lock was whole, and the student did not see her on the roof."
+          }
+        ]
+      },
+      {
+        "part": "kursi",
+        "parts": [
+          "kursi"
+        ],
+        "at": 561,
+        "to": 643,
+        "people": [
+          {
+            "who": "माँ",
+            "heard": "Kavya's mother. She calls nani 'meri maa', so nani is her own mother. She says there was not even one call from nani. She remembers Kavya at six years old wearing nani's saree and asking where nani would sit at her wedding. Last week Kavya and nani fought while writing the slip. She now sees the girl in the video has an empty palm, but Kavya's mehndi is up to the elbow."
+          },
+          {
+            "who": "रिया",
+            "heard": "Riya, Kavya's closest friend. She asks Kavya's mother for one minute alone. Gopal mama then sends her away to give water to dadi."
+          },
+          {
+            "who": "मामा",
+            "heard": "Gopal mama, Kavya's maternal uncle. He says dadi feels dizzy and sends Riya to give water, right when Riya wants to talk alone to the mother."
+          },
+          {
+            "who": "काव्या",
+            "heard": "Kavya, the bride, in the mother's memory of last week. She teases nani about the cough and says 'do you only care about my wedding?'. She says the engagement was also moved ahead."
+          },
+          {
+            "who": "नानी",
+            "heard": "Nani, Kavya's grandmother, in the memory. She coughs. She says no ritual will be delayed because of her this time. She says 'you only care about me, that is why I am saying this'. Nobody said her name."
+          },
+          {
+            "who": "पीहू",
+            "heard": "Peehu, the twelve year old girl, a guest. She says Kavya was here at 9:20. She finds dadi, the purse and 'didi' in Chhotu's video. She says the photo also shows Kavya at the same time."
+          }
+        ],
+        "where": "At the wedding place, in the courtyard. The mother's memory goes to a home talk between Kavya and nani last week. Nani's house is somewhere else.",
+        "when": "The same night, after ten o'clock. The memory is from last week, and from when Kavya was six.",
+        "question": "Who is the girl with the empty palm in the video, if she is not Kavya? Why did Riya want to talk alone, and why did Gopal mama send her away? Is nani all right, and did she truly fight with Kavya?",
+        "next": "I would ask Riya what she wanted to say alone, and go after her. I would look at the video again for the hands and feet. I would wait for the student to come back from nani's house. I would ask why Gopal mama stopped Riya.",
+        "lost": [],
+        "jump": "",
+        "feel": "For Kavya's mother, who is afraid and remembers. Also for nani, who is sick with a cough and maybe in trouble.",
+        "maybe": [
+          {
+            "what": "A different girl was on stage as Kavya, and the photo and video show that girl",
+            "because": "The palm is empty but Kavya's mehndi is up to the elbow. The girl did not talk and her hand was cold."
+          },
+          {
+            "what": "Riya knows something about the swap and Gopal mama stopped her",
+            "because": "Riya asked to talk alone. Gopal mama at once sent her away with water."
+          },
+          {
+            "what": "Nani is sick or hurt, and Kavya went to her in nani's old jora",
+            "because": "Nani has a cough, and does not answer the phone. Nani's old jora is missing and Kavya's own jora and sandal were left."
+          }
+        ]
+      },
+      {
+        "part": "baari",
+        "parts": [
+          "baari"
+        ],
+        "at": 643,
+        "to": 713,
+        "people": [
+          {
+            "who": "पीहू",
+            "heard": "Peehu, the twelve year old girl, a guest. She saw the purse is in the video but not in the photo. She asked the photographer for a photo of the wall clock. She says the photo time is wrong by one hour, so the photo is from 8:20. She says she was wrong, she looked only after 9:20."
+          },
+          {
+            "who": "माँ",
+            "heard": "Kavya's mother. She says she hung her purse at nine, on nani's chair. In the photo the purse is not there."
+          },
+          {
+            "who": "फ़ोटोग्राफ़र",
+            "heard": "The wedding photographer. He says he changed the battery at noon and set the clock wrong himself. He did not touch it after. The camera shows 11:18 when the wall clock shows 10:18."
+          },
+          {
+            "who": "मास्टर जी",
+            "heard": "Peehu's uncle and Kavya's old master ji. He says the camera and the lock are both from nine o'clock, so before that the way was open. He asks who sat on the stage."
+          }
+        ],
+        "where": "At the wedding place, near the courtyard and the wall clock. The gate and the back are where they were before.",
+        "when": "The same night. The wall clock says 10:18 now. The photo was taken at 8:20, not 9:20. The missed call was at 8:38.",
+        "question": "Who sat on the stage as the bride, and where did Kavya go after 8:38? Did she leave before nine by the open way?",
+        "next": "I would look again at all that happened from 8:20 to nine. I would ask who saw Kavya after 8:38 and who put the girl in the red dress. I would ask Riya what she wanted to say, as she went to the roof. I would wait for the student from nani's house.",
+        "lost": [],
+        "jump": "",
+        "feel": "For Kavya, who may have gone out and is maybe in trouble. Also for Peehu, who says she was wrong and tries again. A little for the mother, whose hope was wrong for a while.",
+        "maybe": [
+          {
+            "what": "Kavya left before nine, maybe to nani's house, and another girl took her place on the stage",
+            "because": "The photo is from 8:20 and the way was open before nine. Nani's old jora is gone and nani does not pick up. The girl on stage had an empty palm."
+          },
+          {
+            "what": "Riya and Gopal mama helped Kavya leave and put someone else on stage",
+            "because": "Riya wanted to talk alone and Gopal mama sent her away. He also locked the back and keeps saying nani sleeps."
+          },
+          {
+            "what": "Kavya was taken or made to go against her will",
+            "because": "She called Aarav at 8:38 and he did not hear. Her phone stayed locked in the room and her dress and sandal were in the trunk."
+          }
+        ]
+      },
+      {
+        "part": "haath",
+        "parts": [
+          "haath"
+        ],
+        "at": 713,
+        "to": 737,
+        "people": [
+          {
+            "who": "मास्टर जी",
+            "heard": "Peehu's uncle and Kavya's old master ji. His student went by motorcycle to nani's house. He says nani's house has a lock on it."
+          },
+          {
+            "who": "माँ",
+            "heard": "Kavya's mother. Nani is her own mother ('amma'). She says her brother said nani was sleeping, but the house has a lock. She says someone held her hand on the stage in the same way Riya does now."
+          },
+          {
+            "who": "रिया",
+            "heard": "Riya, Kavya's closest friend. She says she has something to tell the mother. She holds the mother's hand."
+          }
+        ],
+        "where": "At the wedding place, in the courtyard. Nani's house is somewhere else. It is locked. No town named.",
+        "when": "The same night, after ten o'clock. The exact hour is not told.",
+        "question": "Where is nani, if her house is locked and she is not sleeping there? Why did Gopal mama say she was sleeping? What does Riya want to say, and was it Riya who sat on the stage?",
+        "next": "I would listen to Riya now, and not stop her this time. I would ask Gopal mama where nani is and why he said she sleeps. I would look at Riya's hands, and the bangles, and ask where she was at 8:38 and after. I would ask who has the key of nani's house.",
+        "lost": [],
+        "jump": "",
+        "feel": "For Kavya's mother, who is shaken and slowly understands. Also for Riya, who is afraid but wants to speak. For nani and Kavya, who are both not found.",
+        "maybe": [
+          {
+            "what": "Riya sat on the stage in Kavya's place, with the red dress and long ghunghat",
+            "because": "The mother says someone held her hand on the stage the same way. The girl did not speak and her palm had no mehndi. Riya was the last with Kavya and put the bangles on."
+          },
+          {
+            "what": "Kavya and nani are together somewhere, and Riya and Gopal mama helped them",
+            "because": "Nani's house is locked and nani's old jora is gone. Gopal mama said nani was sleeping, which is not true. Riya wants to tell something."
+          },
+          {
+            "what": "Kavya or nani is in trouble and Gopal mama is hiding it",
+            "because": "He lied about nani sleeping. He stopped Riya from talking alone. He locked the back and said not to stop the band."
+          }
+        ]
+      },
+      {
+        "part": "haath",
+        "parts": [
+          "haath"
+        ],
+        "at": 737,
+        "to": 780,
+        "people": [
+          {
+            "who": "माँ",
+            "heard": "Kavya's mother. Nani is her own mother ('amma'). She held Riya's hand and asked if it was Riya on stage. She now knows nani is in a hospital. She tells Aarav to take the car and everyone to go to the back."
+          },
+          {
+            "who": "रिया",
+            "heard": "Riya, Kavya's closest friend. She says yes, it was her on the stage. She took off the jora, but the bangles did not come off. She says she lied, also about the roof, because she was scared. She says she thought every moment Kavya was about to come. She says Kavya went to nani at the hospital."
+          },
+          {
+            "who": "मामा",
+            "heard": "Gopal mama, Kavya's maternal uncle. He says he will open the back gate now. Before, he said nani was sleeping at home and sent Riya away when she wanted to talk."
+          }
+        ],
+        "where": "At the wedding place, in the courtyard. Then to the back gate and the flower car outside. Nani is in a hospital, not named.",
+        "when": "The same night, after ten o'clock. The exact hour is not told.",
+        "question": "Why is nani in the hospital, and is she all right? Did Kavya reach her, and why did nobody tell the mother? Why did Gopal mama say nani was sleeping?",
+        "next": "I would go in the flower car to the back gate and then to the hospital, with Aarav. I would ask Gopal mama what he knew and why he kept it hidden. I would ask Riya when Kavya left and how, and who knew of the plan.",
+        "lost": [],
+        "jump": "",
+        "feel": "For Kavya's mother, who fears for her own mother and her daughter. Also for Riya, who lied out of fear. For nani, who is sick in the hospital.",
+        "maybe": [
+          {
+            "what": "Nani became very sick, and Kavya went to the hospital before the wedding, with Riya and Gopal mama hiding it so the wedding would not stop",
+            "because": "Nani had a cough. Nani's house is locked and she does not pick up. Riya says Kavya went to nani at the hospital. Gopal mama said she was sleeping."
+          },
+          {
+            "what": "Nani herself asked them to hide it, so that no ritual was delayed for her",
+            "because": "Nani said 'no ritual will be delayed because of me this time'. Kavya's engagement was also moved before."
+          },
+          {
+            "what": "Kavya is in trouble on the way and has not reached the hospital",
+            "because": "Riya said she kept thinking Kavya was about to arrive, so Kavya was late. Kavya called Aarav at 8:38 and nobody heard."
+          }
+        ]
+      },
+      {
+        "part": "qasam",
+        "parts": [
+          "qasam"
+        ],
+        "at": 780,
+        "to": 870,
+        "people": [
+          {
+            "who": "माँ",
+            "heard": "Kavya's mother. Nani is her own mother ('amma'). She asks in the car what happened to amma. She learns nani has a heart operation tonight and that nobody told her. She says nani told her it was only tiredness. In the memory she was outside the door and did not know."
+          },
+          {
+            "who": "रिया",
+            "heard": "Riya, Kavya's closest friend. She says the hospital called right after the mother left. She told Kavya to tell the aunty. She agreed to sit in Kavya's place only till 9:30, and then tell the aunty everything. She put on the bangles, and the bangle got stuck in the dupatta. She told Kavya to go out from the back."
+          },
+          {
+            "who": "काव्या",
+            "heard": "Kavya, the bride, in the memory of the evening. She says nani has a heart operation tonight, and the nurse said mama knew since morning. She says nani keeps calling for her before going in. She fears maa will stop the wedding, and nani said no ritual should be delayed for her. She called Aarav, he was on the ghodi and did not pick up. She says an auto takes ten minutes, she will hold nani's hand and come back. She stuffs cotton in the front of her sandal for Riya, and wears nani's old jora so nani sees a bride."
+          }
+        ],
+        "where": "In the car going to the hospital, with the mother asking Riya. The memory is in Kavya's room at the wedding house, before the baraat. Nani is in a hospital, not named.",
+        "when": "Now: the same night after ten, on the way. The memory: about 8:30 to 8:40, before the baraat came, and Aarav's missed call at 8:38.",
+        "question": "Did Kavya reach nani in time before the operation? Why did she not come back by 9:30, and is she safe?",
+        "next": "I would reach the hospital fast and ask at the desk for nani and Kavya. I would call the hospital too. I would ask Gopal mama why he hid the operation from the mother. I would check on the operation.",
+        "lost": [],
+        "jump": "",
+        "feel": "For Kavya, who tried to keep both wedding and nani. For nani, who is going into a heart operation. For the mother, who was kept in the dark. Also for Riya, who was scared and held the lie.",
+        "maybe": [
+          {
+            "what": "Kavya is at the hospital with nani, and was kept there by the operation or could not come back in time",
+            "because": "Riya says Kavya went to nani. Nani was calling for her before going in. She said ten minutes by auto and back by 9:30."
+          },
+          {
+            "what": "Something went wrong on the way or at the hospital, and Kavya could not come or call",
+            "because": "She did not come by 9:30, though she said she would. Her phone stayed locked on the table, so she could not call anyone."
+          },
+          {
+            "what": "Kavya went out the back at 8:40 but stayed with nani by choice, and the lights and the dark were only chance",
+            "because": "She wanted to hold nani's hand. Nani was calling her again and again. The way was open before nine."
+          }
+        ]
+      },
+      {
+        "part": "switch",
+        "parts": [
+          "switch"
+        ],
+        "at": 870,
+        "to": 972,
+        "people": [
+          {
+            "who": "माँ",
+            "heard": "Kavya's mother. Nani is her own mother ('amma'). She tells her brother to open the gate quickly. She says he made all the decisions until now and now she will. She says she has been dying since the dark. She learns that her brother knew and hid it."
+          },
+          {
+            "who": "पीहू",
+            "heard": "Peehu, the twelve year old girl, a guest. She tells her uncle that the sound was not payal."
+          },
+          {
+            "who": "मामा",
+            "heard": "Gopal mama, Kavya's maternal uncle. He says he dropped the switch himself, in the dark. He says amma (nani) told him to tell his sister after the wedding. He called Riya close at 9:30. Kavya told him everything from a nurse's phone. He asked pandit ji for ten minutes and stopped the ritual. He was scared of people laughing. He thought Riya would slip away in the dark. He stopped Riya from telling. He told Kavya each time that all is fine here."
+          },
+          {
+            "who": "रिया",
+            "heard": "Riya, Kavya's closest friend. She called Gopal mama close at 9:30 and said to call aunty, she would tell all. She says dadi's hand was on the ghunghat, the dark came, and she ran."
+          },
+          {
+            "who": "पंडित जी",
+            "heard": "The pandit ji (Voice 1 called him so earlier). He says to Gopal ji that they have already stopped two times."
+          },
+          {
+            "who": "दादी",
+            "heard": "Kavya's dadi. She says 'she has come' and asks if she should lift the ghunghat now. She thought Riya was Kavya."
+          }
+        ],
+        "where": "Going to the back gate of the wedding place. Then memory at the stage, before the varmala, with pandit ji and dadi. Nani is in a hospital, not named.",
+        "when": "Now: the same night, after ten. Memory: 9:30, just before the lights went off.",
+        "question": "Is Kavya safe at the hospital, and is nani alive after the operation? Will the mother forgive her brother?",
+        "next": "I would reach the hospital now and see Kavya and nani. I would ask at the desk about the operation. I would keep the mother with her daughter first, and talk to mama after.",
+        "lost": [],
+        "jump": "",
+        "feel": "For Kavya's mother, who was kept in the dark and is hurt. For Kavya, who kept asking and was told a lie. For Riya, who was scared. A little for Gopal mama, who was afraid and ashamed.",
+        "maybe": [
+          {
+            "what": "Kavya is at the hospital with nani, waiting and afraid, and the family will reach her",
+            "because": "Riya and Gopal mama both say she went to nani. She asked mama again and again, and he said all is fine."
+          },
+          {
+            "what": "Nani is still in the operation, and Kavya stays by her",
+            "because": "The operation was tonight, and nani kept calling Kavya before going in."
+          },
+          {
+            "what": "Things went wrong at the hospital, and that is why the mother must hurry",
+            "because": "Everyone is now rushing. Kavya was told a lie each time she asked, and she is alone."
+          }
+        ]
+      },
+      {
+        "part": "saadhe-das",
+        "parts": [
+          "saadhe-das"
+        ],
+        "at": 972,
+        "to": 1025,
+        "people": [
+          {
+            "who": "समधी जी",
+            "heard": "Aarav's father (Aarav calls him 'papa'; Voice 1 called him 'samdhi ji'). He says it is 10:30 and tells Aarav to come home. He is angry that someone else was made to sit in front of his son."
+          },
+          {
+            "who": "मामा",
+            "heard": "Gopal mama, Kavya's maternal uncle. He says he put the light off and he told the lie. He says Kavya has no fault. He calls Voice 5 'samdhi ji'."
+          },
+          {
+            "who": "पीहू",
+            "heard": "Peehu, the twelve year old girl, a guest. She tells the mother that a phone is lighting up in her purse."
+          },
+          {
+            "who": "माँ",
+            "heard": "Kavya's mother. Nani is her own mother ('amma'). Her purse has a phone with three missed calls from one unknown number. She asks the nurse if her daughter is fine."
+          },
+          {
+            "who": "नर्स",
+            "heard": "A nurse at the hospital (she said it herself). She says Kavya is fine. She says nani was just taken inside. She says Kavya sits alone outside the door and has been calling the mother since then."
+          },
+          {
+            "who": "आरव",
+            "heard": "Aarav, the groom. He asks the mother to sit in the car. He says the car was for nani's house, and now they will go to the hospital. He tells papa the baraat will go, but not home."
+          }
+        ],
+        "where": "At the wedding place, near the back gate and the flower car. Then they leave for the hospital. Nani is in a hospital, not named.",
+        "when": "The same night. It is 10:30 now (Voice 5 said it).",
+        "question": "Will nani come out of the operation well? Will Aarav's father let the baraat go to the hospital?",
+        "next": "I would sit in the car and go to the hospital now. I would call the nurse's number back on the way. I would go to Kavya first, and sit with her outside the door.",
+        "lost": [],
+        "jump": "",
+        "feel": "For Kavya, who sits alone outside the door and keeps calling. For her mother, who hears her daughter is safe. Also for nani, who is in the operation. A little for Aarav, who stands by Kavya.",
+        "maybe": [
+          {
+            "what": "Nani comes out of the operation well and the family is together",
+            "because": "She was just taken in. The nurse says Kavya is fine. The family is on its way."
+          },
+          {
+            "what": "Aarav's father refuses and a quarrel happens, but Aarav goes anyway",
+            "because": "Papa wants to go home at 10:30. Aarav says the baraat will go, but not home."
+          },
+          {
+            "what": "Nani is in danger in the operation and they reach only in time to wait",
+            "because": "It is a heart operation. Kavya sits alone at the door."
+          }
+        ]
+      },
+      {
+        "part": "aspatal",
+        "parts": [
+          "aspatal"
+        ],
+        "at": 1025,
+        "to": 1070,
+        "people": [
+          {
+            "who": "काव्या",
+            "heard": "Kavya, the bride. She calls Voice 1 'maa'. She says 'I told you, I will know you without seeing.' She says she made a mistake. She says nani did not let go of her hand. Then nani went inside and nobody was outside but her."
+          },
+          {
+            "who": "माँ",
+            "heard": "Kavya's mother. Nani is her own mother ('amma'). She tells Kavya she should have told her once, because nani is her mother too. She says 'now there is someone' to Kavya. She calls Riya to come and says not to be scared."
+          },
+          {
+            "who": "समधी जी",
+            "heard": "Aarav's father (Aarav calls him 'papa'). He says he had said 10:30. He says if his own mother were inside, he would sit here too."
+          }
+        ],
+        "where": "At the hospital, outside the operation door. The baraat came there without a band (storyteller said it). The hospital is not named.",
+        "when": "The same night, after 10:30. Nani is inside the operation.",
+        "question": "Will nani come out of the operation well?",
+        "next": "I would sit with them and wait outside the door. I would ask the nurse for news of the operation. I would stay beside Kavya and hold her hand.",
+        "lost": [],
+        "jump": "",
+        "feel": "For Kavya, who sat alone and is now with her mother. For the mother, who forgave. For Riya, who was scared. For nani, inside the operation. A little for Aarav's father, who softened.",
+        "maybe": [
+          {
+            "what": "Nani comes out of the operation well and the family is together",
+            "because": "The whole family is now outside the door. Kavya is with her mother. Aarav's father sits with them."
+          },
+          {
+            "what": "The operation is long and they wait the whole night",
+            "because": "It is a heart operation. Nobody says when it will end."
+          },
+          {
+            "what": "Nani is in danger and the wait is hard",
+            "because": "Nobody has said how the operation is going. Kavya was afraid and alone before."
+          }
+        ]
+      },
+      {
+        "part": "subah",
+        "parts": [
+          "subah"
+        ],
+        "at": 1070,
+        "to": 1111,
+        "people": [
+          {
+            "who": "नर्स",
+            "heard": "The hospital nurse (said before). She says the operation went well. She says only one person can go in now."
+          },
+          {
+            "who": "काव्या",
+            "heard": "Kavya, the bride. She says 'first maa', so her mother goes in first."
+          },
+          {
+            "who": "माँ",
+            "heard": "Kavya's mother. Nani is her own mother ('amma'). She tells nani that she said it was only a little tiredness, and asks if she called Kavya."
+          },
+          {
+            "who": "नानी",
+            "heard": "Nani, Kavya's grandmother. She is awake after the operation. She says she was feeling scared, beta. Two days later she sits in front, under her window, and says to start, she has been sitting a long time."
+          },
+          {
+            "who": "मामा",
+            "heard": "Gopal mama, Kavya's maternal uncle, the mother's brother. He calls nani 'amma'. He gives her the slip (parchi)."
+          }
+        ],
+        "where": "At the hospital. First inside, near nani after the operation. Then two days later in the hospital courtyard (aangan), under nani's window, for the varmala.",
+        "when": "The same night after the operation, then two days later.",
+        "question": "",
+        "next": "I would sit and watch the varmala. I would be glad nani sits in front, as she was promised. Nothing more to check.",
+        "lost": [],
+        "jump": "",
+        "feel": "For nani, who was scared and is now alive and sitting in front. For Kavya and her mother, who are together. For Gopal mama, who gives the slip back and is forgiven a little.",
+        "maybe": []
+      }
+    ],
+    "bond": {
+      "moment": "Kavya, at six, wrapped in nani's saree, asked where nani would sit at her wedding, and nani said 'in front'. Last week they fought while writing the slip, and nani said 'you only care about me, that is why I say this'. The mother also holds Riya's hand now as she held a hand on the stage.",
+      "why": "Kavya and nani love each other very much, and nani's front chair was a promise. So the empty chair and the missing nani matter more than a sickness.",
+      "knew": "yes"
+    },
+    "people": [
+      {
+        "who": "माँ",
+        "knew": "yes",
+        "part": "mandap",
+        "at": 1,
+        "line": "काव्या, बेटा, घबरा मत। मैं यहीं हूँ।",
+        "care": true,
+        "missing": "Nobody said early that she is Kavya's mother. 'Beta' and 'dulhan ki maa' gave it, but not that she is nani's daughter and mama's sister.",
+        "repair": "One early line where Gopal mama calls her 'didi' or Kavya calls her 'maa'."
+      },
+      {
+        "who": "पंडित जी",
+        "knew": "yes",
+        "part": "mandap",
+        "at": 9,
+        "line": "बहुत रुक लिए, वरमाला लाइए! दुल्हन की माँ, आप ज़रा इस तरफ़।",
+        "care": false,
+        "missing": "",
+        "repair": ""
+      },
+      {
+        "who": "आरव",
+        "knew": "yes",
+        "part": "khoj",
+        "at": 45,
+        "line": "आठ अड़तीस पर उसका एक मिस्ड कॉल है।",
+        "care": true,
+        "missing": "",
+        "repair": ""
       },
       {
         "who": "रिया",
-        "text": "हर मिनट लगा, अब आ जाएगी।",
-        "kind": "grammar",
-        "why": "The waiting went on, so the verb should be continuous, not a single past act.",
-        "better": "हर मिनट लगता रहा, अब आ जाएगी।"
+        "knew": "yes",
+        "part": "khoj",
+        "at": 74,
+        "line": "आंटी, ये तो मेज़ पर ही रखा था।",
+        "care": true,
+        "missing": "",
+        "repair": ""
+      },
+      {
+        "who": "समधी जी",
+        "knew": "yes",
+        "part": "khoj",
+        "at": 100,
+        "line": "तो कल पूरा शहर मेरे बेटे पर उँगली उठाएगा।",
+        "care": true,
+        "missing": "I did not know what he was afraid to lose until 'your son' in the same line. It was thin.",
+        "repair": "One line before the deadline where people whisper about his son."
+      },
+      {
+        "who": "पीहू",
+        "knew": "yes",
+        "part": "naksha",
+        "at": 122,
+        "line": "चाचाजी, कमरे में सब देख आए। पीछे की तरफ़ किसी ने देखा ही नहीं!",
+        "care": true,
+        "missing": "",
+        "repair": ""
+      },
+      {
+        "who": "मास्टर जी",
+        "knew": "yes",
+        "part": "naksha",
+        "at": 128,
+        "line": "ज़रा ये कार्ड देना। नक्शा बनाते हैं।",
+        "care": true,
+        "missing": "",
+        "repair": ""
+      },
+      {
+        "who": "मामा",
+        "knew": "yes",
+        "part": "naksha",
+        "at": 149,
+        "line": "बैंड मत रोको! लोग हँसेंगे हम पर।",
+        "care": true,
+        "missing": "At line 48 he was only a voice that says 'do not stop the band'. The storyteller said who he is one line before, so it worked.",
+        "repair": ""
+      },
+      {
+        "who": "काव्या",
+        "knew": "yes",
+        "part": "shaam",
+        "at": 181,
+        "line": "पकड़े गए, मामा! इसीलिए तो आपकी चाबियों में घुँघरू बाँधे हैं।",
+        "care": true,
+        "missing": "",
+        "repair": ""
+      },
+      {
+        "who": "दादी",
+        "knew": "yes",
+        "part": "shaam",
+        "at": 232,
+        "line": "छोटू बेटा, अपनी दीदी का सब रिकॉर्ड कर ले! मुझे साफ़ दिखता नहीं।",
+        "care": true,
+        "missing": "",
+        "repair": ""
+      },
+      {
+        "who": "फ़ोटोग्राफ़र",
+        "knew": "yes",
+        "part": "tasveer",
+        "at": 277,
+        "line": "चेहरा इसमें है। मैं बारात में था, मेरे हेल्पर ने इसी कैमरे से खींची थी।",
+        "care": false,
+        "missing": "",
+        "repair": ""
+      },
+      {
+        "who": "भोला",
+        "knew": "yes",
+        "part": "phatak",
+        "at": 325,
+        "line": "बिटिया, मैं एक क़दम नहीं हिला।",
+        "care": true,
+        "missing": "",
+        "repair": ""
+      },
+      {
+        "who": "नानी",
+        "knew": "partly",
+        "part": "kursi",
+        "at": 601,
+        "line": "मेरी वजह से इस बार कोई रस्म नहीं टलेगी।",
+        "care": true,
+        "missing": "Nobody said 'nani' to her. Only the memory frame and the story made me guess that she is nani.",
+        "repair": "Kavya says 'nani' in the same exchange, for example at the start of line 170."
+      },
+      {
+        "who": "नर्स",
+        "knew": "yes",
+        "part": "saadhe-das",
+        "at": 997,
+        "line": "काव्या की माँ? मैं अस्पताल से नर्स बोल रही हूँ।",
+        "care": false,
+        "missing": "",
+        "repair": ""
       }
     ],
-    "note": "Most people sound natural and different from each other, with short spoken lines and clues dropped without fuss."
+    "faults": [
+      {
+        "kind": "certain",
+        "part": "mandap",
+        "at": 36,
+        "line": "शीर्षक: राज़ का नक्शा, केस एक। रुई और सैंडल साथ दिखें।",
+        "why": "The storyteller says 'five hundred guests, forty seconds the light went' before anybody could know it, and the opening says little about the human moment.",
+        "repair": "Let the mother count the dark herself, or let someone say it later."
+      },
+      {
+        "kind": "explains",
+        "part": "haath",
+        "at": 770,
+        "line": "अम्मा… अस्पताल में?",
+        "why": "Riya says hospital and the whole answer comes in a few lines, with the swap, the lie and the operation given together.",
+        "repair": "Spread it over two finds: the hospital first, then the swap and the operation."
+      },
+      {
+        "kind": "dump",
+        "part": "switch",
+        "at": 880,
+        "line": "हाँ। स्विच मैंने ही गिराया था। अम्मा ने कहा था, तुझे शादी के बाद बताना…",
+        "why": "Gopal confesses the switch, the lie and the reason in a row, as a list of answers.",
+        "repair": "Give the switch first and keep the reason for a later quiet moment."
+      },
+      {
+        "kind": "silence",
+        "part": "afwaah",
+        "at": 544,
+        "line": "वो… सो रही हैं। थकी थीं न।",
+        "why": "Gopal says nani is sleeping and we do not know what he fears until much later.",
+        "repair": "Show one small sign of his fear earlier, such as his hand shaking on the keys."
+      },
+      {
+        "kind": "ultimatum",
+        "part": "khoj",
+        "at": 100,
+        "line": "तो कल पूरा शहर मेरे बेटे पर उँगली उठाएगा।",
+        "why": "The father sets a deadline and I did not know what he feared beyond the town's talk.",
+        "repair": "Let him be whispered about first, or let him touch his son's shoulder."
+      },
+      {
+        "kind": "choice",
+        "part": "shaam",
+        "at": 174,
+        "line": "माँ को वो शाम याद आई। साढ़े आठ बजे, काव्या तैयार बैठी थी।",
+        "why": "Kavya leaves the bride's room. In the memory it comes fast and what made her go is told at once.",
+        "repair": "Let her hesitate once, at the nurse's call."
+      }
+    ],
+    "puzzle": {
+      "asked": true,
+      "can": "partly",
+      "you": "I would check the back gate and the time of the photo, and ask who saw Kavya after 8:38. I would also ask Riya.",
+      "missing": "The wrong clock of the camera, the nani illness and the hospital came only later. The open way before nine was not known to me then."
+    },
+    "swap": [
+      [
+        "khoj",
+        "naksha"
+      ],
+      [
+        "phatak",
+        "gali"
+      ]
+    ],
+    "note": "It was easy to follow, because places and people were said aloud and the memory parts were announced. I would repair first the late naming of nani and the big confession pile in the end."
   },
-  "sources": null,
+  "editor": {
+    "time": "2027-01-01T04:06:08.732Z",
+    "mark": "51f788242742cb84",
+    "rules": "22547f67f109d41d",
+    "rulesName": "01 v1, 02 v1, 03 v2, 04 v2, 05 v2, 06 v1, 07 v1, 08 v1, 09 v1, 10 v2, 11 v1, 12 v1, 13 v1, 14 v1, 15 v2, 16 v1, 17 v1, 18 v1, 19 v1, 20 v1, 21 v1, 22 v1, 23 v1, 24 v1, 25 v1, 26 v1, 27 v2",
+    "verdicts": [
+      {
+        "id": "01",
+        "name": "People come in before they matter",
+        "state": "yes",
+        "part": "khoj",
+        "at": 69,
+        "line": "कमरे से निकली रिया। काव्या की सबसे पक्की सहेली।",
+        "why": "Each person gets a spoken role before the first line that matters: आरव (16), रिया (26), समधी जी through पापा/समधी जी (33-34), मामा (47), दादी (69), फ़ोटोग्राफ़र (82), भोला (92). Before his deadline, समधी जी says what he fears (35). काव्या gets her own moment early (58-63), and it comes back at 297.",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "id": "02",
+        "name": "Nothing is shown all at once",
+        "state": "partly",
+        "part": "baari",
+        "at": 643,
+        "line": "फ़ोटो और वीडियो बड़े, साथ-साथ। वीडियो में नानी की कुर्सी पर पीला पर्स। फ़ोटो में नहीं। कोई निशान नहीं।",
+        "why": "The purse is planted well. It is in 177 and missing from the photo in 84. But right before the viewer is asked to think, 182 says it aloud: 'वीडियो में … पीला पर्स। फ़ोटो में नहीं।' The picture points at the clue.",
+        "harm": "The viewer does not find the difference. They are shown it, so the 6 seconds of 'अब आपकी बारी' feel empty.",
+        "repair": "In 182 write only: 'फ़ोटो और वीडियो बड़े, साथ-साथ। दोनों में नानी की कुर्सी और पर्ची।' Keep 185 as the first time anybody names the purse."
+      },
+      {
+        "id": "03",
+        "name": "Every big decision has a reason that we hear",
+        "state": "partly",
+        "part": "switch",
+        "at": 967,
+        "line": "पूछा। हर बार। मैंने कहा… यहाँ सब ठीक है।",
+        "why": "काव्या's simple ways are heard (231, 233). रिया gives in under a condition (235). But मामा stays silent for 40 minutes after the blackout, through the police talk, the rumour and the band. His reason (269, 274) explains only the first moment.",
+        "harm": "After 'दुल्हन भाग गई', hiding protects nothing. The viewer asks why he did not quietly tell his sister.",
+        "repair": "In 276: 'पूछा। हर बार कहती, बस निकल रही हूँ। और मैं हर बार सोचता, दस मिनट और।'"
+      },
+      {
+        "id": "04",
+        "name": "People do the obvious first",
+        "state": "yes",
+        "part": "khoj",
+        "at": 64,
+        "line": "ये तो… काव्या के कमरे से आ रही है!",
+        "why": "The mother calls काव्या and the phone rings in the room at once (17-24). She asks the friend (30-31) and thinks of the police (34). The gate is checked (94-103). Nani's house is called (150-152) and visited (200). The test uses the same camera, untouched since (191).",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "id": "05",
+        "name": "The first minute hurts somebody",
+        "state": "yes",
+        "part": "mandap",
+        "at": 33,
+        "line": "फिर इसमें… रुई किसने भरी?",
+        "why": "A small human moment comes first ('मैं यहीं हूँ', the cold hand). Then the light goes, the chair is empty, and the question is 'रुई किसने भरी?' No greeting before it.",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "id": "06",
+        "name": "The clock changes what people do",
+        "state": "yes",
+        "part": "afwaah",
+        "at": 556,
+        "line": "बैंड जाए तो जाए, पापा। मैं यहीं खड़ा हूँ।",
+        "why": "The deadline at 38 starts the search. The band being paid off at 146 pushes आरव to confess and stand against his father (148, 156). At 279, 'साढ़े दस' leads to the choice of the hospital (293).",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "id": "07",
+        "name": "Things are found out in different ways",
+        "state": "yes",
+        "part": "aath",
+        "at": 473,
+        "line": "पीहू दादी का भारी शॉल लपेटकर मंच से दौड़ती है। नक्शे पर एक घेरा उसके साथ फैलता है: कमरा 4, स्टोर 8, पिछला फाटक 13।",
+        "why": "The ways change: failed call, memory, photo, interview, observation, sound, a run with a stopwatch, confession, video. The run says only what is possible (135: 'या कमरे में, अगर बीच में रुकी हों').",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "id": "08",
+        "name": "Several explanations stay alive",
+        "state": "yes",
+        "part": "awaaz",
+        "at": 465,
+        "line": "और भागी… या भगाई गई?",
+        "why": "In the middle, three explanations stay open: she ran off with the car (109, 145), somebody took her (130), somebody else sat there (76). The car theory is tested at 149.",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "id": "09",
+        "name": "At most one accident",
+        "state": "partly",
+        "part": "qasam",
+        "at": 853,
+        "line": "काव्या फ़ोन मेज़ पर रखती है और दोनों हाथों से धागा छुड़ाती है। बाहर दस्तक।",
+        "why": "The camera clock being wrong is one accident, and it is hinted at 88. The phone left on the table is a second accident: a bangle gets stuck just at that moment.",
+        "harm": "Two lucky accidents on one evening make the plot feel made.",
+        "repair": "Make the phone a choice. In 241 add काव्या: 'फ़ोन यहीं रहने दे। माँ ने मिलाया तो मुझसे झूठ नहीं बोला जाएगा।'"
+      },
+      {
+        "id": "10",
+        "name": "We feel the bond before we need it",
+        "state": "yes",
+        "part": "kursi",
+        "at": 581,
+        "line": "पूछती थी, नानी, मेरी शादी में आप कहाँ बैठोगी?",
+        "why": "The 'कहाँ बैठोगी … सबसे आगे' game and the fight over the paper (170-173) come before the answer. They return at 321.",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "id": "11",
+        "name": "People talk to each other, not to the viewer",
+        "state": "partly",
+        "part": "switch",
+        "at": 955,
+        "line": "लोगों के हँसने से डर गया। लगा, काव्या बस आ जाएगी। रिया को भी मैंने ही रोका।",
+        "why": "मामा gives his reason three times in a row: 'घबरा गया' (269), 'सोचा ही नहीं' (270), 'लोगों के हँसने से डर गया। लगा, काव्या बस आ जाएगी' (274).",
+        "harm": "The walk turns into a speech. The viewer stops feeling it and waits.",
+        "repair": "In 274 cut the first two sentences. Keep only 'रिया को भी मैंने ही रोका।'"
+      },
+      {
+        "id": "12",
+        "name": "People resist, and the searcher is wrong one time",
+        "state": "yes",
+        "part": "baari",
+        "at": 692,
+        "line": "मैं ग़लत थी, चाचाजी। मैंने सब कुछ नौ बीस के बाद ढूँढा।",
+        "why": "भोला lies to keep his job (95, 101). रिया lies and is broken open by the bangles, which are seen (204). पीहू believes 9:20, acts on it (91), and says 'मैं ग़लत थी' (194).",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "id": "13",
+        "name": "The map solves something",
+        "state": "partly",
+        "part": "awaaz",
+        "at": 409,
+        "line": "काले पर्दे पर आवाज़ें: एक पल चुप्पी। फिर दौड़ते क़दम, पहले लकड़ी पर, फिर पत्थर पर, पास आते हुए। एक दरवाज़ा। 8 सेकंड चुप",
+        "why": "The main proof needs the map: switch to stage is 5 seconds, and the steps come 1 second after the click (126-129). But 118 puts the '8 सेकंड' after the door, as silence. Then पीहू says 'क़दम आठ सेकंड चले' (131).",
+        "harm": "A listener heard steps, a door, then 8 seconds of quiet. The store test then seems to use a number that was never heard.",
+        "repair": "In 118 write: 'फिर दौड़ते क़दम, लकड़ी पर, फिर पत्थर पर, आठ सेकंड तक … फिर एक दरवाज़ा।' Remove '8 सेकंड चुप'."
+      },
+      {
+        "id": "14",
+        "name": "After every answer comes a decision",
+        "state": "yes",
+        "part": "haath",
+        "at": 777,
+        "line": "आरव, वो गाड़ी! पीछे चलो, सब!",
+        "why": "After each answer somebody acts. After 'कौन बैठी थी' comes the news of the locked house. After 'अस्पताल' (214) everybody runs to the car. After 253 comes 'खोलो!'. After the nurse (290) comes आरव's choice.",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "id": "15",
+        "name": "After the big moment nobody explains",
+        "state": "yes",
+        "part": "subah",
+        "at": 1086,
+        "line": "डर लग रहा था, बेटा।",
+        "why": "After the hospital moment, only two short reasons come: 302-303 and 'डर लग रहा था' (315). Everything else is tied up before it.",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "id": "16",
+        "name": "A lie leaves a mark",
+        "state": "yes",
+        "part": "aspatal",
+        "at": 1036,
+        "line": "एक बार बता देती, काव्या। तेरी नानी… मेरी भी तो माँ हैं।",
+        "why": "The mother says what each lie did to her (210, 272, 299). रिया and मामा say it plainly (211, 282). Then something is different: मामा takes the blame before समधी जी, and the mother holds रिया's hand (306).",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "id": "17",
+        "name": "The last picture was there before",
+        "state": "yes",
+        "part": "subah",
+        "at": 1102,
+        "line": "अरे, अब शुरू भी करो! कब से बैठी हूँ… सबसे आगे।",
+        "why": "'सबसे आगे' on the paper (51) becomes Nani at the window above the wedding. Then 4 seconds of silence, and one short look ahead.",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "id": "18",
+        "name": "A lost line has its own story",
+        "state": "yes",
+        "part": "khoj",
+        "at": 45,
+        "line": "आठ अड़तीस पर उसका एक मिस्ड कॉल है।",
+        "why": "We see her put it down to free the bangle (241). It has power, so it rings at 23. She uses the nurse's phone next (260, 287).",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "id": "19",
+        "name": "A fear has roots",
+        "state": "yes",
+        "part": "qasam",
+        "at": 811,
+        "line": "माँ शादी रोक देंगी। और नानी ने कहा था, मेरी वजह से कोई रस्म नहीं टलेगी।",
+        "why": "Nani's vow 'मेरी वजह से… कोई रस्म नहीं टलेगी' stands earlier, in a scene about the chair and the chit.",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "id": "20",
+        "name": "First the easy way fails, and we see it",
+        "state": "yes",
+        "part": "switch",
+        "at": 929,
+        "line": "मामा गलियारे में। नज़र मंच पर। चाबी खनकती है। खट।",
+        "why": "He asks the pandit for ten minutes and is refused. The trigger is Dadi's hand (265). He calls it panic (269) and confesses (282). Ria acts on her own (268).",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "id": "21",
+        "name": "A promise has an hour, and we see it pass",
+        "state": "yes",
+        "part": "qasam",
+        "at": 832,
+        "line": "बस साढ़े नौ तक। उसके बाद मैं आंटी को सब बता दूँगी।",
+        "why": "At 9:30 she asks Mama. He sets a new hour, 9:40. The blackout comes about 9:33. Mama blocks her (161). She speaks herself at 203.",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "id": "22",
+        "name": "One moment, one channel",
+        "state": "yes",
+        "part": "awaaz",
+        "at": 409,
+        "line": "छोटू का वीडियो, गलियारे के मुँह से: कैमरा मंच पर है, गलियारा उसकी पीठ के पीछे। पीछे से दो हल्की झनकारें। खट। काला पर्दा।",
+        "why": "The sound comes first and alone, with 8 seconds of silence. Pihu adds 'पायल जैसा' and wood and stone, which sound alone cannot make clear.",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "id": "23",
+        "name": "Seen, told, guessed, sure",
+        "state": "yes",
+        "part": "tasveer",
+        "at": 304,
+        "line": "आठ अड़तीस पर फ़ोन, और नौ बीस पर दीदी यहीं थीं!",
+        "why": "It rests on one camera clock. Later the test (189) and the purse (185) refute it, and she says 'मैं ग़लत थी'.",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "id": "24",
+        "name": "Nobody jumps",
+        "state": "partly",
+        "part": "qasam",
+        "at": 843,
+        "line": "और मैं नानी का पुराना जोड़ा पहनूँगी। उन्हें दुल्हन तो दिखनी चाहिए।",
+        "why": "Nani's old joda from the store trunk: The joda lay in the store trunk (142), but Kavya puts it on in her room (239). Nobody fetches it. Ria later knows that same trunk (209).",
+        "harm": "When did she go to the store? And how does Ria know the trunk?",
+        "repair": "237 end: काव्या: …और स्टोर वाले संदूक़ से नानी का पुराना जोड़ा ले आ, जल्दी।"
+      },
+      {
+        "id": "25",
+        "name": "Nobody forgets a lead",
+        "state": "yes",
+        "part": "phatak",
+        "at": 328,
+        "line": "और ऊपर बैटरी वाला कैमरा है। नौ बजे बारात आई, तभी चालू किया।",
+        "why": "At first it is missed because of the wrong 9:20. It comes back as the same lead and opens the time before 9:00.",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "id": "26",
+        "name": "Who knows enough to go, goes",
+        "state": "yes",
+        "part": "haath",
+        "at": 766,
+        "line": "वो नानी के पास गई थी। अस्पताल।",
+        "why": "At 'अस्पताल' Mama runs to the gate and mother follows (219-220). The story is told while they run (222).",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "id": "27",
+        "name": "Always clear where, when and who",
+        "state": "partly",
+        "part": "subah",
+        "at": 1070,
+        "line": "खिड़की में पहला उजाला। ऑपरेशन के दरवाज़े पर लाल बत्ती बुझती है। 2 सेकंड चुप",
+        "why": "The night turns into morning only in the picture. The first spoken line is the nurse (310). The same gap is at 72 and 267: '(we see) अब' goes back to now only in the picture.",
+        "harm": "A listener does not know if it is still the same night or hours later.",
+        "repair": "Before 310 add कथावाचक: 'सुबह होने को थी।' At 72, let माँ begin with 'माँजी, अब बताइए…'"
+      }
+    ],
+    "talk": [
+      {
+        "who": "गोपाल मामा",
+        "does": "knows काव्या is at the hospital, but lets his sister think she is gone, through the police talk, the rumour and the band",
+        "part": "switch",
+        "line": "लोगों के हँसने से डर गया। लगा, काव्या बस आ जाएगी। रिया को भी मैंने ही रोका।",
+        "why": "The bride is already missing and people already talk. Why not just whisper to your sister: she is with Amma?"
+      }
+    ],
+    "accidents": [
+      {
+        "what": "the camera clock is set one hour wrong when the battery is changed",
+        "part": "baari",
+        "line": "अरे! दोपहर में बैटरी बदली, और घड़ी मैंने ही ग़लत मिला दी। उसके बाद छुई तक नहीं।"
+      },
+      {
+        "what": "a bangle gets stuck just as काव्या leaves, so her phone stays on the table",
+        "part": "qasam",
+        "line": "काव्या फ़ोन मेज़ पर रखती है और दोनों हाथों से धागा छुड़ाती है। बाहर दस्तक।"
+      }
+    ],
+    "note": "The strongest place is the hand: the cold hand at 4 comes back with the bangles at 204-207, and 'मैं यहीं हूँ' returns at 306. Repair first 182, so the purse is found by the viewer, not pointed at. The time puzzle holds best: the camera clock one hour ahead, the purse, the mehndi, the cold hand and the key jingle are all planted early and pay off. Repair first where Kavya gets Nani's old joda from the store trunk, with one line at 237.",
+    "trace": [
+      {
+        "rule": "18",
+        "who": "काव्या",
+        "what": "Kavya's phone",
+        "ok": true,
+        "how": "",
+        "part": "khoj",
+        "at": 45,
+        "line": "आठ अड़तीस पर उसका एक मिस्ड कॉल है।",
+        "then": "काव्या फ़ोन मेज़ पर रखती है और दोनों हाथों से धागा छुड़ाती है। बाहर दस्तक।",
+        "why": "We see her put it down to free the bangle (241). It has power, so it rings at 23. She uses the nurse's phone next (260, 287).",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "rule": "18",
+        "who": "माँ",
+        "what": "Mother's phone on silent",
+        "ok": true,
+        "how": "",
+        "part": "shaam",
+        "at": 218,
+        "line": "एक मिनट, फ़ोन साइलेंट कर दूँ। पर्स यहीं, नानी की कुर्सी पर। हाँ, अब थाली दे!",
+        "then": "अँधेरी गली। माँ के कंधे पर पीला पर्स। कपड़े के अंदर से रोशनी झाँकती है, फिर बुझ जाती है।",
+        "why": "Silenced at 9:00 and put in the purse. Blank at 157, glows without sound at 283, three missed calls at 285. It fits.",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "rule": "19",
+        "who": "काव्या",
+        "what": "Not telling mother",
+        "ok": true,
+        "how": "",
+        "part": "qasam",
+        "at": 811,
+        "line": "माँ शादी रोक देंगी। और नानी ने कहा था, मेरी वजह से कोई रस्म नहीं टलेगी।",
+        "then": "मेरी वजह से इस बार कोई रस्म नहीं टलेगी।",
+        "why": "Nani's vow 'मेरी वजह से… कोई रस्म नहीं टलेगी' stands earlier, in a scene about the chair and the chit.",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "rule": "19",
+        "who": "मामा",
+        "what": "Fear of people laughing",
+        "ok": true,
+        "how": "",
+        "part": "switch",
+        "at": 955,
+        "line": "लोगों के हँसने से डर गया। लगा, काव्या बस आ जाएगी। रिया को भी मैंने ही रोका।",
+        "then": "बैंड मत रोको! लोग हँसेंगे हम पर।",
+        "why": "'बैंड मत रोको! लोग हँसेंगे हम पर' is planted early, in an ordinary moment.",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "rule": "20",
+        "who": "मामा",
+        "what": "Blackout",
+        "ok": true,
+        "how": "",
+        "part": "switch",
+        "at": 929,
+        "line": "मामा गलियारे में। नज़र मंच पर। चाबी खनकती है। खट।",
+        "then": "गोपाल जी, दो बार रुक चुके हैं।",
+        "why": "He asks the pandit for ten minutes and is refused. The trigger is Dadi's hand (265). He calls it panic (269) and confesses (282). Ria acts on her own (268).",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "rule": "20",
+        "who": "काव्या",
+        "what": "Leaving the wedding",
+        "ok": true,
+        "how": "",
+        "part": "qasam",
+        "at": 864,
+        "line": "गलियारा ख़ाली होते ही शॉल वाली एक लड़की पीछे के खुले फाटक से निकल जाती है। मेज़ पर फ़ोन।",
+        "then": "मिलाया था। घोड़ी पर है, उठाया ही नहीं।",
+        "why": "She calls Aarav and gets no answer (233, backed by 18). Telling mother is refused with a reason (231).",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "rule": "21",
+        "who": "रिया",
+        "what": "'बस साढ़े नौ तक… बता दूँगी'",
+        "ok": true,
+        "how": "",
+        "part": "qasam",
+        "at": 832,
+        "line": "बस साढ़े नौ तक। उसके बाद मैं आंटी को सब बता दूँगी।",
+        "then": "साढ़े नौ हो गए। आंटी को बुलाइए। अब मैं बता दूँगी।",
+        "why": "At 9:30 she asks Mama. He sets a new hour, 9:40. The blackout comes about 9:33. Mama blocks her (161). She speaks herself at 203.",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "rule": "21",
+        "who": "समधी जी",
+        "what": "'साढ़े दस तक'",
+        "ok": true,
+        "how": "",
+        "part": "khoj",
+        "at": 107,
+        "line": "साढ़े दस तक हम सब ढूँढेंगे। उसके बाद… मैं बेटे को घर ले जाऊँगा।",
+        "then": "साढ़े दस बज गए, आरव। घर चलो।",
+        "why": "At 10:00 he pays the band (146). At 10:30 he acts (279). The wall clock shows 10:18 at 189, so the time fits. Freed at 307-308.",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "rule": "22",
+        "who": "पीहू",
+        "what": "'आगे कैमरा, पीछे ताला'",
+        "ok": false,
+        "how": "taste",
+        "part": "gali",
+        "at": 391,
+        "line": "नक्शे पर दोनों रास्तों पर लाल निशान: आगे कैमरा, पीछे ताला।",
+        "then": "आगे कैमरा, पीछे ताला। तो दीदी अभी भी यहीं कहीं हैं!",
+        "why": "The picture shows red marks: camera and lock. Pihu then says the same words. Both facts were already said at 103 and 107.",
+        "harm": "The film stands still for one beat.",
+        "repair": "113: पीहू: तो दीदी अभी भी यहीं कहीं हैं!"
+      },
+      {
+        "rule": "22",
+        "who": "कथावाचक",
+        "what": "Narrator reads the clock",
+        "ok": false,
+        "how": "taste",
+        "part": "baari",
+        "at": 673,
+        "line": "फ़्लैश। दीवार की घड़ी पर 10:18। कैमरे की स्क्रीन पर 11:18।",
+        "then": "दीवार पर दस अठारह। और कैमरे में… ग्यारह अठारह।",
+        "why": "The flash shows 10:18 and 11:18. The narrator only reads the same numbers. A person in the scene can say them.",
+        "harm": "It feels like a report, not a discovery.",
+        "repair": "Drop 190. 191: फ़ोटोग्राफ़र: दीवार पर दस अठारह… और इसमें ग्यारह अठारह! अरे, दोपहर में बैटरी बदली…"
+      },
+      {
+        "rule": "22",
+        "who": "कथावाचक",
+        "what": "Varmala place",
+        "ok": false,
+        "how": "taste",
+        "part": "subah",
+        "at": 1092,
+        "line": "अस्पताल का आँगन, धूप। नीम के नीचे आरव और काव्या, हाथ में मालाएँ। ऊपर एक खिड़की।",
+        "then": "दो दिन बाद वरमाला हुई, अस्पताल के आँगन में, नानी की खिड़की के नीचे।",
+        "why": "The picture already shows the hospital courtyard and the window. Only 'दो दिन बाद' is new.",
+        "harm": "The last warm picture is explained.",
+        "repair": "318: कथावाचक: दो दिन बाद, वरमाला हुई।"
+      },
+      {
+        "rule": "22",
+        "who": "पीहू",
+        "what": "The sounds in the dark",
+        "ok": true,
+        "how": "",
+        "part": "awaaz",
+        "at": 409,
+        "line": "छोटू का वीडियो, गलियारे के मुँह से: कैमरा मंच पर है, गलियारा उसकी पीठ के पीछे। पीछे से दो हल्की झनकारें। खट। काला पर्दा।",
+        "then": "पहले पायल जैसा कुछ… फिर खट… फिर लकड़ी पर क़दम, फिर पत्थर पर।",
+        "why": "The sound comes first and alone, with 8 seconds of silence. Pihu adds 'पायल जैसा' and wood and stone, which sound alone cannot make clear.",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "rule": "23",
+        "who": "पीहू",
+        "what": "'नौ बीस पर दीदी यहीं थीं'",
+        "ok": true,
+        "how": "",
+        "part": "tasveer",
+        "at": 304,
+        "line": "आठ अड़तीस पर फ़ोन, और नौ बीस पर दीदी यहीं थीं!",
+        "then": "मैं ग़लत थी, चाचाजी। मैंने सब कुछ नौ बीस के बाद ढूँढा।",
+        "why": "It rests on one camera clock. Later the test (189) and the purse (185) refute it, and she says 'मैं ग़लत थी'.",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "rule": "23",
+        "who": "पीहू",
+        "what": "'फ़ोटो का वक़्त ही ग़लत?'",
+        "ok": true,
+        "how": "",
+        "part": "baari",
+        "at": 663,
+        "line": "तो कहीं फ़ोटो का वक़्त ही ग़लत तो नहीं?",
+        "then": "फ़्लैश। दीवार की घड़ी पर 10:18। कैमरे की स्क्रीन पर 11:18।",
+        "why": "She says it as a guess. It is tested with the wall clock, and the purse (hung at 9:00) is a second, independent sign.",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "rule": "24",
+        "who": "काव्या",
+        "what": "Nani's old joda from the store trunk",
+        "ok": false,
+        "how": "gap",
+        "part": "qasam",
+        "at": 843,
+        "line": "और मैं नानी का पुराना जोड़ा पहनूँगी। उन्हें दुल्हन तो दिखनी चाहिए।",
+        "then": "",
+        "why": "The joda lay in the store trunk (142), but Kavya puts it on in her room (239). Nobody fetches it. Ria later knows that same trunk (209).",
+        "harm": "When did she go to the store? And how does Ria know the trunk?",
+        "repair": "237 end: काव्या: …और स्टोर वाले संदूक़ से नानी का पुराना जोड़ा ले आ, जल्दी।"
+      },
+      {
+        "rule": "24",
+        "who": "रिया",
+        "what": "From the store to Kavya's room",
+        "ok": true,
+        "how": "",
+        "part": "haath",
+        "at": 749,
+        "line": "याद, एक पल: अँधेरा स्टोर। रिया लाल जोड़ा संदूक़ में रखती है, नीचे उसका अपना सूट। दरवाज़े की झिरी में रोशनी लौटती है, बाहर भागते पैर। वो साँस रोके खड़ी रहती है।",
+        "then": "भीड़ ढूँढती हुई आँगन में चली गई। आरव ने फिर मिलाया।",
+        "why": "She hides in the store until the light is back. The crowd goes to the courtyard (22), so the corridor is empty when she comes out of the room with the phone (25).",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "rule": "24",
+        "who": "काव्या",
+        "what": "Out by the back gate before 9:00",
+        "ok": true,
+        "how": "",
+        "part": "qasam",
+        "at": 864,
+        "line": "गलियारा ख़ाली होते ही शॉल वाली एक लड़की पीछे के खुले फाटक से निकल जाती है। मेज़ पर फ़ोन।",
+        "then": "कैमरा और ताला, दोनों नौ बजे के हैं। उससे पहले रास्ता खुला था।",
+        "why": "She leaves about 8:55, before the lock and the camera at 9:00 (97). The string of flowers stays whole.",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "rule": "25",
+        "who": "भोला",
+        "what": "'नौ बजे… ताला'",
+        "ok": true,
+        "how": "",
+        "part": "phatak",
+        "at": 328,
+        "line": "और ऊपर बैटरी वाला कैमरा है। नौ बजे बारात आई, तभी चालू किया।",
+        "then": "कैमरा और ताला, दोनों नौ बजे के हैं। उससे पहले रास्ता खुला था।",
+        "why": "At first it is missed because of the wrong 9:20. It comes back as the same lead and opens the time before 9:00.",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "rule": "25",
+        "who": "मामा",
+        "what": "'सो रही हैं'",
+        "ok": true,
+        "how": "",
+        "part": "afwaah",
+        "at": 544,
+        "line": "वो… सो रही हैं। थकी थीं न।",
+        "then": "मेरा छात्र था। नानी के घर पर ताला है।",
+        "why": "Mother doubts it (154). The student rides there (155). The house is locked (200), so the lie is not confirmed.",
+        "harm": "",
+        "repair": ""
+      },
+      {
+        "rule": "26",
+        "who": "माँ",
+        "what": "'और उसके बाद?' then her own next line",
+        "ok": false,
+        "how": "taste",
+        "part": "switch",
+        "at": 949,
+        "line": "और उसके बाद?",
+        "then": "लोगों के हँसने से डर गया। लगा, काव्या बस आ जाएगी। रिया को भी मैंने ही रोका।",
+        "why": "Mother asks, then speaks again herself. The answer comes three lines later, in the middle of a long talk in the lane.",
+        "harm": "The question hangs, and the walk slows down.",
+        "repair": "Drop 271. 272 alone carries it."
+      },
+      {
+        "rule": "26",
+        "who": "सब",
+        "what": "From the answer to the run",
+        "ok": true,
+        "how": "",
+        "part": "haath",
+        "at": 766,
+        "line": "वो नानी के पास गई थी। अस्पताल।",
+        "then": "पिछला फाटक… मैं खोलता हूँ!",
+        "why": "At 'अस्पताल' Mama runs to the gate and mother follows (219-220). The story is told while they run (222).",
+        "harm": "",
+        "repair": ""
+      }
+    ]
+  },
+  "table": [
+    {
+      "id": "01",
+      "name": "People come in before they matter",
+      "version": 1,
+      "state": "weak",
+      "by": [
+        "counted",
+        "listener",
+        "editor"
+      ],
+      "part": "khoj",
+      "line": "",
+      "why": "In the first two minutes a listener meets 6 new voices: माँ, पंडित जी, आरव, रिया, समधी जी, पीहू.",
+      "repair": "Let some of them come later, when the story needs them.",
+      "also": [
+        "kursi: A first-time listener knew only half who नानी is at \"मेरी वजह से इस बार कोई रस्म नहीं टलेगी।\" (10:01). Nobody said 'nani' to her. Only the memory frame and the story made me guess that she is nani.",
+        "khoj: Somebody threatens, and we do not know what they are afraid of: \"तो कल पूरा शहर मेरे बेटे पर उँगली उठाएगा।\" (1:40). The father sets a deadline and I did not know what he feared beyond the town's talk."
+      ]
+    },
+    {
+      "id": "02",
+      "name": "Nothing is shown all at once",
+      "version": 1,
+      "state": "weak",
+      "by": [
+        "counted",
+        "listener",
+        "editor"
+      ],
+      "part": "baari",
+      "line": "फ़ोटो और वीडियो बड़े, साथ-साथ। वीडियो में नानी की कुर्सी पर पीला पर्स। फ़ोटो में नहीं। कोई निशान नहीं।",
+      "why": "The purse is planted well. It is in 177 and missing from the photo in 84. But right before the viewer is asked to think, 182 says it aloud: 'वीडियो में … पीला पर्स। फ़ोटो में नहीं।' The picture points at the clue. A viewer: The viewer does not find the difference. They are shown it, so the 6 seconds of 'अब आपकी बारी' feel empty.",
+      "repair": "In 182 write only: 'फ़ोटो और वीडियो बड़े, साथ-साथ। दोनों में नानी की कुर्सी और पर्ची।' Keep 185 as the first time anybody names the purse.",
+      "also": [
+        "haath: This explains a clue before the viewer can think: \"अम्मा… अस्पताल में?\" (12:50). Riya says hospital and the whole answer comes in a few lines, with the swap, the lie and the operation given together.",
+        "switch: Too much at once, and nobody needs it yet: \"हाँ। स्विच मैंने ही गिराया था। अम्मा ने कहा था, तुझे शादी के बाद बताना…\" (14:40). Gopal confesses the switch, the lie and the reason in a row, as a list of answers.",
+        "The viewer is asked to think, but can answer only half: The wrong clock of the camera, the nani illness and the hospital came only later. The open way before nine was not known to me then."
+      ]
+    },
+    {
+      "id": "03",
+      "name": "Every big decision has a reason that we hear",
+      "version": 2,
+      "state": "stop",
+      "by": [
+        "counted",
+        "editor"
+      ],
+      "part": "switch",
+      "line": "पूछा। हर बार। मैंने कहा… यहाँ सब ठीक है।",
+      "why": "काव्या's simple ways are heard (231, 233). रिया gives in under a condition (235). But मामा stays silent for 40 minutes after the blackout, through the police talk, the rumour and the band. His reason (269, 274) explains only the first moment. A viewer: After 'दुल्हन भाग गई', hiding protects nothing. The viewer asks why he did not quietly tell his sister.",
+      "repair": "In 276: 'पूछा। हर बार कहती, बस निकल रही हूँ। और मैं हर बार सोचता, दस मिनट और।'",
+      "also": [
+        "switch: One normal talk would end the story: गोपाल मामा, knows काव्या is at the hospital, but lets his sister think she is gone, through the police talk, the rumour and the band. The bride is already missing and people already talk. Why not just whisper to your sister: she is with Amma? (\"लोगों के हँसने से डर गया। लगा, काव्या बस आ जाएगी। …\")",
+        "afwaah: Somebody is silent without a reason that we hear: \"वो… सो रही हैं। थकी थीं न।\" (9:04). Gopal says nani is sleeping and we do not know what he fears until much later.",
+        "shaam: Somebody does something big without a reason that we know: \"माँ को वो शाम याद आई। साढ़े आठ बजे, काव्या तैयार बैठी थी।\" (2:54). Kavya leaves the bride's room. In the memory it comes fast and what made her go is told at once."
+      ]
+    },
+    {
+      "id": "04",
+      "name": "People do the obvious first",
+      "version": 2,
+      "state": "weak",
+      "by": [
+        "counted",
+        "editor"
+      ],
+      "part": "haath",
+      "line": "",
+      "why": "\"ask at the house of Nani\": the result comes only 179 seconds later.",
+      "repair": "Say at once what came of it. An open question that everybody has forgotten looks like a hole.",
+      "also": []
+    },
+    {
+      "id": "05",
+      "name": "The first minute hurts somebody",
+      "version": 2,
+      "state": "ok",
+      "by": [
+        "counted",
+        "listener",
+        "editor"
+      ],
+      "part": "mandap",
+      "line": "फिर इसमें… रुई किसने भरी?",
+      "why": "A small human moment comes first ('मैं यहीं हूँ', the cold hand). Then the light goes, the chair is empty, and the question is 'रुई किसने भरी?' No greeting before it.",
+      "repair": "",
+      "also": []
+    },
+    {
+      "id": "06",
+      "name": "The clock changes what people do",
+      "version": 1,
+      "state": "ok",
+      "by": [
+        "counted",
+        "editor"
+      ],
+      "part": "afwaah",
+      "line": "बैंड जाए तो जाए, पापा। मैं यहीं खड़ा हूँ।",
+      "why": "The deadline at 38 starts the search. The band being paid off at 146 pushes आरव to confess and stand against his father (148, 156). At 279, 'साढ़े दस' leads to the choice of the hospital (293).",
+      "repair": "",
+      "also": []
+    },
+    {
+      "id": "07",
+      "name": "Things are found out in different ways",
+      "version": 1,
+      "state": "ok",
+      "by": [
+        "counted",
+        "editor"
+      ],
+      "part": "aath",
+      "line": "पीहू दादी का भारी शॉल लपेटकर मंच से दौड़ती है। नक्शे पर एक घेरा उसके साथ फैलता है: कमरा 4, स्टोर 8, पिछला फाटक 13।",
+      "why": "The ways change: failed call, memory, photo, interview, observation, sound, a run with a stopwatch, confession, video. The run says only what is possible (135: 'या कमरे में, अगर बीच में रुकी हों').",
+      "repair": "",
+      "also": []
+    },
+    {
+      "id": "08",
+      "name": "Several explanations stay alive",
+      "version": 1,
+      "state": "ok",
+      "by": [
+        "counted",
+        "listener",
+        "editor"
+      ],
+      "part": "awaaz",
+      "line": "और भागी… या भगाई गई?",
+      "why": "In the middle, three explanations stay open: she ran off with the car (109, 145), somebody took her (130), somebody else sat there (76). The car theory is tested at 149.",
+      "repair": "",
+      "also": []
+    },
+    {
+      "id": "09",
+      "name": "At most one accident",
+      "version": 1,
+      "state": "weak",
+      "by": [
+        "counted",
+        "editor"
+      ],
+      "part": "qasam",
+      "line": "काव्या फ़ोन मेज़ पर रखती है और दोनों हाथों से धागा छुड़ाती है। बाहर दस्तक।",
+      "why": "The camera clock being wrong is one accident, and it is hinted at 88. The phone left on the table is a second accident: a bangle gets stuck just at that moment. A viewer: Two lucky accidents on one evening make the plot feel made.",
+      "repair": "Make the phone a choice. In 241 add काव्या: 'फ़ोन यहीं रहने दे। माँ ने मिलाया तो मुझसे झूठ नहीं बोला जाएगा।'",
+      "also": [
+        "The riddle needs 2 accidents: the clock of the camera is one hour fast: he set it wrong when he changed the battery at noon; Kavya's phone lies on the table.",
+        "qasam: The riddle needs 2 accidents: the camera clock is set one hour wrong when the battery is changed; a bangle gets stuck just as काव्या leaves, so her phone stays on the table."
+      ]
+    },
+    {
+      "id": "10",
+      "name": "We feel the bond before we need it",
+      "version": 2,
+      "state": "ok",
+      "by": [
+        "counted",
+        "listener",
+        "editor"
+      ],
+      "part": "kursi",
+      "line": "पूछती थी, नानी, मेरी शादी में आप कहाँ बैठोगी?",
+      "why": "The 'कहाँ बैठोगी … सबसे आगे' game and the fight over the paper (170-173) come before the answer. They return at 321.",
+      "repair": "",
+      "also": []
+    },
+    {
+      "id": "11",
+      "name": "People talk to each other, not to the viewer",
+      "version": 1,
+      "state": "weak",
+      "by": [
+        "editor"
+      ],
+      "part": "switch",
+      "line": "लोगों के हँसने से डर गया। लगा, काव्या बस आ जाएगी। रिया को भी मैंने ही रोका।",
+      "why": "मामा gives his reason three times in a row: 'घबरा गया' (269), 'सोचा ही नहीं' (270), 'लोगों के हँसने से डर गया। लगा, काव्या बस आ जाएगी' (274). A viewer: The walk turns into a speech. The viewer stops feeling it and waits.",
+      "repair": "In 274 cut the first two sentences. Keep only 'रिया को भी मैंने ही रोका।'",
+      "also": []
+    },
+    {
+      "id": "12",
+      "name": "People resist, and the searcher is wrong one time",
+      "version": 1,
+      "state": "ok",
+      "by": [
+        "counted",
+        "editor"
+      ],
+      "part": "baari",
+      "line": "मैं ग़लत थी, चाचाजी। मैंने सब कुछ नौ बीस के बाद ढूँढा।",
+      "why": "भोला lies to keep his job (95, 101). रिया lies and is broken open by the bangles, which are seen (204). पीहू believes 9:20, acts on it (91), and says 'मैं ग़लत थी' (194).",
+      "repair": "",
+      "also": []
+    },
+    {
+      "id": "13",
+      "name": "The map solves something",
+      "version": 1,
+      "state": "weak",
+      "by": [
+        "counted",
+        "editor"
+      ],
+      "part": "awaaz",
+      "line": "काले पर्दे पर आवाज़ें: एक पल चुप्पी। फिर दौड़ते क़दम, पहले लकड़ी पर, फिर पत्थर पर, पास आते हुए। एक दरवाज़ा। 8 सेकंड चुप",
+      "why": "The main proof needs the map: switch to stage is 5 seconds, and the steps come 1 second after the click (126-129). But 118 puts the '8 सेकंड' after the door, as silence. Then पीहू says 'क़दम आठ सेकंड चले' (131). A viewer: A listener heard steps, a door, then 8 seconds of quiet. The store test then seems to use a number that was never heard.",
+      "repair": "In 118 write: 'फिर दौड़ते क़दम, लकड़ी पर, फिर पत्थर पर, आठ सेकंड तक … फिर एक दरवाज़ा।' Remove '8 सेकंड चुप'.",
+      "also": []
+    },
+    {
+      "id": "14",
+      "name": "After every answer comes a decision",
+      "version": 1,
+      "state": "ok",
+      "by": [
+        "counted",
+        "editor"
+      ],
+      "part": "haath",
+      "line": "आरव, वो गाड़ी! पीछे चलो, सब!",
+      "why": "After each answer somebody acts. After 'कौन बैठी थी' comes the news of the locked house. After 'अस्पताल' (214) everybody runs to the car. After 253 comes 'खोलो!'. After the nurse (290) comes आरव's choice.",
+      "repair": "",
+      "also": []
+    },
+    {
+      "id": "15",
+      "name": "After the big moment nobody explains",
+      "version": 2,
+      "state": "ok",
+      "by": [
+        "counted",
+        "editor"
+      ],
+      "part": "subah",
+      "line": "डर लग रहा था, बेटा।",
+      "why": "After the hospital moment, only two short reasons come: 302-303 and 'डर लग रहा था' (315). Everything else is tied up before it.",
+      "repair": "",
+      "also": []
+    },
+    {
+      "id": "16",
+      "name": "A lie leaves a mark",
+      "version": 1,
+      "state": "ok",
+      "by": [
+        "counted",
+        "editor"
+      ],
+      "part": "aspatal",
+      "line": "एक बार बता देती, काव्या। तेरी नानी… मेरी भी तो माँ हैं।",
+      "why": "The mother says what each lie did to her (210, 272, 299). रिया and मामा say it plainly (211, 282). Then something is different: मामा takes the blame before समधी जी, and the mother holds रिया's hand (306).",
+      "repair": "",
+      "also": []
+    },
+    {
+      "id": "17",
+      "name": "The last picture was there before",
+      "version": 1,
+      "state": "ok",
+      "by": [
+        "counted",
+        "editor"
+      ],
+      "part": "subah",
+      "line": "अरे, अब शुरू भी करो! कब से बैठी हूँ… सबसे आगे।",
+      "why": "'सबसे आगे' on the paper (51) becomes Nani at the window above the wedding. Then 4 seconds of silence, and one short look ahead.",
+      "repair": "",
+      "also": []
+    },
+    {
+      "id": "18",
+      "name": "A lost line has its own story",
+      "version": 1,
+      "state": "ok",
+      "by": [
+        "counted",
+        "tracer"
+      ],
+      "part": "khoj",
+      "line": "आठ अड़तीस पर उसका एक मिस्ड कॉल है।",
+      "why": "We see her put it down to free the bangle (241). It has power, so it rings at 23. She uses the nurse's phone next (260, 287).",
+      "repair": "",
+      "also": []
+    },
+    {
+      "id": "19",
+      "name": "A fear has roots",
+      "version": 1,
+      "state": "ok",
+      "by": [
+        "counted",
+        "tracer"
+      ],
+      "part": "qasam",
+      "line": "माँ शादी रोक देंगी। और नानी ने कहा था, मेरी वजह से कोई रस्म नहीं टलेगी।",
+      "why": "Nani's vow 'मेरी वजह से… कोई रस्म नहीं टलेगी' stands earlier, in a scene about the chair and the chit.",
+      "repair": "",
+      "also": []
+    },
+    {
+      "id": "20",
+      "name": "First the easy way fails, and we see it",
+      "version": 1,
+      "state": "ok",
+      "by": [
+        "counted",
+        "tracer"
+      ],
+      "part": "switch",
+      "line": "मामा गलियारे में। नज़र मंच पर। चाबी खनकती है। खट।",
+      "why": "He asks the pandit for ten minutes and is refused. The trigger is Dadi's hand (265). He calls it panic (269) and confesses (282). Ria acts on her own (268).",
+      "repair": "",
+      "also": []
+    },
+    {
+      "id": "21",
+      "name": "A promise has an hour, and we see it pass",
+      "version": 1,
+      "state": "ok",
+      "by": [
+        "counted",
+        "tracer"
+      ],
+      "part": "qasam",
+      "line": "बस साढ़े नौ तक। उसके बाद मैं आंटी को सब बता दूँगी।",
+      "why": "At 9:30 she asks Mama. He sets a new hour, 9:40. The blackout comes about 9:33. Mama blocks her (161). She speaks herself at 203.",
+      "repair": "",
+      "also": []
+    },
+    {
+      "id": "22",
+      "name": "One moment, one channel",
+      "version": 1,
+      "state": "ok",
+      "by": [
+        "counted",
+        "tracer"
+      ],
+      "part": "awaaz",
+      "line": "छोटू का वीडियो, गलियारे के मुँह से: कैमरा मंच पर है, गलियारा उसकी पीठ के पीछे। पीछे से दो हल्की झनकारें। खट। काला पर्दा।",
+      "why": "The sound comes first and alone, with 8 seconds of silence. Pihu adds 'पायल जैसा' and wood and stone, which sound alone cannot make clear.",
+      "repair": "",
+      "also": []
+    },
+    {
+      "id": "23",
+      "name": "Seen, told, guessed, sure",
+      "version": 1,
+      "state": "ok",
+      "by": [
+        "counted",
+        "tracer"
+      ],
+      "part": "tasveer",
+      "line": "आठ अड़तीस पर फ़ोन, और नौ बीस पर दीदी यहीं थीं!",
+      "why": "It rests on one camera clock. Later the test (189) and the purse (185) refute it, and she says 'मैं ग़लत थी'.",
+      "repair": "",
+      "also": []
+    },
+    {
+      "id": "24",
+      "name": "Nobody jumps",
+      "version": 1,
+      "state": "weak",
+      "by": [
+        "counted",
+        "tracer"
+      ],
+      "part": "qasam",
+      "line": "और मैं नानी का पुराना जोड़ा पहनूँगी। उन्हें दुल्हन तो दिखनी चाहिए।",
+      "why": "Nani's old joda from the store trunk: The joda lay in the store trunk (142), but Kavya puts it on in her room (239). Nobody fetches it. Ria later knows that same trunk (209). A viewer: When did she go to the store? And how does Ria know the trunk?",
+      "repair": "237 end: काव्या: …और स्टोर वाले संदूक़ से नानी का पुराना जोड़ा ले आ, जल्दी।",
+      "also": []
+    },
+    {
+      "id": "25",
+      "name": "Nobody forgets a lead",
+      "version": 1,
+      "state": "weak",
+      "by": [
+        "counted",
+        "tracer"
+      ],
+      "part": "khoj",
+      "line": "",
+      "why": "आरव names \"Kavya called at 8:38, so she was still there then\" at 0:45, and for 259 seconds nobody reacts.",
+      "repair": "Somebody follows it at once, or says why not.",
+      "also": []
+    },
+    {
+      "id": "26",
+      "name": "Who knows enough to go, goes",
+      "version": 1,
+      "state": "ok",
+      "by": [
+        "counted",
+        "tracer"
+      ],
+      "part": "haath",
+      "line": "वो नानी के पास गई थी। अस्पताल।",
+      "why": "At 'अस्पताल' Mama runs to the gate and mother follows (219-220). The story is told while they run (222).",
+      "repair": "",
+      "also": []
+    },
+    {
+      "id": "27",
+      "name": "Always clear where, when and who",
+      "version": 2,
+      "state": "weak",
+      "by": [
+        "counted",
+        "listener",
+        "editor"
+      ],
+      "part": "subah",
+      "line": "खिड़की में पहला उजाला। ऑपरेशन के दरवाज़े पर लाल बत्ती बुझती है। 2 सेकंड चुप",
+      "why": "The night turns into morning only in the picture. The first spoken line is the nurse (310). The same gap is at 72 and 267: '(we see) अब' goes back to now only in the picture. A viewer: A listener does not know if it is still the same night or hours later.",
+      "repair": "Before 310 add कथावाचक: 'सुबह होने को थी।' At 72, let माँ begin with 'माँजी, अब बताइए…'",
+      "also": []
+    }
+  ],
+  "rules": "01 v1, 02 v1, 03 v2, 04 v2, 05 v2, 06 v1, 07 v1, 08 v1, 09 v1, 10 v2, 11 v1, 12 v1, 13 v1, 14 v1, 15 v2, 16 v1, 17 v1, 18 v1, 19 v1, 20 v1, 21 v1, 22 v1, 23 v1, 24 v1, 25 v1, 26 v1, 27 v2",
+  "set": "story-rules v2",
+  "read": {
+    "time": "2027-01-01T03:23:58.251Z",
+    "set": "story-rules v2",
+    "fits": true
+  },
+  "rounds": {
+    "used": 3,
+    "of": 3
+  },
   "breaker": {
-    "time": "2026-12-29T20:05:04.907Z",
-    "mark": "6e21ca47a6d8bb3d",
+    "time": "2027-01-01T04:10:07.891Z",
+    "mark": "51f788242742cb84",
     "holes": [
       {
-        "part": "sandook",
+        "part": "tasveer",
         "level": "soft",
-        "text": "The mother's purse buzzes while the whole family is searching for a lost bride. Pihu says 'not now' and nobody checks it. A viewer will say: anyone would check a ringing phone in that moment.",
-        "repair": "Make the buzz drown in the dhol noise so nobody hears it, or have the mother check later and see a number she does not know, and cut it as spam."
+        "text": "The photo is really from 8:20 and shows Kavya on the stage with her veil up. But the story never says she went to the stage before 8:30. In 'shaam' she sits ready in her room. A viewer will ask when she was on the stage.",
+        "repair": "Add one line in 'shaam'. Mother: 'अभी तो फ़ोटो वाले लड़के ने मंच पर ले जाकर फ़ोटो खिंचवाई थी.'"
+      },
+      {
+        "part": "switch",
+        "level": "soft",
+        "text": "Mama says he cut the light so Riya could slip away in the dark. But a bride who vanishes in front of 500 guests is a bigger shame than a late garland. His plan works against his own fear of people laughing.",
+        "repair": "Let Mama add: 'सोचा, बत्ती आते ही काव्या पहुँच जाएगी, कहेंगे बस बिजली गई थी.'"
+      },
+      {
+        "part": "qasam",
+        "level": "soft",
+        "text": "Kavya has the nurse's phone from about 9:28. She never calls Aarav again from it, though she tried him at 8:38. She also stays quiet past 9:30, though she knows Riya's veil will be lifted at the garlands.",
+        "repair": "One line from Kavya at the hospital: 'आरव का नंबर याद नहीं था, और मामा हर बार कहते रहे, वरमाला अभी रुकी है.'"
+      },
+      {
+        "part": "mandap",
+        "level": "soft",
+        "text": "At about 9:40 Riya holds the mother's hand tightly, just ten minutes after she asked Mama to bring the mother. She could whisper one word now. Her silence is only half explained.",
+        "repair": "In 'switch', let Riya say: 'आप पास थीं, पर मामा जी सामने खड़े थे, उन्होंने सिर हिलाकर मना किया.'"
       },
       {
         "part": "haath",
         "level": "soft",
-        "text": "At 9:20 dadi puts a coin on the bride's palm and sees only a small flower. Bridal mehndi covers the full palm. Dadi notices nothing, but mama spots it at once at 9:36.",
-        "repair": "Let dadi notice it and say 'mehndi halki lag rahi hai, raat bhar rang chadhega'. Then she brushes it off."
-      },
-      {
-        "part": "line",
-        "level": "soft",
-        "text": "A heart operation at night in a tiny town hospital with only one landline is hard to believe. Kavya also calls just 20 times. The line would be free between calls, so 'busy' for more than an hour is weak.",
-        "repair": "Make it a district hospital where the night nurse desk has one line. Also say the nurse's own calls and Kavya's calls kept the line busy almost all the time."
-      },
-      {
-        "part": "sach",
-        "level": "soft",
-        "text": "The nurse called Kavya at 8:35, but nani only said her name. How did the nurse get Kavya's number?",
-        "repair": "Nani adds: 'mere phone mein uska number sabse upar tha', or the nurse takes it from nani's phone."
-      },
-      {
-        "part": "sach",
-        "level": "soft",
-        "text": "At 8:50 Kavya walks out of the back gate in a full red bridal joda, minutes before the baraat. Nobody, not even mama, who locks that gate at 9, sees her.",
-        "repair": "Kavya puts a plain shawl or chunni over the joda. Add a line that mama was at the front for the baraat until 8:59."
+        "text": "Riya's part is clued very well, but the hospital is not. The viewer has only the cough, 'थकान', and the locked house. Those clues point to 'with Nani', not clearly to a hospital.",
+        "repair": "Show earlier a small thing, like a hospital file or slip in Mama's pocket when the key bells ring."
       }
     ],
     "simpler": [
       {
-        "answer": "Dadi gave shagun at 9:20, so she should have seen it was not Kavya's palm",
+        "answer": "काव्या नर्स के फ़ोन से आरव को फिर मिला लेती",
         "closed": ""
       },
       {
-        "answer": "Someone should pick up the buzzing purse during the search",
-        "closed": ""
+        "answer": "मामा ख़ुद अस्पताल चले जाते या माँ को भेज देते",
+        "closed": "अम्मा ने उनसे कहा था, शादी के बाद बताना, और उन्हें लोगों के हँसने का डर था."
       },
       {
-        "answer": "Kavya could call Riya or Aarav instead of only her mother",
-        "closed": "काव्या: मुझे बस आपका नंबर याद था।"
+        "answer": "माँ मंच पर घूँघट के नीचे चेहरा देख लेतीं",
+        "closed": "दादी: हमारे यहाँ घूँघट वरमाला पर ही उठता है."
       },
       {
-        "answer": "Kavya could send the auto driver back to the haveli with a message",
-        "closed": "काव्या: नानी ने ऑपरेशन के दरवाज़े तक मेरा हाथ नहीं छोड़ा।"
+        "answer": "रिया मंच पर माँ का हाथ पकड़े हुए ही सच बोल देती",
+        "closed": "रिया: मैं डर गई थी. इस पल के लिए ये कमज़ोर है."
       }
     ],
-    "real": "",
+    "real": "फ़िल्म 'लापता लेडीज़' (घूँघट में दुल्हन की अदला-बदली)",
     "ads": "",
     "respect": "",
     "kind": [
@@ -965,55 +3355,56 @@
         "ask": "Could a careful viewer find the answer from what was shown before it?",
         "ok": true,
         "part": "",
-        "why": "The photo time, battery, empty chairs, flower palm, sandal, roof lie and bangles all come before the answer."
+        "why": "Riya can be found from the cold hand, the cotton, the silence, the palm without mehndi and the purse, and Nani's trail points to her."
       },
       {
         "ask": "Is everything possible in the time and at the place that the story gives?",
-        "ok": false,
-        "part": "line",
-        "why": "A night heart operation in a tiny one-landline hospital, and a line busy for an hour, feel unlikely."
+        "ok": true,
+        "part": "",
+        "why": "The times, the gates, the 8 second run and the auto ride all fit together."
       },
       {
         "ask": "Does everybody who looks guilty have an honest reason for it, and do we hear that reason?",
         "ok": true,
         "part": "",
-        "why": "Bhola, mama, Aarav and Riya each give their reason on screen."
+        "why": "Riya, Mama, Bhola and Aarav all say their reasons out loud."
       },
       {
         "ask": "Does the answer come without a coincidence and without a new person?",
         "ok": true,
         "part": "",
-        "why": "The clock error and the generator are set up early, and nobody new is needed for the answer."
+        "why": "The wrong camera clock is shown early, and the nurse only comes after the answer."
       }
     ]
   },
   "known": {
-    "time": "2026-12-27T20:15:34.280Z",
-    "mark": "7558dc733b126294",
+    "time": "2026-12-31T21:32:07.508Z",
+    "mark": "d61483687727860b",
     "known": [
       {
         "work": "The Noble Bachelor (Sherlock Holmes story)",
-        "same": "A bride disappears on her wedding day, and people look for her.",
+        "same": "A bride is gone on her wedding day, and everyone looks for her.",
         "risk": "low"
       },
       {
-        "work": "Real news: two brides with veils sat beside the wrong grooms after a power cut",
-        "same": "Veil and power cut at a wedding.",
+        "work": "Bride swap / bride in a veil stories (for example the idea of a friend or sister sitting in the bride's place)",
+        "same": "Someone else sits under the bride's veil. This is a known trick in Indian wedding films and TV.",
         "risk": "low"
       },
       {
-        "work": "Real news about brides who left their wedding",
-        "same": "A bride is suddenly not there.",
-        "risk": "low"
-      },
-      {
-        "work": "Old Indian film plots where a friend or sister sits in the bride's place under a veil",
-        "same": "A veiled stand-in takes the bride's seat. This is a known trick in Hindi films and serials, but I cannot name one title for sure.",
+        "work": "Real news of two brides with veils who sat beside the wrong grooms after a power cut",
+        "same": "Veil, wedding, power cut and a wrong person next to the groom.",
         "risk": "low"
       }
     ],
-    "own": [],
-    "note": "The new part is the mix: a bride who leaves for her dying grandmother, a friend in the veil, and a whole family who hide the truth out of love, and the clues (mehndi, sandal, palm flower) are all fair and simple."
+    "own": [
+      {
+        "name": "char-doston-ne-ek-hi",
+        "same": "Both have a hidden good reason, a family elder who is afraid, a false trail that is no crime, and a young person who acts in secret for a loved one. But the question, the place, the clues and the surprise are all different.",
+        "risk": "low"
+      }
+    ],
+    "note": "New here: the bride is gone for her sick Nani's operation, a friend sits in the veil for a fixed time, and the proof comes from a cold hand, a map with seconds, and two people's steps in a 40 second dark."
   },
   "compare": {
     "time": "2026-12-27T20:15:54.898Z",
@@ -1035,60 +3426,13 @@
     ],
     "better": "new"
   },
-  "shorts": {
-    "time": "2026-12-29T20:05:20.365Z",
-    "mark": "60dde99191e30220",
-    "shorts": [
-      {
-        "id": "short-1",
-        "name": "चालीस सेकंड",
-        "seconds": 44,
-        "ok": true,
-        "problems": [],
-        "look": {
-          "id": "short-1",
-          "stay": "yes",
-          "wantLong": "yes",
-          "tells": "no",
-          "why": "मास्टर जी कहते हैं 'कब गई' पूछो, यानी अँधेरे से पहले ही गायब थी, और रुई वाली सैंडल नकली सुराग़ है।"
-        }
-      },
-      {
-        "id": "short-2",
-        "name": "एक मिनट, दो हाथ",
-        "seconds": 40,
-        "ok": true,
-        "problems": [],
-        "look": {
-          "id": "short-2",
-          "stay": "yes",
-          "wantLong": "yes",
-          "tells": "no",
-          "why": "मेहंदी अलग है और कुर्सी ख़ाली हुई, तो शायद दुल्हन बदली गई, और अब मुझे सच जानना है।"
-        }
-      },
-      {
-        "id": "short-3",
-        "name": "बत्ती किसने बुझाई",
-        "seconds": 44,
-        "ok": true,
-        "problems": [],
-        "look": {
-          "id": "short-3",
-          "stay": "maybe",
-          "wantLong": "yes",
-          "tells": "no",
-          "why": "बत्ती किसी ने जानबूझकर बुझाई, दूल्हे का मैसेज और मामा के पैसे देखकर लगता है सब पहले से तय था।"
-        }
-      }
-    ]
-  },
+  "shorts": null,
   "people": [],
   "titles": [
     {
       "text": "500 गवाह, 40 सेकंड… और दुल्हन ग़ायब",
-      "votes": 0,
-      "chosen": false
+      "votes": 2,
+      "chosen": true
     },
     {
       "text": "दुल्हन कहाँ गई? हर रास्ता बंद था",
@@ -1097,27 +3441,27 @@
     },
     {
       "text": "पाँच सौ लोगों ने उसे देखा… फिर भी कोई नहीं जानता",
-      "votes": 0,
-      "chosen": false
-    },
-    {
-      "text": "40 सेकंड का अँधेरा और एक ख़ाली कुर्सी",
       "votes": 1,
       "chosen": false
     },
     {
-      "text": "बत्ती गई नहीं थी… बुझाई गई थी",
-      "votes": 2,
-      "chosen": true
-    },
-    {
-      "text": "एक कुर्सी, एक मिनट, दो अलग हाथ",
+      "text": "40 सेकंड का अँधेरा और एक ख़ाली कुर्सी",
       "votes": 0,
       "chosen": false
     },
     {
-      "text": "ये मत पूछो वो कहाँ गई… पूछो कब",
-      "votes": 0,
+      "text": "दुल्हन की सैंडल में रुई किसने भरी?",
+      "votes": 1,
+      "chosen": false
+    },
+    {
+      "text": "दोनों पर नौ बीस… पर हाथ दो अलग",
+      "votes": 1,
+      "chosen": false
+    },
+    {
+      "text": "फ़ोन अंदर, ताला बाहर नहीं खुला… काव्या कहाँ है?",
+      "votes": 1,
       "chosen": false
     },
     {
@@ -1127,23 +3471,23 @@
     },
     {
       "text": "बंद हवेली से दुल्हन कैसे निकली?",
-      "votes": 2,
+      "votes": 1,
       "chosen": false
     },
     {
       "text": "उस रात सबने सच छुपाया",
-      "votes": 1,
+      "votes": 0,
       "chosen": false
     }
   ],
   "tools": [
-    "exits",
-    "clock",
     "plain",
+    "clock",
+    "exits",
     "wrong",
     "flip",
-    "breath",
-    "heart"
+    "heart",
+    "breath"
   ],
   "missing": [],
   "old": [],
@@ -1151,16 +3495,20 @@
     {
       "name": "Right by the sources",
       "why": "this kind of story needs no source"
+    },
+    {
+      "name": "Shorts",
+      "why": "you did not ask for Shorts of this video"
     }
   ],
-  "changes": "# What I changed after the checks (30 December 2026)\n\nYou asked me to fix the 15 weak places in the report. All 15 are done. Then the checks found a few new holes, and I fixed those too.\n\n1. **The groom.** Aarav called the hospital after the dark, but the line was busy. He thought Kavya knew nothing and had run away from him. That is why he kept quiet.\n2. **Riya.** The mother now asks where Riya was all evening. Riya lies: \"on the roof, headache\". In the answer she says: \"not on the roof… on the stage\".\n3. **Why Kavya did not come back.** She promised to be back by 9:30. But Nani held her hand up to the operation door, and Nani had nobody outside. Riya stayed quiet because Kavya made her swear on Nani.\n4. **Mama and the light.** Mama now says himself that he pulled the switch. Riya had told him where Kavya was. He thought she would come back soon and everybody would say \"she is found\". He kept quiet because of Nani's oath.\n5. **The busy line.** It is a small town hospital with only one phone at night, and Kavya sat at it calling her mother again and again. The mother's phone was on silent in her purse.\n6. **The camera clock.** The photographer changed the battery at noon and set the clock by hand, one hour wrong.\n7. **The generator.** Its box sits under the main switch. When the switch fell, it started by itself after 40 seconds.\n8. **Boring lines are gone or changed:** the \"pause the video\" line, the \"like\" joke in the middle, \"keys, money, silence\", the plain sentence about the morning. The morning now begins with the operation light going off.\n9. **The end.** The like ask is one short line at the very end. The comment question is now: \"That night, where would you go? To the stage, or to Nani?\"\n10. **Still a little soft** (small, left as it is): Dadi did not see the small mehndi, nobody picked up the shaking purse, how the nurse knew Kavya's number, and nobody saw Kavya leave in a red dress at 8:50. Tell me if one of them bothers you. The video is now 14.8 minutes long. The goal is 11.5, the limit is 15.",
+  "changes": "# What changed after your 26 points (1 January 2027)\n\nThe 18 scenes and your favourite moments are the same. The text before this is safe in `story/old/script-09.md`.\n\n1. **The phone (18).** Kavya tries Aarav at 8:38, he does not hear it on the horse. Then she puts the phone down, because she needs both hands for Riya's bangle. Somebody knocks, she runs, the phone stays. After that she calls with the nurse's phone.\n2. **Nani's wish (19).** No dead sister any more. We hear it early, in a normal quarrel: \"मेरी वजह से इस बार कोई रस्म नहीं टलेगी।\"\n3. **The dark (20).** Mama first asks the priest for ten minutes. The priest says no, the garlands come, Dadi reaches for the veil. Then he panics and pulls the switch. Riya runs on her own.\n4. **Half past nine (21).** Riya asks for the mother at 9:30. At 9:40 Mama fails. After the dark she is afraid and lies. At 10:06 she comes to speak, and Mama sends her away. At 10:21 she speaks by herself, before anybody finds her out.\n5. **One thing, said once (22).** The storyteller no longer says what we see. He had 49 lines, now he has 19.\n6. **No proof from one sound (23).** \"पायल\" is only a guess. The steps can end in two rooms, so both are searched. A cold hand alone is not enough, the red bangles come too.\n7. **Nobody is too fast (24).** The camera clock is one hour wrong since noon, and nobody touched it. The steps, the store and the ringing phone fit to the second.\n8. **Nani's house (25).** When Aarav says it, the mother lets him call at once. Nobody picks up, so somebody rides there. The house is locked. The second red dress and the time of the missed call are followed too.\n9. **She runs (26).** The mother hears \"अस्पताल\" and runs. Riya and Mama explain while they run with her.\n10. **Mama owns it.** He takes the blame in front of Aarav's father. And Kavya wears Nani's old dress for a reason: \"उन्हें दुल्हन तो दिखनी चाहिए।\"\n\n**Your voices:** the lines made with ElevenLabs belong to the old film text. They do not fit this one. Nothing new was made.",
   "used": {
-    "helpers": 72,
-    "seconds": 2505,
+    "helpers": 307,
+    "seconds": 16920,
     "limit": {
-      "five": 51,
-      "fiveEnds": 1798576800,
-      "week": 5,
+      "five": 24,
+      "fiveEnds": 1798786200,
+      "week": 18,
       "weekEnds": 1798848000,
       "status": "allowed"
     }

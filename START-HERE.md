@@ -56,7 +56,7 @@ YouT/
 | `renders/` | the finished videos |
 | `voice/` | the voices: `voices.json` (who speaks with which voice), `takes/` (every try, only on this computer), `recorded/` (the chosen sounds that the film uses). Easy to use on the website, tab **Voices** |
 | `assets/` | things that only this video needs |
-| `story/` | the story from the story engine: `idea.json` (your own idea), `script.md` (the words), `shorts.md`, `titles.json`, `card.json` (the answer), `changes.md`, `old/` (versions before) |
+| `story/` | the story from the story engine: `idea.json` (your own idea), `script.md` (the words), `shorts.md` (only when you ask for Shorts of this video), `titles.json`, `card.json` (the answer), `changes.md`, `old/` (versions before). The bride story also has `brief.md` (your 17 points) and `review.md` |
 | `check/` | what the checks said: `report.md` is the one page for you |
 | `reports/` | results of the quality checks of the film |
 | `upload/` | title, description, tags and thumbnails, written on the website |
@@ -70,7 +70,7 @@ Deleted things are in `videos/_bin/`. Bring them back on the website under "Bin"
 | [500-gawah](videos/raaz-ka-naksha/500-gawah/film.json) | the 35-second look sample of Raaz Ka Naksha: `500-gawah-wide-final.mp4` |
 | [bhola-ka-jhooth](videos/raaz-ka-naksha/bhola-ka-jhooth/film.json) | **new:** a full small mystery of 80 seconds, map and near scenes, without voice. Watch it on any PC: [test-samples/raaz-look/bhola-ka-jhooth.mp4](test-samples/raaz-look/bhola-ka-jhooth.mp4). Waits for your yes |
 | [look-test](videos/raaz-ka-naksha/look-test/film.json) | the first test of map and near scenes, 24 seconds: [test-samples/raaz-look/map-and-near.mp4](test-samples/raaz-look/map-and-near.mp4) |
-| [case-01-dulhan](videos/raaz-ka-naksha/case-01-dulhan/story/script.md) | the script of the first long video and [three Shorts](videos/raaz-ka-naksha/case-01-dulhan/story/shorts.md). Waits for your yes. No video yet |
+| [case-01-dulhan](videos/raaz-ka-naksha/case-01-dulhan/story/script.md) | the script of the first long video, **told new on 1 January 2027 after your 17 points, then repaired after your 26 points**. Waits for your new yes. Three texts for Shorts wait too, in [shorts.md](videos/raaz-ka-naksha/case-01-dulhan/story/shorts.md): nothing uses them until you ask for Shorts of this video. What changed: [changes.md](videos/raaz-ka-naksha/case-01-dulhan/story/changes.md), all 26 points one by one: [review-26.md](videos/raaz-ka-naksha/case-01-dulhan/story/review-26.md) (the first 17 in the text before: [review.md](videos/raaz-ka-naksha/case-01-dulhan/story/review.md)). The film that is there belongs to the old text |
 | [kori-mitti-paint](videos/mitti-ke-putle/kori-mitti-paint/film.json) | the 35-second look sample of the horror channel in the painted look, without voice: `kori-mitti-paint-wide-preview.mp4`, or on any PC [test-samples/horror-look/kori-mitti-painted.mp4](test-samples/horror-look/kori-mitti-painted.mp4). You said yes to this look on 30 December 2026 |
 | [kori-mitti](videos/mitti-ke-putle/kori-mitti/film.json) | the same story in the old clay look, only for comparing |
 | [pehla-cup](videos/kal-subah-se/pehla-cup/film.json) | the 47-second look sample of the what-if channel, without voice: `pehla-cup-wide-preview.mp4`, or on any PC [test-samples/what-if-look/pehla-cup.mp4](test-samples/what-if-look/pehla-cup.mp4). Waits for your yes |
@@ -88,7 +88,7 @@ Deleted things are in `videos/_bin/`. Bring them back on the website under "Bin"
 | Folder | What it is |
 |---|---|
 | `src/` | the main code |
-| `library/` | drawing: `map/` (the lit model on the desk), `paint/` (the painted look of the horror channel and of the near scenes of Raaz Ka Naksha), `clay/` (the bright cartoon lane, and the old clay town), `ink/`, characters, places, props |
+| `library/` | `stories/rules/`: the story rules that every new story must keep. `stories/lessons/`: every mistake that you found, with a small bad and good example, so that it cannot come back. Drawing: `map/` (the lit model on the desk), `paint/` (the painted look of the horror channel and of the near scenes of Raaz Ka Naksha), `clay/` (the bright cartoon lane, and the old clay town), `ink/`, characters, places, props |
 | `voice/` | speaks with the two free voice tools, finds the time of every word and moves the lips. About 3,700 files of tools, which is normal. `voice/models/` is for Libra and Maya 2 (not on GitHub) |
 | `settings/` | normal settings, how names are spoken, rights |
 | `assets/` | fonts, sound recordings, recorded movements of real people (`moves/`), and their source lists |

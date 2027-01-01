@@ -1,0 +1,109 @@
+{
+  "time": "2026-12-31T19:36:59.513Z",
+  "mark": "8aa900fff4bceeb7",
+  "holes": [
+    {
+      "part": "camera",
+      "level": "soft",
+      "text": "The son says he watches 'from morning to night', even in office. But nobody watches a screen every second. In meetings, on the road, or when he puts the phone down, he would think of Amma, and a cup would come. Viewers will ask why not even one cup came in three days.",
+      "repair": "Give the son one line: 'Phone kabhi neeche hi nahin rakhta, Amma, meeting mein bhi kone mein chalta rehta hai.'"
+    },
+    {
+      "part": "samajh",
+      "level": "soft",
+      "text": "The rule only blocks a person you are looking at right now. The gali does not look at Dadi at night or inside their homes. So the real reason is that they never think of her because she is always there. Nanhi's line half says this, but the 'koshish' part makes it look like seeing her every day is the reason.",
+      "repair": "Nanhi: 'Jo kabhi kahin jaata hi nahin… uski yaad aati hi nahin. Aur jab yaad karne baitho, tab saamne hoti ho.'"
+    },
+    {
+      "part": "nani",
+      "level": "soft",
+      "text": "The rule says the tea comes 'as the person who remembers you would make it for you'. Nanhi does not drink tea, so why does Nani make ginger and cardamom tea for her?",
+      "repair": "Nanhi: 'Nani ke ghar hi toh chupke se chai milti hai mujhe.' Or Nani: 'Haan, chhuttiyon mein tujhe aisi hi deti hoon.'"
+    },
+    {
+      "part": "koshish",
+      "level": "soft",
+      "text": "Nanhi and Giridhari fail while looking at Dadi. After that, nobody tries the simplest thing, going inside or closing the eyes, even though everyone saw the dulha do it the day before. The answer waits until evening only for the story.",
+      "repair": "Add one line: everyone was busy packing Dadi's box and fighting about it, or Bhola sends them all away: 'Jaanch tak koi prayog nahin.'"
+    },
+    {
+      "part": "subah",
+      "level": "soft",
+      "text": "The camera is turned to the street through the window. But Dadi sits at that window, so the camera would still show her, or at least her back.",
+      "repair": "Say the camera was moved to the door, or to the roof, looking at the gali."
+    },
+    {
+      "part": "beta",
+      "level": "soft",
+      "text": "Dadi first says 'Gine nahin. Bahut the.' Then she says 'Aur tumhara cup bhi toh nahin aaya,' which admits that nothing came. This is fine as a slip, but it is quick and viewers may read it as an error.",
+      "repair": "Add a small pause, or let the son answer: 'Bhi?'"
+    }
+  ],
+  "simpler": [
+    {
+      "answer": "Dadi does not drink tea, so the rule skips her.",
+      "closed": "Nanhi: 'Par main bhi chai nahin peeti. Mujhe toh sabse pehle aaya tha.'"
+    },
+    {
+      "answer": "Nobody really remembers Dadi.",
+      "closed": "The whole gali closes its doors and eyes, and 43 cups come."
+    },
+    {
+      "answer": "The son has forgotten her.",
+      "closed": "The screen goes black, and the ginger cup with half a spoon of sugar comes."
+    },
+    {
+      "answer": "The son sleeps and goes to office. Why does he never remember her then?",
+      "closed": ""
+    },
+    {
+      "answer": "Just cover or switch off the camera.",
+      "closed": "Dadi puts her shawl on the camera, and the son's cup comes."
+    },
+    {
+      "answer": "The rule does not work for old or lonely people.",
+      "closed": "Nani is old and alone, and cups go to her and come from her."
+    }
+  ],
+  "real": "",
+  "ads": "",
+  "respect": "",
+  "kind": [
+    {
+      "ask": "Does a viewer know the rule in the first minute, and can they say it in one sentence?",
+      "ok": true,
+      "part": "",
+      "why": "The hook and niyam show and tell the rule fast, and it fits in one sentence."
+    },
+    {
+      "ask": "Is the rule the same for everybody until the end, without a new exception that helps the story?",
+      "ok": true,
+      "part": "",
+      "why": "Cold and lukewarm cups and the blocking by looking are in the rule from the start, and nothing new is added."
+    },
+    {
+      "ask": "Do the effects grow, first funny, then a problem, then a price, and does each one come from the rule and from what the people want?",
+      "ok": true,
+      "part": "",
+      "why": "Raghu's cups are funny, the empty shop is a problem, and cold paid cups and empty hands are the price."
+    },
+    {
+      "ask": "Can one person do something because of this rule that was never possible before, and is that the heart of the story?",
+      "ok": true,
+      "part": "camera",
+      "why": "The son, who only watched her, can finally remember his mother, and that is the heart of the story."
+    },
+    {
+      "ask": "Are most steps a surprise, so that nobody can guess them from the title?",
+      "ok": true,
+      "part": "",
+      "why": "The camera, the washed cup and Bhola's cup cannot be guessed from the title."
+    },
+    {
+      "ask": "Is there a good reason to keep the rule and a good reason to end it?",
+      "ok": true,
+      "part": "vote",
+      "why": "Dadi and Bhola get cups, but Giridhari loses his trade and empty hands bring shame."
+    }
+  ]
+}

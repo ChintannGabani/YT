@@ -43,7 +43,7 @@ It holds in every video.
 
 Run commands in `engine/` with `node src/cli.ts <command>`.
 
-1. **Story.** Follow `engine/docs/STORY-ENGINE.md` with `node src/cli.ts write …`. The box says `"story": "whatif"`, so `write help-me <video>` prints the guide for this kind. case-writing.md is for what only this channel needs. Search the rule on YouTube before you fall in love with it. Then wait for the user's yes to the script (chat or website). `write status <video>` shows where it stands.
+1. **Story.** Follow `engine/docs/STORY-ENGINE.md` with `node src/cli.ts write …`. The box says `"story": "whatif"`, so `write help-me <video>` prints the guide for this kind and all story rules. **The rules come first** (also for a sample of one or two scenes), for a new story, a change and a Short. case-writing.md is for what only this channel needs. **Shorts only when the user asks for them for this video** (rule of 1 January 2027). Without that word: no `shorts.md`, no voices and no film for a Short, and do not ask about it. With it: `write shorts-on <video>` first. Search the rule on YouTube before you fall in love with it. Then wait for the user's yes to the script (chat or website). `write status <video>` shows where it stands.
 2. **Sheet.** From the finished script a table: place, hour, who, **what the rule does here that it did not do before**, whose face we see, what is funny without words. The words of the film are the words of `story/script.md`.
 3. **Film.** `new <name> --channel kal-subah-se` makes `videos/kal-subah-se/<name>/film.json`. Write scenes and shots.
 4. **Check.** `check <name>` finds wrong names, ways that are blocked, a speaker whose face is outside of the picture, walks and cards that need more time than the shot has, the same camera twice, a rule that comes too late, too few near shots, a missing vote. Fix every line, warnings too, or know why not.
@@ -72,7 +72,7 @@ And for the sound: do we hear the bell? Is there one real silence before the hea
 
 - The impossible thing in the first 10 seconds, the title by second 15 to 20, the rule on its card before second 45 (in a Short before second 8). A new effect, turn or question every 20 seconds.
 - A shot lasts 2 to 5 seconds. A joke needs one more second after it. The heart moment may have one shot of 6 to 8 seconds, nearly without movement.
-- Long video 8 to 12 minutes, 16:9. For each rule one Short of about 40 seconds, 9:16 (`--format short`), and the vote in the comments.
+- Long video 8 to 12 minutes, 16:9. The vote goes into the comments. A Short, when the user asks for one: about 40 seconds, 9:16 (`--format short`).
 - Drawing costs time: numbers in look-and-drawing.md, "Speed". Shots that did not change are kept.
 
 ## When something is missing

@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 9,
   "rules": [
     {
       "id": "r1",
@@ -7,7 +7,7 @@
       "genre": "all",
       "source": "HimanshuG",
       "since": "2026-12-27",
-      "state": "on",
+      "state": "off",
       "helped": 0,
       "hurt": 0
     },
@@ -147,7 +147,7 @@
       "genre": "all",
       "source": "Our three voice tools",
       "since": "2026-12-29",
-      "state": "on",
+      "state": "off",
       "helped": 0,
       "hurt": 0
     }

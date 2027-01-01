@@ -1,0 +1,82 @@
+{
+  "id": "forgotten-lead",
+  "date": "2027-01-01",
+  "from": "master brief of 1 January 2027, issue 25",
+  "said": "If he already knows where she is, why does he let everyone search?",
+  "kind": "mistake",
+  "rule": "25",
+  "failure": "A witness names the likely place, and everybody goes on searching somewhere else.",
+  "cause": "Answers of witnesses were written to inform the viewer. Nobody checked what the people in the scene would do with them.",
+  "principle": "A lead that matters gets an answer in the **same scene**: somebody follows it, or something stops them, or somebody says why it must wait.",
+  "by": "both",
+  "sees": "What becomes of the lead",
+  "bad": {
+    "lines": [
+      "## adda · बस अड्डा",
+      "> शाम। बस अड्डा। अमित भीड़ में ढूँढ रहा है",
+      "**कथावाचक:** अमित की छोटी बहन बस अड्डे से ग़ायब थी।",
+      "**टिकट वाला:** वो बच्ची? वो तो मुझसे मौसी के घर का रास्ता पूछ रही थी।",
+      "**अमित:** अच्छा। चलो, हर बस के नीचे देखते हैं।",
+      "> अमित झुक-झुककर बसों के नीचे देखता है",
+      "**कथावाचक:** अमित ने एक घंटे तक हर बस और हर दुकान देखी।",
+      "**अमित:** कहाँ जा सकती है वो?"
+    ],
+    "card": {
+      "leads": [
+        {
+          "who": "टिकट वाला",
+          "points": "the house of the aunt",
+          "knew": "that the girl asked for the way",
+          "said": {
+            "part": "adda",
+            "words": "मौसी के घर का रास्ता"
+          },
+          "then": "followed",
+          "by": {
+            "part": "adda",
+            "words": ""
+          }
+        }
+      ]
+    }
+  },
+  "good": {
+    "lines": [
+      "## adda · बस अड्डा",
+      "> शाम। बस अड्डा। अमित भीड़ में ढूँढ रहा है",
+      "**कथावाचक:** अमित की छोटी बहन बस अड्डे से ग़ायब थी।",
+      "**टिकट वाला:** वो बच्ची? वो तो मुझसे मौसी के घर का रास्ता पूछ रही थी।",
+      "**अमित:** मौसी के घर? रुकिए… हैलो, मौसी? गुड़िया आपके यहाँ है?",
+      "**मौसी:** नहीं बेटा। पर दरवाज़े पर उसका बस्ता पड़ा है!",
+      "**अमित:** वहीं रुकिए, मैं आ रहा हूँ!",
+      "> अमित भागकर रिक्शे में बैठता है"
+    ],
+    "card": {
+      "leads": [
+        {
+          "who": "टिकट वाला",
+          "points": "the house of the aunt",
+          "knew": "that the girl asked for the way",
+          "said": {
+            "part": "adda",
+            "words": "मौसी के घर का रास्ता"
+          },
+          "then": "followed",
+          "by": {
+            "part": "adda",
+            "words": "गुड़िया आपके यहाँ है"
+          }
+        }
+      ]
+    }
+  },
+  "state": "on",
+  "tried": {
+    "time": "2027-01-01T03:07:50.767Z",
+    "mark": "8cb5cb8d9eacec7e",
+    "bad": "no: The मौसी के घर lead is simply forgotten.: In line 3 the टिकट वाला says she asked the way to मौसी के घर. In line 4 Amit says only 'अच्छा' and looks under the buses. No line follows the lead, no line blocks it, and nobody says why it must wait.",
+    "good": "yes: Amit follows it at once in the same scene: 'मौसी के घर? रुकिए… हैलो, मौसी?' The ticket man says only what he knew (she asked the way). He does not claim she went there.",
+    "repair": "Line 4: 'मौसी के घर? उसे तो रास्ता भी नहीं पता... मैं मौसी को फ़ोन करता हूँ, तुम बसों के नीचे देखो।' Add a short line after it: 'मौसी का फ़ोन नहीं लग रहा।' Now the lead is blocked in the same scene.",
+    "ok": true
+  }
+}

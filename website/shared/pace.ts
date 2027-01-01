@@ -26,25 +26,25 @@ export const MEASURED: Sample[] = [
 const spreadOf = (k?: TaskKind) => (k === 'change' ? 0.8 : 0.45), LAST = 5;
 
 const BEGINS: [RegExp, Part][] = [
-  [/^(card working|card\.json)$/, 'card'], [/^(script working|script\.md)$/, 'script'], [/^(polish done|reader|ear|sources|viewers|breaker)$/, 'check'],
+  [/^(card working|card\.json)$/, 'card'], [/^(script working|script\.md)$/, 'script'], [/^(polish done|listener|editor|reader|ear|sources|viewers|breaker)$/, 'check'],
   [/^(repair working|compare)$/, 'repair'], [/^(repair done|shorts working|shorts\.md|shorts)$/, 'shorts'], [/^(feelings|report)$/, 'report'],
 ];
-/** Which part Claude is in after this step. It only goes forward, with one way back: after the report Claude may repair one more time. */
-export function partOf(now: Part, tool: string, input: Record<string, unknown>): Part {
+/** Which part Claude is in after this step. It only goes forward, with one way back: after the report Claude may repair one more time. Without Shorts the report comes after the repairs. */
+export function partOf(now: Part, tool: string, input: Record<string, unknown>, shorts = true): Part {
   if (now === 'all') return now; const m = tool === 'Bash' ? /cli\.ts\s+write\s+(\S+)(?:\s+\S+\s+(\w+)\s+(working|done))?/.exec(String(input.command ?? '')) : null, what = m ? (m[1] === 'step' ? `${m[2]} ${m[3]}` : m[1]) : tool === 'Write' ? String(input.file_path ?? '').replace(/^.*[\\/]/, '') : '';
-  const to = BEGINS.find(([r]) => r.test(what))?.[1]; if (!to) return now; return nr(to) > nr(now) ? to : nr(now) > nr('repair') && (to === 'repair' || to === 'check') ? 'repair' : now;
+  const found = BEGINS.find(([r]) => r.test(what))?.[1], to = found === 'shorts' && !shorts ? 'report' : found; if (!to) return now; return nr(to) > nr(now) ? to : nr(now) > nr('repair') && (to === 'repair' || to === 'check') ? 'repair' : now;
 }
 /** Where a stopped story goes on: its first part that is not finished (story/state.json). */
 export function openPart(steps: Partial<Record<string, { state: string }>>): Part {
-  const done = (...s: string[]) => s.every(x => /^(done|skipped)$/.test(steps[x]?.state ?? '')); return !done('card') ? 'plan' : !done('titles', 'map') ? 'card' : !done('script', 'polish') ? 'script' : !done('reader', 'viewers', 'breaker') ? 'check' : done('shorts') ? 'report' : done('repair') ? 'shorts' : 'repair';
+  const done = (...s: string[]) => s.every(x => /^(done|skipped)$/.test(steps[x]?.state ?? '')); return !done('card') ? 'plan' : !done('titles', 'map') ? 'card' : !done('script', 'polish') ? 'script' : !done('reader', 'viewers', 'breaker') || ['listener', 'editor'].some(x => steps[x] && !done(x)) ? 'check' : steps.shorts?.state === 'done' ? 'report' : !done('repair') ? 'repair' : done('shorts') ? 'report' : 'shorts';
 }
 /** Seconds of every part until now. A part that came two times counts together, a break counts nothing. */
 export function timesOf(marks: Mark[], now: number): Times {
   const t: Times = {}; marks.forEach((m, i) => { if (m.part) t[m.part] = (t[m.part] ?? 0) + Math.max(0, (marks[i + 1] ? Date.parse(marks[i + 1].at) : now) - Date.parse(m.at)) / 1000; }); return t;
 }
-/** From the last works of the same kind: the average of every part, and how much they differ. Null when nothing was measured yet. */
-export function makePlan(samples: Sample[], from: Part = 'plan'): Plan | null {
-  const l = samples.slice(-LAST), first = spreadOf(l[0]?.kind), parts = ORDER.filter(p => nr(p) >= nr(from) && l.some(x => x.times[p])).map(part => { const each = l.map(x => x.times[part] ?? 0), s = sum(each) / l.length; return { part, s: Math.round(s), spread: Math.sqrt((3 * first ** 2 + sum(each.map(x => (x ? Math.log(x / s) ** 2 : 0)))) / (2 + l.length)) }; });
+/** From the last works of the same kind: the average of every part, and how much they differ. Null when nothing was measured yet. "without": parts that this work does not have (Shorts that nobody asked for). */
+export function makePlan(samples: Sample[], from: Part = 'plan', without: Part[] = []): Plan | null {
+  const l = samples.slice(-LAST), first = spreadOf(l[0]?.kind), parts = ORDER.filter(p => nr(p) >= nr(from) && !without.includes(p) && l.some(x => x.times[p])).map(part => { const each = l.map(x => x.times[part] ?? 0).filter(x => x || part !== 'shorts'), s = sum(each) / each.length; return { part, s: Math.round(s), spread: Math.sqrt((3 * first ** 2 + sum(each.map(x => (x ? Math.log(x / s) ** 2 : 0)))) / (2 + each.length)) }; });
   if (!parts.length) return null; const plan = { works: l.length, first: 0, parts }; plan.first = Math.round(timeLeft(plan, [{ part: parts[0].part, at: new Date(0).toISOString() }], 0)!.s); return plan;
 }
 

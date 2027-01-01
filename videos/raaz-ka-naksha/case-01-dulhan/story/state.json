@@ -1,15 +1,15 @@
 {
-  "round": 1,
+  "round": 3,
   "steps": {
     "code": {
       "state": "done",
-      "at": "2026-12-29T20:03:54.712Z",
-      "text": "91 of 100 counted points, 0 stop signs"
+      "at": "2027-01-01T04:06:07.213Z",
+      "text": "59 of 100 counted points (your own notes count half until the reader has read), 0 stop signs"
     },
     "shorts": {
-      "state": "done",
-      "at": "2026-12-29T20:05:20.368Z",
-      "text": "3 of 3 are good"
+      "state": "skipped",
+      "at": "2027-01-01T02:34:55.733Z",
+      "text": "Not needed: you did not ask for Shorts of this video"
     },
     "card": {
       "state": "done",
@@ -18,8 +18,8 @@
     },
     "titles": {
       "state": "done",
-      "at": "2026-12-27T20:16:39.953Z",
-      "text": "most clicks: \"बत्ती गई नहीं थी… बुझाई गई थी\""
+      "at": "2027-01-01T04:10:18.471Z",
+      "text": "most clicks: \"500 गवाह, 40 सेकंड… और दुल्हन ग़ायब\""
     },
     "map": {
       "state": "done",
@@ -33,17 +33,17 @@
     },
     "viewers": {
       "state": "done",
-      "at": "2026-12-29T20:07:54.340Z",
-      "text": "3 of 4 knew the answer early, 4 of 4 are happy with the end"
+      "at": "2027-01-01T04:07:49.187Z",
+      "text": "1 of 4 had the right answer at the last moment before it comes, 4 of 4 are happy with the end"
     },
     "breaker": {
       "state": "done",
-      "at": "2026-12-29T20:05:04.911Z",
-      "text": "0 hard and 5 soft holes, 3 of 4 questions of its kind are yes"
+      "at": "2027-01-01T04:10:07.921Z",
+      "text": "0 hard and 5 soft holes, 4 of 4 questions of its kind are yes"
     },
     "new": {
       "state": "done",
-      "at": "2026-12-27T20:15:34.284Z",
+      "at": "2026-12-31T21:32:07.530Z",
       "text": "nothing too close"
     },
     "repair": {
@@ -53,8 +53,8 @@
     },
     "report": {
       "state": "done",
-      "at": "2026-12-29T20:14:41.337Z",
-      "text": "89 points, 0 stop signs"
+      "at": "2027-01-01T04:11:17.732Z",
+      "text": "85 points, 2 stop signs"
     },
     "polish": {
       "state": "done",
@@ -68,19 +68,29 @@
     },
     "reader": {
       "state": "done",
-      "at": "2026-12-29T20:03:45.519Z",
-      "text": "follows your question, felt 3 of 5 planned turns"
+      "at": "2027-01-01T04:10:04.627Z",
+      "text": "follows your question, felt 3 of 3 planned turns"
     },
     "ear": {
       "state": "done",
-      "at": "2026-12-29T20:04:10.193Z",
-      "text": "2 of 221 lines do not sound like people talk (7 new lines read)"
+      "at": "2027-01-01T04:11:05.040Z",
+      "text": "4 of 217 lines do not sound like people talk (15 new lines read)"
     },
     "feelings": {
       "state": "done",
-      "at": "2026-12-29T20:05:34.153Z",
-      "text": "221 lines: 58 Suspense, 45 Sad, 24 Storyteller, 22 Normal, 19 Serious, 10 Scared, 9 Excited, 9 Warm, 8 Shocked, 6 Crying, 3 Angry, 3 Calm, 2 With a sigh, 1 Whisper, 1 Happy, 1 Shouting"
+      "at": "2027-01-01T04:11:15.835Z",
+      "text": "216 lines: 33 Sad, 32 Normal, 29 Suspense, 23 Serious, 15 Storyteller, 15 Excited, 14 Warm, 13 Angry, 10 Crying, 9 Scared, 6 Shocked, 6 Whisper, 4 Shouting, 3 Calm, 2 Laughing, 2 Happy"
+    },
+    "listener": {
+      "state": "done",
+      "at": "2027-01-01T04:08:36.597Z",
+      "text": "knew 13 of 14 people in time, lost the thread 0 times, 6 weak places"
+    },
+    "editor": {
+      "state": "done",
+      "at": "2027-01-01T04:10:51.070Z",
+      "text": "20 of 27 rules are kept, 7 only half, 0 not, 1 decisions that one talk would end"
     }
   },
-  "ready": "2026-12-29T20:14:41.332Z"
+  "ready": "2027-01-01T04:11:17.689Z"
 }

@@ -1,0 +1,93 @@
+{
+  "id": "talk-before-go",
+  "date": "2027-01-01",
+  "from": "master brief of 1 January 2027, issue 26",
+  "said": "Once she admits the substitution, two lengthy accounts delay the family's next action.",
+  "kind": "mistake",
+  "rule": "26",
+  "failure": "Everybody knows where the person in need is, and they stand there and explain.",
+  "cause": "The rule about explaining began only after the big moment. Nobody looked at the minutes between the answer and the first step.",
+  "principle": "As soon as people know **where to go**, they go. They hear the rest on the way, at the door, in the car.",
+  "by": "both",
+  "sees": "and they go only at",
+  "bad": {
+    "lines": [
+      "## ghar · घर",
+      "> रात। चूल्हे के पास किशन और राधा",
+      "<!-- answer -->",
+      "**राधा:** बाबा पुराने कुएँ पर हैं, अकेले। उनका पैर फिसल गया है।",
+      "**किशन:** कुएँ पर? वहाँ वो क्या करने गए थे?",
+      "**राधा:** बात तीन दिन पहले शुरू हुई। डाकिया एक चिट्ठी दे गया था, और बाबा ने वो चिट्ठी किसी को नहीं दिखाई।",
+      "**राधा:** चिट्ठी में लिखा था कि कुएँ वाली ज़मीन बिक रही है, और अगले हफ़्ते वहाँ दीवार खड़ी हो जाएगी।",
+      "**किशन:** और तूने मुझे बताया क्यों नहीं?",
+      "**राधा:** बाबा ने मना किया था। कहते थे, किशन पहले ही परेशान है, उसकी नौकरी का भी कुछ पक्का नहीं है।",
+      "**किशन:** मैं परेशान था, क्योंकि कोई मुझे कुछ बताता ही नहीं। पिछले साल भी यही हुआ था, जब भैंस बिकी थी।",
+      "**राधा:** वो कुआँ दादा जी ने अपने हाथ से खोदा था। बाबा रोज़ शाम को वहाँ एक दीया रखने जाते थे।",
+      "**किशन:** अब समझ में आया। चलो, चलते हैं।",
+      "> दोनों उठते हैं"
+    ],
+    "card": {
+      "go": {
+        "learned": {
+          "part": "ghar",
+          "words": "बाबा पुराने कुएँ पर हैं"
+        },
+        "moves": {
+          "part": "ghar",
+          "words": "चलो, चलते हैं"
+        },
+        "told": [
+          {
+            "part": "ghar",
+            "words": "बात तीन दिन पहले",
+            "changes": ""
+          }
+        ]
+      }
+    }
+  },
+  "good": {
+    "lines": [
+      "## ghar · घर",
+      "> रात। चूल्हे के पास किशन और राधा",
+      "<!-- answer -->",
+      "**राधा:** बाबा पुराने कुएँ पर हैं, अकेले। उनका पैर फिसल गया है।",
+      "**किशन:** रस्सी ला! रास्ते में बता।",
+      "> खेत। दोनों दौड़ रहे हैं, किशन के कंधे पर रस्सी",
+      "**राधा:** चिट्ठी आई थी, किशन। कुएँ वाली ज़मीन बिक रही है।",
+      "**किशन:** तो आगे का फाटक बंद होगा। नाले की तरफ़ से चल!",
+      "> दोनों मुड़ते हैं। कुएँ की मुंडेर पर एक जलता हुआ दीया",
+      "**किशन:** बाबा!",
+      "**बाबा:** दीया… बुझने मत देना।",
+      "> किशन रस्सी नीचे डालता है"
+    ],
+    "card": {
+      "go": {
+        "learned": {
+          "part": "ghar",
+          "words": "बाबा पुराने कुएँ पर हैं"
+        },
+        "moves": {
+          "part": "ghar",
+          "words": "दोनों दौड़ रहे हैं"
+        },
+        "told": [
+          {
+            "part": "ghar",
+            "words": "कुएँ वाली ज़मीन बिक रही है",
+            "changes": "they take the other way, because the gate will be shut"
+          }
+        ]
+      }
+    }
+  },
+  "state": "on",
+  "tried": {
+    "time": "2027-01-01T03:09:16.906Z",
+    "mark": "027f22798fafe4ff",
+    "bad": "partly: They know where to go, but they stay by the चूल्हा: Line 2 says Baba slipped and is alone at the well at night. Then 8 lines pass with the two of them sitting. They stand up only in line 11, and the script never shows them arrive.",
+    "good": "yes: In line 2 राधा says where बाबा is and that he is alone. In line 3 किशन answers at once: 'रस्सी ला! रास्ते में बता।' In line 4 they are already running. Nobody stands still while they could run.",
+    "repair": "Right after line 2, किशन: \"चल, लालटेन उठा!\" and (we see) दोनों अंधेरे में कुएँ की तरफ़ भागते हैं. Lines 3 to 9 are then said while they walk.",
+    "ok": true
+  }
+}
